@@ -1,0 +1,58 @@
+/** Hairball metrics: pure geometry helpers (no DOM / Cytoscape needed). */
+
+export interface Point {
+  x: number;
+  y: number;
+}
+
+export interface Segment {
+  a: Point;
+  b: Point;
+  /** Endpoint node ids; segments sharing an endpoint never count as crossing. */
+  u: string;
+  v: string;
+}
+
+export interface HairballMetrics {
+  visibleNodes: number;
+  visibleEdges: number;
+  /** Straight-line edge crossings of the visible interaction edges in the current layout. */
+  edgeCrossings: number;
+  /** Visible proteins per compartment id (a protein counts once per compartment it is shown in). */
+  nodesPerCompartment: Record<string, number>;
+  maxNodesPerCompartment: number;
+}
+
+const orient = (p: Point, q: Point, r: Point) => (q.x - p.x) * (r.y - p.y) - (q.y - p.y) * (r.x - p.x);
+
+/** Proper intersection (touching endpoints / collinear overlaps are ignored). */
+export function segmentsCross(s: Segment, t: Segment): boolean {
+  const d1 = orient(t.a, t.b, s.a);
+  const d2 = orient(t.a, t.b, s.b);
+  const d3 = orient(s.a, s.b, t.a);
+  const d4 = orient(s.a, s.b, t.b);
+  return d1 * d2 < 0 && d3 * d4 < 0;
+}
+
+/** Number of crossing pairs. O(n^2) with a bounding-box pre-check; fine for a few thousand edges. */
+export function countCrossings(segments: Segment[]): number {
+  const boxes = segments.map((s) => ({
+    x0: Math.min(s.a.x, s.b.x),
+    x1: Math.max(s.a.x, s.b.x),
+    y0: Math.min(s.a.y, s.b.y),
+    y1: Math.max(s.a.y, s.b.y),
+  }));
+  let count = 0;
+  for (let i = 0; i < segments.length; i++) {
+    const s = segments[i];
+    const bi = boxes[i];
+    for (let j = i + 1; j < segments.length; j++) {
+      const t = segments[j];
+      if (s.u === t.u || s.u === t.v || s.v === t.u || s.v === t.v) continue;
+      const bj = boxes[j];
+      if (bi.x1 < bj.x0 || bj.x1 < bi.x0 || bi.y1 < bj.y0 || bj.y1 < bi.y0) continue;
+      if (segmentsCross(s, t)) count++;
+    }
+  }
+  return count;
+}

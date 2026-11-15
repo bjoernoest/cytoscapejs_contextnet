@@ -1,93 +1,101 @@
-# Cytoscapejs Contextnet
+# ContextNet (`cytoscape-compartments`)
 
+Cytoscape.js extension that untangles biological-network "hairballs":
 
+1. **Multi-compartment rendering** – `pie`, `clones` or `bubbles` modes (plus an `orthogroups` box mode for multispecies data) for proteins with several predicted localisations.
+2. **Expression contextualisation** – filter a reference network to what is active in one condition.
+3. **Compartment-aware layout** – `fcose` on the visible sub-graph, with per-state position caching.
 
-## Getting started
+Heavy graph maths (clustering, Steiner trees, enrichment) stays upstream; this package is the presentation layer. See [SPEC.md](./SPEC.md) for the input schema and semantics.
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+```ts
+import cytoscape from 'cytoscape';
+import fcose from 'cytoscape-fcose';
+import contextnet from 'cytoscape-compartments';
+cytoscape.use(fcose);
+cytoscape.use(contextnet);
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+const cy = cytoscape({ container });
+const net = cy.contextual({ data, compartmentMode: 'clones' });
 
-## Add your files
-
-* [Create](https://docs.gitlab.com/user/project/repository/web_editor/#create-a-file) or [upload](https://docs.gitlab.com/user/project/repository/web_editor/#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
-
+net.contextualize({ condition: 'heat_1h', threshold: 1, keepLinkers: true });
+await net.layout({ scope: 'visible', cache: true });
+net.metrics(); // { visibleNodes, visibleEdges, edgeCrossings, nodesPerCompartment, ... }
+net.clearContext();
+net.destroy();
 ```
-cd existing_repo
-git remote add origin https://gitlab.com/bjoernoest/cytoscapejs_contextnet.git
-git branch -M main
-git push -uf origin main
+
+### Multispecies and annotation bubbles
+
+Add `species`, `orthogroups` (e.g. OrthoFinder output: `[{ id, members: [nodeIds] }]`) and per-node `species` / `annotations` to the data (see [SPEC.md](./SPEC.md)).
+
+```ts
+net.setCompartmentMode('orthogroups'); // one dashed box per orthogroup; species shown as a halo
+net.setBubbleBy('pathway');            // bubble path over all visible nodes sharing a pathway value
+net.setBubbleBy('trait', { minSpecies: 2 }); // only traits seen in ≥ 2 species (cross-crop clusters)
+net.getAnnotationGroups();             // [{ value, color, proteins, nodeIds, species }]
+net.setBubbleBy(null);
 ```
 
-## Integrate with your tools
+For an integrated cross-species view use `net.setCompartmentMode('orthogroup-nodes')`: one node per orthogroup (pie = species composition, size = member count), edges aggregated per species. Combine it with `setBubbleBy('trait', { minSpecies: 2 })` to find clusters of orthogroups linked to the same trait in several crops.
 
-* [Set up project integrations](https://gitlab.com/bjoernoest/cytoscapejs_contextnet/-/settings/integrations)
+### Comparing interactions across species or groups
 
-## Collaborate with your team
+In `orthogroup-nodes` mode, define up to **3 analysis units**: list your own `speciesGroups` in the input (`[{ id: 'monocots', species: ['Osa', 'Zma'] }]`); every ungrouped species is its own unit.
 
-* [Invite team members and collaborators](https://docs.gitlab.com/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/user/project/merge_requests/creating_merge_requests/)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/user/project/issues/managing_issues/#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+```js
+net.setEdgeView({ style: 'merged' }); // one edge per orthogroup pair, coloured by conservation
+net.setEdgeView({ style: 'merged', filter: { include: ['Ath'], absent: ['monocots'] } });
+net.edgeAnalysis(); // { pairs, conserved, partial, specific, untestable, crossOnly, perUnit }
+```
 
-## Test and Deploy
+An interaction counts as **absent** in a unit only when it is *testable* there, i.e. both orthogroups have members in that unit. Pairs testable in fewer than 2 units are `untestable`, so lineage-specific edges are not confused with missing data. Filters: `include`, `absent`, `minUnits`, `minConservation`, `selfLoops: false` (hide paralog self-loops). More than 3 units gives a warning at load and `setEdgeView` throws until you define groups. Each merged edge carries `category`, `conservation`, `present`, `testable` and `indices` (the underlying protein interactions).
 
-Use the built-in continuous integration in GitLab.
+Both respect contextualisation: hidden nodes and empty boxes drop out of the boxes/bubbles. Bubble overlays need `cytoscape-bubblesets`.
 
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/topics/autodevops/requirements/)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ci/environments/protected_environments/)
+`bubbles` mode additionally requires `cytoscape.use(bubbleSets)` from `cytoscape-bubblesets`.
 
-***
+### Annotation-driven layout (`algorithm: 'anchored'`)
 
-# Editing this README
+An alternative to fcose where per-protein annotation terms (compartments plus optional annotation keys) shape the layout without adding edges.
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+```ts
+await net.layout({
+  algorithm: 'anchored',
+  anchored: {
+    centres: 'emergent',                 // or 'fixed'
+    strength: 0.3,                       // λ: pull toward the protein's anchor (0 = pure network layout)
+    features: [{ key: 'pathway', weight: 0.7 }],   // extra annotation keys, besides compartments
+  },
+});
+```
 
-## Suggestions for a good README
+1. Each protein gets a term vector, IDF-weighted (`ln(1 + N/df)`) and L1-normalised. Terms carried by more than `maxFraction` (0.8) of nodes are dropped; the vocabulary is capped at `maxTerms` (400).
+2. Terms are placed on a 2D map by MDS on weighted-Jaccard distance (terms that co-occur on proteins end up close).
+3. A protein's anchor is the weighted mean of its terms' positions: single-term proteins sit at that term's region, multi-term proteins between regions.
+4. A force simulation (edge springs, repulsion, anchor pull) places the nodes.
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+`centres: 'fixed'` keeps the term map as computed; `'emergent'` lets each term centre drift to the mean of its nodes, so regions follow the network structure. `strength` trades edge crossings (low λ) for functional grouping (high λ). Orthogroup nodes use their members' pooled vectors. Not supported for `clones`/`orthogroups` modes (falls back to fcose). Do not use exploratory annotations such as `trait` as features if you want bubbles over them to stay informative; with thousands of terms use a coarse vocabulary (e.g. GO slim) since a 2D map cannot separate them.
 
-## Name
-Choose a self-explaining name for your project.
+Demo data (pie mode, `npm run case-study`): fcose 292 crossings / cohesion 0.32; anchored fixed λ=0 115 / 0.74, λ=0.3 213 / 0.52, λ=0.6 252 / 0.46; emergent behaves similarly (λ=0.6: 278 / 0.43).
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+## Scripts
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+`npm test` · `npm run typecheck` · `npm run build` · `npm run dev` (demo) · `npm run build:demo`
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+## Evaluating hairball reduction
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+`net.metrics()` reports visible nodes/edges, straight-line edge crossings in the current layout and visible proteins per compartment. Call it after `layout()` with and without a context to compare.
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+### Case study
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+`npm run case-study` (add `-- --csv` for CSV, `-- --runs=N` to change the number of layout repeats) runs every compartment mode on the synthetic demo network, full vs. contextualised for each condition, and prints a table of visible nodes/edges, mean edge crossings and the largest compartment. fcose is randomised, so crossings are averaged over several runs.
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+MIT licensed.
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+## Documentation
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+- [User manual](docs/MANUAL.md): installation, input format, every option and the API.
+- [Features and benefits](docs/FEATURES.md): what each feature solves and how it helps analysis (written as a thesis-chapter template).
+- [Paper draft](docs/chapter.md): the features written up as a paper (abstract, methods, results, discussion), with figures in `docs/figures/`.
+- [SPEC.md](SPEC.md): design specification.

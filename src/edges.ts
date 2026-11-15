@@ -1,0 +1,118 @@
+import type { EdgeAnalysis, EdgeFilter, NormalizedNetwork } from './types';
+
+export type EdgeCategory = 'conserved' | 'partial' | 'specific' | 'untestable' | 'cross';
+
+export const CATEGORY_COLORS: Record<Exclude<EdgeCategory, 'specific'>, string> = {
+  conserved: '#2a9d8f',
+  partial: '#e9a23b',
+  untestable: '#9aa0a6',
+  cross: '#7a7f85',
+};
+
+/** What is known about one orthogroup pair (a === b is a paralog self-loop). */
+export interface PairStat {
+  a: string;
+  b: string;
+  /** Units with a within-species interaction between members of the two groups. */
+  present: Set<string>;
+  /** Units where both groups have members (a self-loop needs two members in the unit). */
+  testable: string[];
+  /** Interactions between different species (not attributable to a unit). */
+  cross: number;
+  indices: number[];
+}
+
+export const pairKey = (a: string, b: string) => (a <= b ? `${a}|${b}` : `${b}|${a}`);
+
+/**
+ * Per orthogroup-pair presence/testability over the analysis units.
+ * `groupOf` maps protein id -> collapsed node id; `keepEdge` / `keepProtein` restrict to what is shown.
+ */
+export function computePairStats(
+  net: NormalizedNetwork,
+  groupOf: Map<string, string>,
+  keepEdge: (index: number) => boolean = () => true,
+  keepProtein: (pid: string) => boolean = () => true,
+): Map<string, PairStat> {
+  const unitOfProtein = (pid: string) => {
+    const sp = net.nodeIndex.get(pid)?.species;
+    return sp ? net.unitOf.get(sp) : undefined;
+  };
+  const membersByUnit = new Map<string, Map<string, number>>(); // group -> unit -> shown members
+  for (const [pid, g] of groupOf) {
+    const u = unitOfProtein(pid);
+    if (u === undefined || !keepProtein(pid)) continue;
+    const m = membersByUnit.get(g) ?? new Map<string, number>();
+    m.set(u, (m.get(u) ?? 0) + 1);
+    membersByUnit.set(g, m);
+  }
+  const stats = new Map<string, PairStat>();
+  for (const e of net.edges) {
+    if (!keepEdge(e.index)) continue;
+    const a = net.nodeIndex.get(e.source)!;
+    const b = net.nodeIndex.get(e.target)!;
+    const ga = groupOf.get(a.id)!;
+    const gb = groupOf.get(b.id)!;
+    const key = pairKey(ga, gb);
+    let s = stats.get(key);
+    if (!s) {
+      const [x, y] = ga <= gb ? [ga, gb] : [gb, ga];
+      const mx = membersByUnit.get(x) ?? new Map<string, number>();
+      const my = membersByUnit.get(y) ?? new Map<string, number>();
+      const testable = [...net.units]
+        .map((u) => u.id)
+        .filter((u) => (x === y ? (mx.get(u) ?? 0) >= 2 : (mx.get(u) ?? 0) >= 1 && (my.get(u) ?? 0) >= 1));
+      s = { a: x, b: y, present: new Set(), testable, cross: 0, indices: [] };
+      stats.set(key, s);
+    }
+    s.indices.push(e.index);
+    if (a.species && a.species === b.species) s.present.add(net.unitOf.get(a.species)!);
+    else s.cross++;
+  }
+  return stats;
+}
+
+export function categoryOf(s: PairStat): EdgeCategory {
+  if (s.present.size === 0) return 'cross';
+  if (s.testable.length < 2) return 'untestable';
+  if (s.present.size >= s.testable.length) return 'conserved';
+  return s.present.size === 1 ? 'specific' : 'partial';
+}
+
+/** present / testable, or null when there is nothing to compare (testable in < 2 units). */
+export function conservationOf(s: PairStat): number | null {
+  return s.testable.length < 2 ? null : s.present.size / s.testable.length;
+}
+
+export function passesFilter(s: PairStat, f: EdgeFilter | null | undefined): boolean {
+  if (!f) return true;
+  if (f.selfLoops === false && s.a === s.b) return false;
+  if (f.include?.some((u) => !s.present.has(u))) return false;
+  if (f.absent?.some((u) => s.present.has(u) || !s.testable.includes(u))) return false;
+  if (f.minUnits !== undefined && s.present.size < f.minUnits) return false;
+  if (f.minConservation !== undefined) {
+    const c = conservationOf(s);
+    if (c === null || c < f.minConservation) return false;
+  }
+  return true;
+}
+
+export function summarise(stats: PairStat[], unitIds: string[]): EdgeAnalysis {
+  const out: EdgeAnalysis = {
+    units: unitIds,
+    pairs: stats.length,
+    conserved: 0,
+    partial: 0,
+    specific: 0,
+    untestable: 0,
+    crossOnly: 0,
+    perUnit: Object.fromEntries(unitIds.map((u) => [u, 0])),
+  };
+  for (const s of stats) {
+    const c = categoryOf(s);
+    if (c === 'cross') out.crossOnly++;
+    else out[c]++;
+    for (const u of s.present) out.perUnit[u]++;
+  }
+  return out;
+}

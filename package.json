@@ -1,0 +1,59 @@
+{
+  "name": "cytoscape-compartments",
+  "version": "0.1.0",
+  "description": "Cytoscape.js extension: multi-compartment rendering and expression-driven sub-network contextualisation for biological networks.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/cytoscape-compartments.umd.cjs",
+  "module": "./dist/cytoscape-compartments.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/cytoscape-compartments.js",
+      "require": "./dist/cytoscape-compartments.umd.cjs"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "keywords": [
+    "cytoscape",
+    "cytoscape.js",
+    "cytoscape-extension",
+    "network",
+    "bioinformatics",
+    "subcellular-localization",
+    "expression"
+  ],
+  "scripts": {
+    "dev": "vite --config vite.demo.config.ts",
+    "build": "vite build && tsc -p tsconfig.build.json",
+    "build:demo": "vite build --config vite.demo.config.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "case-study": "tsx scripts/case-study.ts"
+  },
+  "peerDependencies": {
+    "cytoscape": "^3.30.0",
+    "cytoscape-bubblesets": "^4.0.0",
+    "cytoscape-fcose": "^2.2.0"
+  },
+  "peerDependenciesMeta": {
+    "cytoscape-bubblesets": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/cytoscape-fcose": "^2.2.5",
+    "@types/node": "^26.6.6",
+    "cytoscape": "^3.35.0",
+    "cytoscape-bubblesets": "^4.1.0",
+    "cytoscape-fcose": "^2.2.0",
+    "jsdom": "^29.1.1",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vite": "^8.3.8",
+    "vitest": "^4.1.12"
+  }
+}

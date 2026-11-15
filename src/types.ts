@@ -1,0 +1,307 @@
+/** Public data types for cytoscape-compartments. */
+
+/**
+ * - pie / clones / bubbles: see SPEC.md
+ * - orthogroups: pie nodes inside one compound box per orthogroup (compartments stay visible as slices)
+ * - orthogroup-nodes: collapsed view, one node per orthogroup (pie = species), one edge per
+ *   (orthogroup pair, species) where that species has an interaction between members
+ */
+export type CompartmentMode = 'pie' | 'clones' | 'bubbles' | 'orthogroups' | 'orthogroup-nodes';
+export type ExpressionMetric = 'abundance' | 'log2fc';
+
+export interface CompartmentDef {
+  id: string;
+  label?: string;
+  /** CSS hex colour, e.g. "#4e79a7". Auto-assigned when omitted. */
+  color?: string;
+}
+
+/** A compartment id (score 1) or an id with a prediction score / probability. */
+export type CompartmentAssignment = string | { id: string; score?: number };
+
+export interface SpeciesDef {
+  id: string;
+  label?: string;
+  /** CSS hex colour. Auto-assigned when omitted. */
+  color?: string;
+}
+
+/**
+ * A user-defined set of species analysed as one unit (e.g. "monocots"). Edge analysis in
+ * 'orthogroup-nodes' mode works on units: each group is one unit and every ungrouped species is its own.
+ * At most `MAX_ANALYSIS_UNITS` (3) units are supported.
+ */
+export interface SpeciesGroupDef {
+  id: string;
+  label?: string;
+  /** CSS hex colour. Auto-assigned when omitted. */
+  color?: string;
+  /** Species ids (as used in `NodeInput.species`). A species can be in one group only. */
+  species: string[];
+}
+
+/** An upstream-computed orthogroup (e.g. OrthoFinder). Same-species members are paralogs, others orthologs. */
+export interface OrthogroupInput {
+  id: string;
+  label?: string;
+  members: string[];
+}
+
+export interface NodeInput {
+  id: string;
+  label?: string;
+  compartments?: CompartmentAssignment[];
+  /** Species id; unknown ids get auto colours. */
+  species?: string;
+  /** Free-form annotations, e.g. { go: ['GO:0006950'], pathway: 'glycolysis' }. See `setBubbleBy`. */
+  annotations?: Record<string, string | string[]>;
+}
+
+export interface EdgeInput {
+  source: string;
+  target: string;
+  /** Interaction confidence / weight. Defaults to 1. */
+  weight?: number;
+}
+
+export interface ExpressionData {
+  metric: ExpressionMetric;
+  /** Optional; derived from `values` when omitted. */
+  conditions?: string[];
+  /** protein id -> condition -> value. Missing / null / non-finite = no measurement. */
+  values: Record<string, Record<string, number | null | undefined>>;
+}
+
+export interface NetworkData {
+  compartments?: CompartmentDef[];
+  species?: SpeciesDef[];
+  speciesGroups?: SpeciesGroupDef[];
+  orthogroups?: OrthogroupInput[];
+  nodes: NodeInput[];
+  edges: EdgeInput[];
+  expression?: ExpressionData;
+}
+
+/* ---------- normalised form ---------- */
+
+export interface CompartmentShare {
+  id: string;
+  /** Fraction in (0, 1]; all shares of a node sum to 1. */
+  fraction: number;
+}
+
+export interface NormalizedNode {
+  id: string;
+  label: string;
+  /** Sorted by descending fraction; never empty. */
+  compartments: CompartmentShare[];
+  primary: string;
+  species?: string;
+  /** key -> distinct values */
+  annotations: Record<string, string[]>;
+}
+
+export interface NormalizedOrthogroup {
+  id: string;
+  label: string;
+  /** Protein ids present in the network (at least 2). */
+  members: string[];
+  /** Distinct species of the members (undefined species are skipped). */
+  species: string[];
+}
+
+export interface AnnotationGroup {
+  value: string;
+  color: string;
+  /** Visible protein ids carrying this value. */
+  proteins: string[];
+  /** Visible Cytoscape node ids (several per protein in 'clones' mode, one per orthogroup in 'orthogroup-nodes'). */
+  nodeIds: string[];
+  /** Distinct species of the proteins in the group: more than one means the value spans several species. */
+  species: string[];
+}
+
+export interface NormalizedEdge {
+  index: number;
+  source: string;
+  target: string;
+  weight: number;
+}
+
+/** Unit of edge analysis: a user-defined species group, or a single ungrouped species. */
+export interface AnalysisUnit {
+  id: string;
+  label: string;
+  color: string;
+  species: string[];
+}
+
+export const MAX_ANALYSIS_UNITS = 3;
+
+export interface NormalizedNetwork {
+  compartments: Map<string, Required<CompartmentDef>>;
+  species: Map<string, Required<SpeciesDef>>;
+  /** Analysis units (groups + ungrouped species that occur on nodes). Edge analysis needs 1..3. */
+  units: AnalysisUnit[];
+  /** species id -> unit id. */
+  unitOf: Map<string, string>;
+  orthogroups: NormalizedOrthogroup[];
+  /** protein id -> orthogroup id (first one wins). */
+  orthogroupOf: Map<string, string>;
+  /** All annotation keys used by any node. */
+  annotationKeys: string[];
+  nodes: NormalizedNode[];
+  nodeIndex: Map<string, NormalizedNode>;
+  edges: NormalizedEdge[];
+  expression?: Required<ExpressionData>;
+  warnings: string[];
+}
+
+/* ---------- contextualisation ---------- */
+
+export type ContextDirection = 'both' | 'up' | 'down';
+export type ContextDisplay = 'hide' | 'dim';
+
+export interface ContextOptions {
+  condition: string;
+  /** abundance: value >= threshold. log2fc: |value| >= threshold (see `direction`). */
+  threshold: number;
+  /** Only meaningful for log2fc. Default 'both'. */
+  direction?: ContextDirection;
+  /** Keep inactive proteins that bridge >= `minActiveNeighbors` active ones. Default false. */
+  keepLinkers?: boolean;
+  /** Default 2. */
+  minActiveNeighbors?: number;
+  /** Drop edges below this weight. Default 0. */
+  minEdgeWeight?: number;
+  /** Drop visible proteins without any visible edge. Default false. */
+  hideIsolated?: boolean;
+  /** How inactive elements are shown. Default 'hide'. */
+  display?: ContextDisplay;
+}
+
+export interface ContextStats {
+  totalNodes: number;
+  totalEdges: number;
+  activeNodes: number;
+  linkerNodes: number;
+  visibleNodes: number;
+  visibleEdges: number;
+}
+
+export interface ContextResult {
+  options: Required<ContextOptions>;
+  metric: ExpressionMetric;
+  /** Finite expression values for the chosen condition. */
+  values: Map<string, number>;
+  /** Largest |value| (log2fc) or max value (abundance) over all proteins; used for colour scaling. */
+  scaleMax: number;
+  active: Set<string>;
+  linkers: Set<string>;
+  visibleNodes: Set<string>;
+  /** Indices into `NormalizedNetwork.edges`. */
+  visibleEdges: Set<number>;
+  stats: ContextStats;
+}
+
+export interface FeatureSpec {
+  /** 'compartments' or an annotation key (e.g. 'pathway'). */
+  key: string;
+  /** Relative weight of this feature. Default 1. */
+  weight?: number;
+}
+
+export interface AnchoredOptions {
+  /** 'emergent': term centres follow the nodes (default). 'fixed': term map computed once from all data. */
+  centres?: 'emergent' | 'fixed';
+  /** Features that define a node's anchor. Default `[{ key: 'compartments' }]`. */
+  features?: FeatureSpec[];
+  /** Pull toward the anchor, 0 = plain edge-driven layout. Default 0.3. */
+  strength?: number;
+  /** Terms carried by more than this fraction of the nodes are ignored (unless that would leave a node with none). Default 0.8. */
+  maxFraction?: number;
+  /** Vocabulary cap (most frequent terms kept). Default 400. */
+  maxTerms?: number;
+  /** Simulation iterations. Default 300. */
+  iterations?: number;
+  /** Emergent only: stop moving the term centres after this many iterations. Default never. */
+  freezeAfter?: number;
+  /** Ideal edge length in px. Default 75. */
+  idealEdgeLength?: number;
+  /** Multiplier for the size of the term map. Default 1. */
+  scale?: number;
+  /** Seed for the deterministic jitter. Default 1. */
+  seed?: number;
+}
+
+export interface CompartmentHintOptions {
+  /** Ignore compartments below this share of a node (pooled over members for orthogroup nodes). Default 0.2. */
+  minFraction?: number;
+  /** Fill opacity of the faint territories. Default 0.09. */
+  opacity?: number;
+}
+
+export interface LayoutOptions {
+  /** 'fcose' (default) or 'anchored' (annotation-driven; pie, bubbles and orthogroup-nodes modes). */
+  algorithm?: 'fcose' | 'anchored';
+  /** Options for `algorithm: 'anchored'`. */
+  anchored?: AnchoredOptions;
+  /** 'visible' lays out only non-hidden elements; 'all' keeps every element. Default 'visible'. */
+  scope?: 'visible' | 'all';
+  /** Reuse positions computed earlier for the same state. Default true. */
+  cache?: boolean;
+  /** Fit the viewport afterwards. Default true. */
+  fit?: boolean;
+  /** Extra options merged into the fcose layout options. */
+  fcose?: Record<string, unknown>;
+}
+
+/**
+ * Select orthogroup-pair edges by which analysis units (species or groups) have the interaction.
+ * "Absent" means testable and absent: both orthogroups have members in that unit, but no interaction.
+ */
+export interface EdgeFilter {
+  /** Unit ids in which the interaction must be present (all of them). */
+  include?: string[];
+  /** Unit ids in which the interaction must be absent although both orthogroups have members there. */
+  absent?: string[];
+  /** Minimum number of units with the interaction. */
+  minUnits?: number;
+  /** Minimum present / testable ratio (0..1). Edges testable in fewer than 2 units never pass. */
+  minConservation?: number;
+  /** Keep within-orthogroup (paralog) self-loops. Default true. */
+  selfLoops?: boolean;
+}
+
+export interface EdgeViewOptions {
+  /**
+   * 'split' (default): one edge per (orthogroup pair, species), coloured by species.
+   * 'merged': one edge per orthogroup pair, encoding conservation (needs <= 3 analysis units).
+   */
+  style?: 'split' | 'merged';
+  filter?: EdgeFilter | null;
+}
+
+/** Pair-level counts of what is currently shown in 'orthogroup-nodes' mode. */
+export interface EdgeAnalysis {
+  units: string[];
+  /** Distinct orthogroup pairs with a shown edge. */
+  pairs: number;
+  /** Present in every unit where testable (and testable in >= 2). */
+  conserved: number;
+  /** Present in several, but not all testable, units. */
+  partial: number;
+  /** Present in exactly one unit although testable in >= 2 (lineage-specific). */
+  specific: number;
+  /** Testable in fewer than 2 units: conservation cannot be assessed. */
+  untestable: number;
+  /** Only cross-unit interactions (no unit has the pair). */
+  crossOnly: number;
+  /** unit id -> pairs where the interaction is present. */
+  perUnit: Record<string, number>;
+}
+
+export interface ContextualOptions {
+  data: NetworkData;
+  compartmentMode?: CompartmentMode;
+}

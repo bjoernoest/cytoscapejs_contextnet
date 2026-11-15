@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>cytoscape-compartments demo</title>
+    <style>
+      * { box-sizing: border-box; }
+      body { margin: 0; font: 14px system-ui, sans-serif; color: #222; display: flex; height: 100vh; }
+      aside { width: 300px; padding: 16px; border-right: 1px solid #ddd; overflow-y: auto; background: #fafafa; }
+      h1 { font-size: 16px; margin: 0 0 12px; }
+      fieldset { border: 1px solid #ddd; border-radius: 6px; margin: 0 0 12px; padding: 8px 10px; }
+      legend { font-weight: 600; padding: 0 4px; }
+      label { display: block; margin: 6px 0; }
+      select, button { width: 100%; padding: 4px 6px; margin-top: 2px; }
+      button { cursor: pointer; margin-top: 6px; }
+      input[type='range'] { width: 100%; }
+      main { flex: 1; position: relative; }
+      #cy { position: absolute; inset: 0; }
+      #stats { font-family: ui-monospace, monospace; font-size: 12px; white-space: pre; }
+      #legend { position: absolute; right: 12px; bottom: 12px; background: #fffd; border: 1px solid #ddd;
+        border-radius: 6px; padding: 8px 10px; font-size: 12px; }
+      #legend span.sw { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 50%; }
+    </style>
+  </head>
+  <body>
+    <aside>
+      <h1>Contextual compartments</h1>
+      <fieldset>
+        <legend>Compartments</legend>
+        <label>Mode
+          <select id="mode">
+            <option value="pie">pie (one node, slices)</option>
+            <option value="clones">clones (one node per compartment)</option>
+            <option value="bubbles">bubbles (bubblesets overlay)</option>
+            <option value="orthogroups">orthogroups (box per orthogroup)</option>
+            <option value="orthogroup-nodes">orthogroup nodes (collapsed, pie = species)</option>
+          </select>
+        </label>
+        <label>Bubble by annotation
+          <select id="bubbleBy"><option value="">(none)</option></select>
+        </label>
+        <label><input type="checkbox" id="hints" /> Faint compartment hints</label>
+        <label><input type="checkbox" id="crossSpecies" /> Only values spanning ≥ 2 species</label>
+      </fieldset>
+      <fieldset>
+        <legend>Orthogroup edges (collapsed view)</legend>
+        <label>Edge style
+          <select id="edgeStyle">
+            <option value="split">split (one edge per species)</option>
+            <option value="merged">merged (conservation across Ath / monocots)</option>
+          </select>
+        </label>
+        <label>Show edges
+          <select id="edgeFilter">
+            <option value="">all</option>
+            <option value="conserved">conserved (present in every testable unit)</option>
+            <option value="Ath-only">Ath, absent in monocots</option>
+            <option value="monocots-only">monocots, absent in Ath</option>
+            <option value="shared">present in both</option>
+            <option value="nopara">no paralog self-loops</option>
+          </select>
+        </label>
+      </fieldset>
+      <fieldset>
+        <legend>Expression context</legend>
+        <label><input type="checkbox" id="ctxOn" checked /> Enabled</label>
+        <label>Condition <select id="cond"></select></label>
+        <label>Direction
+          <select id="dir">
+            <option value="both">both</option>
+            <option value="up">up</option>
+            <option value="down">down</option>
+          </select>
+        </label>
+        <label>|log2FC| ≥ <b id="thrVal">1.0</b>
+          <input type="range" id="thr" min="0" max="3" step="0.1" value="1" />
+        </label>
+        <label><input type="checkbox" id="linkers" checked /> Keep linker proteins</label>
+        <label><input type="checkbox" id="isolated" /> Hide isolated</label>
+        <label>Inactive display
+          <select id="display">
+            <option value="hide">hide</option>
+            <option value="dim">dim</option>
+          </select>
+        </label>
+      </fieldset>
+      <fieldset>
+        <legend>Layout</legend>
+        <label>Algorithm
+          <select id="algo">
+            <option value="fcose">fcose (structure only)</option>
+            <option value="emergent">anchored – emergent term centres</option>
+            <option value="fixed">anchored – fixed term map</option>
+          </select>
+        </label>
+        <label>Annotation pull λ = <b id="lamVal">0.30</b>
+          <input type="range" id="lam" min="0" max="1" step="0.05" value="0.3" />
+        </label>
+        <label>Extra feature (besides compartments)
+          <select id="feat"><option value="">(none)</option></select>
+        </label>
+        <button id="relayout">Re-run layout</button>
+        <button id="fit">Fit view</button>
+      </fieldset>
+      <fieldset>
+        <legend>Stats</legend>
+        <div id="stats"></div>
+      </fieldset>
+    </aside>
+    <main>
+      <div id="cy"></div>
+      <div id="legend"></div>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

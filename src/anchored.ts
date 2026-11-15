@@ -1,0 +1,459 @@
+import type { AnchoredOptions, FeatureSpec, NormalizedNetwork } from './types';
+
+/**
+ * Anchored layout: a cose-like force simulation (springs along edges, repulsion between nodes)
+ * with one extra per-node force that pulls each node toward its *anchor* – the weighted average
+ * of the positions of the annotation terms it carries. No edges are added; cost is O(nodes · terms).
+ *
+ *  - 'fixed'    term positions come from a co-occurrence map computed once from the whole dataset
+ *               (stable across contexts, deterministic).
+ *  - 'emergent' term positions start from the same map but follow the nodes: each term sits at the
+ *               weighted mean of the nodes carrying it, kept from collapsing by an RMS-radius constraint
+ *               and a minimum separation.
+ */
+
+export type Vec2 = [number, number];
+/** term id -> normalised weight (sums to 1) */
+export type TermVector = Map<string, number>;
+
+export interface FeatureSpace {
+  /** protein id -> term weights (frequency/IDF weighted, sum 1). Proteins without terms are absent. */
+  vectors: Map<string, TermVector>;
+  /** Vocabulary after frequency filtering, ordered by document frequency. */
+  terms: string[];
+  /** Unit-RMS 2D map of the terms (co-occurrence MDS). */
+  coords: Map<string, Vec2>;
+}
+
+export const DEFAULT_FEATURES: FeatureSpec[] = [{ key: 'compartments' }];
+export const termId = (key: string, value: string) => `${key}:${value}`;
+
+/* ------------------------------------------------------------------ features */
+
+export function buildFeatureSpace(net: NormalizedNetwork, opts: AnchoredOptions = {}): FeatureSpace {
+  const features = opts.features?.length ? opts.features : DEFAULT_FEATURES;
+  const maxFraction = opts.maxFraction ?? 0.8;
+  const maxTerms = opts.maxTerms ?? 400;
+  const N = net.nodes.length;
+
+  /* 1. raw strengths */
+  const raw = new Map<string, Map<string, number>>();
+  for (const n of net.nodes) {
+    const m = new Map<string, number>();
+    for (const f of features) {
+      const w = f.weight ?? 1;
+      if (f.key === 'compartments') {
+        for (const c of n.compartments) addTo(m, termId('compartments', c.id), w * c.fraction);
+      } else {
+        const vals = n.annotations[f.key] ?? [];
+        for (const v of vals) addTo(m, termId(f.key, v), w / vals.length);
+      }
+    }
+    if (m.size) raw.set(n.id, m);
+  }
+
+  /* 2. drop terms that nearly everything has (a node whose terms are all that common keeps them) */
+  const df0 = docFreq(raw.values());
+  const filtered = new Map<string, Map<string, number>>();
+  for (const [pid, m] of raw) {
+    const keep = [...m].filter(([t]) => (df0.get(t) ?? 0) / N <= maxFraction);
+    filtered.set(pid, new Map(keep.length ? keep : m));
+  }
+
+  /* 3. vocabulary: most frequent terms first, capped */
+  const df1 = docFreq(filtered.values());
+  const terms = [...df1.keys()].sort((a, b) => df1.get(b)! - df1.get(a)! || a.localeCompare(b)).slice(0, maxTerms);
+  const inVocab = new Set(terms);
+  const strengths = new Map<string, Map<string, number>>();
+  for (const [pid, m] of filtered) {
+    const kept = new Map([...m].filter(([t]) => inVocab.has(t)));
+    if (kept.size) strengths.set(pid, kept);
+  }
+
+  /* 4. frequency weighting: rare terms pull harder */
+  const df2 = docFreq(strengths.values());
+  const vectors = new Map<string, TermVector>();
+  for (const [pid, m] of strengths) {
+    const v: TermVector = new Map();
+    let sum = 0;
+    for (const [t, s] of m) {
+      const w = s * Math.log(1 + N / df2.get(t)!);
+      v.set(t, w);
+      sum += w;
+    }
+    if (sum <= 0) continue;
+    for (const [t, w] of v) v.set(t, w / sum);
+    vectors.set(pid, v);
+  }
+
+  return { vectors, terms, coords: termMap(terms, strengths) };
+}
+
+function addTo(m: Map<string, number>, k: string, v: number): void {
+  m.set(k, (m.get(k) ?? 0) + v);
+}
+
+function docFreq(maps: Iterable<Map<string, number>>): Map<string, number> {
+  const df = new Map<string, number>();
+  for (const m of maps) for (const t of m.keys()) df.set(t, (df.get(t) ?? 0) + 1);
+  return df;
+}
+
+/** Pool several protein vectors (orthogroup nodes) into one normalised vector. */
+export function pooledVector(space: FeatureSpace, pids: string[]): TermVector | undefined {
+  const out: TermVector = new Map();
+  let total = 0;
+  for (const pid of pids) {
+    const v = space.vectors.get(pid);
+    if (!v) continue;
+    for (const [t, w] of v) addTo(out, t, w);
+    total += 1;
+  }
+  if (!total) return undefined;
+  for (const [t, w] of out) out.set(t, w / total);
+  return out;
+}
+
+/* ------------------------------------------------------------------ term map (classical MDS) */
+
+function termMap(terms: string[], strengths: Map<string, Map<string, number>>): Map<string, Vec2> {
+  const K = terms.length;
+  const out = new Map<string, Vec2>();
+  if (K === 0) return out;
+  if (K === 1) return out.set(terms[0], [0, 0]);
+
+  const idx = new Map(terms.map((t, i) => [t, i]));
+  const sum = new Float64Array(K);
+  const mn = Array.from({ length: K }, () => new Float64Array(K));
+  for (const m of strengths.values()) {
+    const e = [...m].filter(([t]) => idx.has(t)).map(([t, s]) => [idx.get(t)!, s] as const);
+    for (const [i, s] of e) sum[i] += s;
+    for (let a = 0; a < e.length; a++) {
+      for (let b = a + 1; b < e.length; b++) {
+        const v = Math.min(e[a][1], e[b][1]);
+        mn[e[a][0]][e[b][0]] += v;
+        mn[e[b][0]][e[a][0]] += v;
+      }
+    }
+  }
+
+  /* squared distance = (1 − weighted Jaccard)² */
+  const D2 = Array.from({ length: K }, () => new Float64Array(K));
+  for (let i = 0; i < K; i++) {
+    for (let j = 0; j < K; j++) {
+      if (i === j) continue;
+      const union = sum[i] + sum[j] - mn[i][j];
+      const d = 1 - (union > 0 ? mn[i][j] / union : 0);
+      D2[i][j] = d * d;
+    }
+  }
+  /* double centering */
+  const rowMean = D2.map((r) => r.reduce((a, b) => a + b, 0) / K);
+  const grand = rowMean.reduce((a, b) => a + b, 0) / K;
+  const B = D2.map((r, i) => Float64Array.from(r, (v, j) => -0.5 * (v - rowMean[i] - rowMean[j] + grand)));
+
+  const axes: number[][] = [];
+  for (let c = 0; c < 2; c++) {
+    let v: number[] = Array.from({ length: K }, (_, i) => Math.sin(i * 12.9898 + c * 4.1414) + 1.1);
+    for (const prev of axes) v = orthogonalise(v, prev);
+    let lambda = 0;
+    for (let it = 0; it < 300; it++) {
+      let w: number[] = new Array<number>(K).fill(0);
+      for (let i = 0; i < K; i++) {
+        let s = 0;
+        for (let j = 0; j < K; j++) s += B[i][j] * v[j];
+        w[i] = s;
+      }
+      for (const prev of axes) w = orthogonalise(w, prev);
+      const norm = Math.hypot(...w);
+      if (norm < 1e-12) {
+        lambda = 0;
+        break;
+      }
+      lambda = norm;
+      v = w.map((x) => x / norm);
+    }
+    axes.push(v.map((x) => x * Math.sqrt(Math.max(lambda, 0))));
+  }
+
+  let ss = 0;
+  for (let i = 0; i < K; i++) ss += axes[0][i] ** 2 + axes[1][i] ** 2;
+  const rms = Math.sqrt(ss / K);
+  terms.forEach((t, i) => {
+    if (rms < 1e-9) {
+      const a = (2 * Math.PI * i) / K;
+      out.set(t, [Math.cos(a), Math.sin(a)]);
+    } else out.set(t, [axes[0][i] / rms, axes[1][i] / rms]);
+  });
+  return out;
+}
+
+function orthogonalise(v: number[], u: number[]): number[] {
+  let dot = 0;
+  let uu = 0;
+  for (let i = 0; i < v.length; i++) {
+    dot += v[i] * u[i];
+    uu += u[i] * u[i];
+  }
+  if (uu < 1e-12) return v;
+  return v.map((x, i) => x - (dot / uu) * u[i]);
+}
+
+/* ------------------------------------------------------------------ simulation */
+
+export interface SimNode {
+  id: string;
+  radius: number;
+  vec?: TermVector;
+}
+export interface SimEdge {
+  source: string;
+  target: string;
+  length: number;
+  elasticity: number;
+}
+export interface SimResult {
+  positions: Map<string, { x: number; y: number }>;
+  /** Final term centres (emergent) or the fixed map (fixed). */
+  termCentres: Map<string, { x: number; y: number }>;
+}
+
+function rng(seed: number): () => number {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+export function runAnchored(
+  nodes: SimNode[],
+  edges: SimEdge[],
+  space: FeatureSpace,
+  opts: AnchoredOptions = {},
+): SimResult {
+  const n = nodes.length;
+  const L = opts.idealEdgeLength ?? 75;
+  const lambda = opts.strength ?? 0.3;
+  const iterations = opts.iterations ?? 300;
+  const emergent = (opts.centres ?? 'emergent') === 'emergent';
+  const freezeAt = opts.freezeAfter ?? Infinity;
+  const rand = rng(opts.seed ?? 1);
+  const R = (opts.scale ?? 1) * L * Math.sqrt(Math.max(n, 4)) * 0.55;
+
+  const pos = nodes.map(() => [0, 0] as Vec2);
+  const index = new Map(nodes.map((nd, i) => [nd.id, i]));
+
+  /* term centres */
+  const termList = space.terms.filter((t) => space.coords.has(t));
+  const centre = new Map<string, Vec2>(termList.map((t) => [t, [space.coords.get(t)![0] * R, space.coords.get(t)![1] * R]]));
+
+  const anchorOf = (i: number): Vec2 | null => {
+    const v = nodes[i].vec;
+    if (!v) return null;
+    let x = 0;
+    let y = 0;
+    let wsum = 0;
+    for (const [t, w] of v) {
+      const c = centre.get(t);
+      if (!c) continue;
+      x += w * c[0];
+      y += w * c[1];
+      wsum += w;
+    }
+    return wsum > 0 ? [x / wsum, y / wsum] : null;
+  };
+
+  /* initial positions: at the anchor, else at the mean of anchored neighbours, else random */
+  const adj: number[][] = nodes.map(() => []);
+  for (const e of edges) {
+    const a = index.get(e.source);
+    const b = index.get(e.target);
+    if (a === undefined || b === undefined || a === b) continue;
+    adj[a].push(b);
+    adj[b].push(a);
+  }
+  const placed = new Array<boolean>(n).fill(false);
+  for (let i = 0; i < n; i++) {
+    const a = anchorOf(i);
+    if (a) {
+      pos[i] = [a[0] + (rand() - 0.5) * L, a[1] + (rand() - 0.5) * L];
+      placed[i] = true;
+    }
+  }
+  for (let pass = 0; pass < 3; pass++) {
+    for (let i = 0; i < n; i++) {
+      if (placed[i]) continue;
+      const nb = adj[i].filter((j) => placed[j]);
+      if (!nb.length) continue;
+      pos[i] = [
+        nb.reduce((s, j) => s + pos[j][0], 0) / nb.length + (rand() - 0.5) * L,
+        nb.reduce((s, j) => s + pos[j][1], 0) / nb.length + (rand() - 0.5) * L,
+      ];
+      placed[i] = true;
+    }
+  }
+  for (let i = 0; i < n; i++) {
+    if (!placed[i]) pos[i] = [(rand() - 0.5) * R, (rand() - 0.5) * R];
+  }
+
+  /* emergent: per-term node weights */
+  const members = new Map<string, Array<[number, number]>>();
+  if (emergent) {
+    nodes.forEach((nd, i) => {
+      if (!nd.vec) return;
+      for (const [t, w] of nd.vec) {
+        if (!centre.has(t)) continue;
+        if (!members.has(t)) members.set(t, []);
+        members.get(t)!.push([i, w]);
+      }
+    });
+  }
+  const initRms = rms([...centre.values()]);
+
+  const cutoff = 3 * L;
+  const edgeList = edges
+    .map((e) => ({ a: index.get(e.source), b: index.get(e.target), e }))
+    .filter((x): x is { a: number; b: number; e: SimEdge } => x.a !== undefined && x.b !== undefined && x.a !== x.b);
+
+  const fx = new Float64Array(n);
+  const fy = new Float64Array(n);
+  for (let it = 0; it < iterations; it++) {
+    const cool = 1 - it / iterations;
+    const maxStep = Math.max(L * 0.5 * cool, 0.5);
+    fx.fill(0);
+    fy.fill(0);
+
+    /* repulsion + overlap (grid hash) */
+    const grid = new Map<number, number[]>();
+    const key = (cx: number, cy: number) => cx * 73856093 + cy * 19349663;
+    for (let i = 0; i < n; i++) {
+      const k = key(Math.floor(pos[i][0] / cutoff), Math.floor(pos[i][1] / cutoff));
+      const cell = grid.get(k);
+      if (cell) cell.push(i);
+      else grid.set(k, [i]);
+    }
+    for (let i = 0; i < n; i++) {
+      const cx = Math.floor(pos[i][0] / cutoff);
+      const cy = Math.floor(pos[i][1] / cutoff);
+      for (let ox = -1; ox <= 1; ox++) {
+        for (let oy = -1; oy <= 1; oy++) {
+          const cell = grid.get(key(cx + ox, cy + oy));
+          if (!cell) continue;
+          for (const j of cell) {
+            if (j <= i) continue;
+            let dx = pos[i][0] - pos[j][0];
+            let dy = pos[i][1] - pos[j][1];
+            let d = Math.hypot(dx, dy);
+            if (d < 1e-6) {
+              dx = rand() - 0.5;
+              dy = rand() - 0.5;
+              d = Math.hypot(dx, dy);
+            }
+            if (d > cutoff) continue;
+            const minD = nodes[i].radius + nodes[j].radius + 8;
+            let mag = (0.5 * L * L) / d;
+            if (d < minD) mag += (minD - d) * 2;
+            fx[i] += (dx / d) * mag;
+            fy[i] += (dy / d) * mag;
+            fx[j] -= (dx / d) * mag;
+            fy[j] -= (dy / d) * mag;
+          }
+        }
+      }
+    }
+
+    /* springs */
+    for (const { a, b, e } of edgeList) {
+      const dx = pos[b][0] - pos[a][0];
+      const dy = pos[b][1] - pos[a][1];
+      const d = Math.hypot(dx, dy) || 1e-6;
+      const mag = e.elasticity * (d - e.length);
+      fx[a] += (dx / d) * mag;
+      fy[a] += (dy / d) * mag;
+      fx[b] -= (dx / d) * mag;
+      fy[b] -= (dy / d) * mag;
+    }
+
+    /* anchor pull + weak gravity */
+    for (let i = 0; i < n; i++) {
+      const a = anchorOf(i);
+      if (a && lambda > 0) {
+        fx[i] += lambda * (a[0] - pos[i][0]);
+        fy[i] += lambda * (a[1] - pos[i][1]);
+      }
+      fx[i] -= 0.01 * pos[i][0];
+      fy[i] -= 0.01 * pos[i][1];
+    }
+
+    for (let i = 0; i < n; i++) {
+      const mag = Math.hypot(fx[i], fy[i]);
+      const s = mag > maxStep ? maxStep / mag : 1;
+      pos[i][0] += fx[i] * s;
+      pos[i][1] += fy[i] * s;
+    }
+
+    /* emergent term centres */
+    if (emergent && it < freezeAt) {
+      for (const [t, list] of members) {
+        let x = 0;
+        let y = 0;
+        let w = 0;
+        for (const [i, wi] of list) {
+          x += wi * pos[i][0];
+          y += wi * pos[i][1];
+          w += wi;
+        }
+        const c = centre.get(t)!;
+        c[0] += 0.25 * (x / w - c[0]);
+        c[1] += 0.25 * (y / w - c[1]);
+      }
+      stabiliseCentres(centre, initRms, R * 0.15);
+    }
+  }
+
+  const positions = new Map<string, { x: number; y: number }>();
+  nodes.forEach((nd, i) => positions.set(nd.id, { x: pos[i][0], y: pos[i][1] }));
+  const termCentres = new Map<string, { x: number; y: number }>();
+  for (const [t, c] of centre) termCentres.set(t, { x: c[0], y: c[1] });
+  return { positions, termCentres };
+}
+
+function rms(points: Vec2[]): number {
+  if (!points.length) return 0;
+  const cx = points.reduce((s, p) => s + p[0], 0) / points.length;
+  const cy = points.reduce((s, p) => s + p[1], 0) / points.length;
+  return Math.sqrt(points.reduce((s, p) => s + (p[0] - cx) ** 2 + (p[1] - cy) ** 2, 0) / points.length);
+}
+
+/** Keeps the term cloud from collapsing: restore its RMS radius and enforce a minimum separation. */
+function stabiliseCentres(centre: Map<string, Vec2>, targetRms: number, minSep: number): void {
+  const pts = [...centre.values()];
+  if (pts.length < 2 || targetRms <= 0) return;
+  for (let a = 0; a < pts.length; a++) {
+    for (let b = a + 1; b < pts.length; b++) {
+      const dx = pts[a][0] - pts[b][0];
+      const dy = pts[a][1] - pts[b][1];
+      const d = Math.hypot(dx, dy) || 1e-6;
+      if (d < minSep) {
+        const push = (minSep - d) / 2;
+        pts[a][0] += (dx / d) * push;
+        pts[a][1] += (dy / d) * push;
+        pts[b][0] -= (dx / d) * push;
+        pts[b][1] -= (dy / d) * push;
+      }
+    }
+  }
+  const cur = rms(pts);
+  if (cur < 1e-9) return;
+  const cx = pts.reduce((s, p) => s + p[0], 0) / pts.length;
+  const cy = pts.reduce((s, p) => s + p[1], 0) / pts.length;
+  const k = targetRms / cur;
+  for (const p of pts) {
+    p[0] = cx + (p[0] - cx) * k;
+    p[1] = cy + (p[1] - cy) * k;
+  }
+}
