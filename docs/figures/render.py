@@ -149,22 +149,26 @@ arrow(65, 12, 65, 6)
 ax.text(51, 43.5, "cytoscape-contextnet", ha="center", fontweight="bold", fontsize=9)
 save(fig, "fig1_architecture")
 
-# ------------------------------------------------------------------ Fig 2: representations
-fig, axs = plt.subplots(1, 3, figsize=(11, 4))
-for ax, (m, t) in zip(axs, [("pie", "Pie nodes"), ("clones", "Clones"), ("bubbles", "Bubbles (colour = primary)")]):
-    s = load(f"mode_{m}")
-    draw(ax, s, m, node_r=11 if m == "pie" else 13)
-    if m == "bubbles":
-        P = prot_pts(s)
-        b = (min(v[0] for v in P.values()) - 60, min(v[1] for v in P.values()) - 60, max(v[0] for v in P.values()) + 60, max(v[1] for v in P.values()) + 60)
-        for cid, c in COMP.items():
-            territory(ax, [(x, y) for x, y, d in P.values() if d["primary"] == cid], c["color"], c["label"], bounds=b, sigma=18)
-    ax.set_title(f"{t}\n{s['metrics']['visibleNodes']} nodes · {s['metrics']['edgeCrossings']} crossings", fontsize=9)
-    label(ax, "ABC"[["pie", "clones", "bubbles"].index(m)])
-handles = [plt.Line2D([], [], marker="o", ls="", mfc=c["color"], mec="#333", label=c["label"]) for c in COMP.values()]
-fig.legend(handles=handles, loc="lower center", ncol=len(COMP), frameon=False, fontsize=8)
-fig.subplots_adjust(bottom=0.1, wspace=0.05)
-save(fig, "fig2_representations")
+# ------------------------------------------------------------------ Figs 2, 6, 7, 8: ContextNet's own exports (browser)
+# Captured with net.exportPng in the demo (scripts/capture-figures.js) into data/shots/; here they are only tiled and lettered.
+from matplotlib.image import imread
+import shutil
+
+
+def mosaic(files, titles, name, height=5.6, wspace=0.03):
+    imgs = [imread(f"{D}/shots/{f}.png") for f in files]
+    ratios = [im.shape[1] / im.shape[0] for im in imgs]
+    fig, axs = plt.subplots(1, len(imgs), figsize=(height * sum(ratios) * 0.9, height), gridspec_kw={"width_ratios": ratios, "wspace": wspace})
+    for k, (ax, im, t) in enumerate(zip(np.atleast_1d(axs), imgs, titles)):
+        ax.imshow(im); ax.axis("off"); ax.set_title(t, fontsize=10); label(ax, "ABCD"[k])
+    save(fig, name)
+
+
+mosaic(["fig2_pie", "fig2_clones", "fig2_bubbles"], ["Pie nodes", "Clones", "Bubbles (compartment overlays)"], "fig2_representations", height=6.2)
+mosaic(["fig6_all", "fig6_shared"], ["bubbleBy = process (GO)", "bubbleBy = process, minSpecies = 2"], "fig6_trait_bubbles", height=7)
+mosaic(["fig7_fcose", "fig7_anchored"], ["fCoSE, territories on", "anchored (fixed, λ = 0.3), territories on"], "fig7_compartment_hints", height=6.5)
+shutil.copy(f"{D}/shots/fig8.png", "fig8_trait_by_compartment.png")
+shutil.copy(f"{D}/shots/fig8.svg", "fig8_trait_by_compartment.svg")
 
 # ------------------------------------------------------------------ Fig 3: contextualisation
 tab = load("table_context")
@@ -262,49 +266,4 @@ lx.legend(handles=[plt.Line2D([], [], marker="o", ls="", mfc=SPEC[k]["color"], m
 fig.subplots_adjust(hspace=0.3, wspace=0.08)
 save(fig, "fig5_orthogroup_edges")
 
-# ------------------------------------------------------------------ Fig 6: trait bubbles + Fig 7 hints
-s = load("process_bubbles")
-P = prot_pts(s)
-b = (min(v[0] for v in P.values()) - 80, min(v[1] for v in P.values()) - 80, max(v[0] for v in P.values()) + 80, max(v[1] for v in P.values()) + 80)
-TRAIT_COL = {"response to abscisic acid": "#d62728", "abscisic acid-activated signalling": "#9467bd", "response to water deprivation": "#1f77b4", "response to salt stress": "#8c564b", "stomatal movement": "#17becf", "abscisic acid biosynthesis": "#ff7f0e"}
-fig, axs = plt.subplots(1, 2, figsize=(11, 6.4))
-shown = {}
-for k, (ax, only_cross) in enumerate([(axs[0], False), (axs[1], True)]):
-    nodes = {n["id"]: n for n in s["nodes"]}
-    for e in s["edges"]:
-        a_, b_ = nodes[e["source"]], nodes[e["target"]]
-        ax.plot([a_["x"], b_["x"]], [a_["y"], b_["y"]], color="#aaa", lw=0.4, alpha=0.4, zorder=1)
-    for pid, (x, y, d) in P.items():
-        ax.add_patch(plt.Circle((x, y), 6.5, fc=SPEC[d["species"]]["color"], ec="#222", lw=0.3, zorder=3))
-    for tr, col in TRAIT_COL.items():
-        members = [pid for pid in P if tr in ANN[pid].get("process", [])]
-        if only_cross and len({P[p][2]["species"] for p in members}) < 2:
-            continue
-        territory(ax, [(P[p][0], P[p][1]) for p in members], col, None, bounds=b, sigma=22, level=0.28, z=0.6)
-        shown.setdefault(k, []).append(plt.Line2D([], [], color=col, lw=6, alpha=0.5, label=f"{tr} ({len(members)} proteins, {len({P[p][2]['species'] for p in members})} species)"))
-    ax.set_aspect("equal"); ax.axis("off"); ax.set_xlim(b[0], b[2]); ax.set_ylim(b[3], b[1])
-    ax.set_title("bubbleBy = process (GO)" + (", minSpecies = 2" if only_cross else ""), fontsize=9); label(ax, "AB"[k])
-    ax.legend(handles=shown[k], loc="upper center", bbox_to_anchor=(0.5, 0.0), frameon=False, fontsize=7, title="GO biological process (direct annotation)", title_fontsize=7.5)
-fig.legend(handles=[plt.Line2D([], [], marker="o", ls="", mfc=SPEC[k]["color"], mec="#333", label=SPEC[k]["label"]) for k in SPEC], loc="lower center", ncol=3, frameon=False, fontsize=8, bbox_to_anchor=(0.5, 0.0))
-fig.subplots_adjust(bottom=0.24, wspace=0.03)
-save(fig, "fig6_trait_bubbles")
-
-fig, axs = plt.subplots(1, 2, figsize=(11, 5.2))
-for ax, (fn, ttl, lbl) in zip(axs, [("layout_fcose", "fcose, hints on", "A"), ("layout_anchored_0.3", "anchored (fixed, λ = 0.3), hints on", "B")]):
-    s = load(fn); P = prot_pts(s)
-    b = (min(v[0] for v in P.values()) - 80, min(v[1] for v in P.values()) - 80, max(v[0] for v in P.values()) + 80, max(v[1] for v in P.values()) + 80)
-    nodes = {n["id"]: n for n in s["nodes"]}
-    for e in s["edges"]:
-        a_, b_ = nodes.get(e["source"]), nodes.get(e["target"])
-        if a_ and b_:
-            ax.plot([a_["x"], b_["x"]], [a_["y"], b_["y"]], color="#aaa", lw=0.4, alpha=0.4, zorder=1)
-    for cid, c in COMP.items():
-        mem = [(x, y) for x, y, d in P.values() if cid in [cc if isinstance(cc, str) else cc["id"] for cc in next(n for n in net["nodes"] if n["id"] == d["id"])["compartments"]]]
-        territory(ax, mem, c["color"], c["label"], bounds=b, sigma=30, level=0.2, alpha=0.10, z=0.4, fs=7)
-    for x, y, d in P.values():
-        pie(ax, x, y, 9, d, z=3)
-    ax.set_aspect("equal"); ax.axis("off"); ax.set_xlim(b[0], b[2]); ax.set_ylim(b[3], b[1]); ax.set_title(ttl, fontsize=9); label(ax, lbl)
-save(fig, "fig7_compartment_hints")
-
-# Fig 8 is a browser screenshot of the demo (/?data=flowering_time), not rendered here.
 print("ok")

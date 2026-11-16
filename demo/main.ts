@@ -189,6 +189,16 @@ $('relayout').addEventListener('click', async () => {
 });
 $('fit').addEventListener('click', () => cy.fit(cy.elements().not('.ctx-hidden'), 30));
 
+const download = (blob: Blob, name: string) => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+$('exportPng').addEventListener('click', async () => download(await net.exportPng({ scale: 3 }), 'contextnet.png'));
+$('exportSvg').addEventListener('click', () => download(new Blob([net.exportSvg()], { type: 'image/svg+xml' }), 'contextnet.svg'));
+
 // datasets without expression data: switch the expression context off and disable its controls
 if (net.conditions.length === 0) {
   $<HTMLInputElement>('ctxOn').checked = false;

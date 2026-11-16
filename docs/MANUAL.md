@@ -407,6 +407,7 @@ It runs every compartment mode on the synthetic demo network, full against conte
 | `layout(options)` → `Promise<void>` | Section 6. |
 | `clearLayoutCache()` | Forget cached positions. |
 | `setBubbleBy(key \| null, { minSpecies? })` | Annotation overlays. |
+| `exportSvg(options?)` / `exportPng(options?)` | The visible network with the active overlays as an SVG string / PNG `Blob`, framed on the network (independent of pan and zoom). Options: `padding` (40), `scale` (PNG, 2), `background` ('#ffffff' or 'transparent'), `labels`, `legend`, `fontSize`. Territories are embedded as an image, everything else is vector. Needs a core with a style engine; overlays need a DOM; `exportPng` needs a browser. |
 | `getAnnotationGroups(key?)` | Overlay groups. |
 | `setEdgeView({ style?, filter? })` | Section 7.3. |
 | `edgeAnalysis()` | Section 7.3. |

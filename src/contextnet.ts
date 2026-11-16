@@ -7,6 +7,7 @@ import { CATEGORY_COLORS, type PairStat, categoryOf, computePairStats, conservat
 import { countCrossings, type HairballMetrics, type Segment } from './metrics';
 import { normalizeNetwork } from './normalize';
 import { defaultStylesheet } from './style';
+import { buildSvg, svgToPng, type ExportOptions, type LegendSection, type SceneOverlays } from './export';
 import { computeTerritoryField, TerritoryLayer, type TerritoryPoint } from './territories';
 import type {
   CompartmentHintOptions,
@@ -299,6 +300,55 @@ export class ContextNet {
       }
     }
     return [...groups.values()].filter((g) => g.proteins.length > 0);
+  }
+
+  /**
+   * The visible network, with the active overlays, as a self-contained SVG string. Framed on the network, so
+   * pan and zoom do not matter. Territories are embedded as an image (they are a raster field), everything
+   * else is vector. Needs a core with a style engine; overlays need a DOM.
+   */
+  exportSvg(options: ExportOptions = {}): string {
+    this.assertAlive();
+    return buildSvg(this.cy, this.sceneOverlays(), options).svg;
+  }
+
+  /** Same scene as `exportSvg`, rasterised to PNG (`options.scale` pixels per model unit, default 2). Browser only. */
+  async exportPng(options: ExportOptions = {}): Promise<Blob> {
+    this.assertAlive();
+    const { svg, width, height } = buildSvg(this.cy, this.sceneOverlays(), options);
+    return svgToPng(svg, width, height, options.scale ?? 2);
+  }
+
+  private sceneOverlays(): SceneOverlays {
+    const territory = this.territoryLayer?.snapshot() ?? null;
+    const bubbles: SceneOverlays['bubbles'] = [];
+    const container = this.cy.container();
+    if (container && this.bubblePaths.length) {
+      container.querySelectorAll('svg path').forEach((el) => {
+        const p = el as SVGPathElement;
+        const d = p.getAttribute('d');
+        if (!d) return;
+        bubbles.push({ d, fill: p.style.fill || p.getAttribute('fill') || 'none', stroke: p.style.stroke || p.getAttribute('stroke') || 'none', strokeWidth: p.style.strokeWidth || p.getAttribute('stroke-width') || '1' });
+      });
+    }
+    const legend: LegendSection[] = [];
+    if (this.net.species.size) legend.push({ kind: 'dot', entries: [...this.net.species.values()].map((s) => ({ color: s.color, label: s.label })) });
+    if (this.mode !== 'orthogroup-nodes' && this.net.compartments.size && !(territory && this.hints?.by === COMPARTMENT_KEY)) {
+      legend.push({ kind: 'swatch', title: 'Compartment', entries: [...this.net.compartments.values()].map((c) => ({ color: c.color, label: c.label })) });
+    }
+    if (territory && this.hints) {
+      const defs = this.overlayDefs(this.hints.by);
+      const present = new Set(this.territoryLayer!.snapshot()?.labels.map((l) => l.text));
+      legend.push({ kind: 'swatch', title: `Background: ${this.hints.by === COMPARTMENT_KEY ? 'compartment' : this.hints.by}`, entries: [...defs.values()].filter((d) => !present.size || present.has(d.label)).map((d) => ({ color: d.color, label: d.label })) });
+    }
+    if (this.bubbleKey !== null && bubbles.length) {
+      legend.push({
+        kind: 'swatch',
+        title: `Bubbles: ${this.bubbleKey === COMPARTMENT_KEY ? 'compartment' : this.bubbleKey}`,
+        entries: this.getAnnotationGroups().filter((g) => g.nodeIds.length >= 2 && g.species.length >= this.bubbleMinSpecies).map((g) => ({ color: g.color, label: `${g.value} (${g.proteins.length})` })),
+      });
+    }
+    return { territory, bubbles, legend };
   }
 
   /** Show the full network again. */

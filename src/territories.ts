@@ -262,6 +262,21 @@ export class TerritoryLayer {
     this.schedule();
   }
 
+  /** The map as an image in model coordinates, with its labels (for export). */
+  snapshot(): { dataUrl: string; x: number; y: number; width: number; height: number; labels: Array<{ x: number; y: number; text: string; color: string }> } | null {
+    const { field, style } = this;
+    if (!field || !style) return null;
+    const labels = style.labels
+      ? field.regions.flatMap((r) => {
+          const def = style.defs.get(r.id);
+          if (!def) return [];
+          const [red, green, blue] = hexToRgb(def.color);
+          return [{ x: r.labelX, y: r.labelY, text: def.label, color: `rgb(${Math.round(red * 0.55)}, ${Math.round(green * 0.55)}, ${Math.round(blue * 0.55)})` }];
+        })
+      : [];
+    return { dataUrl: this.raster.toDataURL('image/png'), x: field.x0, y: field.y0, width: field.cols * field.cell, height: field.rows * field.cell, labels };
+  }
+
   destroy(): void {
     this.cy.off('viewport resize', this.redraw);
     if (this.frame && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(this.frame);

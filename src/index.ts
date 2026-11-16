@@ -10,6 +10,7 @@ export type { HairballMetrics, Segment, Point } from './metrics';
 export { buildFeatureSpace, runAnchored, runAnchoredAsync, anchoredSteps } from './anchored';
 export { computePairStats, categoryOf, conservationOf, passesFilter } from './edges';
 export { MAX_ANALYSIS_UNITS, COMPARTMENT_KEY } from './types';
+export type { ExportOptions } from './export';
 export { buildElements, orthogroupNodeId } from './elements';
 export { defaultStylesheet } from './style';
 export { computeTerritoryField, defaultBandwidth } from './territories';

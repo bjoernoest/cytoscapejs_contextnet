@@ -66,3 +66,43 @@ describe('overlay keys: compartment and annotations side by side', () => {
     expect(() => net.setCompartmentHints({ by: 'nope' })).toThrow(/Unknown annotation key/);
   });
 });
+
+describe('export', () => {
+  it('exportSvg draws visible nodes, edges and pie slices, framed on the network', () => {
+    const { net, cy } = build('pie');
+    const svg = net.exportSvg({ legend: false });
+    expect(svg.startsWith('<svg')).toBe(true);
+    expect(svg).not.toMatch(/NaN|undefined/);
+    expect(svg.match(/<line /g)?.length ?? 0).toBe(cy.edges().length - cy.edges('.hubedge').length);
+    expect(svg).toContain('<path d="M'); // A3 has two compartments: pie wedges
+    expect(svg).toMatch(/<circle [^>]*r="1[0-9.]+"/); // node radius comes from the style (22 px wide)
+    expect(svg).toMatch(/viewBox="[-\d. ]+"/);
+  });
+
+  it('adds a legend with species and omits captions on request', () => {
+    const { net } = build('pie');
+    const withLegend = net.exportSvg();
+    expect(withLegend).toContain('Ath');
+    const bare = net.exportSvg({ legend: false, labels: false });
+    expect(bare).not.toContain('<text');
+  });
+
+  it('writes well-formed XML in every mode (also without box borders)', () => {
+    for (const mode of ['pie', 'clones', 'bubbles', 'orthogroups', 'orthogroup-nodes'] as const) {
+      const { net } = build(mode);
+      const svg = net.exportSvg();
+      const attrs = [...svg.matchAll(/<(\w+)((?:\s+[\w:-]+="[^"]*")+)\s*\/?>/g)];
+      for (const [, , list] of attrs) {
+        const names = [...list.matchAll(/([\w:-]+)="/g)].map((m) => m[1]);
+        expect(new Set(names).size, `${mode}: duplicate attribute in <${list.slice(0, 60)}>`).toBe(names.length);
+      }
+    }
+  });
+
+  it('skips hidden nodes', () => {
+    const { net } = build('pie');
+    const all = net.exportSvg({ legend: false });
+    net.setCompartmentMode('orthogroup-nodes');
+    expect(net.exportSvg({ legend: false })).not.toBe(all);
+  });
+});

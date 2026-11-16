@@ -57,6 +57,10 @@ Both respect contextualisation: hidden nodes and empty boxes drop out of the box
 
 `bubbles` mode additionally requires `cytoscape.use(bubbleSets)` from `cytoscape-bubblesets`. `cytoscape-fcose` is needed only for the default layout; with `algorithm: 'anchored'` it can be left out. Development (tests, build) needs Node.js ≥ 20.19.
 
+### Export
+
+`net.exportPng({ scale: 2 })` (a `Blob`) and `net.exportSvg()` (a string) render the visible network with the active overlays (territories, bubbles, pies, legend), framed on the network whatever the pan and zoom. The demo has Export PNG / SVG buttons. Figures 2, 6, 7 and 8 of the chapter are made this way (`scripts/capture-figures.js`).
+
 ### Annotation-driven layout (`algorithm: 'anchored'`)
 
 An alternative to fcose where per-protein annotation terms (compartments plus optional annotation keys) shape the layout without adding edges.
