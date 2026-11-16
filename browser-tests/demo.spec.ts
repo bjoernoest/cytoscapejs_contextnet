@@ -87,3 +87,77 @@ test('the selectors drive bubbles and hints independently', async ({ page }) => 
   expect(await page.evaluate(() => (window as unknown as DemoWindow).net.bubbleBy)).toBe('compartment');
   expect(errors).toEqual([]);
 });
+
+test('semantic zoom: orthogroups expand into proteins, export stays valid, collapse restores', async ({ page }) => {
+  const errors = await open(page, 'flowering_time');
+  const before = await page.evaluate(() => (window as unknown as DemoWindow).cy.nodes().length);
+  const after = await page.evaluate(async () => {
+    const { net, cy } = window as unknown as DemoWindow;
+    const opened: string[] = net.expandAll({ maxMembers: 40 });
+    await net.layout({ cache: false });
+    return { opened: opened.length, members: cy.nodes('.member').length, boxes: cy.nodes('.og-open').length, svg: net.exportSvg() };
+  });
+  expect(after.opened).toBeGreaterThan(0);
+  expect(after.members).toBeGreaterThan(1);
+  expect(after.boxes).toBe(after.opened);
+  expect(await parseOk(page, after.svg)).toBeNull();
+  expect(after.svg).toContain('<rect'); // the boxes
+  const collapsed = await page.evaluate(() => {
+    const { net, cy } = window as unknown as DemoWindow;
+    net.collapseAll();
+    return cy.nodes().length;
+  });
+  expect(collapsed).toBe(before);
+  expect(errors).toEqual([]);
+});
+
+test('search, tooltip, selection and the analysis buttons work in the browser', async ({ page }) => {
+  const errors = await open(page, 'flowering_time');
+  const label = await page.evaluate(() => (window as unknown as DemoWindow).cy.nodes('.ogroup')[0].data('label') as string);
+
+  await page.fill('#search', label);
+  await page.press('#search', 'Enter');
+  await expect(page.locator('#selection')).toContainText(label);
+  expect(await page.evaluate(() => (window as unknown as DemoWindow).cy.nodes(':selected').length)).toBe(1);
+
+  // hover tooltip on the selected node (the view centres on it first)
+  await page.waitForTimeout(600);
+  const pos = await page.evaluate(() => {
+    const { cy } = window as unknown as DemoWindow;
+    const n = cy.nodes(':selected')[0];
+    const p = n.renderedPosition();
+    const box = document.getElementById('cy')!.getBoundingClientRect();
+    return { x: box.left + p.x, y: box.top + p.y };
+  });
+  await page.mouse.move(pos.x - 40, pos.y - 40);
+  await page.mouse.move(pos.x, pos.y, { steps: 4 });
+  await expect(page.locator('#tip')).toBeVisible();
+  await expect(page.locator('#tip')).toContainText(/Orthogroup|Protein/);
+
+  await page.click('#describe');
+  await expect(page.locator('#analysis')).toContainText('Protein interaction network in collapsed orthogroup view');
+  await page.click('#conservation');
+  await expect(page.locator('#analysis')).toContainText(/Pairs shared by 2\+ units|Needs at least two/);
+  await page.selectOption('#enrichKey', 'compartment');
+  await page.selectOption('#enrichSet', 'selection');
+  await page.click('#enrich');
+  await expect(page.locator('#analysis')).not.toBeEmpty();
+  expect(errors).toEqual([]);
+});
+
+test('the canvas is keyboard operable and announces what is selected', async ({ page }) => {
+  const errors = await open(page, 'flowering_time');
+  const cyBox = page.locator('#cy');
+  await expect(cyBox).toHaveAttribute('role', 'application');
+  await expect(cyBox).toHaveAttribute('tabindex', '0');
+  await cyBox.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(page.locator('[role=status][aria-live=polite]').first()).not.toBeEmpty();
+  expect(await page.evaluate(() => (window as unknown as DemoWindow).cy.nodes(':selected').length)).toBe(1);
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('d');
+  await expect(page.locator('[role=status][aria-live=polite]').first()).toContainText('Protein interaction network');
+  await page.keyboard.press('Escape');
+  expect(await page.evaluate(() => (window as unknown as DemoWindow).cy.nodes(':selected').length)).toBe(0);
+  expect(errors).toEqual([]);
+});

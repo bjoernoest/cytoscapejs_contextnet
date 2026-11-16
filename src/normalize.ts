@@ -162,13 +162,15 @@ export function normalizeNetwork(data: NetworkData): NormalizedNetwork {
       w = 1;
     }
     const key = e.source < e.target ? `${e.source}\u0000${e.target}` : `${e.target}\u0000${e.source}`;
+    const ev = e.evidence === undefined ? [] : (Array.isArray(e.evidence) ? e.evidence : [e.evidence]).map(String).filter(Boolean);
     const seen = edgeByPair.get(key);
     if (seen) {
       seen.weight = Math.max(seen.weight, w); // keep the strongest evidence
+      for (const x of ev) if (!seen.evidence.includes(x)) seen.evidence.push(x);
       duplicates++;
       return;
     }
-    const edge: NormalizedEdge = { index: edges.length, source: e.source, target: e.target, weight: w };
+    const edge: NormalizedEdge = { index: edges.length, source: e.source, target: e.target, weight: w, evidence: [...new Set(ev)] };
     edgeByPair.set(key, edge);
     edges.push(edge);
   });

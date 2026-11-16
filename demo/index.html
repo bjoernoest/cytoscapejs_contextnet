@@ -77,6 +77,42 @@
         padding: 8px 10px;
         font-size: 12px;
       }
+      #tip {
+        position: absolute;
+        z-index: 5;
+        max-width: 320px;
+        padding: 6px 8px;
+        font-size: 12px;
+        line-height: 1.35;
+        background: #222e;
+        color: #fff;
+        border-radius: 5px;
+        pointer-events: none;
+      }
+      #tip[hidden] {
+        display: none;
+      }
+      #cy:focus-visible {
+        outline: 3px solid #1a73e8;
+        outline-offset: -3px;
+      }
+      #analysis,
+      #selection {
+        font-size: 12px;
+        white-space: pre-wrap;
+        margin: 6px 0 0;
+      }
+      .skip {
+        position: absolute;
+        left: -999px;
+      }
+      .skip:focus {
+        left: 8px;
+        top: 8px;
+        z-index: 10;
+        background: #fff;
+        padding: 4px 8px;
+      }
       #legend span.sw {
         display: inline-block;
         width: 10px;
@@ -87,7 +123,8 @@
     </style>
   </head>
   <body>
-    <aside>
+    <a class="skip" href="#cy">Skip to the network</a>
+    <aside aria-label="Controls">
       <h1>Contextual compartments</h1>
       <fieldset>
         <legend>Compartments</legend>
@@ -197,13 +234,45 @@
         <button id="exportSvg">Export SVG</button>
       </fieldset>
       <fieldset>
+        <legend>Explore</legend>
+        <label
+          >Search proteins, orthogroups, annotations
+          <input id="search" type="search" list="hits" autocomplete="off" style="width: 100%" />
+          <datalist id="hits"></datalist>
+        </label>
+        <label><input type="checkbox" id="semZoom" /> Semantic zoom (expand orthogroups when zoomed in)</label>
+        <button id="expandAll">Expand all orthogroups</button>
+        <button id="collapseAll">Collapse all</button>
+        <p id="selection" aria-live="polite">Click a node, bubble or territory. Double-click an orthogroup to expand it.</p>
+      </fieldset>
+      <fieldset>
+        <legend>Analysis</legend>
+        <button id="describe">Describe the network</button>
+        <button id="conservation">Conservation test (permutation)</button>
+        <label
+          >Enrichment of
+          <select id="enrichSet">
+            <option value="active">active proteins (expression context)</option>
+            <option value="selection">selected proteins</option>
+          </select>
+        </label>
+        <label
+          >for key
+          <select id="enrichKey"></select>
+        </label>
+        <button id="enrich">Test enrichment</button>
+        <pre id="analysis" aria-live="polite"></pre>
+      </fieldset>
+      <fieldset>
         <legend>Stats</legend>
         <div id="stats"></div>
+        <div id="lastEvent" style="font-size: 11px; color: #666; margin-top: 6px"></div>
       </fieldset>
     </aside>
     <main>
       <div id="cy"></div>
-      <div id="legend"></div>
+      <div id="tip" role="tooltip" hidden></div>
+      <div id="legend" role="region" aria-label="Legend"></div>
     </main>
     <script type="module" src="./main.ts"></script>
   </body>

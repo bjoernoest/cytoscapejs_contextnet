@@ -98,6 +98,23 @@ export function defaultStylesheet(): StylesheetJson {
       },
     },
     { selector: 'node.ogroup.singleton', style: { 'border-style': 'dotted' } },
+    // expanded orthogroup (semantic zoom): a box around its member proteins
+    {
+      selector: 'node.ogroup.og-open',
+      style: {
+        ...Object.fromEntries(Array.from({ length: MAX_PIE_SLICES }, (_, i) => [`pie-${i + 1}-background-size`, 0])),
+        shape: 'round-rectangle',
+        'background-color': '#6b6f76',
+        'background-opacity': 0.07,
+        'border-width': 1,
+        'border-style': 'dashed',
+        'border-color': '#6b6f76',
+        'text-valign': 'top',
+        'text-margin-y': -4,
+        'font-size': 11,
+        padding: '14px',
+      },
+    },
     { selector: 'node.ogroup[ctxColor]', style: { 'border-width': 5, 'border-color': 'data(ctxColor)' } },
     { selector: 'node.ogroup.linker', style: { 'border-style': 'dashed' } },
     // members changed in both directions (border colour shows the strongest change)
@@ -137,7 +154,7 @@ export function defaultStylesheet(): StylesheetJson {
       },
     },
     { selector: 'edge.hubedge', style: { opacity: 0, events: 'no', width: 0.1 } },
-    { selector: '.ctx-hidden, .ef-off', style: { display: 'none' } },
+    { selector: '.ctx-hidden, .ef-off, .ex-off', style: { display: 'none' } },
     { selector: '.ctx-dim', style: { opacity: 0.08, 'text-opacity': 0 } },
     { selector: 'node:selected', style: { 'overlay-color': '#000', 'overlay-opacity': 0.12 } },
   ] as StylesheetJson;

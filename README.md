@@ -81,9 +81,43 @@ await net.layout({
 3. A protein's anchor is the weighted mean of its terms' positions: single-term proteins sit at that term's region, multi-term proteins between regions.
 4. A force simulation (edge springs, repulsion, anchor pull) places the nodes.
 
-`centres: 'fixed'` keeps the term map as computed; `'emergent'` lets each term centre drift to the mean of its nodes, so regions follow the network structure. `strength` trades edge crossings (low λ) for functional grouping (high λ). Orthogroup nodes use their members' pooled vectors (only the visible members under a context; `orthogroupPooling: 'species'` weighs every species equally instead of every protein). Not supported for `clones`/`orthogroups` modes (falls back to fcose). Do not use exploratory annotations such as `trait` as features if you want bubbles over them to stay informative; with thousands of terms use a coarse vocabulary (e.g. GO slim) since a 2D map cannot separate them.
+`centres: 'fixed'` keeps the term map as computed; `'emergent'` lets each term centre drift to the mean of its nodes, so regions follow the network structure. `strength` trades edge crossings (low λ) for functional grouping (high λ). Orthogroup nodes use their members' pooled vectors (only the visible members under a context; `orthogroupPooling: 'species'` weighs every species equally instead of every protein). In `clones` mode every clone is anchored to its own compartment (the clones of one protein are tied loosely); in `orthogroups` mode the members of a box are tied together and the boxes stay visible. In `clones`, `pie` and `bubbles` modes the compartment boxes are hidden, because an anchored layout does not keep their members together. Do not use exploratory annotations such as `trait` as features if you want bubbles over them to stay informative; with thousands of terms use a coarse vocabulary (e.g. GO slim) since a 2D map cannot separate them.
 
 Case-study data (photorespiration network, pie mode, seed 42, `npx tsx scripts/figures-data.ts`; full tables in [docs/figures/data/tables.md](docs/figures/data/tables.md); the networks are built by `scripts/datasets/build.ts`, see [datasets/README.md](datasets/README.md)): fcose 424 ± 21 crossings / cohesion 0.32; anchored fixed λ=0 154 / 0.81, λ=0.3 357 / 0.52, λ=0.6 497 / 0.47; emergent behaves similarly (λ=0.6: 356 / 0.47). Crossings are not strictly monotone in λ.
+
+### Exploring: expand, select, search, inspect
+
+```ts
+net.expandOrthogroup('OG0001');           // orthogroup node -> box with its member proteins (orthogroup-nodes mode)
+net.collapseOrthogroup('OG0001');
+net.setSemanticZoom({ zoom: 1.5, maxMembers: 150 });   // expand what is in view when zoomed in, collapse when zoomed out
+
+net.search('flowering');                  // ids, labels and annotation values of what is visible
+net.focus('FT');                          // select the best match and bring it into view
+net.select({ group: { key: 'trait', value: 'flowering time' } });   // all visible members of a bubble / territory value
+net.info(nodeId);                         // { summary, compartments, annotations, expression, degree, members, ... } or edge evidence
+net.hitTest({ x, y });                    // which bubbles / territories contain a model position
+net.enableOverlayClick();                 // click a bubble or territory to select its members
+net.on('select', ({ proteins }) => {});   // events: data, mode, context, layout, overlay, edgeview, select, expand, collapse
+```
+
+Every event is also emitted on the Cytoscape core as `contextnet:<name>`. Interactions can carry provenance (`EdgeInput.evidence`: a string or an array, merged for duplicate pairs), which `info()` and the SVG tooltips report.
+
+### Statistics
+
+```ts
+net.conservationTest({ permutations: 1000, seed: 1 });
+// is the overlap of the species' / groups' networks larger than chance? Orthogroup pairs with a
+// within-species interaction in >= 2 units, against degree-preserving edge swaps within each unit
+net.enrichment({ key: 'trait', set: 'active' });          // hypergeometric test + Benjamini-Hochberg
+net.enrichment({ key: 'compartment', set: { key: 'trait', value: 'flowering time' } });
+```
+
+Both respect the active expression context. Proteins without a value of the tested key are excluded from the set and the background, so annotation coverage cannot create enrichment or depletion. The conservation test leaves out paralog self-loops and cross-species interactions. Neither test replaces upstream statistics (orthology inference, network-level significance of the interactions themselves).
+
+### Reading the network (accessibility, AI)
+
+`net.describe()` returns a plain-language summary of what is shown (counts, species, compartments, context, overlays, conservation, top candidates) as `text` and as data; `net.findCandidates()` ranks nodes and (collapsed view) orthogroup interactions with the reasons. Exported SVGs carry `role="img"`, a `<title>`, a `<desc>` (the description above, or your own via `ExportOptions.title` / `description`) and a `<title>` on every node and edge. `net.enableKeyboard()` makes the canvas focusable (arrow keys move between nodes, Enter expands or collapses, Esc clears, D describes, +/- zoom) and announces the selection in a live region. The demo uses all of these.
 
 ## Scripts
 

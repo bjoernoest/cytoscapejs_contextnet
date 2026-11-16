@@ -11,6 +11,9 @@ export { buildFeatureSpace, runAnchored, runAnchoredAsync, anchoredSteps } from 
 export { computePairStats, categoryOf, conservationOf, passesFilter } from './edges';
 export { MAX_ANALYSIS_UNITS, COMPARTMENT_KEY } from './types';
 export type { ExportOptions } from './export';
+export { attachKeyboard } from './a11y';
+export type { KeyboardHost } from './a11y';
+export { conservationTest, enrichmentRows, hypergeometricUpper, benjaminiHochberg } from './stats';
 export { buildElements, orthogroupNodeId } from './elements';
 export { defaultStylesheet } from './style';
 export { computeTerritoryField, defaultBandwidth } from './territories';

@@ -14,6 +14,10 @@ export interface ExportOptions {
   legend?: boolean;
   /** Font size of captions and the legend, in model units. Default 12. */
   fontSize?: number;
+  /** Accessible title of the SVG (`<title>`). Default 'ContextNet network'. */
+  title?: string;
+  /** Accessible description (`<desc>`). Default: the output of `describe()`. */
+  description?: string;
 }
 
 export interface LegendEntry {
@@ -37,6 +41,11 @@ export interface SceneOverlays {
   } | null;
   bubbles: Array<{ d: string; fill: string; stroke: string; strokeWidth: string }>;
   legend: LegendSection[];
+  /** Text for the `<title>` of a node or an edge (shown as a tooltip and read by screen readers). */
+  nodeTitle?: (n: NodeSingular) => string;
+  edgeTitle?: (e: EdgeSingular) => string;
+  /** Default description when `ExportOptions.description` is not given. */
+  description?: string;
 }
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -201,11 +210,14 @@ export function buildSvg(cy: Core, overlays: SceneOverlays, o: ExportOptions = {
     const k = seen.get(key) ?? 0;
     seen.set(key, k + 1);
     const attr = `fill="none" stroke="${esc(col)}" stroke-width="${num(w)}" stroke-opacity="${op}"${dash(e.style('line-style'), w)}`;
+    const tip = overlays.edgeTitle?.(e);
+    const shape = (tag: string, geom: string) =>
+      tip ? `<${tag} ${geom} ${attr}><title>${esc(tip)}</title></${tag}>` : `<${tag} ${geom} ${attr}/>`;
     if (e.source().id() === e.target().id()) {
       const r = 14 + 5 * k;
-      parts.push(`<circle cx="${num(s.x)}" cy="${num(s.y - r)}" r="${r}" ${attr}/>`);
+      parts.push(shape('circle', `cx="${num(s.x)}" cy="${num(s.y - r)}" r="${r}"`));
     } else if (k === 0) {
-      parts.push(`<line x1="${num(s.x)}" y1="${num(s.y)}" x2="${num(t.x)}" y2="${num(t.y)}" ${attr}/>`);
+      parts.push(shape('line', `x1="${num(s.x)}" y1="${num(s.y)}" x2="${num(t.x)}" y2="${num(t.y)}"`));
     } else {
       const mx = (s.x + t.x) / 2,
         my = (s.y + t.y) / 2;
@@ -214,7 +226,7 @@ export function buildSvg(cy: Core, overlays: SceneOverlays, o: ExportOptions = {
       const len = Math.hypot(dx, dy) || 1;
       const off = 14 * Math.ceil(k / 2) * (k % 2 ? 1 : -1);
       parts.push(
-        `<path d="M${num(s.x)} ${num(s.y)} Q${num(mx - (dy / len) * off)} ${num(my + (dx / len) * off)} ${num(t.x)} ${num(t.y)}" ${attr}/>`,
+        shape('path', `d="M${num(s.x)} ${num(s.y)} Q${num(mx - (dy / len) * off)} ${num(my + (dx / len) * off)} ${num(t.x)} ${num(t.y)}"`),
       );
     }
   });
@@ -238,7 +250,8 @@ export function buildSvg(cy: Core, overlays: SceneOverlays, o: ExportOptions = {
         );
       else
         g.push(`<circle cx="${num(x)}" cy="${num(y)}" r="${num(r)}" fill="none" stroke="#333" stroke-opacity="0.35" stroke-width="0.6"/>`);
-      parts.push(`<g opacity="${op}">${g.join('')}</g>`);
+      const tip = overlays.nodeTitle?.(n);
+      parts.push(`<g opacity="${op}">${tip ? `<title>${esc(tip)}</title>` : ''}${g.join('')}</g>`);
       const label = n.style('label');
       if (showLabels && label && n.numericStyle('text-opacity') > 0)
         parts.push(
@@ -247,8 +260,12 @@ export function buildSvg(cy: Core, overlays: SceneOverlays, o: ExportOptions = {
     });
   parts.push(legendSvg);
 
+  const title = o.title ?? 'ContextNet network';
+  const desc = o.description ?? overlays.description ?? '';
   const svg =
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${num(x1)} ${num(y1)} ${num(width)} ${num(height)}" width="${num(width)}" height="${num(height)}" font-family="system-ui, Helvetica, Arial, sans-serif">` +
+    `<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="cn-title${desc ? ' cn-desc' : ''}" viewBox="${num(x1)} ${num(y1)} ${num(width)} ${num(height)}" width="${num(width)}" height="${num(height)}" font-family="system-ui, Helvetica, Arial, sans-serif">` +
+    `<title id="cn-title">${esc(title)}</title>` +
+    (desc ? `<desc id="cn-desc">${esc(desc)}</desc>` : '') +
     parts.join('') +
     '</svg>';
   return { svg, width, height };

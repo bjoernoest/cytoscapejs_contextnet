@@ -62,6 +62,8 @@ export interface EdgeInput {
   target: string;
   /** Interaction confidence / weight. Defaults to 1. */
   weight?: number;
+  /** Provenance of the interaction (method, database, PMID, ...). Shown in tooltips and `info()`; merged for duplicate pairs. */
+  evidence?: string | string[];
 }
 
 export interface ExpressionData {
@@ -126,6 +128,8 @@ export interface NormalizedEdge {
   source: string;
   target: string;
   weight: number;
+  /** Distinct evidence strings (empty when none were given). */
+  evidence: string[];
 }
 
 /** Unit of edge analysis: a user-defined species group, or a single ungrouped species. */
@@ -330,4 +334,194 @@ export interface EdgeAnalysis {
 export interface ContextNetOptions {
   data: NetworkData;
   compartmentMode?: CompartmentMode;
+}
+
+/* ---------- events, selection, description, statistics ---------- */
+
+export interface SelectionTarget {
+  /** Protein ids. */
+  proteins?: string[];
+  /** Cytoscape node ids (an orthogroup node, a clone, ...). */
+  nodeIds?: string[];
+  /** All visible members of one value of an overlay key ('compartment' or an annotation key). */
+  group?: { key: string; value: string };
+}
+
+export interface ContextNetEventMap {
+  /** New data was loaded (`setData`). */
+  data: { proteins: number; interactions: number };
+  mode: { mode: CompartmentMode };
+  /** The expression context changed; `context` is null once cleared. */
+  context: { context: ContextResult | null };
+  /** A layout finished (or was restored from the cache). */
+  layout: { algorithm: 'fcose' | 'anchored'; mode: CompartmentMode; nodes: number; cached: boolean; milliseconds: number };
+  /** Bubble or background-hint settings changed. */
+  overlay: { bubbleBy: string | null; hints: { style: 'bubbles' | 'territories'; by: string } | null };
+  edgeview: { style: 'split' | 'merged'; filter: EdgeFilter | null };
+  /** The selection changed (`source` says why). */
+  select: { proteins: string[]; nodeIds: string[]; source: 'api' | 'click' | 'search' | 'keyboard' };
+  expand: { orthogroup: string; members: string[]; auto: boolean };
+  collapse: { orthogroup: string; auto: boolean };
+}
+export type ContextNetEventName = keyof ContextNetEventMap;
+
+export interface NodeInfo {
+  kind: 'protein' | 'orthogroup';
+  /** Cytoscape node id. */
+  id: string;
+  label: string;
+  species?: string;
+  /** Protein: its compartments. Orthogroup: mean share over the (visible) members. */
+  compartments: Array<{ id: string; label: string; fraction: number }>;
+  annotations: Record<string, string[]>;
+  expression: { condition: string; metric: ExpressionMetric; value: number } | null;
+  /** Visible interactions (proteins) or visible orthogroup edges. */
+  degree: number;
+  orthogroup?: string;
+  /** Orthogroup nodes: the members (visible ones first). */
+  members?: Array<{ id: string; label: string; species?: string; visible: boolean }>;
+  state: 'active' | 'linker' | 'plain';
+  /** One plain-language sentence, also used as the accessible name. */
+  summary: string;
+}
+
+export interface EdgeInfo {
+  kind: 'interaction';
+  id: string;
+  source: string;
+  target: string;
+  /** Underlying protein-level interactions. */
+  interactions: Array<{ source: string; target: string; weight: number; evidence: string[] }>;
+  species: string | null;
+  category?: string;
+  conservation?: number | null;
+  presentIn?: string[];
+  testableIn?: string[];
+  evidence: string[];
+  summary: string;
+}
+
+export interface SearchHit {
+  kind: 'protein' | 'orthogroup';
+  /** Cytoscape node id that shows it. */
+  nodeId: string;
+  id: string;
+  label: string;
+  /** What matched: 'id', 'label' or 'annotation:<key>'. */
+  matched: string;
+}
+
+export interface OverlayHit {
+  overlay: 'territory' | 'bubble';
+  key: string;
+  value: string;
+  color: string;
+  proteins: string[];
+  nodeIds: string[];
+}
+
+export interface Candidate {
+  kind: 'protein' | 'orthogroup' | 'interaction';
+  id: string;
+  label: string;
+  /** 0..1, higher is more notable. A ranking aid, not a probability. */
+  score: number;
+  /** Plain-language reasons, in order of weight. */
+  reasons: string[];
+}
+
+export interface NetworkDescription {
+  /** The description as plain text (suitable for a figure caption, alt text or an LLM prompt). */
+  text: string;
+  mode: CompartmentMode;
+  proteins: { total: number; shown: number };
+  interactions: { total: number; shown: number };
+  species: Array<{ id: string; label: string; proteins: number }>;
+  compartments: Array<{ id: string; label: string; proteins: number }>;
+  context: {
+    condition: string;
+    metric: ExpressionMetric;
+    threshold: number;
+    direction: ContextDirection;
+    active: number;
+    linkers: number;
+  } | null;
+  overlays: {
+    bubbleBy: string | null;
+    hints: string | null;
+    groups: Array<{ value: string; proteins: number; species: number }>;
+  };
+  edgeAnalysis: EdgeAnalysis | null;
+  expanded: string[];
+  candidates: { nodes: Candidate[]; interactions: Candidate[] };
+  warnings: string[];
+}
+
+export interface SemanticZoomOptions {
+  /** Expand orthogroups in view once the zoom level reaches this. Default 1.5. */
+  zoom?: number;
+  /** Never show more than this many member proteins at once. Default 150. */
+  maxMembers?: number;
+}
+
+export interface ConservationTestOptions {
+  /** Number of degree-preserving randomisations. Default 1000. */
+  permutations?: number;
+  /** Seed of the random generator (the test is deterministic for a given seed). Default 1. */
+  seed?: number;
+  /** Edge swaps per edge and randomisation. Default 5. */
+  swapsPerEdge?: number;
+}
+
+/**
+ * Is the overlap between the interaction networks of the analysis units larger than chance?
+ * Statistic: number of orthogroup pairs with a within-species interaction in at least two units.
+ * Null: each unit's network is rewired by random edge swaps that keep every orthogroup's degree in that unit.
+ */
+export interface ConservationTestResult {
+  units: string[];
+  /** Orthogroup pairs (between different orthogroups) with a within-species interaction, per unit. */
+  edgesPerUnit: Record<string, number>;
+  /** Pairs seen in at least two units. */
+  observed: number;
+  /** Mean and standard deviation of that count under the null. */
+  expected: number;
+  sd: number;
+  /** (observed - expected) / sd; 0 when the null has no spread. */
+  z: number;
+  /** One-sided, (1 + #null >= observed) / (1 + permutations). */
+  pValue: number;
+  permutations: number;
+  /** Paralog self-loops and cross-species interactions are left out of the test. */
+  note: string;
+}
+
+export interface EnrichmentOptions {
+  /** Annotation key to test, or 'compartment'. */
+  key: string;
+  /**
+   * The set to test: 'active' (proteins passing the expression context, default when a context is on),
+   * 'visible', protein ids, or the members of an overlay group.
+   */
+  set?: 'active' | 'visible' | string[] | { key: string; value: string };
+  /** Skip values carried by fewer than this many proteins of the set. Default 2. */
+  minCount?: number;
+}
+
+export interface EnrichmentRow {
+  value: string;
+  /** Proteins of the set that carry the value. */
+  inSet: number;
+  /** Proteins of the set that have any value of the key (the draw size). */
+  setSize: number;
+  /** Proteins of the universe that carry the value. */
+  inUniverse: number;
+  /** All proteins that have any value of the key. */
+  universeSize: number;
+  /** (inSet / setSize) / (inUniverse / universeSize). */
+  fold: number;
+  /** Hypergeometric upper tail, P(X >= inSet). */
+  pValue: number;
+  /** Benjamini-Hochberg adjusted over the values tested. */
+  qValue: number;
 }

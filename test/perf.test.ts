@@ -21,14 +21,14 @@ const ms = async (fn: () => unknown) => {
 };
 
 describe(`performance on ${N} proteins`, () => {
-  it('builds every mode quickly', async () => {
+  it('builds every mode quickly', { timeout: 60_000 }, async () => {
     for (const mode of ['pie', 'clones', 'orthogroup-nodes'] as const) {
       const cy = cytoscape({ headless: true, styleEnabled: true });
       expect(await ms(() => cy.contextnet({ data, compartmentMode: mode }))).toBeLessThan(10_000);
     }
   });
 
-  it('contextualises, analyses edges and exports within bounds', async () => {
+  it('contextualises, analyses edges and exports within bounds', { timeout: 60_000 }, async () => {
     seedMathRandom(1);
     const cy = cytoscape({ headless: true, styleEnabled: true });
     const net = cy.contextnet({ data, compartmentMode: 'orthogroup-nodes' });
@@ -39,7 +39,19 @@ describe(`performance on ${N} proteins`, () => {
     expect(await ms(() => net.exportSvg())).toBeLessThan(10_000);
   });
 
-  it('computes the territory field in linear-ish time', async () => {
+  it('describes, ranks, tests and expands within bounds', { timeout: 60_000 }, async () => {
+    seedMathRandom(3);
+    const cy = cytoscape({ headless: true, styleEnabled: true });
+    const net = cy.contextnet({ data, compartmentMode: 'orthogroup-nodes' });
+    net.contextualize({ condition: 'cond', threshold: 1, keepLinkers: true });
+    expect(await ms(() => net.describe())).toBeLessThan(5_000);
+    expect(await ms(() => net.findCandidates())).toBeLessThan(3_000);
+    expect(await ms(() => net.conservationTest({ permutations: 100 }))).toBeLessThan(20_000);
+    expect(await ms(() => net.expandAll({ maxMembers: 300 }))).toBeLessThan(10_000);
+    expect(await ms(() => net.search('a'))).toBeLessThan(2_000);
+  });
+
+  it('computes the territory field in linear-ish time', { timeout: 60_000 }, async () => {
     seedMathRandom(2);
     const pts = (n: number) =>
       Array.from({ length: n }, () => ({

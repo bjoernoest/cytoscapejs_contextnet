@@ -5,6 +5,13 @@ All notable changes to this project are documented here. The format follows [Kee
 ## [Unreleased]
 
 ### Added
+- Events: `net.on(name, handler)` and `contextnet:<name>` on the core for `data`, `mode`, `context`, `layout`, `overlay`, `edgeview`, `select`, `expand`, `collapse`.
+- Semantic zoom: `expandOrthogroup`, `collapseOrthogroup`, `expandAll`, `collapseAll` and `setSemanticZoom` turn orthogroup nodes into boxes of their member proteins and back.
+- Anchored layout in `clones` and `orthogroups` modes (it used to fall back to fcose).
+- Selection and linking: `search`, `focus`, `select`, `getSelection`, `info` (tooltips with evidence), `hitTest`, `enableOverlayClick`; `EdgeInput.evidence`.
+- Statistics: `conservationTest` (degree-preserving permutation test) and `enrichment` (hypergeometric, Benjamini-Hochberg).
+- Accessibility and AI readability: `describe()`, `findCandidates()`, accessible SVG (`role`, `<title>`, `<desc>`, titles on nodes and edges), `enableKeyboard()`; the demo has search, tooltips, ARIA labels and a live region.
+- `scripts/stats-check.ts` runs the new statistics on the bundled case studies.
 - `net.exportPng()` and `net.exportSvg()`: the visible network with territories, Bubble Sets, pies and a legend, framed on the network.
 - `'compartment'` as an overlay key; `setBubbleBy` and `setCompartmentHints({ by })` can show the compartments or any annotation independently (`net.overlayKeys`).
 - Territory map (`setCompartmentHints({ style: 'territories' })`).
