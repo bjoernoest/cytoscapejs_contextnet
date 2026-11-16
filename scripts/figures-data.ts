@@ -18,7 +18,6 @@ mkdirSync(out, { recursive: true });
 const loadData = (name: string) => JSON.parse(readFileSync(`datasets/${name}.json`, 'utf8')) as NetworkData;
 const photo = loadData('photorespiration'); // compartment story: Figs 2, 4, 5, 7
 const aba = loadData('aba_drought'); // expression + GO annotations: Figs 3, 6
-const flower = loadData('flowering_time'); // two organisms + trait overlay: Fig 8
 let data = photo;
 /** fCoSE repeats per benchmark cell. The seeded anchored layout is deterministic and runs once. */
 const RUNS = 20;
@@ -45,7 +44,6 @@ function snapshot(cy: cytoscape.Core) {
 
 const dump = (name: string, obj: unknown) => writeFileSync(`${out}/${name}.json`, JSON.stringify(obj));
 dump('network_photorespiration', { nodes: photo.nodes, compartments: photo.compartments, species: photo.species });
-dump('network_flowering_time', { nodes: flower.nodes, compartments: flower.compartments, species: flower.species });
 dump('network_aba_drought', { nodes: aba.nodes, compartments: aba.compartments, species: aba.species });
 
 async function view(name: string, mode: CompartmentMode, setup: (net: ReturnType<cytoscape.Core['contextnet']>) => void, layout: LayoutOptions = {}) {
@@ -83,9 +81,6 @@ await view('og_ath_specific', 'orthogroup-nodes', (n) => n.setEdgeView({ style: 
 // Fig 6: bubbles-mode layout of the ABA network (GO-process overlays are drawn from annotations in render.py)
 data = aba;
 await view('process_bubbles', 'bubbles', () => {}, { algorithm: 'anchored', anchored: { centres: 'fixed', strength: 0.3 } });
-// Fig 8: two organisms, collapsed orthogroup view (trait / compartment overlays are drawn from annotations in render.py)
-data = flower;
-await view('flowering_og', 'orthogroup-nodes', () => {});
 data = photo;
 
 // benchmark tables (single source for the numbers in README and docs/chapter.md)

@@ -306,41 +306,5 @@ for ax, (fn, ttl, lbl) in zip(axs, [("layout_fcose", "fcose, hints on", "A"), ("
     ax.set_aspect("equal"); ax.axis("off"); ax.set_xlim(b[0], b[2]); ax.set_ylim(b[3], b[1]); ax.set_title(ttl, fontsize=9); label(ax, lbl)
 save(fig, "fig7_compartment_hints")
 
-# ------------------------------------------------------------------ Fig 8: two organisms, trait x compartment overlays chosen independently
-nf = json.load(open(f"{D}/network_flowering_time.json"))
-CF = {c["id"]: c for c in nf["compartments"]}
-SF = {x["id"]: x for x in nf["species"]}
-NF = {n["id"]: n for n in nf["nodes"]}
-s = load("flowering_og")
-OG = {n["id"]: n for n in s["nodes"] if "ogroup" in n["classes"]}
-b = (min(n["x"] for n in OG.values()) - 80, min(n["y"] for n in OG.values()) - 80, max(n["x"] for n in OG.values()) + 80, max(n["y"] for n in OG.values()) + 80)
-trait_of = lambda og: [NF[m] for m in og["data"]["members"] if "trait" in NF[m].get("annotations", {})]
-n_tr = sum(1 for o in OG.values() if trait_of(o))
-fig, axs = plt.subplots(1, 2, figsize=(11, 6.4))
-for k, ax in enumerate(axs):
-    for e in s["edges"]:
-        a_, b_ = OG.get(e["source"]), OG.get(e["target"])
-        if a_ and b_:
-            ax.plot([a_["x"], b_["x"]], [a_["y"], b_["y"]], color="#aaa", lw=0.4, alpha=0.4, zorder=1)
-    for og in OG.values():
-        pie(ax, og["x"], og["y"], max(og["data"].get("size", 20) / 2, 6), og["data"], lw=0.4)
-    trait_pts = [(o["x"], o["y"]) for o in OG.values() if trait_of(o)]
-    comp_pts = {cid: [(o["x"], o["y"]) for o in OG.values() if any(cid in [c if isinstance(c, str) else c["id"] for c in NF[m].get("compartments", [])] for m in o["data"]["members"])] for cid in CF}
-    if k == 0:  # bubbles = trait (strong), territories = compartment (faint)
-        for cid, pts in comp_pts.items():
-            if len(pts) >= 3:
-                territory(ax, pts, CF[cid]["color"], None, bounds=b, sigma=45, level=0.3, alpha=0.10, z=0.4, fs=7)
-        territory(ax, trait_pts, "#d62728", None, bounds=b, sigma=30, level=0.3, alpha=0.28, z=0.7, lw=1.4)
-        ax.set_title("bubbles = trait, territories = compartment", fontsize=9)
-    else:  # bubbles = compartment (strong), territories = trait (faint)
-        territory(ax, trait_pts, "#d62728", None, bounds=b, sigma=45, level=0.3, alpha=0.12, z=0.4, fs=7)
-        for cid, pts in comp_pts.items():
-            if len(pts) >= 3:
-                territory(ax, pts, CF[cid]["color"], None, bounds=b, sigma=30, level=0.3, alpha=0.22, z=0.7, lw=1.2)
-        ax.set_title("bubbles = compartment, territories = trait", fontsize=9)
-    ax.set_aspect("equal"); ax.axis("off"); ax.set_xlim(b[0], b[2]); ax.set_ylim(b[3], b[1]); label(ax, "AB"[k])
-fig.legend(handles=[plt.Line2D([], [], marker="o", ls="", mfc=SF[k]["color"], mec="#333", label=SF[k]["label"]) for k in SF] + [plt.Line2D([], [], color="#d62728", lw=6, alpha=0.5, label="flowering-time annotation")] + [plt.Line2D([], [], color=c["color"], lw=6, alpha=0.4, label=c["label"]) for c in CF.values()], loc="lower center", ncol=5, frameon=False, fontsize=7.5)
-fig.subplots_adjust(bottom=0.14, wspace=0.03)
-save(fig, "fig8_trait_by_compartment")
-print(f"fig8: {len(OG)} orthogroups, {n_tr} with a trait-annotated member")
+# Fig 8 is a browser screenshot of the demo (/?data=flowering_time), not rendered here.
 print("ok")
