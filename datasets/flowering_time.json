@@ -1,0 +1,3825 @@
+{
+ "compartments": [
+  {
+   "id": "nucleus",
+   "label": "Nucleus",
+   "color": "#4e79a7"
+  },
+  {
+   "id": "cytosol",
+   "label": "Cytosol",
+   "color": "#f28e2b"
+  },
+  {
+   "id": "chloroplast",
+   "label": "Chloroplast",
+   "color": "#59a14f"
+  },
+  {
+   "id": "mitochondrion",
+   "label": "Mitochondrion",
+   "color": "#e15759"
+  },
+  {
+   "id": "peroxisome",
+   "label": "Peroxisome",
+   "color": "#b07aa1"
+  },
+  {
+   "id": "plasma_membrane",
+   "label": "Plasma membrane",
+   "color": "#edc948"
+  },
+  {
+   "id": "er",
+   "label": "ER",
+   "color": "#76b7b2"
+  }
+ ],
+ "species": [
+  {
+   "id": "Ath",
+   "label": "A. thaliana",
+   "color": "#2b8a3e"
+  },
+  {
+   "id": "Osa",
+   "label": "O. sativa",
+   "color": "#e8590c"
+  }
+ ],
+ "orthogroups": [
+  {
+   "id": "OG001",
+   "label": "Os02g0676000/LPCAT2",
+   "members": [
+    "A0A0P0VMV6",
+    "Q9CAN8"
+   ]
+  },
+  {
+   "id": "OG002",
+   "label": "Os04g0452100/CRY1",
+   "members": [
+    "A0A0P0WAS3",
+    "Q43125",
+    "Q6YXC2"
+   ]
+  },
+  {
+   "id": "OG003",
+   "label": "Os04g0691200/DCAF1",
+   "members": [
+    "A0A0P0WGM8",
+    "Q9M086"
+   ]
+  },
+  {
+   "id": "OG004",
+   "label": "OsFD1/FDP",
+   "members": [
+    "A0A0P0XR34",
+    "Q7PCC6"
+   ]
+  },
+  {
+   "id": "OG005",
+   "label": "Os11g0118300/RPT2",
+   "members": [
+    "A0A0P0XY52",
+    "Q682S0"
+   ]
+  },
+  {
+   "id": "OG006",
+   "label": "PHYA/PHYA",
+   "members": [
+    "A0A1P8AVD9",
+    "Q10DU0"
+   ]
+  },
+  {
+   "id": "OG007",
+   "label": "URM1-1/URM1-2",
+   "members": [
+    "A0MDQ1",
+    "B3H7G2",
+    "Q0D6M1"
+   ]
+  },
+  {
+   "id": "OG008",
+   "label": "Os02g0612100/PLMT",
+   "members": [
+    "A3A901",
+    "Q9SAH5"
+   ]
+  },
+  {
+   "id": "OG009",
+   "label": "OsNFYC2/NFYC4",
+   "members": [
+    "A6BLW4",
+    "Q9FMV5"
+   ]
+  },
+  {
+   "id": "OG010",
+   "label": "KTN80.2/Os01g0780400",
+   "members": [
+    "F4HTH8",
+    "Q5ZCG1"
+   ]
+  },
+  {
+   "id": "OG011",
+   "label": "AT1G77250/Ehd3",
+   "members": [
+    "F4I5M5",
+    "Q6ZJM9"
+   ]
+  },
+  {
+   "id": "OG012",
+   "label": "AT3G25150/Os02g0497700",
+   "members": [
+    "F4J8X6",
+    "Q6K925"
+   ]
+  },
+  {
+   "id": "OG013",
+   "label": "PCL1/OsLUX",
+   "members": [
+    "F4J959",
+    "Q94DH3"
+   ]
+  },
+  {
+   "id": "OG014",
+   "label": "FCA/FCA",
+   "members": [
+    "F4JLR7",
+    "Q6K271"
+   ]
+  },
+  {
+   "id": "OG015",
+   "label": "PRP39-2/Os08g0379000",
+   "members": [
+    "F4KHG8",
+    "Q7EYN1"
+   ]
+  },
+  {
+   "id": "OG016",
+   "label": "PHOT1/OsPHOT1A",
+   "members": [
+    "O48963",
+    "Q2QYY8"
+   ]
+  },
+  {
+   "id": "OG017",
+   "label": "AT2G19130/Os07g0553633",
+   "members": [
+    "O64477",
+    "Q6ZF83"
+   ]
+  },
+  {
+   "id": "OG018",
+   "label": "SOC1/OsMADS50",
+   "members": [
+    "O64645",
+    "Q9XJ60"
+   ]
+  },
+  {
+   "id": "OG019",
+   "label": "PIF3/OsPIL15",
+   "members": [
+    "O80536",
+    "Q0JNI9",
+    "Q6AT90"
+   ]
+  },
+  {
+   "id": "OG020",
+   "label": "ELF3/Hd17",
+   "members": [
+    "O82804",
+    "Q9SNQ6"
+   ]
+  },
+  {
+   "id": "OG021",
+   "label": "PHYB/PHYB",
+   "members": [
+    "P14713",
+    "Q10MG9"
+   ]
+  },
+  {
+   "id": "OG022",
+   "label": "PHYC/PHYC",
+   "members": [
+    "P14714",
+    "Q10CQ8"
+   ]
+  },
+  {
+   "id": "OG023",
+   "label": "Os02g0805200/PCNA2",
+   "members": [
+    "P17070",
+    "Q9ZW35"
+   ]
+  },
+  {
+   "id": "OG024",
+   "label": "COP1/COP1",
+   "members": [
+    "P43254",
+    "Q6ZHH4"
+   ]
+  },
+  {
+   "id": "OG025",
+   "label": "DET1/Os01g0104600",
+   "members": [
+    "P48732",
+    "Q658D0"
+   ]
+  },
+  {
+   "id": "OG026",
+   "label": "Ghd7.1/OsPRR73",
+   "members": [
+    "Q0D3B6",
+    "Q10N34",
+    "Q93WK5"
+   ]
+  },
+  {
+   "id": "OG027",
+   "label": "Os07g0661300/UBP24",
+   "members": [
+    "Q0D3X3",
+    "Q9FPS3"
+   ]
+  },
+  {
+   "id": "OG028",
+   "label": "OsPIL13/PIF1",
+   "members": [
+    "Q10CH5",
+    "Q8GZM7"
+   ]
+  },
+  {
+   "id": "OG029",
+   "label": "OsPLA2-III/PLA2-ALPHA",
+   "members": [
+    "Q10E50",
+    "Q8S8N6"
+   ]
+  },
+  {
+   "id": "OG030",
+   "label": "OsFBO10/ADO3",
+   "members": [
+    "Q2R2W1",
+    "Q9C9W9"
+   ]
+  },
+  {
+   "id": "OG031",
+   "label": "Os11g0146600/DAD1",
+   "members": [
+    "Q2RAM0",
+    "Q948R1"
+   ]
+  },
+  {
+   "id": "OG032",
+   "label": "OsMADS47/SVP",
+   "members": [
+    "Q5K4R0",
+    "Q9FVC1"
+   ]
+  },
+  {
+   "id": "OG033",
+   "label": "OsCPT1/RPT3",
+   "members": [
+    "Q5KS50",
+    "Q9FMF5"
+   ]
+  },
+  {
+   "id": "OG034",
+   "label": "Os05g0357800/LPEAT1",
+   "members": [
+    "Q5W795",
+    "Q8L7R3"
+   ]
+  },
+  {
+   "id": "OG035",
+   "label": "Os06g0712300/LPEAT2",
+   "members": [
+    "Q5Z801",
+    "Q8S8S2"
+   ]
+  },
+  {
+   "id": "OG036",
+   "label": "Os06g0694000/Os02g0150800",
+   "members": [
+    "Q5Z8K3",
+    "Q67UX0",
+    "Q94BT6"
+   ]
+  },
+  {
+   "id": "OG037",
+   "label": "OsEXO1/EXO1",
+   "members": [
+    "Q60GC1",
+    "Q8L6Z7"
+   ]
+  },
+  {
+   "id": "OG038",
+   "label": "Os05g0560100/ROPGEF8",
+   "members": [
+    "Q688Y9",
+    "Q9LV40"
+   ]
+  },
+  {
+   "id": "OG039",
+   "label": "OsPRR95/APRR5",
+   "members": [
+    "Q689G6",
+    "Q6LA42"
+   ]
+  },
+  {
+   "id": "OG040",
+   "label": "OsPRR1/APRR1",
+   "members": [
+    "Q689G9",
+    "Q9LKL2"
+   ]
+  },
+  {
+   "id": "OG041",
+   "label": "Os07g0406800/AT1G67320",
+   "members": [
+    "Q69PX2",
+    "Q84WJ2"
+   ]
+  },
+  {
+   "id": "OG042",
+   "label": "OsTrx1/ATX1",
+   "members": [
+    "Q6K431",
+    "Q9C5X4"
+   ]
+  },
+  {
+   "id": "OG043",
+   "label": "Os02g0558300/AT4G10100",
+   "members": [
+    "Q6YVX4",
+    "Q9S7A3"
+   ]
+  },
+  {
+   "id": "OG044",
+   "label": "Os04g0507900/AT5G63010",
+   "members": [
+    "Q7X6X5",
+    "Q9FM51"
+   ]
+  },
+  {
+   "id": "OG045",
+   "label": "Os07g0673100/MHF15.12",
+   "members": [
+    "Q8H458",
+    "Q9FNH2"
+   ]
+  },
+  {
+   "id": "OG046",
+   "label": "COL2/Hd1",
+   "members": [
+    "Q96502",
+    "Q9FDX8"
+   ]
+  },
+  {
+   "id": "OG047",
+   "label": "OsGI/GI",
+   "members": [
+    "Q9AWL7",
+    "Q9SQI2"
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "id": "A0A0P0V473",
+   "label": "Os01g0566050",
+   "species": "Osa",
+   "annotations": {
+    "name": "Os01g0566050 protein",
+    "localisation_source": "none",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "A0A0P0VBB1",
+   "label": "Os01g0885250",
+   "species": "Osa",
+   "annotations": {
+    "name": "Os01g0885250 protein",
+    "localisation_source": "none",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "A0A0P0VMV6",
+   "label": "Os02g0676000",
+   "species": "Osa",
+   "compartments": [
+    "er"
+   ],
+   "annotations": {
+    "name": "Os02g0676000 protein",
+    "localisation_source": "inherited",
+    "origin": "ortholog only"
+   }
+  },
+  {
+   "id": "A0A0P0WAS3",
+   "label": "Os04g0452100",
+   "species": "Osa",
+   "compartments": [
+    "cytosol",
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Os04g0452100 protein",
+    "localisation_source": "inherited",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "A0A0P0WGM8",
+   "label": "Os04g0691200",
+   "species": "Osa",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Os04g0691200 protein",
+    "localisation_source": "inherited",
+    "origin": "ortholog only"
+   }
+  },
+  {
+   "id": "A0A0P0X1A0",
+   "label": "Os06g0719500",
+   "species": "Osa",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Os06g0719500 protein",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "A0A0P0XR34",
+   "label": "OsFD1",
+   "species": "Osa",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Os09g0540800 protein",
+    "trait": "flowering time",
+    "evidence": "literature",
+    "support": "2 papers",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "A0A0P0XY52",
+   "label": "Os11g0118300",
+   "species": "Osa",
+   "compartments": [
+    "cytosol",
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Os11g0118300 protein",
+    "localisation_source": "go",
+    "origin": "ortholog only"
+   }
+  },
+  {
+   "id": "A0A0P0YBW5",
+   "label": "Os12g0599000",
+   "species": "Osa",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Os12g0599000 protein",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "A0A0P0YC64",
+   "label": "Os12g0598200",
+   "species": "Osa",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Os12g0598200 protein",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "A0A0P0YCQ4",
+   "label": "Os12g0599550",
+   "species": "Osa",
+   "annotations": {
+    "name": "Os12g0599550 protein",
+    "localisation_source": "none",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "A0A178V9P2",
+   "label": "AT3G24463",
+   "species": "Ath",
+   "compartments": [
+    "cytosol"
+   ],
+   "annotations": {
+    "name": "Nuclear transport factor 2 family protein",
+    "localisation_source": "go",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "A0A1P8ASY1",
+   "label": "JHS1",
+   "species": "Ath",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "DNA replication ATP-dependent helicase/nuclease JHS1 (Protein EMBRYO DEFECTIVE 2411) (Protein JING HE SHENG 1) [Includes: DNA replication nuclease JHS1 (EC 3.1.-.-); DNA replication ATP-dependent helicase JHS1 (EC 5.6.2.3) (DNA 5'-3' helicase JHS1)]",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "A0A1P8AVD9",
+   "label": "PHYA",
+   "species": "Ath",
+   "compartments": [
+    "plasma_membrane"
+   ],
+   "annotations": {
+    "name": "Phytochrome",
+    "localisation_source": "inherited",
+    "origin": "ortholog only"
+   }
+  },
+  {
+   "id": "A0A1P8AW47",
+   "label": "AT1G29320",
+   "species": "Ath",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Transducin/WD40 repeat-like superfamily protein",
+    "localisation_source": "go",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "A0MDQ1",
+   "label": "URM1-1",
+   "species": "Ath",
+   "compartments": [
+    "cytosol"
+   ],
+   "annotations": {
+    "name": "Ubiquitin-related modifier 1 homolog 1",
+    "trait": "flowering time",
+    "evidence": "GWAS",
+    "support": "5 studies",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "A3A901",
+   "label": "Os02g0612100",
+   "species": "Osa",
+   "compartments": [
+    "er"
+   ],
+   "annotations": {
+    "name": "Phosphatidyl-N-methylethanolamine N-methyltransferase (EC 2.1.1.71) (Phospholipid methyltransferase)",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "A6BLW4",
+   "label": "OsNFYC2",
+   "species": "Osa",
+   "compartments": [
+    "nucleus",
+    "cytosol"
+   ],
+   "annotations": {
+    "name": "Nuclear transcription factor Y subunit C-2 (OsNF-YC2) (Transcriptional activator HAP5C)",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "B1B534",
+   "label": "Ehd2",
+   "species": "Osa",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Protein EARLY HEADING DATE 2 (Ehd2) (Protein RICE INDETERMINATE 1) (OsID)",
+    "trait": "flowering time",
+    "evidence": "literature",
+    "support": "2 papers",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "B3H7G2",
+   "label": "URM1-2",
+   "species": "Ath",
+   "compartments": [
+    "cytosol"
+   ],
+   "annotations": {
+    "name": "Ubiquitin-related modifier 1 homolog 2",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "C7J9P9",
+   "label": "Os12g0599400",
+   "species": "Osa",
+   "annotations": {
+    "name": "Os12g0599400 protein",
+    "localisation_source": "none",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "E5RQA1",
+   "label": "Ghd7",
+   "species": "Osa",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Transcription factor GHD7",
+    "trait": "flowering time",
+    "evidence": "literature",
+    "support": "18 papers",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "F4HTH8",
+   "label": "KTN80.2",
+   "species": "Ath",
+   "compartments": [
+    "cytosol"
+   ],
+   "annotations": {
+    "name": "Katanin p80 WD40 repeat-containing subunit B1 homolog KTN80.2 (DDB1 binding WD40 hypersensitive to ABA 3)",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "F4I5M5",
+   "label": "AT1G77250",
+   "species": "Ath",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "RING/FYVE/PHD-type zinc finger family protein",
+    "localisation_source": "inherited",
+    "origin": "ortholog only"
+   }
+  },
+  {
+   "id": "F4IT98",
+   "label": "AT2G03640",
+   "species": "Ath",
+   "compartments": [
+    "cytosol",
+    "mitochondrion",
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Nuclear transport factor 2 (NTF2) family protein with RNA binding (RRM-RBD-RNP motifs) domain-containing protein",
+    "localisation_source": "go",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "F4J8X6",
+   "label": "AT3G25150",
+   "species": "Ath",
+   "compartments": [
+    "chloroplast",
+    "cytosol"
+   ],
+   "annotations": {
+    "name": "Nuclear transport factor 2 (NTF2) family protein with RNA binding (RRM-RBD-RNP motifs) domain-containing protein",
+    "localisation_source": "go",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "F4J959",
+   "label": "PCL1",
+   "species": "Ath",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Homeodomain-like superfamily protein",
+    "localisation_source": "curated",
+    "origin": "ortholog only"
+   }
+  },
+  {
+   "id": "F4JCC1",
+   "label": "PRP40B",
+   "species": "Ath",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Pre-mRNA-processing protein 40B",
+    "trait": "flowering time",
+    "evidence": "GWAS",
+    "support": "5 studies",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "F4JED3",
+   "label": "AT3G07250",
+   "species": "Ath",
+   "compartments": [
+    "cytosol",
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "RNA-binding (RRM-RBD-RNP motif) domain nuclear transport factor 2 family protein",
+    "localisation_source": "go",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "F4JLR7",
+   "label": "FCA",
+   "species": "Ath",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Flowering time control protein FCA",
+    "localisation_source": "curated",
+    "origin": "ortholog only"
+   }
+  },
+  {
+   "id": "F4K9U7",
+   "label": "MWD9.13",
+   "species": "Ath",
+   "compartments": [
+    "chloroplast"
+   ],
+   "annotations": {
+    "name": "NF-kappa-B inhibitor-like protein",
+    "localisation_source": "go",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "F4KAQ2",
+   "label": "LOT1",
+   "species": "Ath",
+   "annotations": {
+    "name": "SAP domain-containing protein",
+    "localisation_source": "none",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "F4KHG8",
+   "label": "PRP39-2",
+   "species": "Ath",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Pre-mRNA-processing factor 39-2 (AtPRP39-2) (PRP39 homolog B)",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "O48963",
+   "label": "PHOT1",
+   "species": "Ath",
+   "compartments": [
+    "plasma_membrane",
+    "cytosol"
+   ],
+   "annotations": {
+    "name": "Phototropin-1 (EC 2.7.11.1) (Non-phototropic hypocotyl protein 1)",
+    "trait": "flowering time",
+    "evidence": "GWAS",
+    "support": "5 studies",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "O64477",
+   "label": "AT2G19130",
+   "species": "Ath",
+   "compartments": [
+    "plasma_membrane"
+   ],
+   "annotations": {
+    "name": "G-type lectin S-receptor-like serine/threonine-protein kinase At2g19130",
+    "trait": "flowering time",
+    "evidence": "GWAS",
+    "support": "6 studies",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "O64645",
+   "label": "SOC1",
+   "species": "Ath",
+   "compartments": [
+    "nucleus",
+    "cytosol"
+   ],
+   "annotations": {
+    "name": "MADS-box protein SOC1 (Agamous-like MADS-box protein AGL20)",
+    "trait": "flowering time",
+    "evidence": "GWAS",
+    "support": "6 studies",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "O80536",
+   "label": "PIF3",
+   "species": "Ath",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Transcription factor PIF3 (Basic helix-loop-helix protein 8) (AtbHLH8) (bHLH 8) (Phytochrome-associated protein 3) (Phytochrome-interacting factor 3) (Transcription factor EN 100)",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "O82118",
+   "label": "O82118",
+   "species": "Osa",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Zinc finger protein",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "O82804",
+   "label": "ELF3",
+   "species": "Ath",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Protein EARLY FLOWERING 3",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "P14713",
+   "label": "PHYB",
+   "species": "Ath",
+   "compartments": [
+    "cytosol",
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Phytochrome B (Protein LONG HYPOCOTYL 3)",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "P14714",
+   "label": "PHYC",
+   "species": "Ath",
+   "compartments": [
+    "chloroplast",
+    "plasma_membrane"
+   ],
+   "annotations": {
+    "name": "Phytochrome C",
+    "localisation_source": "go",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "P17070",
+   "label": "Os02g0805200",
+   "species": "Osa",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "DNA sliding clamp PCNA (Cyclin) (Proliferating cell nuclear antigen) (OsPCNA)",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "P29382",
+   "label": "SEP1",
+   "species": "Ath",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Developmental protein SEPALLATA 1",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "P35631",
+   "label": "AP1",
+   "species": "Ath",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Floral homeotic protein APETALA 1",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "P43254",
+   "label": "COP1",
+   "species": "Ath",
+   "compartments": [
+    "nucleus",
+    "cytosol"
+   ],
+   "annotations": {
+    "name": "E3 ubiquitin-protein ligase COP1 (EC 2.3.2.27) (Constitutive photomorphogenesis protein 1)",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "P48732",
+   "label": "DET1",
+   "species": "Ath",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Light-mediated development protein DET1",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q0D3B6",
+   "label": "Ghd7.1",
+   "species": "Osa",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Two-component response regulator-like PRR37 (Protein DAYS TO HEADING 7) (Protein HEADING DATE 2) (Pseudo-response regulator 37)",
+    "trait": "flowering time",
+    "evidence": "literature",
+    "support": "4 papers",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q0D3X3",
+   "label": "Os07g0661300",
+   "species": "Osa",
+   "compartments": [
+    "cytosol",
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Ubiquitin carboxyl-terminal hydrolase",
+    "localisation_source": "inherited",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q0D6M1",
+   "label": "OsURM1",
+   "species": "Osa",
+   "compartments": [
+    "cytosol"
+   ],
+   "annotations": {
+    "name": "Ubiquitin-related modifier 1 homolog",
+    "localisation_source": "curated",
+    "origin": "ortholog only"
+   }
+  },
+  {
+   "id": "Q0DK78",
+   "label": "OsPHP2",
+   "species": "Osa",
+   "compartments": [
+    "cytosol",
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Pseudo histidine-containing phosphotransfer protein 2",
+    "localisation_source": "go",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q0J7P4",
+   "label": "Hd5",
+   "species": "Osa",
+   "compartments": [
+    "nucleus",
+    "cytosol"
+   ],
+   "annotations": {
+    "name": "Nuclear transcription factor Y subunit B-11 (OsNF-YB11) (Protein DAYS TO HEADING 8) (Protein HEADING DATE 5) (Transcriptional activator HAP3H)",
+    "trait": "flowering time",
+    "evidence": "literature",
+    "support": "10 papers",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q0JNI9",
+   "label": "OsPIL15",
+   "species": "Osa",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Transcription factor PHYTOCHROME INTERACTING FACTOR-LIKE 15 (OsPIL15) (PIF-like protein 15) (Basic helix-loop-helix protein 105)",
+    "trait": "flowering time",
+    "evidence": "literature",
+    "support": "1 papers",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q10CH5",
+   "label": "OsPIL13",
+   "species": "Osa",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Transcription factor PHYTOCHROME INTERACTING FACTOR-LIKE 13 (OsPIL13) (PIF-like protein 13) (Basic helix-loop-helix protein 152) (OsbHLH152)",
+    "trait": "flowering time",
+    "evidence": "literature",
+    "support": "1 papers",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q10CQ8",
+   "label": "PHYC",
+   "species": "Osa",
+   "compartments": [
+    "plasma_membrane"
+   ],
+   "annotations": {
+    "name": "Phytochrome C",
+    "trait": "flowering time",
+    "evidence": "literature",
+    "support": "2 papers",
+    "localisation_source": "go",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q10DU0",
+   "label": "PHYA",
+   "species": "Osa",
+   "compartments": [
+    "plasma_membrane"
+   ],
+   "annotations": {
+    "name": "Phytochrome A",
+    "trait": "flowering time",
+    "evidence": "literature",
+    "support": "3 papers",
+    "localisation_source": "go",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q10E50",
+   "label": "OsPLA2-III",
+   "species": "Osa",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Phospholipase A2 homolog 3",
+    "localisation_source": "inherited",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q10MG9",
+   "label": "PHYB",
+   "species": "Osa",
+   "compartments": [
+    "plasma_membrane"
+   ],
+   "annotations": {
+    "name": "Phytochrome B",
+    "trait": "flowering time",
+    "evidence": "literature",
+    "support": "5 papers",
+    "localisation_source": "go",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q10N34",
+   "label": "OsPRR73",
+   "species": "Osa",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Two-component response regulator-like PRR73 (Pseudo-response regulator 73)",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q2QMN2",
+   "label": "Os12g0597800",
+   "species": "Osa",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Os12g0597800 protein",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q2QYY8",
+   "label": "OsPHOT1A",
+   "species": "Osa",
+   "compartments": [
+    "cytosol",
+    "nucleus",
+    "plasma_membrane"
+   ],
+   "annotations": {
+    "name": "Phototropin-1A (EC 2.7.11.1) (Non-phototropic hypocotyl protein 1A)",
+    "localisation_source": "go",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q2R2W1",
+   "label": "OsFBO10",
+   "species": "Osa",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Adagio-like protein 3",
+    "trait": "flowering time",
+    "evidence": "literature",
+    "support": "1 papers",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q2RAM0",
+   "label": "Os11g0146600",
+   "species": "Osa",
+   "compartments": [
+    "chloroplast"
+   ],
+   "annotations": {
+    "name": "Os11g0146600 protein",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q38903",
+   "label": "ARAC2",
+   "species": "Ath",
+   "compartments": [
+    "cytosol"
+   ],
+   "annotations": {
+    "name": "Rac-like GTP-binding protein ARAC2 (EC 3.6.5.2)",
+    "trait": "flowering time",
+    "evidence": "GWAS",
+    "support": "5 studies",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q43125",
+   "label": "CRY1",
+   "species": "Ath",
+   "compartments": [
+    "cytosol",
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Cryptochrome-1 (AtCry) (Atcry1) (Blue light photoreceptor) (Protein BLUE LIGHT UNINHIBITED 1) (Protein ELONGATED HYPOCOTYL 4) (Protein OUT OF PHASE 2)",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q5K4R0",
+   "label": "OsMADS47",
+   "species": "Osa",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "MADS-box transcription factor 47 (MADS-domain-containing protein 1) (OsMDP1)",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q5KS50",
+   "label": "OsCPT1",
+   "species": "Osa",
+   "compartments": [
+    "plasma_membrane"
+   ],
+   "annotations": {
+    "name": "Coleoptile phototropism protein 1 (BTB/POZ domain-containing protein CPT1) (Non-phototropic hypocotyl 3-like protein)",
+    "localisation_source": "inherited",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q5W795",
+   "label": "Os05g0357800",
+   "species": "Osa",
+   "compartments": [
+    "er"
+   ],
+   "annotations": {
+    "name": "Os05g0357800 protein",
+    "localisation_source": "go",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q5Z4G3",
+   "label": "Os06g0720900",
+   "species": "Osa",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Os06g0720900 protein",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q5Z801",
+   "label": "Os06g0712300",
+   "species": "Osa",
+   "annotations": {
+    "name": "Os06g0712300 protein",
+    "localisation_source": "none",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q5Z8K3",
+   "label": "Os06g0694000",
+   "species": "Osa",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Adagio-like protein 1",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q5ZCG1",
+   "label": "Os01g0780400",
+   "species": "Osa",
+   "compartments": [
+    "cytosol"
+   ],
+   "annotations": {
+    "name": "Katanin p80 WD40 repeat-containing subunit B1 homolog",
+    "localisation_source": "curated",
+    "origin": "ortholog only"
+   }
+  },
+  {
+   "id": "Q60GC1",
+   "label": "OsEXO1",
+   "species": "Osa",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Exonuclease 1 (EC 3.1.-.-)",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q657D6",
+   "label": "OsELF3-2",
+   "species": "Osa",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "ELF3-like protein 2",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q658D0",
+   "label": "Os01g0104600",
+   "species": "Osa",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Os01g0104600 protein",
+    "localisation_source": "go",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q67UX0",
+   "label": "Os02g0150800",
+   "species": "Osa",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Putative adagio-like protein 2",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q682S0",
+   "label": "RPT2",
+   "species": "Ath",
+   "compartments": [
+    "cytosol",
+    "nucleus",
+    "peroxisome"
+   ],
+   "annotations": {
+    "name": "Root phototropism protein 2",
+    "localisation_source": "go",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q688Y9",
+   "label": "Os05g0560100",
+   "species": "Osa",
+   "compartments": [
+    "plasma_membrane"
+   ],
+   "annotations": {
+    "name": "Os05g0560100 protein",
+    "localisation_source": "go",
+    "origin": "ortholog only"
+   }
+  },
+  {
+   "id": "Q689G6",
+   "label": "OsPRR95",
+   "species": "Osa",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Two-component response regulator-like PRR95 (Pseudo-response regulator 95)",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q689G9",
+   "label": "OsPRR1",
+   "species": "Osa",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Two-component response regulator-like PRR1 (Pseudo-response regulator 1)",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q69PX2",
+   "label": "Os07g0406800",
+   "species": "Osa",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "DNA primase large subunit",
+    "localisation_source": "inherited",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q6AT90",
+   "label": "OsAPG",
+   "species": "Osa",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Transcription factor APG (Basic helix-loop-helix protein 106) (OsbHLH106) (Protein ANTAGONIST OF PGL1)",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q6ESB3",
+   "label": "Os02g0833600",
+   "species": "Osa",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Os02g0833600 protein",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q6F303",
+   "label": "OsPHP5",
+   "species": "Osa",
+   "compartments": [
+    "cytosol",
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Pseudo histidine-containing phosphotransfer protein 5",
+    "localisation_source": "go",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q6K271",
+   "label": "FCA",
+   "species": "Osa",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Flowering time control protein FCA (OsFCA)",
+    "trait": "flowering time",
+    "evidence": "literature",
+    "support": "3 papers",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q6K431",
+   "label": "OsTrx1",
+   "species": "Osa",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Histone-lysine N-methyltransferase TRX1 (OsTrx1) (EC 2.1.1.364) (Protein SET DOMAIN GROUP 723) (SET family protein 33)",
+    "trait": "flowering time",
+    "evidence": "literature",
+    "support": "2 papers",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q6K925",
+   "label": "Os02g0497700",
+   "species": "Osa",
+   "compartments": [
+    "cytosol"
+   ],
+   "annotations": {
+    "name": "Os02g0497700 protein",
+    "localisation_source": "go",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q6LA42",
+   "label": "APRR5",
+   "species": "Ath",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Two-component response regulator-like APRR5",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q6Q9I2",
+   "label": "OsMADS15",
+   "species": "Osa",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "MADS-box transcription factor 15 (FDRMADS3) (OsMADS15) (Protein APETALA1-like A)",
+    "trait": "flowering time",
+    "evidence": "literature",
+    "support": "2 papers",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q6YVX4",
+   "label": "Os02g0558300",
+   "species": "Osa",
+   "compartments": [
+    "cytosol"
+   ],
+   "annotations": {
+    "name": "Molybdopterin synthase sulfur carrier subunit (Molybdenum cofactor synthesis protein 2 small subunit) (Molybdenum cofactor synthesis protein 2A) (MOCS2A)",
+    "localisation_source": "curated",
+    "origin": "ortholog only"
+   }
+  },
+  {
+   "id": "Q6YXC2",
+   "label": "Os02g0573200",
+   "species": "Osa",
+   "compartments": [
+    "cytosol",
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Os02g0573200 protein",
+    "localisation_source": "go",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q6ZF83",
+   "label": "Os07g0553633",
+   "species": "Osa",
+   "compartments": [
+    "plasma_membrane"
+   ],
+   "annotations": {
+    "name": "Receptor-like serine/threonine-protein kinase",
+    "localisation_source": "inherited",
+    "origin": "ortholog only"
+   }
+  },
+  {
+   "id": "Q6ZHH4",
+   "label": "COP1",
+   "species": "Osa",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Os02g0771100 protein",
+    "trait": "flowering time",
+    "evidence": "literature",
+    "support": "1 papers",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q6ZJM9",
+   "label": "Ehd3",
+   "species": "Osa",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "PHD finger protein EHD3",
+    "trait": "flowering time",
+    "evidence": "literature",
+    "support": "2 papers",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q766Z3",
+   "label": "REV3",
+   "species": "Ath",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "DNA polymerase zeta catalytic subunit (EC 2.7.7.7) (Protein reversionless 3-like)",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q7EYN1",
+   "label": "Os08g0379000",
+   "species": "Osa",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Os08g0379000 protein",
+    "localisation_source": "curated",
+    "origin": "ortholog only"
+   }
+  },
+  {
+   "id": "Q7PCC6",
+   "label": "FDP",
+   "species": "Ath",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "bZIP transcription factor 27 (AtbZIP27)",
+    "localisation_source": "curated",
+    "origin": "ortholog only"
+   }
+  },
+  {
+   "id": "Q7X6X5",
+   "label": "Os04g0507900",
+   "species": "Osa",
+   "compartments": [
+    "cytosol"
+   ],
+   "annotations": {
+    "name": "methylated diphthine methylhydrolase",
+    "localisation_source": "go",
+    "origin": "ortholog only"
+   }
+  },
+  {
+   "id": "Q7Y0W5",
+   "label": "Ehd1",
+   "species": "Osa",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Two-component response regulator ORR30 (Protein EARLY HEADING DATE 1)",
+    "trait": "flowering time",
+    "evidence": "literature",
+    "support": "16 papers",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q84JH2",
+   "label": "G3BP-LIKE",
+   "species": "Ath",
+   "compartments": [
+    "cytosol"
+   ],
+   "annotations": {
+    "name": "Putative NTF2-containing RNA-binding protein",
+    "localisation_source": "go",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q84UN8",
+   "label": "Os08g0361600",
+   "species": "Osa",
+   "annotations": {
+    "name": "Os08g0361600 protein",
+    "localisation_source": "none",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q84WJ2",
+   "label": "AT1G67320",
+   "species": "Ath",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Probable DNA primase large subunit",
+    "trait": "flowering time",
+    "evidence": "GWAS",
+    "support": "5 studies",
+    "localisation_source": "go",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q852P4",
+   "label": "OsCRY2",
+   "species": "Osa",
+   "compartments": [
+    "cytosol",
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Cryptochrome 2",
+    "localisation_source": "go",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q8GZM7",
+   "label": "PIF1",
+   "species": "Ath",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Transcription factor PIF1 (Basic helix-loop-helix protein 15) (AtbHLH15) (bHLH 15) (Phytochrome-interacting factor 1) (Protein PHYTOCHROME INTERACTING FACTOR 3-LIKE 5) (Transcription factor EN 101)",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q8H458",
+   "label": "Os07g0673100",
+   "species": "Osa",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Ribosome biogenesis protein NSA2 homolog",
+    "localisation_source": "curated",
+    "origin": "ortholog only"
+   }
+  },
+  {
+   "id": "Q8L6Z7",
+   "label": "EXO1",
+   "species": "Ath",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Exonuclease 1",
+    "trait": "flowering time",
+    "evidence": "GWAS",
+    "support": "5 studies",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q8L7R3",
+   "label": "LPEAT1",
+   "species": "Ath",
+   "compartments": [
+    "er"
+   ],
+   "annotations": {
+    "name": "Lysophospholipid acyltransferase LPEAT1 (EC 2.3.1.23) (EC 2.3.1.51) (EC 2.3.1.n6) (EC 2.3.1.n7) (Lysophosphatidylethanolamine acyltransferase 1)",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q8RWD8",
+   "label": "AT1G20540",
+   "species": "Ath",
+   "annotations": {
+    "name": "Uncharacterized protein At1g20540",
+    "localisation_source": "none",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q8S8N6",
+   "label": "PLA2-ALPHA",
+   "species": "Ath",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Phospholipase A2-alpha (EC 3.1.1.4) (Secretory phospholipase A2-alpha)",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q8S8S2",
+   "label": "LPEAT2",
+   "species": "Ath",
+   "annotations": {
+    "name": "Lysophospholipid acyltransferase LPEAT2 (EC 2.3.1.23) (EC 2.3.1.n6) (EC 2.3.1.n7) (Lysophosphatidylethanolamine acyltransferase 2)",
+    "trait": "flowering time",
+    "evidence": "GWAS",
+    "support": "5 studies",
+    "localisation_source": "none",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q8VWH2",
+   "label": "OsGI-Hd1-Hd3a",
+   "species": "Osa",
+   "compartments": [
+    "cytosol",
+    "nucleus",
+    "er"
+   ],
+   "annotations": {
+    "name": "Protein RICE FLOWERING LOCUS T 1 (FLOWERING LOCUS T-like protein 3) (FT-like protein 3)",
+    "trait": "flowering time",
+    "evidence": "literature",
+    "support": "6 papers",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q93V61",
+   "label": "LCAT3",
+   "species": "Ath",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Phospholipase A(1) LCAT3 (EC 3.1.1.32)",
+    "localisation_source": "go",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q93WI9",
+   "label": "Hd3a",
+   "species": "Osa",
+   "compartments": [
+    "cytosol",
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Protein HEADING DATE 3A",
+    "trait": "flowering time",
+    "evidence": "literature",
+    "support": "14 papers",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q93WK5",
+   "label": "APRR7",
+   "species": "Ath",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Two-component response regulator-like APRR7",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q948R1",
+   "label": "DAD1",
+   "species": "Ath",
+   "compartments": [
+    "chloroplast"
+   ],
+   "annotations": {
+    "name": "Phospholipase A(1) DAD1, chloroplastic (EC 3.1.1.32) (Phospholipase A1-Ibeta1) (Protein DEFECTIVE IN ANTHER DEHISCENCE 1)",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q94BT6",
+   "label": "ADO1",
+   "species": "Ath",
+   "compartments": [
+    "nucleus",
+    "cytosol"
+   ],
+   "annotations": {
+    "name": "Adagio protein 1 (Clock-associated PAS protein ZTL) (F-box only protein 2b) (FBX2b) (Flavin-binding kelch repeat F-box protein 1-like protein 2) (FKF1-like protein 2) (LOV kelch protein 1)",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q94DH3",
+   "label": "OsLUX",
+   "species": "Osa",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Transcription factor PCL1 (Protein PHYTOCLOCK 1 homolog)",
+    "trait": "flowering time",
+    "evidence": "literature",
+    "support": "2 papers",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q96502",
+   "label": "COL2",
+   "species": "Ath",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Zinc finger protein CONSTANS-LIKE 2",
+    "localisation_source": "curated",
+    "origin": "ortholog only"
+   }
+  },
+  {
+   "id": "Q9AQU1",
+   "label": "Hd6",
+   "species": "Osa",
+   "annotations": {
+    "name": "Inactive casein kinase II subunit alpha-2 (OsCKA2)",
+    "trait": "flowering time",
+    "evidence": "literature",
+    "support": "2 papers",
+    "localisation_source": "none",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q9AWL7",
+   "label": "OsGI",
+   "species": "Osa",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Protein GIGANTEA",
+    "trait": "flowering time",
+    "evidence": "literature",
+    "support": "2 papers",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q9C5X4",
+   "label": "ATX1",
+   "species": "Ath",
+   "compartments": [
+    "nucleus",
+    "cytosol"
+   ],
+   "annotations": {
+    "name": "Histone H3-lysine(4) N-trimethyltransferase ATX1 (EC 2.1.1.354) (Protein SET DOMAIN GROUP 27) (Protein-lysine N-trimethyltransferase ATX1-SoloSET) (EC 2.1.1.-) (Trithorax-homolog protein 1)",
+    "localisation_source": "curated",
+    "origin": "ortholog only"
+   }
+  },
+  {
+   "id": "Q9C9W9",
+   "label": "ADO3",
+   "species": "Ath",
+   "compartments": [
+    "nucleus",
+    "cytosol"
+   ],
+   "annotations": {
+    "name": "Adagio protein 3 (F-box only protein 2a) (FBX2a)",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q9CAN8",
+   "label": "LPCAT2",
+   "species": "Ath",
+   "compartments": [
+    "er"
+   ],
+   "annotations": {
+    "name": "Lysophospholipid acyltransferase 2 (AtLPLAT2) (EC 2.3.1.-) (1-acylglycerophosphocholine O-acyltransferase) (EC 2.3.1.23) (1-acylglycerophosphoethanolamine O-acyltransferase) (EC 2.3.1.n7) (1-acylglycerophosphoserine O-acyltransferase) (EC 2.3.1.n6) (Lysophosphatidylcholine acyltransferase 2) (LPCAT2) (Lysophosphatidylethanolamine acyltransferase) (LPEAT) (Lysophosphatidylglycerol acyltransferase) (LPGAT) (Lysophosphatidylserine acyltransferase)",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q9FDX8",
+   "label": "Hd1",
+   "species": "Osa",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Zinc finger protein HD1 (Protein CONSTANS-like) (Protein HEADING DATE 1) (OsHd1)",
+    "trait": "flowering time",
+    "evidence": "literature",
+    "support": "19 papers",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q9FM51",
+   "label": "AT5G63010",
+   "species": "Ath",
+   "compartments": [
+    "cytosol",
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Diphthine methyltransferase (EC 3.1.1.97) (Diphthamide biosynthesis protein 7)",
+    "localisation_source": "go",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q9FMF5",
+   "label": "RPT3",
+   "species": "Ath",
+   "compartments": [
+    "plasma_membrane"
+   ],
+   "annotations": {
+    "name": "Root phototropism protein 3 (BTB/POZ domain-containing protein RPT3)",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q9FMV5",
+   "label": "NFYC4",
+   "species": "Ath",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Nuclear transcription factor Y subunit C-4",
+    "localisation_source": "curated",
+    "origin": "ortholog only"
+   }
+  },
+  {
+   "id": "Q9FNH2",
+   "label": "MHF15.12",
+   "species": "Ath",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Ribosome biogenesis protein NSA2 homolog",
+    "trait": "flowering time",
+    "evidence": "GWAS",
+    "support": "5 studies",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q9FPS3",
+   "label": "UBP24",
+   "species": "Ath",
+   "compartments": [
+    "cytosol",
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Ubiquitin carboxyl-terminal hydrolase 24 (EC 3.4.19.12) (Deubiquitinating enzyme 24) (AtUBP24) (Ubiquitin thioesterase 24)",
+    "trait": "flowering time",
+    "evidence": "GWAS",
+    "support": "5 studies",
+    "localisation_source": "go",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q9FVC1",
+   "label": "SVP",
+   "species": "Ath",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "MADS-box protein SVP",
+    "trait": "flowering time",
+    "evidence": "GWAS",
+    "support": "9 studies",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q9LKL2",
+   "label": "APRR1",
+   "species": "Ath",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Two-component response regulator-like APRR1 (ABI3-interacting protein 1) (Pseudo-response regulator 1)",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q9LMX6",
+   "label": "AT1G13730",
+   "species": "Ath",
+   "compartments": [
+    "cytosol"
+   ],
+   "annotations": {
+    "name": "Nuclear transport factor 2 (NTF2) family protein with RNA binding (RRM-RBD-RNP motifs) domain-containing protein",
+    "localisation_source": "go",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q9LV40",
+   "label": "ROPGEF8",
+   "species": "Ath",
+   "compartments": [
+    "plasma_membrane"
+   ],
+   "annotations": {
+    "name": "Rho guanine nucleotide exchange factor 8 (AtRopGEF8)",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q9M086",
+   "label": "DCAF1",
+   "species": "Ath",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "DDB1- and CUL4-associated factor homolog 1 (Protein DDB1-CUL4 ASSOCIATED FACTOR 1)",
+    "trait": "flowering time",
+    "evidence": "GWAS",
+    "support": "5 studies",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q9S7A3",
+   "label": "AT4G10100",
+   "species": "Ath",
+   "compartments": [
+    "cytosol"
+   ],
+   "annotations": {
+    "name": "Molybdopterin synthase sulfur carrier subunit (Molybdenum cofactor synthesis protein 2 small subunit) (Molybdenum cofactor synthesis protein 2A) (MOCS2A)",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q9S7Q7",
+   "label": "FLC",
+   "species": "Ath",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "MADS-box protein FLOWERING LOCUS C",
+    "trait": "flowering time",
+    "evidence": "GWAS",
+    "support": "6 studies",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q9SAH5",
+   "label": "PLMT",
+   "species": "Ath",
+   "compartments": [
+    "er"
+   ],
+   "annotations": {
+    "name": "Phosphatidyl-N-methylethanolamine N-methyltransferase (EC 2.1.1.71) (Phospholipid methyltransferase)",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q9SNQ6",
+   "label": "Hd17",
+   "species": "Osa",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Protein HEADING DATE 3B (ELF3-like protein 1) (OsELF3-1) (OsELF3)",
+    "trait": "flowering time",
+    "evidence": "literature",
+    "support": "5 papers",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q9SQI2",
+   "label": "GI",
+   "species": "Ath",
+   "compartments": [
+    "nucleus",
+    "cytosol"
+   ],
+   "annotations": {
+    "name": "Protein GIGANTEA",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q9SWI1",
+   "label": "PKS1",
+   "species": "Ath",
+   "compartments": [
+    "plasma_membrane"
+   ],
+   "annotations": {
+    "name": "Protein PHYTOCHROME KINASE SUBSTRATE 1",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q9XJ60",
+   "label": "OsMADS50",
+   "species": "Osa",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "MADS-box transcription factor 50 (OsMADS50) (Protein AGAMOUS-like 20) (Protein SUPPRESSOR OF CONSTANS OVEREXPRESSION 1-like) (OsSOC1)",
+    "trait": "flowering time",
+    "evidence": "literature",
+    "support": "6 papers",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  },
+  {
+   "id": "Q9ZW35",
+   "label": "PCNA2",
+   "species": "Ath",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "DNA sliding clamp PCNA2 (Proliferating cell nuclear antigen 2)",
+    "localisation_source": "curated",
+    "origin": "STRING network"
+   }
+  }
+ ],
+ "edges": [
+  {
+   "source": "A0A0P0V473",
+   "target": "A0A0P0WAS3",
+   "weight": 0.934
+  },
+  {
+   "source": "A0A0P0V473",
+   "target": "Q10DU0",
+   "weight": 0.923
+  },
+  {
+   "source": "A0A0P0V473",
+   "target": "Q10MG9",
+   "weight": 0.98
+  },
+  {
+   "source": "A0A0P0V473",
+   "target": "Q689G9",
+   "weight": 0.779
+  },
+  {
+   "source": "A0A0P0V473",
+   "target": "Q6YXC2",
+   "weight": 0.942
+  },
+  {
+   "source": "A0A0P0V473",
+   "target": "Q6ZHH4",
+   "weight": 0.99
+  },
+  {
+   "source": "A0A0P0V473",
+   "target": "Q852P4",
+   "weight": 0.957
+  },
+  {
+   "source": "A0A0P0V473",
+   "target": "Q94DH3",
+   "weight": 0.798
+  },
+  {
+   "source": "A0A0P0V473",
+   "target": "Q9AWL7",
+   "weight": 0.957
+  },
+  {
+   "source": "A0A0P0V473",
+   "target": "Q9SNQ6",
+   "weight": 0.889
+  },
+  {
+   "source": "A0A0P0VBB1",
+   "target": "Q10DU0",
+   "weight": 0.855
+  },
+  {
+   "source": "A0A0P0VBB1",
+   "target": "Q10MG9",
+   "weight": 0.799
+  },
+  {
+   "source": "A0A0P0VBB1",
+   "target": "Q689G9",
+   "weight": 0.718
+  },
+  {
+   "source": "A0A0P0WAS3",
+   "target": "Q10DU0",
+   "weight": 0.721
+  },
+  {
+   "source": "A0A0P0WAS3",
+   "target": "Q10MG9",
+   "weight": 0.742
+  },
+  {
+   "source": "A0A0P0WAS3",
+   "target": "Q657D6",
+   "weight": 0.934
+  },
+  {
+   "source": "A0A0P0WAS3",
+   "target": "Q6YXC2",
+   "weight": 0.924
+  },
+  {
+   "source": "A0A0P0WAS3",
+   "target": "Q6ZHH4",
+   "weight": 0.995
+  },
+  {
+   "source": "A0A0P0WAS3",
+   "target": "Q852P4",
+   "weight": 0.966
+  },
+  {
+   "source": "A0A0P0WAS3",
+   "target": "Q9SNQ6",
+   "weight": 0.937
+  },
+  {
+   "source": "A0A0P0X1A0",
+   "target": "Q93WI9",
+   "weight": 0.859
+  },
+  {
+   "source": "A0A0P0XR34",
+   "target": "Q93WI9",
+   "weight": 0.884
+  },
+  {
+   "source": "A0A0P0YBW5",
+   "target": "Q10DU0",
+   "weight": 0.809
+  },
+  {
+   "source": "A0A0P0YBW5",
+   "target": "Q10MG9",
+   "weight": 0.803
+  },
+  {
+   "source": "A0A0P0YC64",
+   "target": "Q10DU0",
+   "weight": 0.985
+  },
+  {
+   "source": "A0A0P0YC64",
+   "target": "Q10MG9",
+   "weight": 0.952
+  },
+  {
+   "source": "A0A0P0YC64",
+   "target": "Q689G9",
+   "weight": 0.718
+  },
+  {
+   "source": "A0A0P0YCQ4",
+   "target": "Q10DU0",
+   "weight": 0.809
+  },
+  {
+   "source": "A0A0P0YCQ4",
+   "target": "Q10MG9",
+   "weight": 0.803
+  },
+  {
+   "source": "A0A178V9P2",
+   "target": "F4JED3",
+   "weight": 0.923
+  },
+  {
+   "source": "A0A178V9P2",
+   "target": "Q9FPS3",
+   "weight": 0.964
+  },
+  {
+   "source": "A0A1P8ASY1",
+   "target": "Q84WJ2",
+   "weight": 0.957
+  },
+  {
+   "source": "A0A1P8ASY1",
+   "target": "Q8L6Z7",
+   "weight": 0.967
+  },
+  {
+   "source": "A0A1P8AW47",
+   "target": "F4HTH8",
+   "weight": 0.9
+  },
+  {
+   "source": "A0A1P8AW47",
+   "target": "F4KAQ2",
+   "weight": 0.9
+  },
+  {
+   "source": "A0A1P8AW47",
+   "target": "P43254",
+   "weight": 0.9
+  },
+  {
+   "source": "A0A1P8AW47",
+   "target": "Q8RWD8",
+   "weight": 0.9
+  },
+  {
+   "source": "A0A1P8AW47",
+   "target": "Q9FM51",
+   "weight": 0.9
+  },
+  {
+   "source": "A0A1P8AW47",
+   "target": "Q9FNH2",
+   "weight": 0.994
+  },
+  {
+   "source": "A0A1P8AW47",
+   "target": "Q9M086",
+   "weight": 0.9
+  },
+  {
+   "source": "A0MDQ1",
+   "target": "B3H7G2",
+   "weight": 0.903
+  },
+  {
+   "source": "A0MDQ1",
+   "target": "Q9S7A3",
+   "weight": 0.9
+  },
+  {
+   "source": "A3A901",
+   "target": "Q10E50",
+   "weight": 0.894
+  },
+  {
+   "source": "A3A901",
+   "target": "Q2RAM0",
+   "weight": 0.901
+  },
+  {
+   "source": "A3A901",
+   "target": "Q5W795",
+   "weight": 0.942
+  },
+  {
+   "source": "A3A901",
+   "target": "Q5Z801",
+   "weight": 0.942
+  },
+  {
+   "source": "A6BLW4",
+   "target": "Q0J7P4",
+   "weight": 0.833
+  },
+  {
+   "source": "A6BLW4",
+   "target": "Q9FDX8",
+   "weight": 0.912
+  },
+  {
+   "source": "B1B534",
+   "target": "E5RQA1",
+   "weight": 0.704
+  },
+  {
+   "source": "B1B534",
+   "target": "Q7Y0W5",
+   "weight": 0.773
+  },
+  {
+   "source": "B1B534",
+   "target": "Q93WI9",
+   "weight": 0.719
+  },
+  {
+   "source": "C7J9P9",
+   "target": "Q10DU0",
+   "weight": 0.809
+  },
+  {
+   "source": "C7J9P9",
+   "target": "Q10MG9",
+   "weight": 0.803
+  },
+  {
+   "source": "E5RQA1",
+   "target": "Q7Y0W5",
+   "weight": 0.728
+  },
+  {
+   "source": "E5RQA1",
+   "target": "Q93WI9",
+   "weight": 0.895
+  },
+  {
+   "source": "E5RQA1",
+   "target": "Q9SNQ6",
+   "weight": 0.873
+  },
+  {
+   "source": "F4HTH8",
+   "target": "F4KAQ2",
+   "weight": 0.9
+  },
+  {
+   "source": "F4HTH8",
+   "target": "P43254",
+   "weight": 0.91
+  },
+  {
+   "source": "F4HTH8",
+   "target": "Q8RWD8",
+   "weight": 0.902
+  },
+  {
+   "source": "F4HTH8",
+   "target": "Q9FM51",
+   "weight": 0.9
+  },
+  {
+   "source": "F4HTH8",
+   "target": "Q9M086",
+   "weight": 0.938
+  },
+  {
+   "source": "F4IT98",
+   "target": "Q9FPS3",
+   "weight": 0.969
+  },
+  {
+   "source": "F4J8X6",
+   "target": "Q9FPS3",
+   "weight": 0.968
+  },
+  {
+   "source": "F4JCC1",
+   "target": "F4KHG8",
+   "weight": 0.991
+  },
+  {
+   "source": "F4JED3",
+   "target": "Q9FPS3",
+   "weight": 0.964
+  },
+  {
+   "source": "F4K9U7",
+   "target": "O64477",
+   "weight": 0.924
+  },
+  {
+   "source": "F4KAQ2",
+   "target": "P43254",
+   "weight": 0.9
+  },
+  {
+   "source": "F4KAQ2",
+   "target": "Q8RWD8",
+   "weight": 0.9
+  },
+  {
+   "source": "F4KAQ2",
+   "target": "Q9FM51",
+   "weight": 0.9
+  },
+  {
+   "source": "F4KAQ2",
+   "target": "Q9M086",
+   "weight": 0.9
+  },
+  {
+   "source": "O48963",
+   "target": "P14713",
+   "weight": 0.921
+  },
+  {
+   "source": "O48963",
+   "target": "Q43125",
+   "weight": 0.936
+  },
+  {
+   "source": "O48963",
+   "target": "Q682S0",
+   "weight": 0.95
+  },
+  {
+   "source": "O48963",
+   "target": "Q9FMF5",
+   "weight": 0.976
+  },
+  {
+   "source": "O48963",
+   "target": "Q9SWI1",
+   "weight": 0.967
+  },
+  {
+   "source": "O64645",
+   "target": "P29382",
+   "weight": 0.932
+  },
+  {
+   "source": "O64645",
+   "target": "P35631",
+   "weight": 0.916
+  },
+  {
+   "source": "O64645",
+   "target": "Q9SQI2",
+   "weight": 0.903
+  },
+  {
+   "source": "O80536",
+   "target": "P14713",
+   "weight": 0.999
+  },
+  {
+   "source": "O80536",
+   "target": "P43254",
+   "weight": 0.905
+  },
+  {
+   "source": "O80536",
+   "target": "Q9LKL2",
+   "weight": 0.99
+  },
+  {
+   "source": "O82118",
+   "target": "Q93WI9",
+   "weight": 0.835
+  },
+  {
+   "source": "O82804",
+   "target": "P14713",
+   "weight": 0.997
+  },
+  {
+   "source": "O82804",
+   "target": "P43254",
+   "weight": 0.995
+  },
+  {
+   "source": "O82804",
+   "target": "Q43125",
+   "weight": 0.98
+  },
+  {
+   "source": "O82804",
+   "target": "Q6LA42",
+   "weight": 0.933
+  },
+  {
+   "source": "O82804",
+   "target": "Q93WK5",
+   "weight": 0.927
+  },
+  {
+   "source": "O82804",
+   "target": "Q94BT6",
+   "weight": 0.935
+  },
+  {
+   "source": "O82804",
+   "target": "Q9LKL2",
+   "weight": 0.981
+  },
+  {
+   "source": "O82804",
+   "target": "Q9SQI2",
+   "weight": 0.995
+  },
+  {
+   "source": "P14713",
+   "target": "P14714",
+   "weight": 0.955
+  },
+  {
+   "source": "P14713",
+   "target": "P43254",
+   "weight": 0.984
+  },
+  {
+   "source": "P14713",
+   "target": "Q43125",
+   "weight": 0.977
+  },
+  {
+   "source": "P14713",
+   "target": "Q8GZM7",
+   "weight": 0.998
+  },
+  {
+   "source": "P14713",
+   "target": "Q94BT6",
+   "weight": 0.961
+  },
+  {
+   "source": "P14713",
+   "target": "Q9C9W9",
+   "weight": 0.902
+  },
+  {
+   "source": "P14713",
+   "target": "Q9LKL2",
+   "weight": 0.902
+  },
+  {
+   "source": "P14713",
+   "target": "Q9SQI2",
+   "weight": 0.919
+  },
+  {
+   "source": "P14713",
+   "target": "Q9SWI1",
+   "weight": 0.953
+  },
+  {
+   "source": "P17070",
+   "target": "Q0D3X3",
+   "weight": 0.947
+  },
+  {
+   "source": "P17070",
+   "target": "Q60GC1",
+   "weight": 0.995
+  },
+  {
+   "source": "P17070",
+   "target": "Q69PX2",
+   "weight": 0.979
+  },
+  {
+   "source": "P35631",
+   "target": "Q9FVC1",
+   "weight": 0.946
+  },
+  {
+   "source": "P43254",
+   "target": "P48732",
+   "weight": 0.998
+  },
+  {
+   "source": "P43254",
+   "target": "Q43125",
+   "weight": 0.999
+  },
+  {
+   "source": "P43254",
+   "target": "Q8RWD8",
+   "weight": 0.9
+  },
+  {
+   "source": "P43254",
+   "target": "Q9C9W9",
+   "weight": 0.901
+  },
+  {
+   "source": "P43254",
+   "target": "Q9FM51",
+   "weight": 0.9
+  },
+  {
+   "source": "P43254",
+   "target": "Q9M086",
+   "weight": 0.907
+  },
+  {
+   "source": "P43254",
+   "target": "Q9SQI2",
+   "weight": 0.994
+  },
+  {
+   "source": "Q0D3B6",
+   "target": "Q10MG9",
+   "weight": 0.708
+  },
+  {
+   "source": "Q0D3B6",
+   "target": "Q10N34",
+   "weight": 0.942
+  },
+  {
+   "source": "Q0D3B6",
+   "target": "Q2R2W1",
+   "weight": 0.718
+  },
+  {
+   "source": "Q0D3B6",
+   "target": "Q5Z8K3",
+   "weight": 0.9
+  },
+  {
+   "source": "Q0D3B6",
+   "target": "Q67UX0",
+   "weight": 0.902
+  },
+  {
+   "source": "Q0D3B6",
+   "target": "Q689G6",
+   "weight": 0.966
+  },
+  {
+   "source": "Q0D3B6",
+   "target": "Q689G9",
+   "weight": 0.803
+  },
+  {
+   "source": "Q0D3B6",
+   "target": "Q93WI9",
+   "weight": 0.935
+  },
+  {
+   "source": "Q0D3B6",
+   "target": "Q9AWL7",
+   "weight": 0.969
+  },
+  {
+   "source": "Q0D3B6",
+   "target": "Q9SNQ6",
+   "weight": 0.76
+  },
+  {
+   "source": "Q0D3X3",
+   "target": "Q6K925",
+   "weight": 0.878
+  },
+  {
+   "source": "Q0DK78",
+   "target": "Q10DU0",
+   "weight": 0.714
+  },
+  {
+   "source": "Q0DK78",
+   "target": "Q10MG9",
+   "weight": 0.716
+  },
+  {
+   "source": "Q0DK78",
+   "target": "Q7Y0W5",
+   "weight": 0.762
+  },
+  {
+   "source": "Q0JNI9",
+   "target": "Q10DU0",
+   "weight": 0.954
+  },
+  {
+   "source": "Q0JNI9",
+   "target": "Q10MG9",
+   "weight": 0.952
+  },
+  {
+   "source": "Q0JNI9",
+   "target": "Q6AT90",
+   "weight": 0.888
+  },
+  {
+   "source": "Q10CH5",
+   "target": "Q10DU0",
+   "weight": 0.917
+  },
+  {
+   "source": "Q10CH5",
+   "target": "Q10MG9",
+   "weight": 0.893
+  },
+  {
+   "source": "Q10CH5",
+   "target": "Q689G9",
+   "weight": 0.867
+  },
+  {
+   "source": "Q10CQ8",
+   "target": "Q10MG9",
+   "weight": 0.905
+  },
+  {
+   "source": "Q10CQ8",
+   "target": "Q657D6",
+   "weight": 0.776
+  },
+  {
+   "source": "Q10CQ8",
+   "target": "Q6ZHH4",
+   "weight": 0.706
+  },
+  {
+   "source": "Q10CQ8",
+   "target": "Q852P4",
+   "weight": 0.805
+  },
+  {
+   "source": "Q10CQ8",
+   "target": "Q9SNQ6",
+   "weight": 0.753
+  },
+  {
+   "source": "Q10DU0",
+   "target": "Q10MG9",
+   "weight": 0.982
+  },
+  {
+   "source": "Q10DU0",
+   "target": "Q2QMN2",
+   "weight": 0.809
+  },
+  {
+   "source": "Q10DU0",
+   "target": "Q2R2W1",
+   "weight": 0.735
+  },
+  {
+   "source": "Q10DU0",
+   "target": "Q657D6",
+   "weight": 0.933
+  },
+  {
+   "source": "Q10DU0",
+   "target": "Q658D0",
+   "weight": 0.721
+  },
+  {
+   "source": "Q10DU0",
+   "target": "Q689G9",
+   "weight": 0.72
+  },
+  {
+   "source": "Q10DU0",
+   "target": "Q6AT90",
+   "weight": 0.953
+  },
+  {
+   "source": "Q10DU0",
+   "target": "Q6F303",
+   "weight": 0.714
+  },
+  {
+   "source": "Q10DU0",
+   "target": "Q6K271",
+   "weight": 0.739
+  },
+  {
+   "source": "Q10DU0",
+   "target": "Q6YXC2",
+   "weight": 0.721
+  },
+  {
+   "source": "Q10DU0",
+   "target": "Q6ZHH4",
+   "weight": 0.983
+  },
+  {
+   "source": "Q10DU0",
+   "target": "Q84UN8",
+   "weight": 0.809
+  },
+  {
+   "source": "Q10DU0",
+   "target": "Q852P4",
+   "weight": 0.878
+  },
+  {
+   "source": "Q10DU0",
+   "target": "Q9AWL7",
+   "weight": 0.721
+  },
+  {
+   "source": "Q10DU0",
+   "target": "Q9SNQ6",
+   "weight": 0.943
+  },
+  {
+   "source": "Q10E50",
+   "target": "Q2RAM0",
+   "weight": 0.915
+  },
+  {
+   "source": "Q10E50",
+   "target": "Q5W795",
+   "weight": 0.891
+  },
+  {
+   "source": "Q10E50",
+   "target": "Q5Z801",
+   "weight": 0.92
+  },
+  {
+   "source": "Q10MG9",
+   "target": "Q10N34",
+   "weight": 0.715
+  },
+  {
+   "source": "Q10MG9",
+   "target": "Q2QMN2",
+   "weight": 0.803
+  },
+  {
+   "source": "Q10MG9",
+   "target": "Q5Z8K3",
+   "weight": 0.843
+  },
+  {
+   "source": "Q10MG9",
+   "target": "Q657D6",
+   "weight": 0.986
+  },
+  {
+   "source": "Q10MG9",
+   "target": "Q67UX0",
+   "weight": 0.843
+  },
+  {
+   "source": "Q10MG9",
+   "target": "Q689G6",
+   "weight": 0.715
+  },
+  {
+   "source": "Q10MG9",
+   "target": "Q689G9",
+   "weight": 0.703
+  },
+  {
+   "source": "Q10MG9",
+   "target": "Q6AT90",
+   "weight": 0.953
+  },
+  {
+   "source": "Q10MG9",
+   "target": "Q6F303",
+   "weight": 0.716
+  },
+  {
+   "source": "Q10MG9",
+   "target": "Q6YXC2",
+   "weight": 0.742
+  },
+  {
+   "source": "Q10MG9",
+   "target": "Q6ZHH4",
+   "weight": 0.893
+  },
+  {
+   "source": "Q10MG9",
+   "target": "Q84UN8",
+   "weight": 0.803
+  },
+  {
+   "source": "Q10MG9",
+   "target": "Q852P4",
+   "weight": 0.874
+  },
+  {
+   "source": "Q10MG9",
+   "target": "Q93WI9",
+   "weight": 0.819
+  },
+  {
+   "source": "Q10MG9",
+   "target": "Q9SNQ6",
+   "weight": 0.993
+  },
+  {
+   "source": "Q10N34",
+   "target": "Q2R2W1",
+   "weight": 0.74
+  },
+  {
+   "source": "Q10N34",
+   "target": "Q5Z8K3",
+   "weight": 0.9
+  },
+  {
+   "source": "Q10N34",
+   "target": "Q67UX0",
+   "weight": 0.912
+  },
+  {
+   "source": "Q10N34",
+   "target": "Q689G6",
+   "weight": 0.966
+  },
+  {
+   "source": "Q10N34",
+   "target": "Q689G9",
+   "weight": 0.808
+  },
+  {
+   "source": "Q10N34",
+   "target": "Q9AWL7",
+   "weight": 0.967
+  },
+  {
+   "source": "Q10N34",
+   "target": "Q9SNQ6",
+   "weight": 0.712
+  },
+  {
+   "source": "Q2QYY8",
+   "target": "Q5KS50",
+   "weight": 0.804
+  },
+  {
+   "source": "Q2QYY8",
+   "target": "Q9AWL7",
+   "weight": 0.755
+  },
+  {
+   "source": "Q2R2W1",
+   "target": "Q689G6",
+   "weight": 0.945
+  },
+  {
+   "source": "Q2R2W1",
+   "target": "Q689G9",
+   "weight": 0.976
+  },
+  {
+   "source": "Q2R2W1",
+   "target": "Q6ZHH4",
+   "weight": 0.776
+  },
+  {
+   "source": "Q2R2W1",
+   "target": "Q852P4",
+   "weight": 0.714
+  },
+  {
+   "source": "Q2R2W1",
+   "target": "Q9AWL7",
+   "weight": 0.998
+  },
+  {
+   "source": "Q2RAM0",
+   "target": "Q5W795",
+   "weight": 0.901
+  },
+  {
+   "source": "Q2RAM0",
+   "target": "Q5Z801",
+   "weight": 0.901
+  },
+  {
+   "source": "Q38903",
+   "target": "Q9LV40",
+   "weight": 0.963
+  },
+  {
+   "source": "Q43125",
+   "target": "Q94BT6",
+   "weight": 0.957
+  },
+  {
+   "source": "Q43125",
+   "target": "Q9C9W9",
+   "weight": 0.906
+  },
+  {
+   "source": "Q5K4R0",
+   "target": "Q6Q9I2",
+   "weight": 0.794
+  },
+  {
+   "source": "Q5K4R0",
+   "target": "Q9AWL7",
+   "weight": 0.703
+  },
+  {
+   "source": "Q5W795",
+   "target": "Q5Z801",
+   "weight": 0.962
+  },
+  {
+   "source": "Q5Z4G3",
+   "target": "Q93WI9",
+   "weight": 0.926
+  },
+  {
+   "source": "Q5Z8K3",
+   "target": "Q657D6",
+   "weight": 0.705
+  },
+  {
+   "source": "Q5Z8K3",
+   "target": "Q67UX0",
+   "weight": 0.954
+  },
+  {
+   "source": "Q5Z8K3",
+   "target": "Q689G6",
+   "weight": 0.92
+  },
+  {
+   "source": "Q5Z8K3",
+   "target": "Q689G9",
+   "weight": 0.998
+  },
+  {
+   "source": "Q5Z8K3",
+   "target": "Q9AWL7",
+   "weight": 0.996
+  },
+  {
+   "source": "Q60GC1",
+   "target": "Q69PX2",
+   "weight": 0.89
+  },
+  {
+   "source": "Q657D6",
+   "target": "Q67UX0",
+   "weight": 0.713
+  },
+  {
+   "source": "Q657D6",
+   "target": "Q689G9",
+   "weight": 0.817
+  },
+  {
+   "source": "Q657D6",
+   "target": "Q6YXC2",
+   "weight": 0.942
+  },
+  {
+   "source": "Q657D6",
+   "target": "Q6ZHH4",
+   "weight": 0.987
+  },
+  {
+   "source": "Q657D6",
+   "target": "Q852P4",
+   "weight": 0.957
+  },
+  {
+   "source": "Q657D6",
+   "target": "Q94DH3",
+   "weight": 0.798
+  },
+  {
+   "source": "Q657D6",
+   "target": "Q9AWL7",
+   "weight": 0.967
+  },
+  {
+   "source": "Q657D6",
+   "target": "Q9SNQ6",
+   "weight": 0.889
+  },
+  {
+   "source": "Q658D0",
+   "target": "Q6ZHH4",
+   "weight": 0.996
+  },
+  {
+   "source": "Q658D0",
+   "target": "Q852P4",
+   "weight": 0.701
+  },
+  {
+   "source": "Q658D0",
+   "target": "Q9AWL7",
+   "weight": 0.721
+  },
+  {
+   "source": "Q67UX0",
+   "target": "Q689G6",
+   "weight": 0.931
+  },
+  {
+   "source": "Q67UX0",
+   "target": "Q689G9",
+   "weight": 0.998
+  },
+  {
+   "source": "Q67UX0",
+   "target": "Q9AWL7",
+   "weight": 0.996
+  },
+  {
+   "source": "Q689G6",
+   "target": "Q689G9",
+   "weight": 0.965
+  },
+  {
+   "source": "Q689G6",
+   "target": "Q9AWL7",
+   "weight": 0.862
+  },
+  {
+   "source": "Q689G6",
+   "target": "Q9SNQ6",
+   "weight": 0.726
+  },
+  {
+   "source": "Q689G9",
+   "target": "Q6ZHH4",
+   "weight": 0.71
+  },
+  {
+   "source": "Q689G9",
+   "target": "Q94DH3",
+   "weight": 0.744
+  },
+  {
+   "source": "Q689G9",
+   "target": "Q9AWL7",
+   "weight": 0.988
+  },
+  {
+   "source": "Q689G9",
+   "target": "Q9SNQ6",
+   "weight": 0.875
+  },
+  {
+   "source": "Q6ESB3",
+   "target": "Q93WI9",
+   "weight": 0.893
+  },
+  {
+   "source": "Q6F303",
+   "target": "Q7Y0W5",
+   "weight": 0.769
+  },
+  {
+   "source": "Q6K431",
+   "target": "Q6ZJM9",
+   "weight": 0.711
+  },
+  {
+   "source": "Q6LA42",
+   "target": "Q93WK5",
+   "weight": 0.988
+  },
+  {
+   "source": "Q6LA42",
+   "target": "Q94BT6",
+   "weight": 0.998
+  },
+  {
+   "source": "Q6LA42",
+   "target": "Q9C9W9",
+   "weight": 0.984
+  },
+  {
+   "source": "Q6LA42",
+   "target": "Q9LKL2",
+   "weight": 0.914
+  },
+  {
+   "source": "Q6LA42",
+   "target": "Q9SQI2",
+   "weight": 0.949
+  },
+  {
+   "source": "Q6Q9I2",
+   "target": "Q93WI9",
+   "weight": 0.939
+  },
+  {
+   "source": "Q6YXC2",
+   "target": "Q6ZHH4",
+   "weight": 0.996
+  },
+  {
+   "source": "Q6YXC2",
+   "target": "Q852P4",
+   "weight": 0.974
+  },
+  {
+   "source": "Q6YXC2",
+   "target": "Q9SNQ6",
+   "weight": 0.969
+  },
+  {
+   "source": "Q6ZHH4",
+   "target": "Q852P4",
+   "weight": 0.999
+  },
+  {
+   "source": "Q6ZHH4",
+   "target": "Q9AWL7",
+   "weight": 0.993
+  },
+  {
+   "source": "Q6ZHH4",
+   "target": "Q9SNQ6",
+   "weight": 0.985
+  },
+  {
+   "source": "Q766Z3",
+   "target": "Q84WJ2",
+   "weight": 0.961
+  },
+  {
+   "source": "Q766Z3",
+   "target": "Q8L6Z7",
+   "weight": 0.957
+  },
+  {
+   "source": "Q766Z3",
+   "target": "Q9ZW35",
+   "weight": 0.988
+  },
+  {
+   "source": "Q7Y0W5",
+   "target": "Q8VWH2",
+   "weight": 0.775
+  },
+  {
+   "source": "Q84JH2",
+   "target": "Q9FPS3",
+   "weight": 0.963
+  },
+  {
+   "source": "Q84JH2",
+   "target": "Q9LMX6",
+   "weight": 0.928
+  },
+  {
+   "source": "Q84WJ2",
+   "target": "Q9ZW35",
+   "weight": 0.928
+  },
+  {
+   "source": "Q852P4",
+   "target": "Q93WI9",
+   "weight": 0.723
+  },
+  {
+   "source": "Q852P4",
+   "target": "Q9AWL7",
+   "weight": 0.721
+  },
+  {
+   "source": "Q852P4",
+   "target": "Q9SNQ6",
+   "weight": 0.977
+  },
+  {
+   "source": "Q8L6Z7",
+   "target": "Q9ZW35",
+   "weight": 0.961
+  },
+  {
+   "source": "Q8L7R3",
+   "target": "Q8S8N6",
+   "weight": 0.938
+  },
+  {
+   "source": "Q8L7R3",
+   "target": "Q8S8S2",
+   "weight": 0.978
+  },
+  {
+   "source": "Q8L7R3",
+   "target": "Q93V61",
+   "weight": 0.91
+  },
+  {
+   "source": "Q8L7R3",
+   "target": "Q948R1",
+   "weight": 0.9
+  },
+  {
+   "source": "Q8L7R3",
+   "target": "Q9CAN8",
+   "weight": 0.987
+  },
+  {
+   "source": "Q8L7R3",
+   "target": "Q9SAH5",
+   "weight": 0.9
+  },
+  {
+   "source": "Q8RWD8",
+   "target": "Q9FM51",
+   "weight": 0.909
+  },
+  {
+   "source": "Q8RWD8",
+   "target": "Q9M086",
+   "weight": 0.943
+  },
+  {
+   "source": "Q8S8N6",
+   "target": "Q8S8S2",
+   "weight": 0.942
+  },
+  {
+   "source": "Q8S8N6",
+   "target": "Q93V61",
+   "weight": 0.9
+  },
+  {
+   "source": "Q8S8N6",
+   "target": "Q948R1",
+   "weight": 0.938
+  },
+  {
+   "source": "Q8S8N6",
+   "target": "Q9CAN8",
+   "weight": 0.9
+  },
+  {
+   "source": "Q8S8N6",
+   "target": "Q9SAH5",
+   "weight": 0.903
+  },
+  {
+   "source": "Q8S8S2",
+   "target": "Q93V61",
+   "weight": 0.912
+  },
+  {
+   "source": "Q8S8S2",
+   "target": "Q948R1",
+   "weight": 0.9
+  },
+  {
+   "source": "Q8S8S2",
+   "target": "Q9CAN8",
+   "weight": 0.992
+  },
+  {
+   "source": "Q8S8S2",
+   "target": "Q9SAH5",
+   "weight": 0.904
+  },
+  {
+   "source": "Q8VWH2",
+   "target": "Q93WI9",
+   "weight": 0.894
+  },
+  {
+   "source": "Q8VWH2",
+   "target": "Q9AWL7",
+   "weight": 0.787
+  },
+  {
+   "source": "Q93V61",
+   "target": "Q948R1",
+   "weight": 0.9
+  },
+  {
+   "source": "Q93V61",
+   "target": "Q9CAN8",
+   "weight": 0.909
+  },
+  {
+   "source": "Q93V61",
+   "target": "Q9SAH5",
+   "weight": 0.9
+  },
+  {
+   "source": "Q93WI9",
+   "target": "Q9AWL7",
+   "weight": 0.818
+  },
+  {
+   "source": "Q93WI9",
+   "target": "Q9FDX8",
+   "weight": 0.725
+  },
+  {
+   "source": "Q93WK5",
+   "target": "Q94BT6",
+   "weight": 0.921
+  },
+  {
+   "source": "Q93WK5",
+   "target": "Q9SQI2",
+   "weight": 0.964
+  },
+  {
+   "source": "Q948R1",
+   "target": "Q9CAN8",
+   "weight": 0.9
+  },
+  {
+   "source": "Q948R1",
+   "target": "Q9SAH5",
+   "weight": 0.9
+  },
+  {
+   "source": "Q94BT6",
+   "target": "Q9LKL2",
+   "weight": 0.999
+  },
+  {
+   "source": "Q94BT6",
+   "target": "Q9SQI2",
+   "weight": 0.999
+  },
+  {
+   "source": "Q94DH3",
+   "target": "Q9AWL7",
+   "weight": 0.746
+  },
+  {
+   "source": "Q94DH3",
+   "target": "Q9SNQ6",
+   "weight": 0.834
+  },
+  {
+   "source": "Q9AWL7",
+   "target": "Q9FDX8",
+   "weight": 0.85
+  },
+  {
+   "source": "Q9AWL7",
+   "target": "Q9SNQ6",
+   "weight": 0.97
+  },
+  {
+   "source": "Q9C9W9",
+   "target": "Q9LKL2",
+   "weight": 0.993
+  },
+  {
+   "source": "Q9C9W9",
+   "target": "Q9SQI2",
+   "weight": 0.999
+  },
+  {
+   "source": "Q9CAN8",
+   "target": "Q9SAH5",
+   "weight": 0.958
+  },
+  {
+   "source": "Q9FDX8",
+   "target": "Q9XJ60",
+   "weight": 0.805
+  },
+  {
+   "source": "Q9FM51",
+   "target": "Q9M086",
+   "weight": 0.9
+  },
+  {
+   "source": "Q9FPS3",
+   "target": "Q9LMX6",
+   "weight": 0.967
+  },
+  {
+   "source": "Q9FPS3",
+   "target": "Q9ZW35",
+   "weight": 0.908
+  },
+  {
+   "source": "Q9FVC1",
+   "target": "Q9S7Q7",
+   "weight": 0.932
+  },
+  {
+   "source": "Q9LKL2",
+   "target": "Q9SQI2",
+   "weight": 0.998
+  }
+ ]
+}

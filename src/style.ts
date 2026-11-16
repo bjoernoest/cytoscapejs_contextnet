@@ -100,6 +100,8 @@ export function defaultStylesheet(): StylesheetJson {
     { selector: 'node.ogroup.singleton', style: { 'border-style': 'dotted' } },
     { selector: 'node.ogroup[ctxColor]', style: { 'border-width': 5, 'border-color': 'data(ctxColor)' } },
     { selector: 'node.ogroup.linker', style: { 'border-style': 'dashed' } },
+    // members changed in both directions (border colour shows the strongest change)
+    { selector: 'node.ogroup[?exprMixed]', style: { 'border-style': 'double', 'border-width': 7 } },
     {
       selector: 'edge.ogedge',
       style: { 'line-color': 'data(color)', width: 'data(width)', opacity: 0.85, 'curve-style': 'bezier' },

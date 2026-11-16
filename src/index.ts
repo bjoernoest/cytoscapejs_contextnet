@@ -1,49 +1,51 @@
-import { ContextualNetwork } from './contextual';
-import type { ContextualOptions } from './types';
+import { ContextNet } from './contextnet';
+import type { ContextNetOptions } from './types';
 import type { Core, StylesheetJson } from 'cytoscape';
 
-export { ContextualNetwork } from './contextual';
+export { ContextNet } from './contextnet';
 export { computeContext, ContextError } from './context';
 export { normalizeNetwork, NetworkDataError, UNASSIGNED_ID } from './normalize';
 export { countCrossings, segmentsCross } from './metrics';
 export type { HairballMetrics, Segment, Point } from './metrics';
-export { buildFeatureSpace, runAnchored } from './anchored';
+export { buildFeatureSpace, runAnchored, runAnchoredAsync, anchoredSteps } from './anchored';
 export { computePairStats, categoryOf, conservationOf, passesFilter } from './edges';
-export { MAX_ANALYSIS_UNITS } from './types';
+export { MAX_ANALYSIS_UNITS, COMPARTMENT_KEY } from './types';
 export { buildElements, orthogroupNodeId } from './elements';
 export { defaultStylesheet } from './style';
+export { computeTerritoryField, defaultBandwidth } from './territories';
+export type { TerritoryField, TerritoryPoint, TerritoryRegion, TerritoryFieldOptions } from './territories';
 export { divergingColor, sequentialColor, sizeFor } from './colors';
 export type * from './types';
 
-type CreateOptions = ContextualOptions & { style?: StylesheetJson; applyDefaultStyle?: boolean };
+type CreateOptions = ContextNetOptions & { style?: StylesheetJson; applyDefaultStyle?: boolean };
 
 declare module 'cytoscape' {
   interface Core {
     /** Create (with options) or return (without) the ContextNet controller. */
-    contextual(options: CreateOptions): ContextualNetwork;
-    contextual(): ContextualNetwork;
+    contextnet(options: CreateOptions): ContextNet;
+    contextnet(): ContextNet;
   }
 }
 
 const SCRATCH_KEY = '_contextnet';
 
-function contextual(this: Core, options?: CreateOptions): ContextualNetwork {
-  const existing = this.scratch(SCRATCH_KEY) as ContextualNetwork | undefined;
+function contextnet(this: Core, options?: CreateOptions): ContextNet {
+  const existing = this.scratch(SCRATCH_KEY) as ContextNet | undefined;
   if (!options) {
     if (!existing) {
-      throw new Error('cy.contextual(options) has not been initialised for this instance.');
+      throw new Error('cy.contextnet(options) has not been initialised for this instance.');
     }
     return existing;
   }
   existing?.destroy();
-  const created = new ContextualNetwork(this, options);
+  const created = new ContextNet(this, options);
   this.scratch(SCRATCH_KEY, created);
   return created;
 }
 
 /** Cytoscape extension registration: `cytoscape.use(register)`. */
 export default function register(cytoscape: unknown): void {
-  (cytoscape as (type: string, name: string, fn: unknown) => void)('core', 'contextual', contextual);
+  (cytoscape as (type: string, name: string, fn: unknown) => void)('core', 'contextnet', contextnet);
 }
 
 // Auto-register for <script> usage.

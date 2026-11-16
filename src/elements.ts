@@ -4,12 +4,17 @@ import type { CompartmentMode, EdgeViewOptions, NormalizedNetwork } from './type
 export const MAX_PIE_SLICES = 16;
 export const OTHER_COLOR = '#cccccc';
 
-/* id helpers – kept in one place so other modules never string-concatenate ids */
+/*
+ * id helpers – kept in one place so other modules never string-concatenate ids.
+ * Every generated id starts with one of RESERVED_ID_PREFIXES; protein ids may not, so a protein
+ * node (whose Cytoscape id is the protein id) can never collide with a generated element.
+ */
+export const RESERVED_ID_PREFIXES = ['cmp:', 'og:', 'hub:', 'solo:', 'clone:', 'edge:', 'oge:', 'hubedge:', 'identity:'] as const;
 export const compartmentNodeId = (cid: string) => `cmp:${cid}`;
 export const orthogroupNodeId = (oid: string) => `og:${oid}`;
 export const hubNodeId = (cid: string) => `hub:${cid}`;
-export const cloneNodeId = (pid: string, cid: string) => `${pid}@${cid}`;
-export const edgeId = (index: number, suffix = '') => `e${index}${suffix}`;
+export const cloneNodeId = (pid: string, cid: string) => `clone:${pid}@${cid}`;
+export const edgeId = (index: number, suffix = '') => `edge:${index}${suffix}`;
 
 export const orthogroupSoloId = (pid: string) => `solo:${pid}`;
 

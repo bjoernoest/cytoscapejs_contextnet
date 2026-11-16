@@ -1,0 +1,2399 @@
+{
+ "compartments": [
+  {
+   "id": "nucleus",
+   "label": "Nucleus",
+   "color": "#4e79a7"
+  },
+  {
+   "id": "cytosol",
+   "label": "Cytosol",
+   "color": "#f28e2b"
+  },
+  {
+   "id": "chloroplast",
+   "label": "Chloroplast",
+   "color": "#59a14f"
+  },
+  {
+   "id": "plasma_membrane",
+   "label": "Plasma membrane",
+   "color": "#edc948"
+  },
+  {
+   "id": "er",
+   "label": "ER",
+   "color": "#76b7b2"
+  }
+ ],
+ "species": [
+  {
+   "id": "Ath",
+   "label": "A. thaliana",
+   "color": "#2b8a3e"
+  },
+  {
+   "id": "Osa",
+   "label": "O. sativa",
+   "color": "#e8590c"
+  },
+  {
+   "id": "Zma",
+   "label": "Z. mays",
+   "color": "#1971c2"
+  }
+ ],
+ "speciesGroups": [
+  {
+   "id": "monocots",
+   "label": "Monocots",
+   "color": "#c2255c",
+   "species": [
+    "Osa",
+    "Zma"
+   ]
+  }
+ ],
+ "orthogroups": [
+  {
+   "id": "OG001",
+   "label": "AAO3",
+   "members": [
+    "A0A0P0XWH1",
+    "A0A804QWH1",
+    "Q7G9P4"
+   ]
+  },
+  {
+   "id": "OG002",
+   "label": "ABA1",
+   "members": [
+    "A0A804MFG4",
+    "Q0JCU7",
+    "Q9FGC7"
+   ]
+  },
+  {
+   "id": "OG003",
+   "label": "ABA2",
+   "members": [
+    "A0A1D6GEX5",
+    "Q7XZH5",
+    "Q9C826"
+   ]
+  },
+  {
+   "id": "OG004",
+   "label": "ABA3",
+   "members": [
+    "A0A804UJU8",
+    "Q655R6",
+    "Q9C5X8"
+   ]
+  },
+  {
+   "id": "OG005",
+   "label": "ABCG25",
+   "members": [
+    "A0A0P0XZV4",
+    "A0A804P146",
+    "Q84TH5"
+   ]
+  },
+  {
+   "id": "OG006",
+   "label": "ABCG40",
+   "members": [
+    "K7UR04",
+    "Q8GU88",
+    "Q9M9E1"
+   ]
+  },
+  {
+   "id": "OG007",
+   "label": "ABF2",
+   "members": [
+    "A0A1D6KL99",
+    "Q6ZDF3",
+    "Q9M7Q4"
+   ]
+  },
+  {
+   "id": "OG008",
+   "label": "ABF4",
+   "members": [
+    "A0A804MNU8",
+    "Q9M7Q2"
+   ]
+  },
+  {
+   "id": "OG009",
+   "label": "ABI1/HAB2/ABI2…",
+   "members": [
+    "A0A804NHA0",
+    "A0A804Q239",
+    "O04719",
+    "P49597",
+    "Q0JLP9",
+    "Q6L4R7",
+    "Q9CAJ0",
+    "Q9LNP9"
+   ]
+  },
+  {
+   "id": "OG010",
+   "label": "ABI5",
+   "members": [
+    "A0A804QU21",
+    "Q8RZ35",
+    "Q9SJN0"
+   ]
+  },
+  {
+   "id": "OG011",
+   "label": "CPK6",
+   "members": [
+    "K7UI27",
+    "Q38872",
+    "Q9FXQ3"
+   ]
+  },
+  {
+   "id": "OG012",
+   "label": "CYP707A3/CYP707A1",
+   "members": [
+    "A0A804PM38",
+    "Q05JG2",
+    "Q949P1",
+    "Q9FH76"
+   ]
+  },
+  {
+   "id": "OG013",
+   "label": "DREB2A",
+   "members": [
+    "A0A1D6FNX0",
+    "O82132"
+   ]
+  },
+  {
+   "id": "OG014",
+   "label": "KAT1",
+   "members": [
+    "A0A804MY08",
+    "Q39128",
+    "Q6K3T2"
+   ]
+  },
+  {
+   "id": "OG015",
+   "label": "NCED3",
+   "members": [
+    "A0A804UF35",
+    "Q5MBR5",
+    "Q9LRR7"
+   ]
+  },
+  {
+   "id": "OG016",
+   "label": "OST1/SnRK2.2/SnRK2.3",
+   "members": [
+    "A0A804P9T5",
+    "Q39192",
+    "Q39193",
+    "Q75H77",
+    "Q940H6"
+   ]
+  },
+  {
+   "id": "OG017",
+   "label": "PYL1/PYR1",
+   "members": [
+    "A0A804LNQ0",
+    "O49686",
+    "Q7XBY6",
+    "Q8VZS8"
+   ]
+  },
+  {
+   "id": "OG018",
+   "label": "PYL2",
+   "members": [
+    "A0A804PHH0",
+    "O80992",
+    "Q5Z8S0"
+   ]
+  },
+  {
+   "id": "OG019",
+   "label": "PYL4/PYL5/PYL6",
+   "members": [
+    "A0A0P0V9X6",
+    "A0A804NBH4",
+    "K7VNS9",
+    "O80920",
+    "Q8S8E3",
+    "Q9FLB1"
+   ]
+  },
+  {
+   "id": "OG020",
+   "label": "PYL8",
+   "members": [
+    "A0A804PGL9",
+    "Q6EN42",
+    "Q9FGM1"
+   ]
+  },
+  {
+   "id": "OG021",
+   "label": "RAB18",
+   "members": [
+    "A0A804QLP6",
+    "P30185"
+   ]
+  },
+  {
+   "id": "OG022",
+   "label": "RBOHD",
+   "members": [
+    "K7U3R2",
+    "Q5ZAJ0",
+    "Q9FIJ0"
+   ]
+  },
+  {
+   "id": "OG023",
+   "label": "RBOHF",
+   "members": [
+    "A0A0P0WPQ4",
+    "A0A1D6ND49",
+    "O48538"
+   ]
+  },
+  {
+   "id": "OG024",
+   "label": "SLAC1",
+   "members": [
+    "A0A804MBM1",
+    "Q7XTX7",
+    "Q9LD83"
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "id": "A0A0P0V9X6",
+   "label": "OsPYL5",
+   "species": "Osa",
+   "compartments": [
+    "cytosol",
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Os01g0827800 protein",
+    "role": "ABA receptor",
+    "process": [
+     "abscisic acid-activated signalling"
+    ],
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "A0A0P0WPQ4",
+   "label": "OsRBOHF",
+   "species": "Osa",
+   "compartments": [
+    "plasma_membrane"
+   ],
+   "annotations": {
+    "name": "Os05g0528000 protein",
+    "role": "NADPH oxidase",
+    "localisation_source": "go"
+   }
+  },
+  {
+   "id": "A0A0P0XWH1",
+   "label": "OsAAO3",
+   "species": "Osa",
+   "compartments": [
+    "cytosol"
+   ],
+   "annotations": {
+    "name": "Os10g0486950 protein",
+    "role": "ABA biosynthesis",
+    "localisation_source": "inherited"
+   }
+  },
+  {
+   "id": "A0A0P0XZV4",
+   "label": "OsABCG25",
+   "species": "Osa",
+   "compartments": [
+    "plasma_membrane"
+   ],
+   "annotations": {
+    "name": "Os11g0177400 protein",
+    "role": "ABA transporter",
+    "localisation_source": "go"
+   }
+  },
+  {
+   "id": "A0A1D6FNX0",
+   "label": "ZmDREB2A",
+   "species": "Zma",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "AP2/ERF domain-containing protein",
+    "role": "AP2/ERF transcription factor",
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "A0A1D6GEX5",
+   "label": "ZmABA2",
+   "species": "Zma",
+   "compartments": [
+    "cytosol"
+   ],
+   "annotations": {
+    "name": "Uncharacterized protein",
+    "role": "ABA biosynthesis",
+    "process": [
+     "abscisic acid biosynthesis"
+    ],
+    "localisation_source": "go"
+   }
+  },
+  {
+   "id": "A0A1D6KL99",
+   "label": "ZmABF2",
+   "species": "Zma",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "BZIP domain-containing protein",
+    "role": "bZIP transcription factor",
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "A0A1D6ND49",
+   "label": "ZmRBOHF",
+   "species": "Zma",
+   "compartments": [
+    "plasma_membrane"
+   ],
+   "annotations": {
+    "name": "Uncharacterized protein",
+    "role": "NADPH oxidase",
+    "localisation_source": "go"
+   }
+  },
+  {
+   "id": "A0A804LNQ0",
+   "label": "ZmPYR1",
+   "species": "Zma",
+   "compartments": [
+    "cytosol",
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Uncharacterized protein",
+    "role": "ABA receptor",
+    "process": [
+     "abscisic acid-activated signalling"
+    ],
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "A0A804MBM1",
+   "label": "ZmSLAC1",
+   "species": "Zma",
+   "compartments": [
+    "plasma_membrane"
+   ],
+   "annotations": {
+    "name": "Guard cell S-type anion channel SLAC1",
+    "role": "anion channel",
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "A0A804MFG4",
+   "label": "ZmABA1",
+   "species": "Zma",
+   "compartments": [
+    "chloroplast"
+   ],
+   "annotations": {
+    "name": "Zeaxanthin epoxidase, chloroplastic",
+    "role": "ABA biosynthesis",
+    "process": [
+     "abscisic acid biosynthesis"
+    ],
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "A0A804MNU8",
+   "label": "ZmABF4",
+   "species": "Zma",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "BZIP domain-containing protein",
+    "role": "bZIP transcription factor",
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "A0A804MY08",
+   "label": "ZmKAT1",
+   "species": "Zma",
+   "compartments": [
+    "plasma_membrane"
+   ],
+   "annotations": {
+    "name": "Potassium channel",
+    "role": "potassium channel",
+    "localisation_source": "go"
+   }
+  },
+  {
+   "id": "A0A804NBH4",
+   "label": "ZmPYL5",
+   "species": "Zma",
+   "compartments": [
+    "cytosol",
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Uncharacterized protein",
+    "role": "ABA receptor",
+    "process": [
+     "abscisic acid-activated signalling"
+    ],
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "A0A804NHA0",
+   "label": "ZmHAB2",
+   "species": "Zma",
+   "compartments": [
+    "cytosol"
+   ],
+   "annotations": {
+    "name": "protein-serine/threonine phosphatase",
+    "role": "PP2C phosphatase",
+    "localisation_source": "go"
+   }
+  },
+  {
+   "id": "A0A804P146",
+   "label": "ZmABCG25",
+   "species": "Zma",
+   "compartments": [
+    "plasma_membrane"
+   ],
+   "annotations": {
+    "name": "ABC transporter domain-containing protein",
+    "role": "ABA transporter",
+    "localisation_source": "inherited"
+   }
+  },
+  {
+   "id": "A0A804P9T5",
+   "label": "ZmOST1",
+   "species": "Zma",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "non-specific serine/threonine protein kinase",
+    "role": "SnRK2 kinase",
+    "process": [
+     "abscisic acid-activated signalling"
+    ],
+    "localisation_source": "inherited"
+   }
+  },
+  {
+   "id": "A0A804PGL9",
+   "label": "ZmPYL8",
+   "species": "Zma",
+   "compartments": [
+    "cytosol",
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Uncharacterized protein",
+    "role": "ABA receptor",
+    "process": [
+     "abscisic acid-activated signalling",
+     "response to water deprivation"
+    ],
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "A0A804PHH0",
+   "label": "ZmPYL2",
+   "species": "Zma",
+   "compartments": [
+    "cytosol",
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Uncharacterized protein",
+    "role": "ABA receptor",
+    "process": [
+     "abscisic acid-activated signalling"
+    ],
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "A0A804PM38",
+   "label": "ZmCYP707A1",
+   "species": "Zma",
+   "compartments": [
+    "chloroplast"
+   ],
+   "annotations": {
+    "name": "(+)-abscisic acid 8'-hydroxylase",
+    "role": "ABA catabolism",
+    "localisation_source": "inherited"
+   }
+  },
+  {
+   "id": "A0A804Q239",
+   "label": "ZmHAB1",
+   "species": "Zma",
+   "compartments": [
+    "cytosol",
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "protein-serine/threonine phosphatase",
+    "role": "PP2C phosphatase",
+    "localisation_source": "inherited"
+   }
+  },
+  {
+   "id": "A0A804QLP6",
+   "label": "ZmRAB18",
+   "species": "Zma",
+   "compartments": [
+    "cytosol"
+   ],
+   "annotations": {
+    "name": "Uncharacterized protein",
+    "role": "stress-responsive",
+    "process": [
+     "response to abscisic acid",
+     "response to water deprivation"
+    ],
+    "localisation_source": "inherited"
+   }
+  },
+  {
+   "id": "A0A804QU21",
+   "label": "ZmABI5",
+   "species": "Zma",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "BZIP domain-containing protein",
+    "role": "bZIP transcription factor",
+    "process": [
+     "response to abscisic acid",
+     "response to water deprivation",
+     "response to salt stress"
+    ],
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "A0A804QWH1",
+   "label": "ZmAAO3",
+   "species": "Zma",
+   "compartments": [
+    "cytosol"
+   ],
+   "annotations": {
+    "name": "Aldehyde oxidase/xanthine dehydrogenase second molybdopterin binding domain-containing protein",
+    "role": "ABA biosynthesis",
+    "localisation_source": "inherited"
+   }
+  },
+  {
+   "id": "A0A804UF35",
+   "label": "ZmNCED3",
+   "species": "Zma",
+   "compartments": [
+    "chloroplast"
+   ],
+   "annotations": {
+    "name": "VHS domain-containing protein",
+    "role": "ABA biosynthesis",
+    "localisation_source": "go"
+   }
+  },
+  {
+   "id": "A0A804UJU8",
+   "label": "ZmABA3",
+   "species": "Zma",
+   "compartments": [
+    "cytosol"
+   ],
+   "annotations": {
+    "name": "Molybdenum cofactor sulfurase (MCS) (MOS) (MoCo sulfurase) (EC 2.8.1.9)",
+    "role": "ABA biosynthesis",
+    "localisation_source": "inherited"
+   }
+  },
+  {
+   "id": "K7U3R2",
+   "label": "ZmRBOHD",
+   "species": "Zma",
+   "compartments": [
+    "plasma_membrane"
+   ],
+   "annotations": {
+    "name": "Uncharacterized protein",
+    "role": "NADPH oxidase",
+    "localisation_source": "go"
+   }
+  },
+  {
+   "id": "K7UI27",
+   "label": "ZmCPK6",
+   "species": "Zma",
+   "compartments": [
+    "cytosol",
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "non-specific serine/threonine protein kinase",
+    "role": "calcium-dependent kinase",
+    "localisation_source": "go"
+   }
+  },
+  {
+   "id": "K7UR04",
+   "label": "ZmABCG40",
+   "species": "Zma",
+   "compartments": [
+    "plasma_membrane"
+   ],
+   "annotations": {
+    "name": "ABC transporter domain-containing protein",
+    "role": "ABA transporter",
+    "localisation_source": "inherited"
+   }
+  },
+  {
+   "id": "K7VNS9",
+   "label": "ZmPYL6",
+   "species": "Zma",
+   "compartments": [
+    "cytosol",
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Uncharacterized protein",
+    "role": "ABA receptor",
+    "process": [
+     "abscisic acid-activated signalling"
+    ],
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "O04719",
+   "label": "ABI2",
+   "species": "Ath",
+   "compartments": [
+    "cytosol"
+   ],
+   "annotations": {
+    "name": "Protein phosphatase 2C 77 (AtPP2C77) (EC 3.1.3.16) (Protein ABSCISIC ACID-INSENSITIVE 2) (Protein phosphatase 2C ABI2)",
+    "role": "PP2C phosphatase",
+    "process": [
+     "response to abscisic acid",
+     "response to water deprivation"
+    ],
+    "localisation_source": "go"
+   }
+  },
+  {
+   "id": "O48538",
+   "label": "RBOHF",
+   "species": "Ath",
+   "compartments": [
+    "plasma_membrane"
+   ],
+   "annotations": {
+    "name": "Respiratory burst oxidase homolog protein F (EC 1.11.1.-) (EC 1.6.3.-) (Cytochrome b245 beta chain homolog RbohAp108) (NADPH oxidase RBOHF)",
+    "role": "NADPH oxidase",
+    "process": [
+     "abscisic acid-activated signalling"
+    ],
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "O49686",
+   "label": "PYR1",
+   "species": "Ath",
+   "compartments": [
+    "cytosol",
+    "nucleus",
+    "plasma_membrane"
+   ],
+   "annotations": {
+    "name": "Abscisic acid receptor PYR1 (ABI1-binding protein 6) (Protein PYRABACTIN RESISTANCE 1)",
+    "role": "ABA receptor",
+    "process": [
+     "abscisic acid-activated signalling"
+    ],
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "O80920",
+   "label": "PYL4",
+   "species": "Ath",
+   "compartments": [
+    "cytosol",
+    "nucleus",
+    "plasma_membrane"
+   ],
+   "annotations": {
+    "name": "Abscisic acid receptor PYL4 (ABI1-binding protein 2) (PYR1-like protein 4)",
+    "role": "ABA receptor",
+    "process": [
+     "abscisic acid-activated signalling"
+    ],
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "O80992",
+   "label": "PYL2",
+   "species": "Ath",
+   "compartments": [
+    "cytosol",
+    "nucleus",
+    "plasma_membrane"
+   ],
+   "annotations": {
+    "name": "Abscisic acid receptor PYL2 (PYR1-like protein 2)",
+    "role": "ABA receptor",
+    "process": [
+     "abscisic acid-activated signalling"
+    ],
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "O82132",
+   "label": "DREB2A",
+   "species": "Ath",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Dehydration-responsive element-binding protein 2A",
+    "role": "AP2/ERF transcription factor",
+    "process": [
+     "response to water deprivation"
+    ],
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "P30185",
+   "label": "RAB18",
+   "species": "Ath",
+   "compartments": [
+    "cytosol"
+   ],
+   "annotations": {
+    "name": "Dehydrin Rab18",
+    "role": "stress-responsive",
+    "process": [
+     "response to abscisic acid",
+     "response to water deprivation"
+    ],
+    "localisation_source": "go"
+   }
+  },
+  {
+   "id": "P49597",
+   "label": "ABI1",
+   "species": "Ath",
+   "compartments": [
+    "nucleus",
+    "cytosol",
+    "plasma_membrane"
+   ],
+   "annotations": {
+    "name": "Protein phosphatase 2C 56 (AtPP2C56) (EC 3.1.3.16) (Protein ABSCISIC ACID-INSENSITIVE 1) (Protein phosphatase 2C ABI1)",
+    "role": "PP2C phosphatase",
+    "process": [
+     "response to abscisic acid"
+    ],
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "P49598",
+   "label": "PP2CA",
+   "species": "Ath",
+   "compartments": [
+    "cytosol",
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Protein phosphatase 2C 37 (AtPP2C37) (EC 3.1.3.16) (Protein ABA-HYPERSENSITIVE GERMINATION 3) (Protein phosphatase 2C A)",
+    "role": "PP2C phosphatase",
+    "process": [
+     "response to abscisic acid",
+     "abscisic acid-activated signalling",
+     "response to water deprivation"
+    ],
+    "localisation_source": "go"
+   }
+  },
+  {
+   "id": "Q04980",
+   "label": "RD29B",
+   "species": "Ath",
+   "compartments": [
+    "cytosol"
+   ],
+   "annotations": {
+    "name": "Low-temperature-induced 65 kDa protein",
+    "role": "stress-responsive",
+    "process": [
+     "response to abscisic acid",
+     "abscisic acid-activated signalling",
+     "response to water deprivation",
+     "response to salt stress"
+    ],
+    "localisation_source": "go"
+   }
+  },
+  {
+   "id": "Q05JG2",
+   "label": "OsCYP707A5",
+   "species": "Osa",
+   "compartments": [
+    "er"
+   ],
+   "annotations": {
+    "name": "Abscisic acid 8'-hydroxylase 1 (ABA 8'-hydroxylase 1) (EC 1.14.14.137) (Cytochrome P450 707A5)",
+    "role": "ABA catabolism",
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "Q0JCU7",
+   "label": "OsZEP",
+   "species": "Osa",
+   "compartments": [
+    "chloroplast"
+   ],
+   "annotations": {
+    "name": "Zeaxanthin epoxidase, chloroplastic (OsZEP1) (EC 1.14.15.21) (Protein ABA DEFICIENT 1)",
+    "role": "ABA biosynthesis",
+    "process": [
+     "response to water deprivation",
+     "abscisic acid biosynthesis"
+    ],
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "Q0JLP9",
+   "label": "OsPP2C06",
+   "species": "Osa",
+   "compartments": [
+    "nucleus",
+    "cytosol"
+   ],
+   "annotations": {
+    "name": "Probable protein phosphatase 2C 6 (OsPP2C06) (EC 3.1.3.16) (ABI1-like protein 1) (OsABI-LIKE1)",
+    "role": "PP2C phosphatase",
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "Q38872",
+   "label": "CPK6",
+   "species": "Ath",
+   "compartments": [
+    "plasma_membrane",
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Calcium-dependent protein kinase 6 (EC 2.7.11.1) (Calcium-dependent protein kinase isoform CDPK3) (AtCDPK3)",
+    "role": "calcium-dependent kinase",
+    "process": [
+     "abscisic acid-activated signalling"
+    ],
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "Q39128",
+   "label": "KAT1",
+   "species": "Ath",
+   "compartments": [
+    "nucleus",
+    "plasma_membrane"
+   ],
+   "annotations": {
+    "name": "Potassium channel KAT1",
+    "role": "potassium channel",
+    "localisation_source": "go"
+   }
+  },
+  {
+   "id": "Q39192",
+   "label": "SnRK2.2",
+   "species": "Ath",
+   "compartments": [
+    "cytosol",
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Serine/threonine-protein kinase SRK2D (EC 2.7.11.1) (OST1-kinase-like 3) (Protein ATHPROKIN A) (SNF1-related kinase 2.2)",
+    "role": "SnRK2 kinase",
+    "process": [
+     "response to abscisic acid",
+     "response to water deprivation",
+     "response to salt stress"
+    ],
+    "localisation_source": "go"
+   }
+  },
+  {
+   "id": "Q39193",
+   "label": "SnRK2.3",
+   "species": "Ath",
+   "compartments": [
+    "cytosol",
+    "nucleus",
+    "chloroplast"
+   ],
+   "annotations": {
+    "name": "Serine/threonine-protein kinase SRK2I (EC 2.7.11.1) (OST1-kinase-like 2) (Protein ATHPROKIN B) (SNF1-related kinase 2.3)",
+    "role": "SnRK2 kinase",
+    "process": [
+     "response to abscisic acid",
+     "abscisic acid-activated signalling",
+     "response to water deprivation",
+     "response to salt stress"
+    ],
+    "localisation_source": "go"
+   }
+  },
+  {
+   "id": "Q5MBR5",
+   "label": "OsNCED3",
+   "species": "Osa",
+   "compartments": [
+    "chloroplast"
+   ],
+   "annotations": {
+    "name": "9-cis-epoxycarotenoid dioxygenase NCED3, chloroplastic (OsNCED3)",
+    "role": "ABA biosynthesis",
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "Q5Z8S0",
+   "label": "OsPYL9",
+   "species": "Osa",
+   "compartments": [
+    "cytosol",
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Abscisic acid receptor PYL9 (PYR1-like protein 2) (OsPYL2) (PYR1-like protein 9) (OsPYL9)",
+    "role": "ABA receptor",
+    "process": [
+     "abscisic acid-activated signalling",
+     "response to water deprivation"
+    ],
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "Q5ZAJ0",
+   "label": "OsRBOHB",
+   "species": "Osa",
+   "compartments": [
+    "plasma_membrane"
+   ],
+   "annotations": {
+    "name": "Respiratory burst oxidase homolog protein B (EC 1.11.1.-) (EC 1.6.3.-) (NADPH oxidase RBOHB)",
+    "role": "NADPH oxidase",
+    "localisation_source": "go"
+   }
+  },
+  {
+   "id": "Q655R6",
+   "label": "OsMCSU3",
+   "species": "Osa",
+   "compartments": [
+    "cytosol"
+   ],
+   "annotations": {
+    "name": "Molybdenum cofactor sulfurase (MCS) (MOS) (MoCo sulfurase) (EC 2.8.1.9) (Molybdenum cofactor sulfurase-like protein 3)",
+    "role": "ABA biosynthesis",
+    "localisation_source": "inherited"
+   }
+  },
+  {
+   "id": "Q6EN42",
+   "label": "OsPYL3",
+   "species": "Osa",
+   "compartments": [
+    "cytosol",
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Abscisic acid receptor PYL3 (PYR1-like protein 10) (OsPYL10) (PYR1-like protein 3) (OsPYL3)",
+    "role": "ABA receptor",
+    "process": [
+     "abscisic acid-activated signalling",
+     "response to water deprivation"
+    ],
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "Q6K3T2",
+   "label": "OsKAT1",
+   "species": "Osa",
+   "compartments": [
+    "plasma_membrane"
+   ],
+   "annotations": {
+    "name": "Potassium channel KAT1",
+    "role": "potassium channel",
+    "localisation_source": "go"
+   }
+  },
+  {
+   "id": "Q6L4R7",
+   "label": "OsPP2C53",
+   "species": "Osa",
+   "compartments": [
+    "cytosol",
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Protein phosphatase 2C 53 (OsPP2C53) (EC 3.1.3.16) (ABI1-like protein 2) (OsABI-LIKE2)",
+    "role": "PP2C phosphatase",
+    "process": [
+     "response to water deprivation"
+    ],
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "Q6ZDF3",
+   "label": "OsTRAB1",
+   "species": "Osa",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "bZIP transcription factor TRAB1",
+    "role": "bZIP transcription factor",
+    "process": [
+     "abscisic acid-activated signalling"
+    ],
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "Q75H77",
+   "label": "OsSAPK10",
+   "species": "Osa",
+   "compartments": [
+    "cytosol",
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Serine/threonine-protein kinase SAPK10 (EC 2.7.11.1) (Osmotic stress/abscisic acid-activated protein kinase 10) (stress-activated protein kinase 10)",
+    "role": "SnRK2 kinase",
+    "process": [
+     "abscisic acid-activated signalling"
+    ],
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "Q7G9P4",
+   "label": "AAO3",
+   "species": "Ath",
+   "compartments": [
+    "cytosol"
+   ],
+   "annotations": {
+    "name": "Abscisic-aldehyde oxidase (EC 1.2.3.14) (Aldehyde oxidase 3) (AO-3) (AtAO-3) (AtAO4) (Indole-3-acetaldehyde oxidase) (IAA oxidase)",
+    "role": "ABA biosynthesis",
+    "process": [
+     "abscisic acid biosynthesis"
+    ],
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "Q7XBY6",
+   "label": "OsPYL10",
+   "species": "Osa",
+   "compartments": [
+    "cytosol",
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Abscisic acid receptor PYL10 (PYR1-like protein 1) (OsPYL1) (PYR1-like protein 10) (OsPYL10)",
+    "role": "ABA receptor",
+    "process": [
+     "abscisic acid-activated signalling"
+    ],
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "Q7XTX7",
+   "label": "OsSLAC1",
+   "species": "Osa",
+   "compartments": [
+    "plasma_membrane"
+   ],
+   "annotations": {
+    "name": "Os04g0574700 protein",
+    "role": "anion channel",
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "Q7XZH5",
+   "label": "OsABA2",
+   "species": "Osa",
+   "compartments": [
+    "cytosol"
+   ],
+   "annotations": {
+    "name": "Os03g0810800 protein",
+    "role": "ABA biosynthesis",
+    "process": [
+     "abscisic acid biosynthesis"
+    ],
+    "localisation_source": "go"
+   }
+  },
+  {
+   "id": "Q84TH5",
+   "label": "ABCG25",
+   "species": "Ath",
+   "compartments": [
+    "plasma_membrane"
+   ],
+   "annotations": {
+    "name": "ABC transporter G family member 25 (ABC transporter ABCG.25) (AtABCG25) (White-brown complex homolog protein 26)",
+    "role": "ABA transporter",
+    "process": [
+     "response to abscisic acid",
+     "abscisic acid-activated signalling"
+    ],
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "Q8GU88",
+   "label": "OsABCG39",
+   "species": "Osa",
+   "compartments": [
+    "plasma_membrane"
+   ],
+   "annotations": {
+    "name": "ABC transporter G family member 39 (OsABCG39) (Pleiotropic drug resistance protein 7)",
+    "role": "ABA transporter",
+    "localisation_source": "inherited"
+   }
+  },
+  {
+   "id": "Q8RZ35",
+   "label": "OsABI5",
+   "species": "Osa",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "bZIP transcription factor ABI5 homolog (OsABI5) (bZIP transcription factor 10)",
+    "role": "bZIP transcription factor",
+    "process": [
+     "response to abscisic acid",
+     "abscisic acid-activated signalling",
+     "response to water deprivation",
+     "response to salt stress"
+    ],
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "Q8S8E3",
+   "label": "PYL6",
+   "species": "Ath",
+   "compartments": [
+    "cytosol",
+    "nucleus",
+    "plasma_membrane"
+   ],
+   "annotations": {
+    "name": "Abscisic acid receptor PYL6 (ABI1-binding protein 5) (PYR1-like protein 6)",
+    "role": "ABA receptor",
+    "process": [
+     "abscisic acid-activated signalling"
+    ],
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "Q8VZS8",
+   "label": "PYL1",
+   "species": "Ath",
+   "compartments": [
+    "cytosol",
+    "nucleus",
+    "plasma_membrane"
+   ],
+   "annotations": {
+    "name": "Abscisic acid receptor PYL1 (ABI1-binding protein 6) (PYR1-like protein 1)",
+    "role": "ABA receptor",
+    "process": [
+     "abscisic acid-activated signalling"
+    ],
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "Q940H6",
+   "label": "OST1",
+   "species": "Ath",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Serine/threonine-protein kinase SRK2E (EC 2.7.11.1) (Protein OPEN STOMATA 1) (SNF1-related kinase 2.6) (SnRK2.6)",
+    "role": "SnRK2 kinase",
+    "process": [
+     "response to abscisic acid",
+     "abscisic acid-activated signalling",
+     "response to water deprivation",
+     "response to salt stress",
+     "stomatal movement"
+    ],
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "Q949P1",
+   "label": "CYP707A1",
+   "species": "Ath",
+   "compartments": [
+    "chloroplast"
+   ],
+   "annotations": {
+    "name": "Abscisic acid 8'-hydroxylase 1 (ABA 8'-hydroxylase 1) (EC 1.14.14.137)",
+    "role": "ABA catabolism",
+    "localisation_source": "go"
+   }
+  },
+  {
+   "id": "Q9C5X8",
+   "label": "ABA3",
+   "species": "Ath",
+   "compartments": [
+    "cytosol"
+   ],
+   "annotations": {
+    "name": "Molybdenum cofactor sulfurase (MCS) (MOS) (MoCo sulfurase) (EC 2.8.1.9) (Abscisic acid protein 3) (Low expression of osmotically expressive genes protein 5)",
+    "role": "ABA biosynthesis",
+    "process": [
+     "response to salt stress",
+     "stomatal movement",
+     "abscisic acid biosynthesis"
+    ],
+    "localisation_source": "go"
+   }
+  },
+  {
+   "id": "Q9C826",
+   "label": "ABA2",
+   "species": "Ath",
+   "compartments": [
+    "cytosol"
+   ],
+   "annotations": {
+    "name": "Xanthoxin dehydrogenase (EC 1.1.1.288) (Protein ABSCISIC ACID DEFICIENT 2) (Protein GLUCOSE INSENSITIVE 1) (Protein IMPAIRED SUCROSE INDUCTION 4) (Protein SALOBRENO 3) (Protein SALT RESISTANT 1) (Protein SUGAR INSENSITIVE 4) (Short-chain alcohol dehydrogenase ABA2) (Short-chain dehydrogenase reductase 1) (AtSDR1)",
+    "role": "ABA biosynthesis",
+    "process": [
+     "response to water deprivation",
+     "abscisic acid biosynthesis"
+    ],
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "Q9CAJ0",
+   "label": "HAB1",
+   "species": "Ath",
+   "compartments": [
+    "cytosol",
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Protein phosphatase 2C 16 (AtPP2C16) (EC 3.1.3.16) (AtP2C-HA) (Protein HYPERSENSITIVE TO ABA 1) (Protein phosphatase 2C HAB1)",
+    "role": "PP2C phosphatase",
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "Q9FGC7",
+   "label": "ABA1",
+   "species": "Ath",
+   "compartments": [
+    "chloroplast"
+   ],
+   "annotations": {
+    "name": "Zeaxanthin epoxidase, chloroplastic (AtZEP) (EC 1.14.15.21) (Protein ABA DEFICIENT 1) (AtABA1) (Protein IMPAIRED IN BABA-INDUCED STERILITY 3) (Protein LOW EXPRESSION OF OSMOTIC STRESS-RESPONSIVE GENES 6)",
+    "role": "ABA biosynthesis",
+    "process": [
+     "response to water deprivation",
+     "abscisic acid biosynthesis"
+    ],
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "Q9FGM1",
+   "label": "PYL8",
+   "species": "Ath",
+   "compartments": [
+    "cytosol",
+    "nucleus",
+    "plasma_membrane"
+   ],
+   "annotations": {
+    "name": "Abscisic acid receptor PYL8 (ABI1-binding protein 1) (PYR1-like protein 8)",
+    "role": "ABA receptor",
+    "process": [
+     "response to abscisic acid",
+     "abscisic acid-activated signalling"
+    ],
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "Q9FH76",
+   "label": "CYP707A3",
+   "species": "Ath",
+   "compartments": [
+    "chloroplast"
+   ],
+   "annotations": {
+    "name": "Abscisic acid 8'-hydroxylase 3 (ABA 8'-hydroxylase 3) (EC 1.14.14.137)",
+    "role": "ABA catabolism",
+    "process": [
+     "response to water deprivation"
+    ],
+    "localisation_source": "go"
+   }
+  },
+  {
+   "id": "Q9FIJ0",
+   "label": "RBOHD",
+   "species": "Ath",
+   "compartments": [
+    "nucleus",
+    "plasma_membrane",
+    "chloroplast"
+   ],
+   "annotations": {
+    "name": "Respiratory burst oxidase homolog protein D (EC 1.11.1.-) (EC 1.6.3.-) (NADPH oxidase RBOHD)",
+    "role": "NADPH oxidase",
+    "localisation_source": "go"
+   }
+  },
+  {
+   "id": "Q9FLB1",
+   "label": "PYL5",
+   "species": "Ath",
+   "compartments": [
+    "cytosol",
+    "nucleus",
+    "plasma_membrane"
+   ],
+   "annotations": {
+    "name": "Abscisic acid receptor PYL5 (ABI1-binding protein 3) (PYR1-like protein 5)",
+    "role": "ABA receptor",
+    "process": [
+     "abscisic acid-activated signalling"
+    ],
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "Q9FXQ3",
+   "label": "OsCPK13",
+   "species": "Osa",
+   "compartments": [
+    "cytosol",
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Calcium-dependent protein kinase 13 (OsCDPK13) (OsCPK13) (EC 2.7.11.1)",
+    "role": "calcium-dependent kinase",
+    "process": [
+     "response to water deprivation"
+    ],
+    "localisation_source": "go"
+   }
+  },
+  {
+   "id": "Q9LD83",
+   "label": "SLAC1",
+   "species": "Ath",
+   "compartments": [
+    "plasma_membrane"
+   ],
+   "annotations": {
+    "name": "Guard cell S-type anion channel SLAC1 (Protein CARBON DIOXIDE INSENSITIVE 3) (Protein OZONE-SENSITIVE 1) (Protein RADICAL-INDUCED CELL DEATH 3)",
+    "role": "anion channel",
+    "process": [
+     "response to abscisic acid",
+     "stomatal movement"
+    ],
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "Q9LNP9",
+   "label": "HAB2",
+   "species": "Ath",
+   "compartments": [
+    "cytosol"
+   ],
+   "annotations": {
+    "name": "Protein phosphatase 2C 7 (AtPP2C07) (EC 3.1.3.16) (Protein HYPERSENSITIVE TO ABA 2) (Protein phosphatase 2C HAB2)",
+    "role": "PP2C phosphatase",
+    "process": [
+     "response to abscisic acid"
+    ],
+    "localisation_source": "go"
+   }
+  },
+  {
+   "id": "Q9LRR7",
+   "label": "NCED3",
+   "species": "Ath",
+   "compartments": [
+    "chloroplast"
+   ],
+   "annotations": {
+    "name": "9-cis-epoxycarotenoid dioxygenase NCED3, chloroplastic (AtNCED3) (EC 1.13.11.51)",
+    "role": "ABA biosynthesis",
+    "process": [
+     "response to water deprivation",
+     "abscisic acid biosynthesis"
+    ],
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "Q9M7Q2",
+   "label": "ABF4",
+   "species": "Ath",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "ABSCISIC ACID-INSENSITIVE 5-like protein 7 (ABA-responsive element-binding protein 2) (Abscisic acid responsive elements-binding factor 4) (ABRE-binding factor 4) (bZIP transcription factor 38)",
+    "role": "bZIP transcription factor",
+    "process": [
+     "response to abscisic acid",
+     "abscisic acid-activated signalling",
+     "response to water deprivation",
+     "response to salt stress"
+    ],
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "Q9M7Q3",
+   "label": "ABF3",
+   "species": "Ath",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "ABSCISIC ACID-INSENSITIVE 5-like protein 6 (Abscisic acid responsive elements-binding factor 3) (ABRE-binding factor 3) (Dc3 promoter-binding factor 5) (AtDPBF5) (bZIP transcription factor 37)",
+    "role": "bZIP transcription factor",
+    "process": [
+     "response to abscisic acid",
+     "abscisic acid-activated signalling",
+     "response to water deprivation",
+     "response to salt stress"
+    ],
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "Q9M7Q4",
+   "label": "ABF2",
+   "species": "Ath",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "ABSCISIC ACID-INSENSITIVE 5-like protein 5 (ABA-responsive element-binding protein 1) (Abscisic acid responsive elements-binding factor 2) (ABRE-binding factor 2) (bZIP transcription factor 36)",
+    "role": "bZIP transcription factor",
+    "process": [
+     "response to abscisic acid",
+     "response to water deprivation",
+     "response to salt stress"
+    ],
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "Q9M9E1",
+   "label": "ABCG40",
+   "species": "Ath",
+   "compartments": [
+    "plasma_membrane"
+   ],
+   "annotations": {
+    "name": "ABC transporter G family member 40 (ABC transporter ABCG.40) (AtABCG40)",
+    "role": "ABA transporter",
+    "process": [
+     "response to abscisic acid",
+     "abscisic acid-activated signalling",
+     "response to water deprivation"
+    ],
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "Q9SJN0",
+   "label": "ABI5",
+   "species": "Ath",
+   "compartments": [
+    "nucleus"
+   ],
+   "annotations": {
+    "name": "Protein ABSCISIC ACID-INSENSITIVE 5 (Dc3 promoter-binding factor 1) (AtDPBF1) (Protein GROWTH-INSENSITIVITY TO ABA 1) (bZIP transcription factor 39)",
+    "role": "bZIP transcription factor",
+    "process": [
+     "response to abscisic acid",
+     "response to water deprivation",
+     "response to salt stress"
+    ],
+    "localisation_source": "curated"
+   }
+  }
+ ],
+ "edges": [
+  {
+   "source": "A0A0P0V9X6",
+   "target": "Q0JLP9",
+   "weight": 0.933
+  },
+  {
+   "source": "A0A0P0V9X6",
+   "target": "Q6L4R7",
+   "weight": 0.945
+  },
+  {
+   "source": "A0A0P0XWH1",
+   "target": "Q05JG2",
+   "weight": 0.838
+  },
+  {
+   "source": "A0A0P0XWH1",
+   "target": "Q7XZH5",
+   "weight": 0.931
+  },
+  {
+   "source": "A0A1D6ND49",
+   "target": "K7UI27",
+   "weight": 0.675
+  },
+  {
+   "source": "O04719",
+   "target": "O49686",
+   "weight": 0.997
+  },
+  {
+   "source": "O04719",
+   "target": "O80920",
+   "weight": 0.987
+  },
+  {
+   "source": "O04719",
+   "target": "O80992",
+   "weight": 0.999
+  },
+  {
+   "source": "O04719",
+   "target": "Q39192",
+   "weight": 0.996
+  },
+  {
+   "source": "O04719",
+   "target": "Q39193",
+   "weight": 0.995
+  },
+  {
+   "source": "O04719",
+   "target": "Q8S8E3",
+   "weight": 0.998
+  },
+  {
+   "source": "O04719",
+   "target": "Q8VZS8",
+   "weight": 0.987
+  },
+  {
+   "source": "O04719",
+   "target": "Q940H6",
+   "weight": 0.999
+  },
+  {
+   "source": "O04719",
+   "target": "Q9FGM1",
+   "weight": 0.991
+  },
+  {
+   "source": "O04719",
+   "target": "Q9FLB1",
+   "weight": 0.999
+  },
+  {
+   "source": "O48538",
+   "target": "Q940H6",
+   "weight": 0.98
+  },
+  {
+   "source": "O49686",
+   "target": "P49597",
+   "weight": 0.999
+  },
+  {
+   "source": "O49686",
+   "target": "P49598",
+   "weight": 0.991
+  },
+  {
+   "source": "O49686",
+   "target": "Q8VZS8",
+   "weight": 0.955
+  },
+  {
+   "source": "O49686",
+   "target": "Q9CAJ0",
+   "weight": 0.999
+  },
+  {
+   "source": "O80920",
+   "target": "P49597",
+   "weight": 0.999
+  },
+  {
+   "source": "O80920",
+   "target": "P49598",
+   "weight": 0.999
+  },
+  {
+   "source": "O80920",
+   "target": "Q9CAJ0",
+   "weight": 0.999
+  },
+  {
+   "source": "O80992",
+   "target": "P49597",
+   "weight": 0.998
+  },
+  {
+   "source": "O80992",
+   "target": "Q9CAJ0",
+   "weight": 0.999
+  },
+  {
+   "source": "P49597",
+   "target": "Q39192",
+   "weight": 0.999
+  },
+  {
+   "source": "P49597",
+   "target": "Q39193",
+   "weight": 0.999
+  },
+  {
+   "source": "P49597",
+   "target": "Q8S8E3",
+   "weight": 0.998
+  },
+  {
+   "source": "P49597",
+   "target": "Q8VZS8",
+   "weight": 0.999
+  },
+  {
+   "source": "P49597",
+   "target": "Q940H6",
+   "weight": 0.999
+  },
+  {
+   "source": "P49597",
+   "target": "Q9FGM1",
+   "weight": 0.999
+  },
+  {
+   "source": "P49597",
+   "target": "Q9FLB1",
+   "weight": 0.999
+  },
+  {
+   "source": "P49598",
+   "target": "Q39192",
+   "weight": 0.992
+  },
+  {
+   "source": "P49598",
+   "target": "Q39193",
+   "weight": 0.984
+  },
+  {
+   "source": "P49598",
+   "target": "Q8S8E3",
+   "weight": 0.986
+  },
+  {
+   "source": "P49598",
+   "target": "Q8VZS8",
+   "weight": 0.952
+  },
+  {
+   "source": "P49598",
+   "target": "Q940H6",
+   "weight": 0.995
+  },
+  {
+   "source": "P49598",
+   "target": "Q9FGM1",
+   "weight": 0.996
+  },
+  {
+   "source": "P49598",
+   "target": "Q9FLB1",
+   "weight": 0.989
+  },
+  {
+   "source": "P49598",
+   "target": "Q9LD83",
+   "weight": 0.955
+  },
+  {
+   "source": "P49598",
+   "target": "Q9M7Q4",
+   "weight": 0.959
+  },
+  {
+   "source": "P49598",
+   "target": "Q9SJN0",
+   "weight": 0.958
+  },
+  {
+   "source": "Q05JG2",
+   "target": "Q7XZH5",
+   "weight": 0.716
+  },
+  {
+   "source": "Q0JCU7",
+   "target": "Q5MBR5",
+   "weight": 0.721
+  },
+  {
+   "source": "Q0JCU7",
+   "target": "Q655R6",
+   "weight": 0.797
+  },
+  {
+   "source": "Q0JCU7",
+   "target": "Q7XZH5",
+   "weight": 0.78
+  },
+  {
+   "source": "Q0JCU7",
+   "target": "Q8RZ35",
+   "weight": 0.703
+  },
+  {
+   "source": "Q0JLP9",
+   "target": "Q5Z8S0",
+   "weight": 0.998
+  },
+  {
+   "source": "Q0JLP9",
+   "target": "Q6EN42",
+   "weight": 0.906
+  },
+  {
+   "source": "Q0JLP9",
+   "target": "Q75H77",
+   "weight": 0.992
+  },
+  {
+   "source": "Q0JLP9",
+   "target": "Q7XBY6",
+   "weight": 0.995
+  },
+  {
+   "source": "Q39192",
+   "target": "Q9CAJ0",
+   "weight": 0.996
+  },
+  {
+   "source": "Q39192",
+   "target": "Q9LNP9",
+   "weight": 0.957
+  },
+  {
+   "source": "Q39192",
+   "target": "Q9M7Q2",
+   "weight": 0.957
+  },
+  {
+   "source": "Q39192",
+   "target": "Q9M7Q3",
+   "weight": 0.981
+  },
+  {
+   "source": "Q39192",
+   "target": "Q9M7Q4",
+   "weight": 0.958
+  },
+  {
+   "source": "Q39192",
+   "target": "Q9SJN0",
+   "weight": 0.959
+  },
+  {
+   "source": "Q39193",
+   "target": "Q9CAJ0",
+   "weight": 0.994
+  },
+  {
+   "source": "Q39193",
+   "target": "Q9LNP9",
+   "weight": 0.957
+  },
+  {
+   "source": "Q39193",
+   "target": "Q9SJN0",
+   "weight": 0.957
+  },
+  {
+   "source": "Q5MBR5",
+   "target": "Q7XZH5",
+   "weight": 0.937
+  },
+  {
+   "source": "Q5Z8S0",
+   "target": "Q6L4R7",
+   "weight": 0.981
+  },
+  {
+   "source": "Q5ZAJ0",
+   "target": "Q9FXQ3",
+   "weight": 0.936
+  },
+  {
+   "source": "Q655R6",
+   "target": "Q7XZH5",
+   "weight": 0.712
+  },
+  {
+   "source": "Q6EN42",
+   "target": "Q6L4R7",
+   "weight": 0.889
+  },
+  {
+   "source": "Q6L4R7",
+   "target": "Q75H77",
+   "weight": 0.938
+  },
+  {
+   "source": "Q6L4R7",
+   "target": "Q7XBY6",
+   "weight": 0.996
+  },
+  {
+   "source": "Q6ZDF3",
+   "target": "Q75H77",
+   "weight": 0.98
+  },
+  {
+   "source": "Q75H77",
+   "target": "Q7XTX7",
+   "weight": 0.911
+  },
+  {
+   "source": "Q75H77",
+   "target": "Q8RZ35",
+   "weight": 0.973
+  },
+  {
+   "source": "Q7G9P4",
+   "target": "Q949P1",
+   "weight": 0.973
+  },
+  {
+   "source": "Q7G9P4",
+   "target": "Q9C5X8",
+   "weight": 0.953
+  },
+  {
+   "source": "Q7G9P4",
+   "target": "Q9C826",
+   "weight": 0.992
+  },
+  {
+   "source": "Q7G9P4",
+   "target": "Q9FH76",
+   "weight": 0.973
+  },
+  {
+   "source": "Q8S8E3",
+   "target": "Q9CAJ0",
+   "weight": 0.999
+  },
+  {
+   "source": "Q8VZS8",
+   "target": "Q9CAJ0",
+   "weight": 0.999
+  },
+  {
+   "source": "Q940H6",
+   "target": "Q9CAJ0",
+   "weight": 0.999
+  },
+  {
+   "source": "Q940H6",
+   "target": "Q9LD83",
+   "weight": 0.999
+  },
+  {
+   "source": "Q940H6",
+   "target": "Q9M7Q3",
+   "weight": 0.959
+  },
+  {
+   "source": "Q940H6",
+   "target": "Q9M7Q4",
+   "weight": 0.994
+  },
+  {
+   "source": "Q9C826",
+   "target": "Q9FGC7",
+   "weight": 0.956
+  },
+  {
+   "source": "Q9C826",
+   "target": "Q9LRR7",
+   "weight": 0.99
+  },
+  {
+   "source": "Q9CAJ0",
+   "target": "Q9FGM1",
+   "weight": 0.999
+  },
+  {
+   "source": "Q9CAJ0",
+   "target": "Q9FLB1",
+   "weight": 0.999
+  },
+  {
+   "source": "Q9FGM1",
+   "target": "Q9LNP9",
+   "weight": 0.977
+  }
+ ],
+ "expression": {
+  "metric": "log2fc",
+  "conditions": [
+   "ABA_100uM",
+   "mannitol_300mM",
+   "drought_6h",
+   "drought_24h",
+   "NaCl_1h",
+   "NaCl_24h"
+  ],
+  "values": {
+   "Q39128": {
+    "ABA_100uM": 0.5,
+    "mannitol_300mM": 1.3
+   },
+   "Q9FH76": {
+    "ABA_100uM": 1.6,
+    "mannitol_300mM": 1.4
+   },
+   "Q9FIJ0": {
+    "ABA_100uM": -0.8,
+    "mannitol_300mM": 0.9
+   },
+   "P49597": {
+    "ABA_100uM": 2,
+    "mannitol_300mM": 1.8
+   },
+   "Q9LNP9": {
+    "ABA_100uM": 0.7,
+    "mannitol_300mM": 0.5
+   },
+   "Q949P1": {
+    "ABA_100uM": 4.4,
+    "mannitol_300mM": 2.6
+   },
+   "Q8VZS8": {
+    "ABA_100uM": -0.2,
+    "mannitol_300mM": -0.3
+   },
+   "O04719": {
+    "ABA_100uM": 2.9,
+    "mannitol_300mM": 2.4
+   },
+   "O48538": {
+    "ABA_100uM": 0.7,
+    "mannitol_300mM": 0.8
+   },
+   "P49598": {
+    "ABA_100uM": 2.1,
+    "mannitol_300mM": 1.2
+   },
+   "Q9C5X8": {
+    "ABA_100uM": 0.5,
+    "mannitol_300mM": 0.7
+   },
+   "Q9LRR7": {
+    "ABA_100uM": 1.9,
+    "mannitol_300mM": 2.4
+   },
+   "O82132": {
+    "ABA_100uM": 1.5,
+    "mannitol_300mM": 1.7
+   },
+   "Q38872": {
+    "ABA_100uM": 0.1,
+    "mannitol_300mM": 0.8
+   },
+   "O80992": {
+    "ABA_100uM": -0.7,
+    "mannitol_300mM": -0.5
+   },
+   "Q9M7Q4": {
+    "ABA_100uM": 0.9,
+    "mannitol_300mM": 0.7
+   },
+   "Q7G9P4": {
+    "ABA_100uM": 1.1,
+    "mannitol_300mM": 1.6
+   },
+   "Q84TH5": {
+    "ABA_100uM": 1,
+    "mannitol_300mM": -0.2
+   },
+   "O80920": {
+    "ABA_100uM": -2.3,
+    "mannitol_300mM": -1.9
+   },
+   "Q9FGM1": {
+    "ABA_100uM": -1.2,
+    "mannitol_300mM": -1.5
+   },
+   "O49686": {
+    "ABA_100uM": -0.7,
+    "mannitol_300mM": -1.1
+   },
+   "Q9FLB1": {
+    "ABA_100uM": -1.7,
+    "mannitol_300mM": -1.8
+   },
+   "Q9M9E1": {
+    "ABA_100uM": -0.8,
+    "mannitol_300mM": 1.8
+   },
+   "Q9CAJ0": {
+    "ABA_100uM": 1,
+    "mannitol_300mM": 0.6
+   },
+   "Q9M7Q2": {
+    "ABA_100uM": 0.7,
+    "mannitol_300mM": 0.8
+   },
+   "Q8S8E3": {
+    "ABA_100uM": -4.7,
+    "mannitol_300mM": -4.1
+   },
+   "Q940H6": {
+    "ABA_100uM": 1.5,
+    "mannitol_300mM": 0.6
+   },
+   "Q39192": {
+    "ABA_100uM": 0.1,
+    "mannitol_300mM": 0.4
+   },
+   "Q9FGC7": {
+    "ABA_100uM": 0.6,
+    "mannitol_300mM": -0.7
+   },
+   "Q39193": {
+    "ABA_100uM": 0.4,
+    "mannitol_300mM": 1.2
+   },
+   "Q9SJN0": {
+    "ABA_100uM": 0.7,
+    "mannitol_300mM": 1.7
+   },
+   "Q9LD83": {
+    "ABA_100uM": 0.1,
+    "mannitol_300mM": 1.2
+   },
+   "Q9C826": {
+    "ABA_100uM": -0.1,
+    "mannitol_300mM": 0.1
+   },
+   "Q9M7Q3": {
+    "ABA_100uM": 1.3,
+    "mannitol_300mM": 1.1
+   },
+   "P30185": {
+    "ABA_100uM": 6.2,
+    "mannitol_300mM": 6
+   },
+   "Q04980": {
+    "ABA_100uM": 6.9,
+    "mannitol_300mM": 6.2
+   },
+   "A0A804MY08": {
+    "drought_6h": 0.4,
+    "drought_24h": 0.9
+   },
+   "A0A804PM38": {
+    "drought_6h": 0.6,
+    "drought_24h": 0
+   },
+   "K7U3R2": {
+    "drought_6h": 0.6,
+    "drought_24h": 0.3
+   },
+   "A0A1D6ND49": {
+    "drought_6h": 0,
+    "drought_24h": 0.1
+   },
+   "A0A804NHA0": {
+    "drought_6h": 1,
+    "drought_24h": 1.7
+   },
+   "A0A804Q239": {
+    "drought_6h": 1,
+    "drought_24h": 2.4
+   },
+   "A0A804LNQ0": {
+    "drought_6h": 0,
+    "drought_24h": 0
+   },
+   "A0A804PHH0": {
+    "drought_6h": -0.9,
+    "drought_24h": -1.3
+   },
+   "A0A804NBH4": {
+    "drought_6h": 0,
+    "drought_24h": -0.1
+   },
+   "K7VNS9": {
+    "drought_6h": 0,
+    "drought_24h": -0.1
+   },
+   "A0A804PGL9": {
+    "drought_6h": -0.4,
+    "drought_24h": -0.4
+   },
+   "A0A804UJU8": {
+    "drought_6h": 0.1,
+    "drought_24h": 0.5
+   },
+   "A0A804UF35": {
+    "drought_6h": 0,
+    "drought_24h": 0
+   },
+   "A0A1D6FNX0": {
+    "drought_6h": 0,
+    "drought_24h": 0.4
+   },
+   "K7UI27": {
+    "drought_6h": 0,
+    "drought_24h": -0.4
+   },
+   "A0A1D6KL99": {
+    "drought_6h": 0.7,
+    "drought_24h": 0.9
+   },
+   "A0A804QU21": {
+    "drought_6h": 0,
+    "drought_24h": 0.7
+   },
+   "A0A804MNU8": {
+    "drought_6h": 0.3,
+    "drought_24h": 0
+   },
+   "A0A804QWH1": {
+    "drought_6h": 0,
+    "drought_24h": 0
+   },
+   "A0A804P146": {
+    "drought_6h": 0.5,
+    "drought_24h": 0.7
+   },
+   "K7UR04": {
+    "drought_6h": 0.6,
+    "drought_24h": -0.3
+   },
+   "A0A804P9T5": {
+    "drought_6h": 0.2,
+    "drought_24h": 0.7
+   },
+   "A0A804MFG4": {
+    "drought_6h": 0.9,
+    "drought_24h": 1.7
+   },
+   "A0A804MBM1": {
+    "drought_6h": 0,
+    "drought_24h": 0.3
+   },
+   "A0A1D6GEX5": {
+    "drought_6h": 0,
+    "drought_24h": 0
+   },
+   "A0A804QLP6": {
+    "drought_6h": 0,
+    "drought_24h": 0
+   },
+   "Q6K3T2": {
+    "NaCl_1h": 0.2,
+    "NaCl_24h": 0.6
+   },
+   "Q05JG2": {
+    "NaCl_1h": -0.1,
+    "NaCl_24h": 0.6
+   },
+   "Q5ZAJ0": {
+    "NaCl_1h": -0.1,
+    "NaCl_24h": -0.2
+   },
+   "A0A0P0WPQ4": {
+    "NaCl_1h": null,
+    "NaCl_24h": null
+   },
+   "Q0JLP9": {
+    "NaCl_1h": null,
+    "NaCl_24h": null
+   },
+   "Q6L4R7": {
+    "NaCl_1h": 0,
+    "NaCl_24h": 0.2
+   },
+   "Q7XBY6": {
+    "NaCl_1h": 0.1,
+    "NaCl_24h": 0.1
+   },
+   "A0A0P0V9X6": {
+    "NaCl_1h": null,
+    "NaCl_24h": null
+   },
+   "Q5Z8S0": {
+    "NaCl_1h": -0.1,
+    "NaCl_24h": 0.1
+   },
+   "Q6EN42": {
+    "NaCl_1h": 0.1,
+    "NaCl_24h": 0
+   },
+   "Q655R6": {
+    "NaCl_1h": -0.2,
+    "NaCl_24h": 0.1
+   },
+   "Q5MBR5": {
+    "NaCl_1h": -0.1,
+    "NaCl_24h": 0.6
+   },
+   "Q9FXQ3": {
+    "NaCl_1h": -0.1,
+    "NaCl_24h": -0.1
+   },
+   "Q6ZDF3": {
+    "NaCl_1h": null,
+    "NaCl_24h": null
+   },
+   "Q8RZ35": {
+    "NaCl_1h": 0,
+    "NaCl_24h": 0.2
+   },
+   "A0A0P0XWH1": {
+    "NaCl_1h": null,
+    "NaCl_24h": null
+   },
+   "A0A0P0XZV4": {
+    "NaCl_1h": null,
+    "NaCl_24h": null
+   },
+   "Q8GU88": {
+    "NaCl_1h": null,
+    "NaCl_24h": null
+   },
+   "Q75H77": {
+    "NaCl_1h": -0.1,
+    "NaCl_24h": 0.6
+   },
+   "Q0JCU7": {
+    "NaCl_1h": -0.1,
+    "NaCl_24h": 0.1
+   },
+   "Q7XTX7": {
+    "NaCl_1h": null,
+    "NaCl_24h": null
+   },
+   "Q7XZH5": {
+    "NaCl_1h": null,
+    "NaCl_24h": null
+   }
+  }
+ }
+}

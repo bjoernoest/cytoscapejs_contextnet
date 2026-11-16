@@ -1,0 +1,49 @@
+{
+  "title": "Photorespiration (glycolate pathway) in A. thaliana, rice and maize",
+  "dataset": "photorespiration",
+  "fetched": "2026-11-16",
+  "config": {
+    "minStringScore": {
+      "Ath": 0.9,
+      "Osa": 0.7,
+      "Zma": 0.3
+    },
+    "maxPerSpecies": 1
+  },
+  "uniprotRelease": "2026_04",
+  "unresolvedSeeds": [],
+  "stringVersion": "12.5",
+  "expression": [],
+  "blast": "blastp: 2.12.0+",
+  "proteomes": [
+    "Ath: UP000006548",
+    "Osa: UP000059680",
+    "Zma: UP000007305"
+  ],
+  "counts": {
+    "nodes": 78,
+    "perSpecies": {
+      "Ath": 32,
+      "Osa": 23,
+      "Zma": 23
+    },
+    "edges": 118,
+    "orthogroups": 23,
+    "conditions": 0,
+    "withoutCompartment": 0,
+    "multiLocalised": 8
+  },
+  "localisationSource": {
+    "curated": 59,
+    "go": 12,
+    "inherited": 7,
+    "none": 0
+  },
+  "method": {
+    "seeds": "datasets/seeds/photorespiration.tsv (curated Arabidopsis AGI identifiers)",
+    "orthology": "blastp (e<=1e-10) of seeds against the Osa/Zma reference proteomes; a hit is kept if its best Arabidopsis hit is a seed (reciprocal best hit, identity >= 35 %); seed paralogs scoring >= 90 % of the primary seed are linked to the same hit; orthogroups = connected components",
+    "localisation": "UniProt curated subcellular location; else GO cellular component; else inherited from the orthologous seed. Provenance in annotations.localisation_source",
+    "interactions": "STRING functional network within each species, combined score >= {\"Ath\":0.95,\"Osa\":0.7,\"Zma\":0.3} (per species)",
+    "expression": "Expression Atlas differential analytics, log2 fold change vs the experiment control (conditions are species-specific, see sources.json)"
+  }
+}

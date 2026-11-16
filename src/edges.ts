@@ -15,7 +15,10 @@ export interface PairStat {
   b: string;
   /** Units with a within-species interaction between members of the two groups. */
   present: Set<string>;
-  /** Units where both groups have members (a self-loop needs two members in the unit). */
+  /**
+   * Units with at least one species in which both groups have members (a self-loop needs two
+   * members of the same species), i.e. where a within-species interaction could be observed.
+   */
   testable: string[];
   /** Interactions between different species (not attributable to a unit). */
   cross: number;
@@ -34,18 +37,23 @@ export function computePairStats(
   keepEdge: (index: number) => boolean = () => true,
   keepProtein: (pid: string) => boolean = () => true,
 ): Map<string, PairStat> {
-  const unitOfProtein = (pid: string) => {
-    const sp = net.nodeIndex.get(pid)?.species;
-    return sp ? net.unitOf.get(sp) : undefined;
-  };
-  const membersByUnit = new Map<string, Map<string, number>>(); // group -> unit -> shown members
+  // Presence is only ever recorded for within-species interactions, so testability must be
+  // decided per species too: a unit is testable if *some species in it* could show the edge.
+  const membersBySpecies = new Map<string, Map<string, number>>(); // group -> species -> shown members
   for (const [pid, g] of groupOf) {
-    const u = unitOfProtein(pid);
-    if (u === undefined || !keepProtein(pid)) continue;
-    const m = membersByUnit.get(g) ?? new Map<string, number>();
-    m.set(u, (m.get(u) ?? 0) + 1);
-    membersByUnit.set(g, m);
+    const sp = net.nodeIndex.get(pid)?.species;
+    if (!sp || !net.unitOf.has(sp) || !keepProtein(pid)) continue;
+    const m = membersBySpecies.get(g) ?? new Map<string, number>();
+    m.set(sp, (m.get(sp) ?? 0) + 1);
+    membersBySpecies.set(g, m);
   }
+  const testableUnits = (x: string, y: string): string[] => {
+    const mx = membersBySpecies.get(x) ?? new Map<string, number>();
+    const my = membersBySpecies.get(y) ?? new Map<string, number>();
+    const testableIn = (sp: string) =>
+      x === y ? (mx.get(sp) ?? 0) >= 2 : (mx.get(sp) ?? 0) >= 1 && (my.get(sp) ?? 0) >= 1;
+    return net.units.filter((u) => u.species.some(testableIn)).map((u) => u.id);
+  };
   const stats = new Map<string, PairStat>();
   for (const e of net.edges) {
     if (!keepEdge(e.index)) continue;
@@ -57,12 +65,7 @@ export function computePairStats(
     let s = stats.get(key);
     if (!s) {
       const [x, y] = ga <= gb ? [ga, gb] : [gb, ga];
-      const mx = membersByUnit.get(x) ?? new Map<string, number>();
-      const my = membersByUnit.get(y) ?? new Map<string, number>();
-      const testable = [...net.units]
-        .map((u) => u.id)
-        .filter((u) => (x === y ? (mx.get(u) ?? 0) >= 2 : (mx.get(u) ?? 0) >= 1 && (my.get(u) ?? 0) >= 1));
-      s = { a: x, b: y, present: new Set(), testable, cross: 0, indices: [] };
+      s = { a: x, b: y, present: new Set(), testable: testableUnits(x, y), cross: 0, indices: [] };
       stats.set(key, s);
     }
     s.indices.push(e.index);
@@ -72,6 +75,11 @@ export function computePairStats(
   return stats;
 }
 
+/**
+ * Category of an orthogroup pair. Precedence: a pair with no within-species interaction at all is
+ * 'cross' (regardless of testability); otherwise 'untestable' (< 2 testable units), 'conserved',
+ * 'specific' or 'partial'. Cross-species interactions of a non-'cross' pair stay available as `cross`.
+ */
 export function categoryOf(s: PairStat): EdgeCategory {
   if (s.present.size === 0) return 'cross';
   if (s.testable.length < 2) return 'untestable';

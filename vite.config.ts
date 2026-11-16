@@ -5,8 +5,8 @@ export default defineConfig({
   build: {
     lib: {
       entry: 'src/index.ts',
-      name: 'cytoscapeCompartments',
-      fileName: 'cytoscape-compartments',
+      name: 'cytoscapeContextnet',
+      fileName: 'cytoscape-contextnet',
       formats: ['es', 'umd'],
     },
     rollupOptions: {

@@ -1,4 +1,6 @@
 import { MAX_ANALYSIS_UNITS } from './types';
+import { RESERVED_ID_PREFIXES } from './elements';
+import { categoricalColor } from './colors';
 import type {
   CompartmentDef,
   NetworkData,
@@ -12,19 +14,7 @@ import type {
 
 export const UNASSIGNED_ID = '__unassigned__';
 
-/** Tableau 10. */
-export const DEFAULT_PALETTE = [
-  '#4e79a7',
-  '#f28e2b',
-  '#e15759',
-  '#76b7b2',
-  '#59a14f',
-  '#edc948',
-  '#b07aa1',
-  '#ff9da7',
-  '#9c755f',
-  '#bab0ac',
-];
+export { DEFAULT_PALETTE } from './colors';
 
 export class NetworkDataError extends Error {
   constructor(message: string) {
@@ -46,7 +36,7 @@ export function normalizeNetwork(data: NetworkData): NormalizedNetwork {
   /* compartments */
   const compartments = new Map<string, Required<CompartmentDef>>();
   let paletteIdx = 0;
-  const nextColor = () => DEFAULT_PALETTE[paletteIdx++ % DEFAULT_PALETTE.length];
+  const nextColor = () => categoricalColor(paletteIdx++);
   const define = (id: string, label?: string, color?: string) => {
     if (!compartments.has(id)) {
       compartments.set(id, { id, label: label ?? id, color: color ?? nextColor() });
@@ -70,7 +60,7 @@ export function normalizeNetwork(data: NetworkData): NormalizedNetwork {
       species.set(id, {
         id,
         label: label ?? id,
-        color: color ?? DEFAULT_PALETTE[speciesIdx++ % DEFAULT_PALETTE.length],
+        color: color ?? categoricalColor(speciesIdx++),
       });
     }
   };
@@ -92,6 +82,10 @@ export function normalizeNetwork(data: NetworkData): NormalizedNetwork {
     }
     if (nodeIndex.has(n.id)) {
       throw new NetworkDataError(`Duplicate node id "${n.id}".`);
+    }
+    const reserved = RESERVED_ID_PREFIXES.find((p) => n.id.startsWith(p));
+    if (reserved) {
+      throw new NetworkDataError(`Node id "${n.id}" starts with the reserved prefix "${reserved}"; rename the protein.`);
     }
     const scores = new Map<string, number>();
     for (const a of n.compartments ?? []) {
@@ -151,27 +145,36 @@ export function normalizeNetwork(data: NetworkData): NormalizedNetwork {
 
   /* edges */
   const edges: NormalizedEdge[] = [];
+  const edgeByPair = new Map<string, NormalizedEdge>(); // undirected: A-B and B-A are one interaction
+  let duplicates = 0;
   data.edges.forEach((e, i) => {
-    if (!nodeIndex.has(e.source) || !nodeIndex.has(e.target)) {
-      throw new NetworkDataError(
-        `Edge #${i} references unknown node ("${e.source}" -> "${e.target}").`,
-      );
+    if (!e || !nodeIndex.has(e.source) || !nodeIndex.has(e.target)) {
+      warnings.push(`Edge #${i} references an unknown node ("${e?.source}" -> "${e?.target}"); ignored.`);
+      return;
     }
     if (e.source === e.target) {
       warnings.push(`Edge #${i}: self-loop on "${e.source}" ignored.`);
       return;
     }
-    const w = e.weight ?? 1;
+    let w = e.weight ?? 1;
     if (!Number.isFinite(w)) {
       warnings.push(`Edge #${i}: non-finite weight, using 1.`);
+      w = 1;
     }
-    edges.push({
-      index: edges.length,
-      source: e.source,
-      target: e.target,
-      weight: Number.isFinite(w) ? w : 1,
-    });
+    const key = e.source < e.target ? `${e.source}\u0000${e.target}` : `${e.target}\u0000${e.source}`;
+    const seen = edgeByPair.get(key);
+    if (seen) {
+      seen.weight = Math.max(seen.weight, w); // keep the strongest evidence
+      duplicates++;
+      return;
+    }
+    const edge: NormalizedEdge = { index: edges.length, source: e.source, target: e.target, weight: w };
+    edgeByPair.set(key, edge);
+    edges.push(edge);
   });
+  if (duplicates) {
+    warnings.push(`${duplicates} duplicate interaction(s) (same pair, either direction) merged; the highest weight is kept.`);
+  }
 
   /* analysis units */
   const units: AnalysisUnit[] = [];
@@ -204,7 +207,7 @@ export function normalizeNetwork(data: NetworkData): NormalizedNetwork {
       units.push({
         id: g.id,
         label: g.label ?? g.id,
-        color: g.color ?? DEFAULT_PALETTE[(species.size + gi++) % DEFAULT_PALETTE.length],
+        color: g.color ?? categoricalColor(species.size + gi++),
         species: members,
       });
     }

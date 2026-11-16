@@ -92,8 +92,12 @@ export function makeDemoData(n = 110, seed = 42): NetworkData {
       if (idx.length < 2 || rnd() < 0.15) continue;
       const para = b * 18 + k + 18;
       if ((b + k) % 4 === 0 && para < n) idx.push(para);
-      idx.forEach((i) => inGroup.add(i));
-      orthogroups.push({ id: `OG${String(orthogroups.length + 1).padStart(4, '0')}`, members: idx.map((i) => ids[i]) });
+      // The paralog is the slot-k protein of the next block: a protein already claimed as a
+      // paralog must not be listed again by that block's own orthogroup (one orthogroup per protein).
+      const members = idx.filter((i) => !inGroup.has(i));
+      if (members.length < 2) continue;
+      members.forEach((i) => inGroup.add(i));
+      orthogroups.push({ id: `OG${String(orthogroups.length + 1).padStart(4, '0')}`, members: members.map((i) => ids[i]) });
     }
   }
 

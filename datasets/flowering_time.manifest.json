@@ -1,0 +1,127 @@
+{
+  "title": "Flowering time in A. thaliana (GWAS) and rice (curated genes)",
+  "dataset": "flowering_time",
+  "fetched": "2026-11-16",
+  "trait": "flowering time",
+  "config": {
+    "SEED_MIN_STUDIES": 5,
+    "SEED_MIN_PAPERS": 2,
+    "ANNOT_MIN_STUDIES": 3,
+    "ANNOT_MIN_PAPERS": 1,
+    "ADD_NODES": 30,
+    "SCORE": {
+      "Ath": 0.9,
+      "Osa": 0.7
+    }
+  },
+  "gwas": {
+    "catalog": "AraGWAS Catalog (aragwas.1001genomes.org)",
+    "studiesUsed": 36,
+    "studyIds": [
+      11,
+      30,
+      31,
+      34,
+      37,
+      47,
+      48,
+      49,
+      53,
+      86,
+      89,
+      99,
+      100,
+      102,
+      104,
+      113,
+      116,
+      117,
+      118,
+      119,
+      120,
+      121,
+      125,
+      126,
+      129,
+      130,
+      132,
+      134,
+      136,
+      140,
+      141,
+      261,
+      262,
+      701,
+      702,
+      703
+    ],
+    "genesWithHit": 1793,
+    "minStudies": 3
+  },
+  "rice": {
+    "catalog": "funRiceGenes (funricegenes.github.io), geneKeyword table",
+    "keywords": [
+      "flowering time",
+      "heading date",
+      "flowering"
+    ],
+    "genes": 134
+  },
+  "seeds": {
+    "Ath": {
+      "genes": 45,
+      "resolved": 45
+    },
+    "Osa": {
+      "genes": 33,
+      "resolved": 33
+    }
+  },
+  "stringVersion": "12.5",
+  "nodes": {
+    "Ath": 66,
+    "Osa": 77
+  },
+  "pulledByOrthology": {
+    "Ath": 22,
+    "Osa": 24
+  },
+  "blast": "blastp: 2.12.0+",
+  "counts": {
+    "nodes": 141,
+    "perSpecies": {
+      "Ath": 66,
+      "Osa": 75
+    },
+    "annotatedWithTrait": {
+      "Ath": 14,
+      "Osa": 25
+    },
+    "notAnnotated": {
+      "Ath": 52,
+      "Osa": 50
+    },
+    "edges": 287,
+    "edgesPerSpecies": {
+      "Ath": 112,
+      "Osa": 175
+    },
+    "orthogroups": 47,
+    "withoutCompartment": 10,
+    "multiLocalised": 28,
+    "localisationSource": {
+      "none": 10,
+      "inherited": 10,
+      "curated": 93,
+      "go": 28
+    },
+    "orthogroupsWithBothSpecies": 47
+  },
+  "method": {
+    "traitAth": "AraGWAS Catalog: genes annotated to SNPs with score >= the study Bonferroni threshold in >= 3 flowering-time studies are annotated; the network is seeded from genes with >= 5 studies (SNP-to-gene annotation is positional, so a hit does not prove the gene is causal)",
+    "traitOsa": "funRiceGenes: genes with the keywords flowering time, heading date, flowering are annotated (>= 1 paper); the network is seeded from genes with >= 2 papers",
+    "network": "STRING functional network of the trait genes plus up to 30 best-connected partners per species (score >= {\"Ath\":0.9,\"Osa\":0.7}); ortholog partners of all nodes are added, then edges among all nodes",
+    "orthology": "blastp reciprocal best hit between the node sets and the other species proteome (e <= 1e-10); one-sided best hits with identity >= 40 % join the group of their hit",
+    "trait": "annotations.trait = \"flowering time\" only where the source supports it; un-annotated nodes are STRING partners or orthologs of annotated ones"
+  }
+}

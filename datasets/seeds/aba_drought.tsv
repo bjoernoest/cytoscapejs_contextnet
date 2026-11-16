@@ -1,0 +1,37 @@
+agi	symbol	role
+AT4G17870	PYR1	ABA receptor
+AT5G46790	PYL1	ABA receptor
+AT2G26040	PYL2	ABA receptor
+AT2G38310	PYL4	ABA receptor
+AT5G05440	PYL5	ABA receptor
+AT2G40330	PYL6	ABA receptor
+AT5G53160	PYL8	ABA receptor
+AT4G26080	ABI1	PP2C phosphatase
+AT5G57050	ABI2	PP2C phosphatase
+AT1G72770	HAB1	PP2C phosphatase
+AT1G17550	HAB2	PP2C phosphatase
+AT3G11410	PP2CA	PP2C phosphatase
+AT3G50500	SnRK2.2	SnRK2 kinase
+AT5G66880	SnRK2.3	SnRK2 kinase
+AT4G33950	OST1	SnRK2 kinase
+AT2G17290	CPK6	calcium-dependent kinase
+AT1G45249	ABF2	bZIP transcription factor
+AT4G34000	ABF3	bZIP transcription factor
+AT3G19290	ABF4	bZIP transcription factor
+AT2G36270	ABI5	bZIP transcription factor
+AT5G05410	DREB2A	AP2/ERF transcription factor
+AT1G64060	RBOHF	NADPH oxidase
+AT5G47910	RBOHD	NADPH oxidase
+AT1G12480	SLAC1	anion channel
+AT5G46240	KAT1	potassium channel
+AT5G67030	ABA1	ABA biosynthesis
+AT3G14440	NCED3	ABA biosynthesis
+AT1G52340	ABA2	ABA biosynthesis
+AT2G27150	AAO3	ABA biosynthesis
+AT1G16540	ABA3	ABA biosynthesis
+AT4G19230	CYP707A1	ABA catabolism
+AT5G45340	CYP707A3	ABA catabolism
+AT1G71960	ABCG25	ABA transporter
+AT1G15520	ABCG40	ABA transporter
+AT5G52300	RD29B	stress-responsive
+AT5G66400	RAB18	stress-responsive

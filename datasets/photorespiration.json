@@ -1,0 +1,1890 @@
+{
+ "compartments": [
+  {
+   "id": "cytosol",
+   "label": "Cytosol",
+   "color": "#f28e2b"
+  },
+  {
+   "id": "chloroplast",
+   "label": "Chloroplast",
+   "color": "#59a14f"
+  },
+  {
+   "id": "mitochondrion",
+   "label": "Mitochondrion",
+   "color": "#e15759"
+  },
+  {
+   "id": "peroxisome",
+   "label": "Peroxisome",
+   "color": "#b07aa1"
+  },
+  {
+   "id": "plasma_membrane",
+   "label": "Plasma membrane",
+   "color": "#edc948"
+  }
+ ],
+ "species": [
+  {
+   "id": "Ath",
+   "label": "A. thaliana",
+   "color": "#2b8a3e"
+  },
+  {
+   "id": "Osa",
+   "label": "O. sativa",
+   "color": "#e8590c"
+  },
+  {
+   "id": "Zma",
+   "label": "Z. mays",
+   "color": "#1971c2"
+  }
+ ],
+ "speciesGroups": [
+  {
+   "id": "monocots",
+   "label": "Monocots",
+   "color": "#c2255c",
+   "species": [
+    "Osa",
+    "Zma"
+   ]
+  }
+ ],
+ "orthogroups": [
+  {
+   "id": "OG001",
+   "label": "BASS6",
+   "members": [
+    "A0A804QBJ0",
+    "Q650U0",
+    "Q8VYY4"
+   ]
+  },
+  {
+   "id": "OG002",
+   "label": "BOU",
+   "members": [
+    "A0A804LNP6",
+    "Q7XBY4",
+    "Q93XM7"
+   ]
+  },
+  {
+   "id": "OG003",
+   "label": "CAT2/CAT1/CAT3",
+   "members": [
+    "A0A0P0VDY9",
+    "A0A804PDG1",
+    "P18123",
+    "P25819",
+    "Q10S82",
+    "Q42547",
+    "Q96528"
+   ]
+  },
+  {
+   "id": "OG004",
+   "label": "DiT1",
+   "members": [
+    "A0A804ULJ8",
+    "Q2QPW3",
+    "Q9LXV3"
+   ]
+  },
+  {
+   "id": "OG005",
+   "label": "DiT2",
+   "members": [
+    "A0A804LSJ4",
+    "Q0J4Y5",
+    "Q9FMF7"
+   ]
+  },
+  {
+   "id": "OG006",
+   "label": "GDCH1",
+   "members": [
+    "A0A804RFH4",
+    "P25855"
+   ]
+  },
+  {
+   "id": "OG007",
+   "label": "GDCH2",
+   "members": [
+    "A0A804PF83",
+    "O82179",
+    "Q6H713"
+   ]
+  },
+  {
+   "id": "OG008",
+   "label": "GGAT1/GGAT2",
+   "members": [
+    "A0A1D6FA18",
+    "Q69UU3",
+    "Q9LR30",
+    "Q9S7E9"
+   ]
+  },
+  {
+   "id": "OG009",
+   "label": "GLDP2/GLDP1",
+   "members": [
+    "A0A0P0WYZ5",
+    "A0A804PPI4",
+    "K7TIN2",
+    "O80988",
+    "Q94B78"
+   ]
+  },
+  {
+   "id": "OG010",
+   "label": "GLDT",
+   "members": [
+    "A0A0P0WF18",
+    "O65396"
+   ]
+  },
+  {
+   "id": "OG011",
+   "label": "GLU2/GLU1",
+   "members": [
+    "P23225",
+    "Q69RJ0",
+    "Q9T0P4",
+    "Q9ZNZ7"
+   ]
+  },
+  {
+   "id": "OG012",
+   "label": "GLYK",
+   "members": [
+    "A0A804PTF6",
+    "Q5QLG3",
+    "Q944I4"
+   ]
+  },
+  {
+   "id": "OG013",
+   "label": "GOX1/GOX2",
+   "members": [
+    "A0A3L6E0R4",
+    "Q6YT73",
+    "Q9LRR9",
+    "Q9LRS0"
+   ]
+  },
+  {
+   "id": "OG014",
+   "label": "GS2",
+   "members": [
+    "A0A804RQC9",
+    "P14655",
+    "Q43127"
+   ]
+  },
+  {
+   "id": "OG015",
+   "label": "HPR1",
+   "members": [
+    "A0A804PED7",
+    "Q6YU90",
+    "Q9C9W5"
+   ]
+  },
+  {
+   "id": "OG016",
+   "label": "HPR2",
+   "members": [
+    "A0A1D6KCW2",
+    "Q8W0A4",
+    "Q9CA90"
+   ]
+  },
+  {
+   "id": "OG017",
+   "label": "HPR3",
+   "members": [
+    "A0A804UCL7",
+    "Q7XRA2",
+    "Q9LE33"
+   ]
+  },
+  {
+   "id": "OG018",
+   "label": "PLGG1",
+   "members": [
+    "A0A1D6KA64",
+    "Q7XBT7",
+    "Q9FVQ4"
+   ]
+  },
+  {
+   "id": "OG019",
+   "label": "RBCS1A",
+   "members": [
+    "P10795",
+    "Q2QTJ7"
+   ]
+  },
+  {
+   "id": "OG020",
+   "label": "RCA",
+   "members": [
+    "A0A804NJ73",
+    "P10896",
+    "P93431"
+   ]
+  },
+  {
+   "id": "OG021",
+   "label": "SGAT",
+   "members": [
+    "A0A804LSZ2",
+    "Q56YA5",
+    "Q6ZFI6"
+   ]
+  },
+  {
+   "id": "OG022",
+   "label": "SHMT2/SHMT1",
+   "members": [
+    "A0A804M3K1",
+    "Q10D68",
+    "Q94C74",
+    "Q9SZJ5"
+   ]
+  },
+  {
+   "id": "OG023",
+   "label": "mtLPD1/mtLPD2",
+   "members": [
+    "A0A0P0V236",
+    "A0A1D6MSE3",
+    "Q9M5K2",
+    "Q9M5K3"
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "id": "A0A0P0V236",
+   "label": "OsmtLPD1",
+   "species": "Osa",
+   "compartments": [
+    "mitochondrion"
+   ],
+   "annotations": {
+    "name": "Dihydrolipoyl dehydrogenase",
+    "role": "lipoamide dehydrogenase",
+    "localisation_source": "go"
+   }
+  },
+  {
+   "id": "A0A0P0VDY9",
+   "label": "OsCAT1",
+   "species": "Osa",
+   "compartments": [
+    "cytosol"
+   ],
+   "annotations": {
+    "name": "Os02g0115700 protein",
+    "role": "catalase",
+    "localisation_source": "inherited"
+   }
+  },
+  {
+   "id": "A0A0P0WF18",
+   "label": "OsGLDT",
+   "species": "Osa",
+   "compartments": [
+    "mitochondrion"
+   ],
+   "annotations": {
+    "name": "Aminomethyltransferase (EC 2.1.2.10)",
+    "role": "glycine decarboxylase T protein",
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "A0A0P0WYZ5",
+   "label": "OsGLDP2",
+   "species": "Osa",
+   "compartments": [
+    "mitochondrion"
+   ],
+   "annotations": {
+    "name": "glycine dehydrogenase (aminomethyl-transferring)",
+    "role": "glycine decarboxylase P protein",
+    "localisation_source": "go"
+   }
+  },
+  {
+   "id": "A0A1D6FA18",
+   "label": "ZmGGAT2",
+   "species": "Zma",
+   "compartments": [
+    "peroxisome"
+   ],
+   "annotations": {
+    "name": "alanine transaminase",
+    "role": "glutamate:glyoxylate aminotransferase",
+    "localisation_source": "go"
+   }
+  },
+  {
+   "id": "A0A1D6KA64",
+   "label": "ZmPLGG1",
+   "species": "Zma",
+   "compartments": [
+    "chloroplast"
+   ],
+   "annotations": {
+    "name": "Uncharacterized protein",
+    "role": "glycolate/glycerate transporter",
+    "localisation_source": "go"
+   }
+  },
+  {
+   "id": "A0A1D6KCW2",
+   "label": "ZmHPR2",
+   "species": "Zma",
+   "compartments": [
+    "cytosol"
+   ],
+   "annotations": {
+    "name": "Uncharacterized protein",
+    "role": "hydroxypyruvate reductase",
+    "localisation_source": "go"
+   }
+  },
+  {
+   "id": "A0A1D6MSE3",
+   "label": "ZmmtLPD1",
+   "species": "Zma",
+   "compartments": [
+    "mitochondrion"
+   ],
+   "annotations": {
+    "name": "Dihydrolipoyl dehydrogenase",
+    "role": "lipoamide dehydrogenase",
+    "localisation_source": "go"
+   }
+  },
+  {
+   "id": "A0A3L6E0R4",
+   "label": "ZmGO1",
+   "species": "Zma",
+   "compartments": [
+    "peroxisome"
+   ],
+   "annotations": {
+    "name": "Glycolate oxidase 1 (GOX)",
+    "role": "glycolate oxidase",
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "A0A804LNP6",
+   "label": "ZmBOU",
+   "species": "Zma",
+   "compartments": [
+    "mitochondrion"
+   ],
+   "annotations": {
+    "name": "Uncharacterized protein",
+    "role": "mitochondrial carrier",
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "A0A804LSJ4",
+   "label": "ZmDiT2",
+   "species": "Zma",
+   "compartments": [
+    "chloroplast"
+   ],
+   "annotations": {
+    "name": "Uncharacterized protein",
+    "role": "dicarboxylate transporter",
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "A0A804LSZ2",
+   "label": "ZmSGAT",
+   "species": "Zma",
+   "compartments": [
+    "peroxisome"
+   ],
+   "annotations": {
+    "name": "alanine--glyoxylate transaminase",
+    "role": "serine:glyoxylate aminotransferase",
+    "localisation_source": "inherited"
+   }
+  },
+  {
+   "id": "A0A804M3K1",
+   "label": "ZmSHMT1",
+   "species": "Zma",
+   "compartments": [
+    "mitochondrion",
+    "cytosol"
+   ],
+   "annotations": {
+    "name": "Serine hydroxymethyltransferase",
+    "role": "serine hydroxymethyltransferase",
+    "localisation_source": "inherited"
+   }
+  },
+  {
+   "id": "A0A804NJ73",
+   "label": "ZmRCA",
+   "species": "Zma",
+   "compartments": [
+    "chloroplast"
+   ],
+   "annotations": {
+    "name": "Ribulose bisphosphate carboxylase/oxygenase activase, chloroplastic (RA)",
+    "role": "rubisco activase",
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "A0A804PDG1",
+   "label": "ZmCAT2",
+   "species": "Zma",
+   "compartments": [
+    "peroxisome"
+   ],
+   "annotations": {
+    "name": "Catalase",
+    "role": "catalase",
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "A0A804PED7",
+   "label": "ZmHPR1",
+   "species": "Zma",
+   "compartments": [
+    "peroxisome"
+   ],
+   "annotations": {
+    "name": "glycerate dehydrogenase",
+    "role": "hydroxypyruvate reductase",
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "A0A804PF83",
+   "label": "ZmGDCH2",
+   "species": "Zma",
+   "compartments": [
+    "mitochondrion"
+   ],
+   "annotations": {
+    "name": "Glycine cleavage system H protein",
+    "role": "glycine decarboxylase H protein",
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "A0A804PPI4",
+   "label": "ZmGLDP1",
+   "species": "Zma",
+   "compartments": [
+    "mitochondrion"
+   ],
+   "annotations": {
+    "name": "Glycine dehydrogenase C-terminal domain-containing protein",
+    "role": "glycine decarboxylase P protein",
+    "localisation_source": "inherited"
+   }
+  },
+  {
+   "id": "A0A804PTF6",
+   "label": "ZmGLYK",
+   "species": "Zma",
+   "compartments": [
+    "chloroplast"
+   ],
+   "annotations": {
+    "name": "Phosphoribulokinase/uridine kinase domain-containing protein",
+    "role": "glycerate kinase",
+    "localisation_source": "inherited"
+   }
+  },
+  {
+   "id": "A0A804QBJ0",
+   "label": "ZmBASS6",
+   "species": "Zma",
+   "compartments": [
+    "chloroplast"
+   ],
+   "annotations": {
+    "name": "Uncharacterized protein",
+    "role": "glycolate transporter",
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "A0A804RFH4",
+   "label": "ZmGDCH1",
+   "species": "Zma",
+   "compartments": [
+    "mitochondrion"
+   ],
+   "annotations": {
+    "name": "Glycine cleavage system H protein",
+    "role": "glycine decarboxylase H protein",
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "A0A804RQC9",
+   "label": "ZmGS2",
+   "species": "Zma",
+   "compartments": [
+    "chloroplast"
+   ],
+   "annotations": {
+    "name": "Glutamine synthetase",
+    "role": "glutamine synthetase",
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "A0A804UCL7",
+   "label": "ZmHPR3",
+   "species": "Zma",
+   "compartments": [
+    "chloroplast"
+   ],
+   "annotations": {
+    "name": "Uncharacterized protein",
+    "role": "hydroxypyruvate reductase",
+    "localisation_source": "inherited"
+   }
+  },
+  {
+   "id": "A0A804ULJ8",
+   "label": "ZmDiT1",
+   "species": "Zma",
+   "compartments": [
+    "chloroplast"
+   ],
+   "annotations": {
+    "name": "Uncharacterized protein",
+    "role": "dicarboxylate transporter",
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "K7TIN2",
+   "label": "ZmGLDP2",
+   "species": "Zma",
+   "compartments": [
+    "mitochondrion"
+   ],
+   "annotations": {
+    "name": "Glycine cleavage system P protein",
+    "role": "glycine decarboxylase P protein",
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "O65396",
+   "label": "GLDT",
+   "species": "Ath",
+   "compartments": [
+    "mitochondrion"
+   ],
+   "annotations": {
+    "name": "Aminomethyltransferase, mitochondrial (EC 2.1.2.10) (Glycine cleavage system T protein)",
+    "role": "glycine decarboxylase T protein",
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "O80988",
+   "label": "GLDP2",
+   "species": "Ath",
+   "compartments": [
+    "mitochondrion"
+   ],
+   "annotations": {
+    "name": "Glycine dehydrogenase (decarboxylating) 2, mitochondrial (EC 1.4.4.2) (Glycine cleavage system P protein 2) (Glycine decarboxylase 2) (Glycine decarboxylase P-protein 2) (AtGLDP2) (Glycine dehydrogenase (aminomethyl-transferring) 2)",
+    "role": "glycine decarboxylase P protein",
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "O82179",
+   "label": "GDCH2",
+   "species": "Ath",
+   "compartments": [
+    "mitochondrion"
+   ],
+   "annotations": {
+    "name": "Glycine cleavage system H protein 2, mitochondrial",
+    "role": "glycine decarboxylase H protein",
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "P0DKC3",
+   "label": "PGLP1",
+   "species": "Ath",
+   "compartments": [
+    "chloroplast"
+   ],
+   "annotations": {
+    "name": "Phosphoglycolate phosphatase 1A, chloroplastic",
+    "role": "2-phosphoglycolate phosphatase",
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "P10795",
+   "label": "RBCS1A",
+   "species": "Ath",
+   "compartments": [
+    "chloroplast"
+   ],
+   "annotations": {
+    "name": "Ribulose bisphosphate carboxylase small subunit 1A, chloroplastic",
+    "role": "rubisco small subunit",
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "P10896",
+   "label": "RCA",
+   "species": "Ath",
+   "compartments": [
+    "chloroplast"
+   ],
+   "annotations": {
+    "name": "Ribulose bisphosphate carboxylase/oxygenase activase, chloroplastic (RA)",
+    "role": "rubisco activase",
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "P14655",
+   "label": "OsGLN2",
+   "species": "Osa",
+   "compartments": [
+    "chloroplast"
+   ],
+   "annotations": {
+    "name": "Glutamine synthetase, chloroplastic (EC 6.3.1.2) (Glutamate--ammonia ligase GLN2) (OsGLN2) (OsGS2)",
+    "role": "glutamine synthetase",
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "P18123",
+   "label": "ZmCAT3",
+   "species": "Zma",
+   "compartments": [
+    "mitochondrion"
+   ],
+   "annotations": {
+    "name": "Catalase isozyme 3",
+    "role": "catalase",
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "P23225",
+   "label": "ZmGLSF",
+   "species": "Zma",
+   "compartments": [
+    "chloroplast"
+   ],
+   "annotations": {
+    "name": "Ferredoxin-dependent glutamate synthase, chloroplastic (EC 1.4.7.1)",
+    "role": "ferredoxin-dependent glutamate synthase",
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "P25819",
+   "label": "CAT2",
+   "species": "Ath",
+   "compartments": [
+    "cytosol",
+    "peroxisome"
+   ],
+   "annotations": {
+    "name": "Catalase-2",
+    "role": "catalase",
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "P25855",
+   "label": "GDCH1",
+   "species": "Ath",
+   "compartments": [
+    "mitochondrion"
+   ],
+   "annotations": {
+    "name": "Glycine cleavage system H protein 1, mitochondrial",
+    "role": "glycine decarboxylase H protein",
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "P93431",
+   "label": "OsRCA",
+   "species": "Osa",
+   "compartments": [
+    "chloroplast"
+   ],
+   "annotations": {
+    "name": "Ribulose bisphosphate carboxylase/oxygenase activase, chloroplastic (RA)",
+    "role": "rubisco activase",
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "Q0J4Y5",
+   "label": "OsDiT2",
+   "species": "Osa",
+   "compartments": [
+    "chloroplast"
+   ],
+   "annotations": {
+    "name": "Os08g0481800 protein",
+    "role": "dicarboxylate transporter",
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "Q10D68",
+   "label": "OsSHMT1",
+   "species": "Osa",
+   "compartments": [
+    "cytosol",
+    "mitochondrion"
+   ],
+   "annotations": {
+    "name": "Serine hydroxymethyltransferase",
+    "role": "serine hydroxymethyltransferase",
+    "localisation_source": "go"
+   }
+  },
+  {
+   "id": "Q10S82",
+   "label": "OsCATC",
+   "species": "Osa",
+   "compartments": [
+    "peroxisome",
+    "plasma_membrane"
+   ],
+   "annotations": {
+    "name": "Catalase isozyme C (CAT-C) (OsCatC) (EC 1.11.1.6)",
+    "role": "catalase",
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "Q2QPW3",
+   "label": "OsDiT1",
+   "species": "Osa",
+   "compartments": [
+    "chloroplast"
+   ],
+   "annotations": {
+    "name": "Os12g0515400 protein",
+    "role": "dicarboxylate transporter",
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "Q2QTJ7",
+   "label": "OsRBCS",
+   "species": "Osa",
+   "compartments": [
+    "chloroplast"
+   ],
+   "annotations": {
+    "name": "Ribulose bisphosphate carboxylase small subunit, chloroplastic",
+    "role": "rubisco small subunit",
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "Q42547",
+   "label": "CAT3",
+   "species": "Ath",
+   "compartments": [
+    "peroxisome"
+   ],
+   "annotations": {
+    "name": "Catalase-3",
+    "role": "catalase",
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "Q43127",
+   "label": "GS2",
+   "species": "Ath",
+   "compartments": [
+    "chloroplast",
+    "mitochondrion"
+   ],
+   "annotations": {
+    "name": "Glutamine synthetase, chloroplastic/mitochondrial (EC 6.3.1.2) (GS2)",
+    "role": "glutamine synthetase",
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "Q56YA5",
+   "label": "SGAT",
+   "species": "Ath",
+   "compartments": [
+    "peroxisome"
+   ],
+   "annotations": {
+    "name": "Serine--glyoxylate aminotransferase (EC 2.6.1.45) (Alanine--glyoxylate aminotransferase) (AGT) (EC 2.6.1.44) (Asparagine aminotransferase) (EC 2.6.1.-) (Serine--pyruvate aminotransferase)",
+    "role": "serine:glyoxylate aminotransferase",
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "Q5QLG3",
+   "label": "OsGLYK",
+   "species": "Osa",
+   "compartments": [
+    "chloroplast",
+    "cytosol"
+   ],
+   "annotations": {
+    "name": "Os01g0682500 protein",
+    "role": "glycerate kinase",
+    "localisation_source": "go"
+   }
+  },
+  {
+   "id": "Q650U0",
+   "label": "OsBASS5",
+   "species": "Osa",
+   "compartments": [
+    "chloroplast"
+   ],
+   "annotations": {
+    "name": "Probable sodium/metabolite cotransporter BASS5, chloroplastic",
+    "role": "glycolate transporter",
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "Q69RJ0",
+   "label": "OsGLU",
+   "species": "Osa",
+   "compartments": [
+    "chloroplast"
+   ],
+   "annotations": {
+    "name": "Ferredoxin-dependent glutamate synthase, chloroplastic (EC 1.4.7.1)",
+    "role": "ferredoxin-dependent glutamate synthase",
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "Q69UU3",
+   "label": "OsGGAT2",
+   "species": "Osa",
+   "compartments": [
+    "peroxisome"
+   ],
+   "annotations": {
+    "name": "Os07g0108300 protein",
+    "role": "glutamate:glyoxylate aminotransferase",
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "Q6H713",
+   "label": "OsGDCH2",
+   "species": "Osa",
+   "compartments": [
+    "mitochondrion"
+   ],
+   "annotations": {
+    "name": "Glycine cleavage system H protein",
+    "role": "glycine decarboxylase H protein",
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "Q6YT73",
+   "label": "OsGLO5",
+   "species": "Osa",
+   "compartments": [
+    "peroxisome"
+   ],
+   "annotations": {
+    "name": "Glycolate oxidase 5 (GOX 3) (OsGLO5) (EC 1.1.3.15) (Peroxisomal (S)-2-hydroxy-acid oxidase GLO5)",
+    "role": "glycolate oxidase",
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "Q6YU90",
+   "label": "OsHPR1",
+   "species": "Osa",
+   "compartments": [
+    "peroxisome"
+   ],
+   "annotations": {
+    "name": "glycerate dehydrogenase",
+    "role": "hydroxypyruvate reductase",
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "Q6ZFI6",
+   "label": "OsSGAT",
+   "species": "Osa",
+   "compartments": [
+    "peroxisome"
+   ],
+   "annotations": {
+    "name": "alanine--glyoxylate transaminase",
+    "role": "serine:glyoxylate aminotransferase",
+    "localisation_source": "go"
+   }
+  },
+  {
+   "id": "Q7XBT7",
+   "label": "OsPLGG1",
+   "species": "Osa",
+   "compartments": [
+    "chloroplast"
+   ],
+   "annotations": {
+    "name": "Os10g0578800 protein",
+    "role": "glycolate/glycerate transporter",
+    "localisation_source": "go"
+   }
+  },
+  {
+   "id": "Q7XBY4",
+   "label": "OsBOU",
+   "species": "Osa",
+   "compartments": [
+    "mitochondrion"
+   ],
+   "annotations": {
+    "name": "Os10g0573700 protein",
+    "role": "mitochondrial carrier",
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "Q7XRA2",
+   "label": "OsHPR3",
+   "species": "Osa",
+   "compartments": [
+    "cytosol"
+   ],
+   "annotations": {
+    "name": "Os04g0107500 protein",
+    "role": "hydroxypyruvate reductase",
+    "localisation_source": "go"
+   }
+  },
+  {
+   "id": "Q8VYY4",
+   "label": "BASS6",
+   "species": "Ath",
+   "compartments": [
+    "chloroplast"
+   ],
+   "annotations": {
+    "name": "Probable sodium/metabolite cotransporter BASS6, chloroplastic (Bile acid transporter 4)",
+    "role": "glycolate transporter",
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "Q8W0A4",
+   "label": "OsHPR2",
+   "species": "Osa",
+   "compartments": [
+    "cytosol"
+   ],
+   "annotations": {
+    "name": "Os01g0228600 protein",
+    "role": "hydroxypyruvate reductase",
+    "localisation_source": "inherited"
+   }
+  },
+  {
+   "id": "Q93XM7",
+   "label": "BOU",
+   "species": "Ath",
+   "compartments": [
+    "mitochondrion"
+   ],
+   "annotations": {
+    "name": "Mitochondrial carnitine/acylcarnitine carrier-like protein (Carnitine/acylcarnitine translocase-like protein) (CAC-like protein)",
+    "role": "mitochondrial carrier",
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "Q944I4",
+   "label": "GLYK",
+   "species": "Ath",
+   "compartments": [
+    "chloroplast"
+   ],
+   "annotations": {
+    "name": "D-glycerate 3-kinase, chloroplastic (AtGLYK)",
+    "role": "glycerate kinase",
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "Q94B78",
+   "label": "GLDP1",
+   "species": "Ath",
+   "compartments": [
+    "mitochondrion"
+   ],
+   "annotations": {
+    "name": "Glycine dehydrogenase (decarboxylating) 1, mitochondrial (EC 1.4.4.2) (Glycine cleavage system P protein 1) (Glycine decarboxylase 1) (Glycine decarboxylase P-protein 1) (AtGLDP1) (Glycine dehydrogenase (aminomethyl-transferring) 1)",
+    "role": "glycine decarboxylase P protein",
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "Q94C74",
+   "label": "SHMT2",
+   "species": "Ath",
+   "compartments": [
+    "mitochondrion"
+   ],
+   "annotations": {
+    "name": "Serine hydroxymethyltransferase 2, mitochondrial (AtSHMT2) (EC 2.1.2.1) (Glycine hydroxymethyltransferase 2)",
+    "role": "serine hydroxymethyltransferase",
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "Q96528",
+   "label": "CAT1",
+   "species": "Ath",
+   "compartments": [
+    "cytosol"
+   ],
+   "annotations": {
+    "name": "Catalase-1",
+    "role": "catalase",
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "Q9C9W5",
+   "label": "HPR1",
+   "species": "Ath",
+   "compartments": [
+    "peroxisome"
+   ],
+   "annotations": {
+    "name": "Glycerate dehydrogenase HPR, peroxisomal (GDH) (EC 1.1.1.29) (NADH-dependent hydroxypyruvate reductase 1) (AtHPR1)",
+    "role": "hydroxypyruvate reductase",
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "Q9CA90",
+   "label": "HPR2",
+   "species": "Ath",
+   "compartments": [
+    "cytosol"
+   ],
+   "annotations": {
+    "name": "Glyoxylate/hydroxypyruvate reductase A HPR2 (EC 1.1.1.79) (EC 1.1.1.81) (NAD(P)H-dependent hydroxypyruvate reductase 2) (AtHPR2)",
+    "role": "hydroxypyruvate reductase",
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "Q9FMF7",
+   "label": "DiT2",
+   "species": "Ath",
+   "compartments": [
+    "chloroplast"
+   ],
+   "annotations": {
+    "name": "Dicarboxylate transporter 2.1, chloroplastic (AtpDCT1)",
+    "role": "dicarboxylate transporter",
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "Q9FVQ4",
+   "label": "PLGG1",
+   "species": "Ath",
+   "compartments": [
+    "chloroplast"
+   ],
+   "annotations": {
+    "name": "Plastidal glycolate/glycerate translocator 1, chloroplastic (Bacterial membrane protein LrgB-like protein)",
+    "role": "glycolate/glycerate transporter",
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "Q9LE33",
+   "label": "HPR3",
+   "species": "Ath",
+   "compartments": [
+    "chloroplast"
+   ],
+   "annotations": {
+    "name": "Glyoxylate/hydroxypyruvate reductase HPR3 (EC 1.1.1.79) (EC 1.1.1.81) (NAD(P)H-dependent hydroxypyruvate reductase 3) (AtHPR3)",
+    "role": "hydroxypyruvate reductase",
+    "localisation_source": "go"
+   }
+  },
+  {
+   "id": "Q9LR30",
+   "label": "GGAT1",
+   "species": "Ath",
+   "compartments": [
+    "peroxisome"
+   ],
+   "annotations": {
+    "name": "Glutamate--glyoxylate aminotransferase 1 (AtGGT2) (EC 2.6.1.4) (Alanine aminotransferase GGT1) (EC 2.6.1.2) (Alanine--glyoxylate aminotransferase GGT1) (EC 2.6.1.44) (Alanine-2-oxoglutarate aminotransferase 1)",
+    "role": "glutamate:glyoxylate aminotransferase",
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "Q9LRR9",
+   "label": "GOX1",
+   "species": "Ath",
+   "compartments": [
+    "peroxisome"
+   ],
+   "annotations": {
+    "name": "Glycolate oxidase 1 (AtGLO1) (GOX1) (EC 1.1.3.15) ((S)-2-hydroxy-acid oxidase GLO1)",
+    "role": "glycolate oxidase",
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "Q9LRS0",
+   "label": "GOX2",
+   "species": "Ath",
+   "compartments": [
+    "peroxisome"
+   ],
+   "annotations": {
+    "name": "Glycolate oxidase 2 (AtGLO2) (GOX2) (EC 1.1.3.15) ((S)-2-hydroxy-acid oxidase GLO2)",
+    "role": "glycolate oxidase",
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "Q9LXV3",
+   "label": "DiT1",
+   "species": "Ath",
+   "compartments": [
+    "chloroplast"
+   ],
+   "annotations": {
+    "name": "Dicarboxylate transporter 1, chloroplastic (2-oxoglutarate/malate translocator 1)",
+    "role": "dicarboxylate transporter",
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "Q9M5K2",
+   "label": "mtLPD2",
+   "species": "Ath",
+   "compartments": [
+    "mitochondrion"
+   ],
+   "annotations": {
+    "name": "Dihydrolipoyl dehydrogenase 2, mitochondrial (AtmLPD2) (mtLPD2) (EC 1.8.1.4) (Dihydrolipoamide dehydrogenase 2) (Glycine cleavage system L protein 2) (Pyruvate dehydrogenase complex E3 subunit 2) (E3-2)",
+    "role": "lipoamide dehydrogenase",
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "Q9M5K3",
+   "label": "mtLPD1",
+   "species": "Ath",
+   "compartments": [
+    "mitochondrion"
+   ],
+   "annotations": {
+    "name": "Dihydrolipoyl dehydrogenase 1, mitochondrial (AtmLPD1) (mtLPD1) (EC 1.8.1.4) (Dihydrolipoamide dehydrogenase 1) (Glycine cleavage system L protein 1) (Pyruvate dehydrogenase complex E3 subunit 1) (E3-1)",
+    "role": "lipoamide dehydrogenase",
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "Q9S7E9",
+   "label": "GGAT2",
+   "species": "Ath",
+   "compartments": [
+    "peroxisome"
+   ],
+   "annotations": {
+    "name": "Glutamate--glyoxylate aminotransferase 2 (AtGGT2) (EC 2.6.1.4) (Alanine aminotransferase GGT2) (EC 2.6.1.2) (Alanine--glyoxylate aminotransferase GGT2) (EC 2.6.1.44) (Alanine-2-oxoglutarate aminotransferase 2)",
+    "role": "glutamate:glyoxylate aminotransferase",
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "Q9SZJ5",
+   "label": "SHMT1",
+   "species": "Ath",
+   "compartments": [
+    "mitochondrion",
+    "cytosol"
+   ],
+   "annotations": {
+    "name": "Serine hydroxymethyltransferase 1, mitochondrial (AtSHMT1) (EC 2.1.2.1) (Glycine hydroxymethyltransferase 1) (Serine Transhydroxymethyltransferase) (STM)",
+    "role": "serine hydroxymethyltransferase",
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "Q9T0P4",
+   "label": "GLU2",
+   "species": "Ath",
+   "compartments": [
+    "chloroplast"
+   ],
+   "annotations": {
+    "name": "Ferredoxin-dependent glutamate synthase 2, chloroplastic (EC 1.4.7.1)",
+    "role": "ferredoxin-dependent glutamate synthase",
+    "localisation_source": "curated"
+   }
+  },
+  {
+   "id": "Q9ZNZ7",
+   "label": "GLU1",
+   "species": "Ath",
+   "compartments": [
+    "chloroplast",
+    "mitochondrion"
+   ],
+   "annotations": {
+    "name": "Ferredoxin-dependent glutamate synthase 1, chloroplastic/mitochondrial (EC 1.4.7.1)",
+    "role": "ferredoxin-dependent glutamate synthase",
+    "localisation_source": "curated"
+   }
+  }
+ ],
+ "edges": [
+  {
+   "source": "A0A1D6FA18",
+   "target": "A0A1D6KCW2",
+   "weight": 0.416
+  },
+  {
+   "source": "A0A1D6FA18",
+   "target": "A0A1D6MSE3",
+   "weight": 0.95
+  },
+  {
+   "source": "A0A1D6FA18",
+   "target": "K7TIN2",
+   "weight": 0.952
+  },
+  {
+   "source": "A0A1D6FA18",
+   "target": "P23225",
+   "weight": 0.961
+  },
+  {
+   "source": "A0A1D6KCW2",
+   "target": "A0A1D6MSE3",
+   "weight": 0.383
+  },
+  {
+   "source": "A0A1D6KCW2",
+   "target": "K7TIN2",
+   "weight": 0.708
+  },
+  {
+   "source": "A0A1D6MSE3",
+   "target": "K7TIN2",
+   "weight": 0.994
+  },
+  {
+   "source": "A0A1D6MSE3",
+   "target": "P18123",
+   "weight": 0.328
+  },
+  {
+   "source": "A0A1D6MSE3",
+   "target": "P23225",
+   "weight": 0.339
+  },
+  {
+   "source": "K7TIN2",
+   "target": "P23225",
+   "weight": 0.431
+  },
+  {
+   "source": "O65396",
+   "target": "O80988",
+   "weight": 0.999
+  },
+  {
+   "source": "O65396",
+   "target": "O82179",
+   "weight": 0.997
+  },
+  {
+   "source": "O65396",
+   "target": "P25855",
+   "weight": 0.998
+  },
+  {
+   "source": "O65396",
+   "target": "Q56YA5",
+   "weight": 0.989
+  },
+  {
+   "source": "O65396",
+   "target": "Q94B78",
+   "weight": 0.999
+  },
+  {
+   "source": "O65396",
+   "target": "Q94C74",
+   "weight": 0.981
+  },
+  {
+   "source": "O65396",
+   "target": "Q9M5K2",
+   "weight": 0.994
+  },
+  {
+   "source": "O65396",
+   "target": "Q9M5K3",
+   "weight": 0.997
+  },
+  {
+   "source": "O65396",
+   "target": "Q9SZJ5",
+   "weight": 0.993
+  },
+  {
+   "source": "O80988",
+   "target": "O82179",
+   "weight": 0.997
+  },
+  {
+   "source": "O80988",
+   "target": "P25855",
+   "weight": 0.998
+  },
+  {
+   "source": "O80988",
+   "target": "Q56YA5",
+   "weight": 0.979
+  },
+  {
+   "source": "O80988",
+   "target": "Q94C74",
+   "weight": 0.987
+  },
+  {
+   "source": "O80988",
+   "target": "Q9LR30",
+   "weight": 0.963
+  },
+  {
+   "source": "O80988",
+   "target": "Q9M5K2",
+   "weight": 0.99
+  },
+  {
+   "source": "O80988",
+   "target": "Q9M5K3",
+   "weight": 0.991
+  },
+  {
+   "source": "O80988",
+   "target": "Q9S7E9",
+   "weight": 0.965
+  },
+  {
+   "source": "O80988",
+   "target": "Q9SZJ5",
+   "weight": 0.992
+  },
+  {
+   "source": "O82179",
+   "target": "Q56YA5",
+   "weight": 0.95
+  },
+  {
+   "source": "O82179",
+   "target": "Q94B78",
+   "weight": 0.997
+  },
+  {
+   "source": "O82179",
+   "target": "Q9M5K2",
+   "weight": 0.974
+  },
+  {
+   "source": "O82179",
+   "target": "Q9M5K3",
+   "weight": 0.973
+  },
+  {
+   "source": "P0DKC3",
+   "target": "Q9C9W5",
+   "weight": 0.991
+  },
+  {
+   "source": "P0DKC3",
+   "target": "Q9CA90",
+   "weight": 0.974
+  },
+  {
+   "source": "P0DKC3",
+   "target": "Q9LE33",
+   "weight": 0.969
+  },
+  {
+   "source": "P0DKC3",
+   "target": "Q9LRR9",
+   "weight": 0.987
+  },
+  {
+   "source": "P0DKC3",
+   "target": "Q9LRS0",
+   "weight": 0.981
+  },
+  {
+   "source": "P14655",
+   "target": "Q10D68",
+   "weight": 0.822
+  },
+  {
+   "source": "P14655",
+   "target": "Q69RJ0",
+   "weight": 0.985
+  },
+  {
+   "source": "P14655",
+   "target": "Q69UU3",
+   "weight": 0.976
+  },
+  {
+   "source": "P14655",
+   "target": "Q6H713",
+   "weight": 0.885
+  },
+  {
+   "source": "P25819",
+   "target": "Q9LRR9",
+   "weight": 0.966
+  },
+  {
+   "source": "P25819",
+   "target": "Q9LRS0",
+   "weight": 0.982
+  },
+  {
+   "source": "P25855",
+   "target": "Q56YA5",
+   "weight": 0.975
+  },
+  {
+   "source": "P25855",
+   "target": "Q94B78",
+   "weight": 0.997
+  },
+  {
+   "source": "P25855",
+   "target": "Q9M5K2",
+   "weight": 0.969
+  },
+  {
+   "source": "P25855",
+   "target": "Q9M5K3",
+   "weight": 0.973
+  },
+  {
+   "source": "P25855",
+   "target": "Q9SZJ5",
+   "weight": 0.969
+  },
+  {
+   "source": "Q10D68",
+   "target": "Q69RJ0",
+   "weight": 0.733
+  },
+  {
+   "source": "Q10D68",
+   "target": "Q69UU3",
+   "weight": 0.978
+  },
+  {
+   "source": "Q10D68",
+   "target": "Q6H713",
+   "weight": 0.936
+  },
+  {
+   "source": "Q10D68",
+   "target": "Q6YU90",
+   "weight": 0.781
+  },
+  {
+   "source": "Q10D68",
+   "target": "Q6ZFI6",
+   "weight": 0.983
+  },
+  {
+   "source": "Q10D68",
+   "target": "Q7XRA2",
+   "weight": 0.739
+  },
+  {
+   "source": "Q10S82",
+   "target": "Q6YT73",
+   "weight": 0.898
+  },
+  {
+   "source": "Q10S82",
+   "target": "Q6ZFI6",
+   "weight": 0.78
+  },
+  {
+   "source": "Q42547",
+   "target": "Q9LRR9",
+   "weight": 0.954
+  },
+  {
+   "source": "Q42547",
+   "target": "Q9LRS0",
+   "weight": 0.961
+  },
+  {
+   "source": "Q43127",
+   "target": "Q9LR30",
+   "weight": 0.976
+  },
+  {
+   "source": "Q43127",
+   "target": "Q9T0P4",
+   "weight": 0.99
+  },
+  {
+   "source": "Q43127",
+   "target": "Q9ZNZ7",
+   "weight": 0.994
+  },
+  {
+   "source": "Q56YA5",
+   "target": "Q94B78",
+   "weight": 0.982
+  },
+  {
+   "source": "Q56YA5",
+   "target": "Q94C74",
+   "weight": 0.97
+  },
+  {
+   "source": "Q56YA5",
+   "target": "Q9C9W5",
+   "weight": 0.995
+  },
+  {
+   "source": "Q56YA5",
+   "target": "Q9CA90",
+   "weight": 0.986
+  },
+  {
+   "source": "Q56YA5",
+   "target": "Q9LE33",
+   "weight": 0.983
+  },
+  {
+   "source": "Q56YA5",
+   "target": "Q9LR30",
+   "weight": 0.989
+  },
+  {
+   "source": "Q56YA5",
+   "target": "Q9LRR9",
+   "weight": 0.99
+  },
+  {
+   "source": "Q56YA5",
+   "target": "Q9LRS0",
+   "weight": 0.997
+  },
+  {
+   "source": "Q56YA5",
+   "target": "Q9S7E9",
+   "weight": 0.988
+  },
+  {
+   "source": "Q56YA5",
+   "target": "Q9SZJ5",
+   "weight": 0.989
+  },
+  {
+   "source": "Q5QLG3",
+   "target": "Q6YU90",
+   "weight": 0.981
+  },
+  {
+   "source": "Q5QLG3",
+   "target": "Q7XRA2",
+   "weight": 0.933
+  },
+  {
+   "source": "Q69RJ0",
+   "target": "Q69UU3",
+   "weight": 0.98
+  },
+  {
+   "source": "Q69UU3",
+   "target": "Q6H713",
+   "weight": 0.902
+  },
+  {
+   "source": "Q69UU3",
+   "target": "Q6YT73",
+   "weight": 0.938
+  },
+  {
+   "source": "Q69UU3",
+   "target": "Q6YU90",
+   "weight": 0.979
+  },
+  {
+   "source": "Q69UU3",
+   "target": "Q6ZFI6",
+   "weight": 0.984
+  },
+  {
+   "source": "Q69UU3",
+   "target": "Q7XRA2",
+   "weight": 0.917
+  },
+  {
+   "source": "Q6H713",
+   "target": "Q6ZFI6",
+   "weight": 0.931
+  },
+  {
+   "source": "Q6YT73",
+   "target": "Q6YU90",
+   "weight": 0.967
+  },
+  {
+   "source": "Q6YT73",
+   "target": "Q6ZFI6",
+   "weight": 0.969
+  },
+  {
+   "source": "Q6YT73",
+   "target": "Q7XRA2",
+   "weight": 0.918
+  },
+  {
+   "source": "Q6YU90",
+   "target": "Q6ZFI6",
+   "weight": 0.984
+  },
+  {
+   "source": "Q6YU90",
+   "target": "Q7XBT7",
+   "weight": 0.734
+  },
+  {
+   "source": "Q6YU90",
+   "target": "Q7XRA2",
+   "weight": 0.936
+  },
+  {
+   "source": "Q6ZFI6",
+   "target": "Q7XRA2",
+   "weight": 0.976
+  },
+  {
+   "source": "Q944I4",
+   "target": "Q9C9W5",
+   "weight": 0.987
+  },
+  {
+   "source": "Q944I4",
+   "target": "Q9CA90",
+   "weight": 0.98
+  },
+  {
+   "source": "Q944I4",
+   "target": "Q9LE33",
+   "weight": 0.964
+  },
+  {
+   "source": "Q94B78",
+   "target": "Q94C74",
+   "weight": 0.986
+  },
+  {
+   "source": "Q94B78",
+   "target": "Q9LR30",
+   "weight": 0.975
+  },
+  {
+   "source": "Q94B78",
+   "target": "Q9M5K2",
+   "weight": 0.99
+  },
+  {
+   "source": "Q94B78",
+   "target": "Q9M5K3",
+   "weight": 0.993
+  },
+  {
+   "source": "Q94B78",
+   "target": "Q9S7E9",
+   "weight": 0.97
+  },
+  {
+   "source": "Q94B78",
+   "target": "Q9SZJ5",
+   "weight": 0.996
+  },
+  {
+   "source": "Q96528",
+   "target": "Q9LRR9",
+   "weight": 0.953
+  },
+  {
+   "source": "Q96528",
+   "target": "Q9LRS0",
+   "weight": 0.963
+  },
+  {
+   "source": "Q9C9W5",
+   "target": "Q9LR30",
+   "weight": 0.988
+  },
+  {
+   "source": "Q9C9W5",
+   "target": "Q9LRR9",
+   "weight": 0.993
+  },
+  {
+   "source": "Q9C9W5",
+   "target": "Q9LRS0",
+   "weight": 0.988
+  },
+  {
+   "source": "Q9C9W5",
+   "target": "Q9S7E9",
+   "weight": 0.983
+  },
+  {
+   "source": "Q9CA90",
+   "target": "Q9LR30",
+   "weight": 0.97
+  },
+  {
+   "source": "Q9CA90",
+   "target": "Q9LRR9",
+   "weight": 0.969
+  },
+  {
+   "source": "Q9CA90",
+   "target": "Q9LRS0",
+   "weight": 0.975
+  },
+  {
+   "source": "Q9CA90",
+   "target": "Q9S7E9",
+   "weight": 0.958
+  },
+  {
+   "source": "Q9LE33",
+   "target": "Q9LRR9",
+   "weight": 0.955
+  },
+  {
+   "source": "Q9LE33",
+   "target": "Q9LRS0",
+   "weight": 0.967
+  },
+  {
+   "source": "Q9LR30",
+   "target": "Q9LRR9",
+   "weight": 0.962
+  },
+  {
+   "source": "Q9LR30",
+   "target": "Q9LRS0",
+   "weight": 0.981
+  },
+  {
+   "source": "Q9LR30",
+   "target": "Q9SZJ5",
+   "weight": 0.984
+  },
+  {
+   "source": "Q9LR30",
+   "target": "Q9T0P4",
+   "weight": 0.957
+  },
+  {
+   "source": "Q9LR30",
+   "target": "Q9ZNZ7",
+   "weight": 0.971
+  },
+  {
+   "source": "Q9LRR9",
+   "target": "Q9S7E9",
+   "weight": 0.979
+  },
+  {
+   "source": "Q9LRS0",
+   "target": "Q9S7E9",
+   "weight": 0.978
+  },
+  {
+   "source": "Q9S7E9",
+   "target": "Q9SZJ5",
+   "weight": 0.96
+  },
+  {
+   "source": "Q9S7E9",
+   "target": "Q9T0P4",
+   "weight": 0.95
+  },
+  {
+   "source": "Q9S7E9",
+   "target": "Q9ZNZ7",
+   "weight": 0.958
+  }
+ ]
+}

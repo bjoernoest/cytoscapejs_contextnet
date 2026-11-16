@@ -1,22 +1,29 @@
 /**
  * Dumps layout geometry and benchmark numbers for the paper figures (docs/figures/render.py).
- * Run: `npx tsx scripts/figures-data.ts [outDir]`. All data are the synthetic demo network.
+ * Run: `npx tsx scripts/figures-data.ts [outDir]`. Data: the real-data case studies in datasets/ (built by scripts/datasets/build.ts):
+ * photorespiration (Figs 2, 4, 5, 7) and aba_drought (Figs 3, 6). Fig 1 is a schematic.
  */
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import cytoscape from 'cytoscape';
 import fcose from 'cytoscape-fcose';
-import contextual from '../src/index';
-import type { CompartmentMode, LayoutOptions } from '../src/types';
-import { makeDemoData } from '../demo/data';
+import contextnet from '../src/index';
+import type { CompartmentMode, LayoutOptions, NetworkData } from '../src/types';
+import { cohesion, fmt, meanSd, seedMathRandom, type Stat } from './bench-utils';
 
 cytoscape.use(fcose);
-cytoscape.use(contextual);
+cytoscape.use(contextnet);
 
 const out = process.argv[2] ?? 'docs/figures/data';
 mkdirSync(out, { recursive: true });
-const data = makeDemoData();
-const RUNS = 5;
-const mean = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
+const loadData = (name: string) => JSON.parse(readFileSync(`datasets/${name}.json`, 'utf8')) as NetworkData;
+const photo = loadData('photorespiration'); // compartment story: Figs 2, 4, 5, 7
+const aba = loadData('aba_drought'); // expression + GO annotations: Figs 3, 6
+const flower = loadData('flowering_time'); // two organisms + trait overlay: Fig 8
+let data = photo;
+/** fCoSE repeats per benchmark cell. The seeded anchored layout is deterministic and runs once. */
+const RUNS = 20;
+const SEED = 42;
+seedMathRandom(SEED); // every number below is reproducible from this seed
 
 function snapshot(cy: cytoscape.Core) {
   const nodes = cy.nodes(':visible').map((n) => {
@@ -37,11 +44,14 @@ function snapshot(cy: cytoscape.Core) {
 }
 
 const dump = (name: string, obj: unknown) => writeFileSync(`${out}/${name}.json`, JSON.stringify(obj));
-dump('network', { nodes: data.nodes, compartments: data.compartments, species: data.species });
+dump('network_photorespiration', { nodes: photo.nodes, compartments: photo.compartments, species: photo.species });
+dump('network_flowering_time', { nodes: flower.nodes, compartments: flower.compartments, species: flower.species });
+dump('network_aba_drought', { nodes: aba.nodes, compartments: aba.compartments, species: aba.species });
 
-async function view(name: string, mode: CompartmentMode, setup: (net: ReturnType<cytoscape.Core['contextual']>) => void, layout: LayoutOptions = {}) {
+async function view(name: string, mode: CompartmentMode, setup: (net: ReturnType<cytoscape.Core['contextnet']>) => void, layout: LayoutOptions = {}) {
+  seedMathRandom(SEED); // each view is reproducible on its own, whatever ran before
   const cy = cytoscape({ headless: true, styleEnabled: true });
-  const net = cy.contextual({ data, compartmentMode: mode });
+  const net = cy.contextnet({ data, compartmentMode: mode });
   setup(net);
   await net.layout({ cache: false, fit: false, ...layout });
   const m = net.metrics();
@@ -53,10 +63,15 @@ async function view(name: string, mode: CompartmentMode, setup: (net: ReturnType
 
 const ctx = (condition: string) => ({ condition, threshold: 1, direction: 'both' as const, keepLinkers: true, hideIsolated: true, display: 'hide' as const });
 
-// Fig 2: three compartment representations
+// Fig 2: three compartment representations (photorespiration)
+data = photo;
 for (const mode of ['pie', 'clones', 'bubbles'] as const) await view(`mode_${mode}`, mode, () => {});
-// Fig 3: contextualisation (pie)
-for (const c of ['drought_1h', 'heat_stress']) await view(`ctx_${c}`, 'pie', (n) => n.contextualize(ctx(c)));
+// Fig 3: contextualisation (ABA / drought, pie). Conditions are species specific; the Arabidopsis ones have the data.
+data = aba;
+const CTX_CONDITIONS = ['ABA_100uM', 'mannitol_300mM'];
+await view('full_aba', 'pie', () => {});
+for (const c of CTX_CONDITIONS) await view(`ctx_${c}`, 'pie', (n) => n.contextualize(ctx(c)));
+data = photo;
 // Fig 4: layouts
 await view('layout_fcose', 'pie', () => {});
 for (const lam of [0, 0.3, 0.6]) await view(`layout_anchored_${lam}`, 'pie', () => {}, { algorithm: 'anchored', anchored: { centres: 'fixed', strength: lam } });
@@ -65,60 +80,121 @@ await view('layout_anchored_emergent_0.3', 'pie', () => {}, { algorithm: 'anchor
 await view('og_split', 'orthogroup-nodes', () => {});
 await view('og_merged', 'orthogroup-nodes', (n) => n.setEdgeView({ style: 'merged' }));
 await view('og_ath_specific', 'orthogroup-nodes', (n) => n.setEdgeView({ style: 'merged', filter: { include: ['Ath'], absent: ['monocots'] } }));
-// Fig 6/7: bubbles-mode layout (trait overlays are drawn from annotations in render.py)
-await view('trait_bubbles', 'bubbles', () => {}, { algorithm: 'anchored', anchored: { centres: 'fixed', strength: 0.3 } });
+// Fig 6: bubbles-mode layout of the ABA network (GO-process overlays are drawn from annotations in render.py)
+data = aba;
+await view('process_bubbles', 'bubbles', () => {}, { algorithm: 'anchored', anchored: { centres: 'fixed', strength: 0.3 } });
+// Fig 8: two organisms, collapsed orthogroup view (trait / compartment overlays are drawn from annotations in render.py)
+data = flower;
+await view('flowering_og', 'orthogroup-nodes', () => {});
+data = photo;
 
-// benchmark tables
-const cohesion = (cy: cytoscape.Core) => {
-  const ns = cy.nodes('.protein').toArray();
-  let s = 0, sn = 0, d = 0, dn = 0;
-  for (let i = 0; i < ns.length; i++)
-    for (let j = i + 1; j < ns.length; j++) {
-      const a = ns[i].position(), b = ns[j].position();
-      const dist = Math.hypot(a.x - b.x, a.y - b.y);
-      if (ns[i].data('primary') === ns[j].data('primary')) { s += dist; sn++; } else { d += dist; dn++; }
-    }
-  return s / sn / (d / dn);
-};
-
-const ctxRows: unknown[] = [];
+// benchmark tables (single source for the numbers in README and docs/chapter.md)
+const ctxRows: Array<{ mode: string; condition: string; nodes: number; edges: number; crossings: Stat; maxPerCompartment: number; maxPerPrimary: number }> = [];
+data = aba;
 for (const mode of ['pie', 'clones', 'bubbles'] as const) {
-  for (const c of [null, ...data.expression!.conditions!]) {
+  for (const c of [null, ...CTX_CONDITIONS]) {
+    seedMathRandom(SEED); // same seed per cell: the pie/full cell equals the fCoSE row of Table 2
     const cy = cytoscape({ headless: true, styleEnabled: true });
-    const net = cy.contextual({ data, compartmentMode: mode });
+    const net = cy.contextnet({ data, compartmentMode: mode });
     if (c) net.contextualize(ctx(c));
     const cr: number[] = [];
     for (let i = 0; i < RUNS; i++) { await net.layout({ scope: 'visible', cache: false, fit: false }); cr.push(net.metrics().edgeCrossings); }
     const m = net.metrics();
-    ctxRows.push({ mode, condition: c ?? 'full', nodes: m.visibleNodes, edges: m.visibleEdges, crossings: mean(cr), maxPerCompartment: m.maxNodesPerCompartment });
+    ctxRows.push({ mode, condition: c ?? 'full', nodes: m.visibleNodes, edges: m.visibleEdges, crossings: meanSd(cr), maxPerCompartment: m.maxNodesPerCompartment, maxPerPrimary: m.maxNodesPerPrimaryCompartment });
     net.destroy(); cy.destroy();
   }
 }
 dump('table_context', ctxRows);
+data = photo;
 
-const layRows: unknown[] = [];
+const layRows: Array<{ name: string; centres: string; lambda: number; crossings: Stat; cohesion: Stat }> = [];
 {
   const cy = cytoscape({ headless: true, styleEnabled: true });
-  const net = cy.contextual({ data, compartmentMode: 'pie' });
+  const net = cy.contextnet({ data, compartmentMode: 'pie' });
   const variants: [string, string, number, LayoutOptions][] = [['fcose', '-', 0, {}]];
   for (const centres of ['fixed', 'emergent'] as const)
     for (const lam of [0, 0.1, 0.2, 0.3, 0.45, 0.6, 0.8]) variants.push([`anchored-${centres}`, centres, lam, { algorithm: 'anchored', anchored: { centres, strength: lam } }]);
   for (const [name, centres, lam, opts] of variants) {
+    seedMathRandom(SEED);
+    const runs = opts.algorithm === 'anchored' ? 1 : RUNS; // seeded, so repeats are identical
     const cr: number[] = [], co: number[] = [];
-    for (let i = 0; i < RUNS; i++) { await net.layout({ ...opts, cache: false, fit: false }); cr.push(net.metrics().edgeCrossings); co.push(cohesion(cy)); }
-    layRows.push({ name, centres, lambda: lam, crossings: mean(cr), cohesion: mean(co) });
+    for (let i = 0; i < runs; i++) { await net.layout({ ...opts, cache: false, fit: false }); cr.push(net.metrics().edgeCrossings); co.push(cohesion(cy)); }
+    layRows.push({ name, centres, lambda: lam, crossings: meanSd(cr), cohesion: meanSd(co) });
   }
   net.destroy(); cy.destroy();
 }
 dump('table_layout', layRows);
 
+// Dual-localised proteins vs the line between their two compartment centres (anchored, fixed centres, lambda 0.3).
+// A centre is the centroid of the single-compartment proteins of that compartment in the layout.
+const dual = { n: 0, near: 0, ratios: [] as number[] };
+{
+  seedMathRandom(SEED);
+  const cy = cytoscape({ headless: true, styleEnabled: true });
+  const net = cy.contextnet({ data, compartmentMode: 'pie' });
+  await net.layout({ algorithm: 'anchored', anchored: { centres: 'fixed', strength: 0.3 }, cache: false, fit: false });
+  const pos = new Map(cy.nodes('.protein').map((n) => [n.id(), n.position()]));
+  const comps = (id: string) => (data.nodes.find((x) => x.id === id)!.compartments ?? []).map((c) => (typeof c === 'string' ? c : c.id));
+  const centre = (cid: string) => {
+    const pts = data.nodes.filter((x) => comps(x.id).length === 1 && comps(x.id)[0] === cid && pos.has(x.id)).map((x) => pos.get(x.id)!);
+    return { x: pts.reduce((a, q) => a + q.x, 0) / pts.length, y: pts.reduce((a, q) => a + q.y, 0) / pts.length };
+  };
+  for (const n of data.nodes) {
+    const cs = comps(n.id);
+    if (cs.length !== 2 || !pos.has(n.id)) continue;
+    const [a, b] = [centre(cs[0]), centre(cs[1])], p = pos.get(n.id)!;
+    const d = Math.hypot(a.x - b.x, a.y - b.y);
+    const ratio = (Math.hypot(p.x - a.x, p.y - a.y) + Math.hypot(p.x - b.x, p.y - b.y)) / d;
+    dual.n++;
+    dual.ratios.push(ratio);
+    if (ratio <= 1.5) dual.near++;
+  }
+  net.destroy(); cy.destroy();
+}
+dump('table_dual', dual);
+
+let edgeTables: { all: ReturnType<ReturnType<cytoscape.Core['contextnet']>['edgeAnalysis']>; athSpecific: ReturnType<ReturnType<cytoscape.Core['contextnet']>['edgeAnalysis']> };
 {
   const cy = cytoscape({ headless: true, styleEnabled: true });
-  const net = cy.contextual({ data, compartmentMode: 'orthogroup-nodes' });
+  const net = cy.contextnet({ data, compartmentMode: 'orthogroup-nodes' });
   net.setEdgeView({ style: 'merged' });
   const all = net.edgeAnalysis();
   net.setEdgeView({ style: 'merged', filter: { include: ['Ath'], absent: ['monocots'] } });
-  dump('table_edges', { all, athSpecific: net.edgeAnalysis() });
+  edgeTables = { all, athSpecific: net.edgeAnalysis() };
+  dump('table_edges', edgeTables);
   net.destroy(); cy.destroy();
 }
+
+// Markdown version of the tables, to copy into README / chapter.
+const md: string[] = [
+  `<!-- generated by scripts/figures-data.ts (seed ${SEED}, ${RUNS} fCoSE runs per cell); do not edit by hand -->`,
+  '',
+  `**Table 1. Effect of contextualisation on the ABA / drought network (fCoSE: mean ± SD of ${RUNS} layouts).** Max per compartment counts a protein in every compartment it carries; max per primary counts it once.`,
+  '',
+  '| Mode | State | Nodes | Edges | Crossings | Max / compartment | Max / primary compartment |',
+  '|---|---|---|---|---|---|---|',
+  ...ctxRows.map((r) => `| ${r.mode} | ${r.condition} | ${r.nodes} | ${r.edges} | ${fmt(r.crossings)} | ${r.maxPerCompartment} | ${r.maxPerPrimary} |`),
+  '',
+  `**Table 2. Layouts on the full photorespiration network, pie mode (fCoSE: mean ± SD of ${RUNS}; anchored layouts are seeded and deterministic, one run).**`,
+  '',
+  '| Layout | λ | Crossings | Cohesion (lower = tighter) |',
+  '|---|---|---|---|',
+  ...layRows.map((r) => `| ${r.name === 'fcose' ? 'fCoSE (compound)' : `anchored, ${r.centres}`} | ${r.name === 'fcose' ? '–' : r.lambda} | ${fmt(r.crossings)} | ${fmt(r.cohesion, 2)} |`),
+  '',
+  '**Edge analysis (photorespiration, orthogroup-nodes, merged).**',
+  '',
+  '| | Pairs | Conserved | Partial | Specific | Untestable | Cross only |',
+  '|---|---|---|---|---|---|---|',
+  ...(['all', 'athSpecific'] as const).map((k) => {
+    const e = edgeTables[k];
+    return `| ${k === 'all' ? 'all pairs' : 'present in Ath, absent in monocots'} | ${e.pairs} | ${e.conserved} | ${e.partial} | ${e.specific} | ${e.untestable} | ${e.crossOnly} |`;
+  }),
+  '',
+  `**Dual-localised proteins (anchored, fixed, λ = 0.3, photorespiration).** ${dual.near} of ${dual.n} proteins with two compartments lie within 1.5 × the distance between their two compartment centres (path length ratio); median ratio ${[...dual.ratios].sort((a, b) => a - b)[Math.floor(dual.ratios.length / 2)]?.toFixed(2)}.`,
+  '',
+  `**Datasets.** photorespiration: ${photo.nodes.length} proteins, ${photo.edges.length} edges, ${photo.orthogroups!.length} orthogroups; aba_drought: ${aba.nodes.length} proteins, ${aba.edges.length} edges, ${aba.orthogroups!.length} orthogroups (see datasets/README.md).`,
+  '',
+];
+writeFileSync(`${out}/tables.md`, md.join('\n'));
+console.log(md.join('\n'));
 console.log('done');

@@ -44,7 +44,7 @@ describe('buildElements', () => {
     expect(identity).toHaveLength(1);
     const clones = elements.filter((e) => String(e.classes).includes('clone'));
     expect(clones).toHaveLength(4); // A x2, B, D
-    expect(clones.find((c) => c.data.id === 'A@n')!.data.parent).toBe('cmp:n');
+    expect(clones.find((c) => c.data.id === 'clone:A@n')!.data.parent).toBe('cmp:n');
   });
 
   it('clones: interaction edges connect inside a shared compartment, else primary-primary', () => {
@@ -52,10 +52,10 @@ describe('buildElements', () => {
     const inter = elements.filter((e) => String(e.classes).includes('interaction'));
     expect(inter).toHaveLength(2);
     const ab = inter.find((e) => e.data.index === 0)!;
-    expect([ab.data.source, ab.data.target]).toEqual(['A@c', 'B@c']);
+    expect([ab.data.source, ab.data.target]).toEqual(['clone:A@c', 'clone:B@c']);
     const bd = inter.find((e) => e.data.index === 1)!;
     expect(String(bd.classes)).toContain('cross');
-    expect([bd.data.source, bd.data.target]).toEqual(['B@c', 'D@n']);
+    expect([bd.data.source, bd.data.target]).toEqual(['clone:B@c', 'clone:D@n']);
   });
 
   it('bubbles: no compound parents, hubs linked to members', () => {

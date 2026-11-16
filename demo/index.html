@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>cytoscape-compartments demo</title>
+    <title>cytoscape-contextnet demo</title>
     <style>
       * { box-sizing: border-box; }
       body { margin: 0; font: 14px system-ui, sans-serif; color: #222; display: flex; height: 100vh; }
@@ -36,10 +36,19 @@
             <option value="orthogroup-nodes">orthogroup nodes (collapsed, pie = species)</option>
           </select>
         </label>
-        <label>Bubble by annotation
+        <label>Bubbles by
           <select id="bubbleBy"><option value="">(none)</option></select>
         </label>
-        <label><input type="checkbox" id="hints" /> Faint compartment hints</label>
+        <label>Background hints
+          <select id="hints">
+            <option value="">(none)</option>
+            <option value="territories">territories (background map)</option>
+            <option value="bubbles">bubbles (faint outlines)</option>
+          </select>
+        </label>
+        <label>Hints by
+          <select id="hintsBy"></select>
+        </label>
         <label><input type="checkbox" id="crossSpecies" /> Only values spanning ≥ 2 species</label>
       </fieldset>
       <fieldset>

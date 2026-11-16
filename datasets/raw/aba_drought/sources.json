@@ -1,0 +1,77 @@
+{
+  "dataset": "aba_drought",
+  "fetched": "2026-11-16",
+  "config": {
+    "minStringScore": {
+      "Ath": 0.9,
+      "Osa": 0.7,
+      "Zma": 0.3
+    },
+    "maxPerSpecies": 1
+  },
+  "uniprotRelease": "2026_04",
+  "unresolvedSeeds": [],
+  "stringVersion": "12.5",
+  "expression": [
+    {
+      "accession": "E-GEOD-114379",
+      "species": "Ath",
+      "contrasts": [
+        {
+          "id": "g6_g2",
+          "condition": "ABA_100uM",
+          "description": "'abscisic acids; 100 micromolar' vs 'none' in 'wild type genotype'",
+          "source": "Gene expression responses to ABA and to osmotic stress in the Arabidopsis thaliana pyl duodecuple mutant "
+        },
+        {
+          "id": "g6_g4",
+          "condition": "mannitol_300mM",
+          "description": "'mannitol; 300 millimolar' vs 'none' in 'wild type genotype'",
+          "source": "Gene expression responses to ABA and to osmotic stress in the Arabidopsis thaliana pyl duodecuple mutant "
+        }
+      ]
+    },
+    {
+      "accession": "E-MTAB-4325",
+      "species": "Zma",
+      "contrasts": [
+        {
+          "id": "g2_g6",
+          "condition": "drought_6h",
+          "description": "'severe drought environment' vs 'control' at '6 hour'",
+          "source": "Transcription profiling by high throughput sequencing of young maize primary roots in response to low water potentials"
+        },
+        {
+          "id": "g1_g5",
+          "condition": "drought_24h",
+          "description": "'severe drought environment' vs 'control' at '24 hour'",
+          "source": "Transcription profiling by high throughput sequencing of young maize primary roots in response to low water potentials"
+        }
+      ]
+    },
+    {
+      "accession": "E-MTAB-1625",
+      "species": "Osa",
+      "contrasts": [
+        {
+          "id": "g1_g4",
+          "condition": "NaCl_1h",
+          "description": "'300 millimolar sodium chloride' vs. 'normal watering' at '1 hour'",
+          "source": "RNA-seq of coding RNA in rice (Oryza sativa L. Japonica nipponbare) under salt stress over a time-course, Gramene project"
+        },
+        {
+          "id": "g3_g6",
+          "condition": "NaCl_24h",
+          "description": "'300 millimolar sodium chloride' vs. 'normal watering' at '24 hours'",
+          "source": "RNA-seq of coding RNA in rice (Oryza sativa L. Japonica nipponbare) under salt stress over a time-course, Gramene project"
+        }
+      ]
+    }
+  ],
+  "blast": "blastp: 2.12.0+",
+  "proteomes": [
+    "Ath: UP000006548",
+    "Osa: UP000059680",
+    "Zma: UP000007305"
+  ]
+}

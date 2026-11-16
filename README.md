@@ -1,4 +1,4 @@
-# ContextNet (`cytoscape-compartments`)
+# ContextNet (`cytoscape-contextnet`)
 
 Cytoscape.js extension that untangles biological-network "hairballs":
 
@@ -6,17 +6,17 @@ Cytoscape.js extension that untangles biological-network "hairballs":
 2. **Expression contextualisation** – filter a reference network to what is active in one condition.
 3. **Compartment-aware layout** – `fcose` on the visible sub-graph, with per-state position caching.
 
-Heavy graph maths (clustering, Steiner trees, enrichment) stays upstream; this package is the presentation layer. See [SPEC.md](./SPEC.md) for the input schema and semantics.
+Input problems that can be repaired (edges to unknown proteins, duplicate interactions, …) are dropped or merged and reported in `net.warnings`; check it after loading. Heavy graph maths (clustering, Steiner trees, enrichment) stays upstream; this package is the presentation layer. See [SPEC.md](./SPEC.md) for the input schema and semantics.
 
 ```ts
 import cytoscape from 'cytoscape';
 import fcose from 'cytoscape-fcose';
-import contextnet from 'cytoscape-compartments';
+import contextnet from 'cytoscape-contextnet';
 cytoscape.use(fcose);
 cytoscape.use(contextnet);
 
 const cy = cytoscape({ container });
-const net = cy.contextual({ data, compartmentMode: 'clones' });
+const net = cy.contextnet({ data, compartmentMode: 'clones' });
 
 net.contextualize({ condition: 'heat_1h', threshold: 1, keepLinkers: true });
 await net.layout({ scope: 'visible', cache: true });
@@ -34,6 +34,8 @@ net.setCompartmentMode('orthogroups'); // one dashed box per orthogroup; species
 net.setBubbleBy('pathway');            // bubble path over all visible nodes sharing a pathway value
 net.setBubbleBy('trait', { minSpecies: 2 }); // only traits seen in ≥ 2 species (cross-crop clusters)
 net.getAnnotationGroups();             // [{ value, color, proteins, nodeIds, species }]
+net.setBubbleBy('compartment');        // bubbles by localisation; any key of net.overlayKeys works
+net.setCompartmentHints({ style: 'territories', by: 'trait' }); // background by one thing, bubbles by another
 net.setBubbleBy(null);
 ```
 
@@ -49,11 +51,11 @@ net.setEdgeView({ style: 'merged', filter: { include: ['Ath'], absent: ['monocot
 net.edgeAnalysis(); // { pairs, conserved, partial, specific, untestable, crossOnly, perUnit }
 ```
 
-An interaction counts as **absent** in a unit only when it is *testable* there, i.e. both orthogroups have members in that unit. Pairs testable in fewer than 2 units are `untestable`, so lineage-specific edges are not confused with missing data. Filters: `include`, `absent`, `minUnits`, `minConservation`, `selfLoops: false` (hide paralog self-loops). More than 3 units gives a warning at load and `setEdgeView` throws until you define groups. Each merged edge carries `category`, `conservation`, `present`, `testable` and `indices` (the underlying protein interactions).
+An interaction counts as **absent** in a unit only when it is *testable* there, i.e. both orthogroups have members of the same species in that unit (interactions between two species of one group count as cross-species, so they cannot make a pair present). Pairs testable in fewer than 2 units are `untestable`, so lineage-specific edges are not confused with missing data. Filters: `include`, `absent`, `minUnits`, `minConservation`, `selfLoops: false` (hide paralog self-loops). More than 3 units gives a warning at load and `setEdgeView` throws until you define groups. A pair with no within-species interaction is `cross` whatever its testability; cross-species interactions behind any other pair are kept as `crossCount`. Each merged edge carries `category`, `conservation`, `present`, `testable`, `crossCount` and `indices` (the underlying protein interactions).
 
 Both respect contextualisation: hidden nodes and empty boxes drop out of the boxes/bubbles. Bubble overlays need `cytoscape-bubblesets`.
 
-`bubbles` mode additionally requires `cytoscape.use(bubbleSets)` from `cytoscape-bubblesets`.
+`bubbles` mode additionally requires `cytoscape.use(bubbleSets)` from `cytoscape-bubblesets`. `cytoscape-fcose` is needed only for the default layout; with `algorithm: 'anchored'` it can be left out. Development (tests, build) needs Node.js ≥ 20.19.
 
 ### Annotation-driven layout (`algorithm: 'anchored'`)
 
@@ -75,9 +77,9 @@ await net.layout({
 3. A protein's anchor is the weighted mean of its terms' positions: single-term proteins sit at that term's region, multi-term proteins between regions.
 4. A force simulation (edge springs, repulsion, anchor pull) places the nodes.
 
-`centres: 'fixed'` keeps the term map as computed; `'emergent'` lets each term centre drift to the mean of its nodes, so regions follow the network structure. `strength` trades edge crossings (low λ) for functional grouping (high λ). Orthogroup nodes use their members' pooled vectors. Not supported for `clones`/`orthogroups` modes (falls back to fcose). Do not use exploratory annotations such as `trait` as features if you want bubbles over them to stay informative; with thousands of terms use a coarse vocabulary (e.g. GO slim) since a 2D map cannot separate them.
+`centres: 'fixed'` keeps the term map as computed; `'emergent'` lets each term centre drift to the mean of its nodes, so regions follow the network structure. `strength` trades edge crossings (low λ) for functional grouping (high λ). Orthogroup nodes use their members' pooled vectors (only the visible members under a context; `orthogroupPooling: 'species'` weighs every species equally instead of every protein). Not supported for `clones`/`orthogroups` modes (falls back to fcose). Do not use exploratory annotations such as `trait` as features if you want bubbles over them to stay informative; with thousands of terms use a coarse vocabulary (e.g. GO slim) since a 2D map cannot separate them.
 
-Demo data (pie mode, `npm run case-study`): fcose 292 crossings / cohesion 0.32; anchored fixed λ=0 115 / 0.74, λ=0.3 213 / 0.52, λ=0.6 252 / 0.46; emergent behaves similarly (λ=0.6: 278 / 0.43).
+Case-study data (photorespiration network, pie mode, seed 42, `npx tsx scripts/figures-data.ts`; full tables in [docs/figures/data/tables.md](docs/figures/data/tables.md); the networks are built by `scripts/datasets/build.ts`, see [datasets/README.md](datasets/README.md)): fcose 424 ± 21 crossings / cohesion 0.32; anchored fixed λ=0 154 / 0.81, λ=0.3 357 / 0.52, λ=0.6 497 / 0.47; emergent behaves similarly (λ=0.6: 356 / 0.47). Crossings are not strictly monotone in λ.
 
 ## Scripts
 
@@ -85,11 +87,11 @@ Demo data (pie mode, `npm run case-study`): fcose 292 crossings / cohesion 0.32;
 
 ## Evaluating hairball reduction
 
-`net.metrics()` reports visible nodes/edges, straight-line edge crossings in the current layout and visible proteins per compartment. Call it after `layout()` with and without a context to compare.
+`net.metrics()` reports visible nodes/edges, straight-line edge crossings in the current layout and visible proteins per compartment (all compartments and primary only; the same definition in every mode). Call it after `layout()` with and without a context to compare.
 
 ### Case study
 
-`npm run case-study` (add `-- --csv` for CSV, `-- --runs=N` to change the number of layout repeats) runs every compartment mode on the synthetic demo network, full vs. contextualised for each condition, and prints a table of visible nodes/edges, mean edge crossings and the largest compartment. fcose is randomised, so crossings are averaged over several runs.
+`npm run case-study` (add `-- --csv` for CSV, `-- --runs=N` to change the number of layout repeats, default 20, `-- --seed=S` for another seed, default 42) runs every compartment mode on the synthetic demo network, full vs. contextualised for each condition, and prints a table of visible nodes/edges, mean edge crossings and the largest compartment. fcose is randomised, so crossings are reported as mean ± SD; the fixed seed makes the numbers reproducible.
 
 MIT licensed.
 

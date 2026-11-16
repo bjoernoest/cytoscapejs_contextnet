@@ -1,0 +1,33 @@
+agi	symbol	role
+AT1G67090	RBCS1A	rubisco small subunit
+AT2G39730	RCA	rubisco activase
+AT5G36700	PGLP1	2-phosphoglycolate phosphatase
+AT3G14420	GOX1	glycolate oxidase
+AT3G14415	GOX2	glycolate oxidase
+AT4G35090	CAT2	catalase
+AT1G20630	CAT1	catalase
+AT1G20620	CAT3	catalase
+AT1G23310	GGAT1	glutamate:glyoxylate aminotransferase
+AT1G70580	GGAT2	glutamate:glyoxylate aminotransferase
+AT2G13360	SGAT	serine:glyoxylate aminotransferase
+AT4G33010	GLDP1	glycine decarboxylase P protein
+AT2G26080	GLDP2	glycine decarboxylase P protein
+AT1G11860	GLDT	glycine decarboxylase T protein
+AT2G35370	GDCH1	glycine decarboxylase H protein
+AT2G35120	GDCH2	glycine decarboxylase H protein
+AT1G48030	mtLPD1	lipoamide dehydrogenase
+AT3G17240	mtLPD2	lipoamide dehydrogenase
+AT4G37930	SHMT1	serine hydroxymethyltransferase
+AT5G26780	SHMT2	serine hydroxymethyltransferase
+AT1G68010	HPR1	hydroxypyruvate reductase
+AT1G79870	HPR2	hydroxypyruvate reductase
+AT1G12550	HPR3	hydroxypyruvate reductase
+AT1G80380	GLYK	glycerate kinase
+AT5G35630	GS2	glutamine synthetase
+AT5G04140	GLU1	ferredoxin-dependent glutamate synthase
+AT2G41220	GLU2	ferredoxin-dependent glutamate synthase
+AT5G12860	DiT1	dicarboxylate transporter
+AT5G64290	DiT2	dicarboxylate transporter
+AT1G32080	PLGG1	glycolate/glycerate transporter
+AT4G22840	BASS6	glycolate transporter
+AT5G46800	BOU	mitochondrial carrier

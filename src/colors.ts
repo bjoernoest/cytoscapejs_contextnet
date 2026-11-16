@@ -42,6 +42,37 @@ export function sizeFor(value: number, scaleMax: number, min = 20, max = 44): nu
   return Math.round(min + (max - min) * clamp01(Math.abs(value) / scaleMax));
 }
 
+/** Tableau 10: the first ten categorical colours. */
+export const DEFAULT_PALETTE = [
+  '#4e79a7',
+  '#f28e2b',
+  '#e15759',
+  '#76b7b2',
+  '#59a14f',
+  '#edc948',
+  '#b07aa1',
+  '#ff9da7',
+  '#9c755f',
+  '#bab0ac',
+];
+
+function hslToHex(h: number, s: number, l: number): string {
+  const k = (n: number) => (n + h / 30) % 12;
+  const a = s * Math.min(l, 1 - l);
+  const f = (n: number) => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
+  return toHex([f(0) * 255, f(8) * 255, f(4) * 255]);
+}
+
+/**
+ * Categorical colour for index `i`: Tableau 10 first, then distinct hues spaced by the golden angle
+ * (alternating lightness), so more than ten categories never reuse a colour.
+ */
+export function categoricalColor(i: number): string {
+  if (i < DEFAULT_PALETTE.length) return DEFAULT_PALETTE[i];
+  const j = i - DEFAULT_PALETTE.length;
+  return hslToHex((j * 137.508 + 20) % 360, 0.55, j % 2 ? 0.42 : 0.58);
+}
+
 /** Append an alpha channel to a "#rrggbb" colour. */
 export function withAlpha(hex: string, alpha: number): string {
   const a = Math.round(clamp01(alpha) * 255)

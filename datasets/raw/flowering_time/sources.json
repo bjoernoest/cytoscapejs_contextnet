@@ -1,0 +1,89 @@
+{
+  "dataset": "flowering_time",
+  "fetched": "2026-11-16",
+  "trait": "flowering time",
+  "config": {
+    "SEED_MIN_STUDIES": 5,
+    "SEED_MIN_PAPERS": 2,
+    "ANNOT_MIN_STUDIES": 3,
+    "ANNOT_MIN_PAPERS": 1,
+    "ADD_NODES": 30,
+    "SCORE": {
+      "Ath": 0.9,
+      "Osa": 0.7
+    }
+  },
+  "gwas": {
+    "catalog": "AraGWAS Catalog (aragwas.1001genomes.org)",
+    "studiesUsed": 36,
+    "studyIds": [
+      11,
+      30,
+      31,
+      34,
+      37,
+      47,
+      48,
+      49,
+      53,
+      86,
+      89,
+      99,
+      100,
+      102,
+      104,
+      113,
+      116,
+      117,
+      118,
+      119,
+      120,
+      121,
+      125,
+      126,
+      129,
+      130,
+      132,
+      134,
+      136,
+      140,
+      141,
+      261,
+      262,
+      701,
+      702,
+      703
+    ],
+    "genesWithHit": 1793,
+    "minStudies": 3
+  },
+  "rice": {
+    "catalog": "funRiceGenes (funricegenes.github.io), geneKeyword table",
+    "keywords": [
+      "flowering time",
+      "heading date",
+      "flowering"
+    ],
+    "genes": 134
+  },
+  "seeds": {
+    "Ath": {
+      "genes": 45,
+      "resolved": 45
+    },
+    "Osa": {
+      "genes": 33,
+      "resolved": 33
+    }
+  },
+  "stringVersion": "12.5",
+  "nodes": {
+    "Ath": 66,
+    "Osa": 77
+  },
+  "pulledByOrthology": {
+    "Ath": 22,
+    "Osa": 24
+  },
+  "blast": "blastp: 2.12.0+"
+}

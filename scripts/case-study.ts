@@ -1,21 +1,24 @@
 /**
  * Thesis case study: hairball metrics before / after contextualisation on the
- * synthetic demo network. Run: `npm run case-study [-- --csv] [-- --runs=N]`.
+ * synthetic demo network. Run: `npm run case-study [-- --csv] [-- --runs=N] [-- --seed=S]`.
  *
- * fcose is randomised, so crossings are averaged over several layout runs.
+ * fcose is randomised: crossings are mean ± SD over several runs, from a fixed seed (reproducible).
  */
 import cytoscape from 'cytoscape';
 import fcose from 'cytoscape-fcose';
-import contextual from '../src/index';
+import contextnet from '../src/index';
 import type { CompartmentMode, ContextOptions } from '../src/types';
 import { makeDemoData } from '../demo/data';
+import { cohesion as cohesionOf, fmt, meanSd, seedMathRandom } from './bench-utils';
 
 cytoscape.use(fcose);
-cytoscape.use(contextual);
+cytoscape.use(contextnet);
 
 const args = process.argv.slice(2);
 const csv = args.includes('--csv');
-const runs = Number(args.find((a) => a.startsWith('--runs='))?.split('=')[1] ?? 5);
+const runs = Number(args.find((a) => a.startsWith('--runs='))?.split('=')[1] ?? 20);
+const seed = Number(args.find((a) => a.startsWith('--seed='))?.split('=')[1] ?? 42);
+seedMathRandom(seed); // fCoSE uses Math.random: same seed, same numbers
 
 const data = makeDemoData();
 const modes: CompartmentMode[] = ['pie', 'clones', 'bubbles'];
@@ -35,15 +38,15 @@ interface Row {
   state: 'full' | 'context';
   nodes: number;
   edges: number;
-  crossings: number;
+  crossings: string;
   maxPerCompartment: number;
+  maxPerPrimary: number;
 }
 
-const mean = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
-
 async function measure(mode: CompartmentMode, condition: string | null): Promise<Row> {
+  seedMathRandom(seed);
   const cy = cytoscape({ headless: true, styleEnabled: true });
-  const net = cy.contextual({ data, compartmentMode: mode });
+  const net = cy.contextnet({ data, compartmentMode: mode });
   if (condition) net.contextualize(context(condition));
   const crossings: number[] = [];
   for (let i = 0; i < runs; i++) {
@@ -59,8 +62,9 @@ async function measure(mode: CompartmentMode, condition: string | null): Promise
     state: condition ? 'context' : 'full',
     nodes: m.visibleNodes,
     edges: m.visibleEdges,
-    crossings: Math.round(mean(crossings) * 10) / 10,
+    crossings: fmt(meanSd(crossings)),
     maxPerCompartment: m.maxNodesPerCompartment,
+    maxPerPrimary: m.maxNodesPerPrimaryCompartment,
   };
 }
 
@@ -76,8 +80,9 @@ const cols: Array<[string, (r: Row) => string | number]> = [
   ['state', (r) => r.state],
   ['nodes', (r) => r.nodes],
   ['edges', (r) => r.edges],
-  [`crossings (mean of ${runs})`, (r) => r.crossings],
+  [`crossings (mean ± SD of ${runs})`, (r) => r.crossings],
   ['max nodes/compartment', (r) => r.maxPerCompartment],
+  ['max nodes/primary compartment', (r) => r.maxPerPrimary],
 ];
 
 if (csv) {
@@ -95,20 +100,8 @@ if (csv) {
  */
 if (!csv) {
   const cyL = cytoscape({ headless: true, styleEnabled: true });
-  const netL = cyL.contextual({ data, compartmentMode: 'pie' });
-  const cohesion = () => {
-    const ns = cyL.nodes('.protein').toArray();
-    let s = 0, sn = 0, d = 0, dn = 0;
-    for (let i = 0; i < ns.length; i++) {
-      for (let j = i + 1; j < ns.length; j++) {
-        const pa = ns[i].position();
-        const pb = ns[j].position();
-        const dist = Math.hypot(pa.x - pb.x, pa.y - pb.y);
-        if (ns[i].data('primary') === ns[j].data('primary')) { s += dist; sn++; } else { d += dist; dn++; }
-      }
-    }
-    return s / sn / (d / dn);
-  };
+  const netL = cyL.contextnet({ data, compartmentMode: 'pie' });
+  const cohesion = () => cohesionOf(cyL);
   const variants: Array<[string, Parameters<typeof netL.layout>[0]]> = [
     ['fcose', {}],
     ...(['fixed', 'emergent'] as const).flatMap((centres) =>
@@ -118,17 +111,19 @@ if (!csv) {
       ]),
     ),
   ];
-  console.log(`\n| layout (pie, full network) | crossings (mean of ${runs}) | cohesion (lower = tighter) |`);
+  console.log(`\n| layout (pie, full network) | crossings (fCoSE: mean ± SD of ${runs}; anchored: seeded, 1 run) | cohesion (lower = tighter) |`);
   console.log('|---|---|---|');
   for (const [name, opts] of variants) {
+    seedMathRandom(seed);
     const cr: number[] = [];
     const co: number[] = [];
-    for (let i = 0; i < runs; i++) {
+    const n = opts?.algorithm === 'anchored' ? 1 : runs; // seeded anchored layout is deterministic
+    for (let i = 0; i < n; i++) {
       await netL.layout({ ...opts, cache: false, fit: false });
       cr.push(netL.metrics().edgeCrossings);
       co.push(cohesion());
     }
-    console.log(`| ${name} | ${mean(cr).toFixed(1)} | ${mean(co).toFixed(2)} |`);
+    console.log(`| ${name} | ${fmt(meanSd(cr))} | ${fmt(meanSd(co), 2)} |`);
   }
   netL.destroy();
   cyL.destroy();

@@ -40,6 +40,12 @@ describe('computeContext', () => {
     expect(r.visibleEdges.size).toBe(0); // no edge has both ends visible
   });
 
+  it('abundance: rejects an up/down direction instead of ignoring it', () => {
+    const net = normalizeNetwork(data('abundance'));
+    expect(() => computeContext(net, { condition: 'c', threshold: 5, direction: 'up' })).toThrow(ContextError);
+    expect(() => computeContext(net, { condition: 'c', threshold: 5, direction: 'both' })).not.toThrow();
+  });
+
   it('log2fc: uses |value| and respects direction', () => {
     const net = normalizeNetwork(data('log2fc'));
     expect(ids(computeContext(net, { condition: 'c', threshold: 4 }).active)).toEqual([

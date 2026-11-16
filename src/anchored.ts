@@ -100,17 +100,43 @@ function docFreq(maps: Iterable<Map<string, number>>): Map<string, number> {
 }
 
 /** Pool several protein vectors (orthogroup nodes) into one normalised vector. */
-export function pooledVector(space: FeatureSpace, pids: string[]): TermVector | undefined {
-  const out: TermVector = new Map();
-  let total = 0;
+export function pooledVector(
+  space: FeatureSpace,
+  pids: string[],
+  speciesOf?: (pid: string) => string | undefined,
+): TermVector | undefined {
+  const mean = (ids: string[]): TermVector | undefined => {
+    const out: TermVector = new Map();
+    let total = 0;
+    for (const pid of ids) {
+      const v = space.vectors.get(pid);
+      if (!v) continue;
+      for (const [t, w] of v) addTo(out, t, w);
+      total += 1;
+    }
+    if (!total) return undefined;
+    for (const [t, w] of out) out.set(t, w / total);
+    return out;
+  };
+  if (!speciesOf) return mean(pids);
+  // Species-balanced: average within each species, then across species (each species counts once).
+  const bySpecies = new Map<string, string[]>();
   for (const pid of pids) {
-    const v = space.vectors.get(pid);
+    const sp = speciesOf(pid) ?? '';
+    const list = bySpecies.get(sp);
+    if (list) list.push(pid);
+    else bySpecies.set(sp, [pid]);
+  }
+  const out: TermVector = new Map();
+  let n = 0;
+  for (const ids of bySpecies.values()) {
+    const v = mean(ids);
     if (!v) continue;
     for (const [t, w] of v) addTo(out, t, w);
-    total += 1;
+    n += 1;
   }
-  if (!total) return undefined;
-  for (const [t, w] of out) out.set(t, w / total);
+  if (!n) return undefined;
+  for (const [t, w] of out) out.set(t, w / n);
   return out;
 }
 
@@ -154,26 +180,9 @@ function termMap(terms: string[], strengths: Map<string, Map<string, number>>): 
 
   const axes: number[][] = [];
   for (let c = 0; c < 2; c++) {
-    let v: number[] = Array.from({ length: K }, (_, i) => Math.sin(i * 12.9898 + c * 4.1414) + 1.1);
-    for (const prev of axes) v = orthogonalise(v, prev);
-    let lambda = 0;
-    for (let it = 0; it < 300; it++) {
-      let w: number[] = new Array<number>(K).fill(0);
-      for (let i = 0; i < K; i++) {
-        let s = 0;
-        for (let j = 0; j < K; j++) s += B[i][j] * v[j];
-        w[i] = s;
-      }
-      for (const prev of axes) w = orthogonalise(w, prev);
-      const norm = Math.hypot(...w);
-      if (norm < 1e-12) {
-        lambda = 0;
-        break;
-      }
-      lambda = norm;
-      v = w.map((x) => x / norm);
-    }
-    axes.push(v.map((x) => x * Math.sqrt(Math.max(lambda, 0))));
+    const start = Array.from({ length: K }, (_, i) => Math.sin(i * 12.9898 + c * 4.1414) + 1.1);
+    const { vector, value } = leadingEigenpair(B, axes, start);
+    axes.push(vector.map((x) => x * Math.sqrt(Math.max(value, 0))));
   }
 
   let ss = 0;
@@ -186,6 +195,68 @@ function termMap(terms: string[], strengths: Map<string, Map<string, number>>): 
     } else out.set(t, [axes[0][i] / rms, axes[1][i] / rms]);
   });
   return out;
+}
+
+/**
+ * Largest *algebraic* eigenpair of the symmetric matrix `B`, restricted to the subspace orthogonal to `prev`.
+ *
+ * Classical MDS needs the largest positive eigenvalues of the double-centred matrix. For a distance that is
+ * not exactly Euclidean (such as 1 − weighted Jaccard) `B` also has negative eigenvalues, and plain power
+ * iteration converges to the eigenvalue of largest *magnitude*, which may be a negative one: the vector then
+ * flips sign every iteration and the returned "eigenvalue" (a norm) is positive and wrong. We therefore run
+ * the plain iteration first (identical to the previous behaviour whenever it converges to a positive
+ * eigenvalue) and, if it did not, repeat it on `B + s·I` with `s` ≥ the spectral radius, which makes every
+ * eigenvalue non-negative while keeping the same eigenvectors. The returned `value` is the Rayleigh quotient
+ * of `B` itself, so it is ≤ 0 when no positive eigenvalue is left (the axis is then degenerate).
+ */
+export function leadingEigenpair(
+  B: ArrayLike<number>[],
+  prev: number[][],
+  start: number[],
+  iterations = 300,
+): { vector: number[]; value: number } {
+  const K = B.length;
+  const apply = (v: number[], shift: number): number[] => {
+    let w = new Array<number>(K).fill(0);
+    for (let i = 0; i < K; i++) {
+      let s = shift * v[i];
+      const row = B[i];
+      for (let j = 0; j < K; j++) s += row[j] * v[j];
+      w[i] = s;
+    }
+    for (const u of prev) w = orthogonalise(w, u);
+    return w;
+  };
+  const run = (shift: number, maxIt: number, tol: number): { v: number[]; norm: number; zero: boolean } => {
+    let v = start;
+    for (const u of prev) v = orthogonalise(v, u);
+    let norm = 0;
+    for (let it = 0; it < maxIt; it++) {
+      const w = apply(v, shift);
+      norm = Math.hypot(...w);
+      if (norm < 1e-12) return { v, norm: 0, zero: true };
+      const next = w.map((x) => x / norm);
+      let diff = 0;
+      for (let i = 0; i < K; i++) diff += (next[i] - v[i]) ** 2;
+      v = next;
+      if (tol > 0 && diff < tol * tol) break;
+    }
+    return { v, norm, zero: false };
+  };
+
+  /* 1. plain power iteration (fixed iteration count, as before) */
+  const first = run(0, iterations, 0);
+  if (first.zero) return { vector: first.v, value: 0 };
+  const Bv = apply(first.v, 0);
+  const rq = Bv.reduce((s, x, i) => s + x * first.v[i], 0);
+  if (rq >= 0.999 * first.norm) return { vector: first.v, value: first.norm };
+
+  /* 2. dominant eigenvalue is negative (or the iteration oscillates): shift the spectrum and repeat */
+  const shift = 1.05 * first.norm + 1e-9;
+  const second = run(shift, Math.max(iterations, 2000), 1e-10);
+  const w = apply(second.v, 0);
+  const value = w.reduce((s, x, i) => s + x * second.v[i], 0);
+  return { vector: second.v, value };
 }
 
 function orthogonalise(v: number[], u: number[]): number[] {
@@ -229,12 +300,59 @@ function rng(seed: number): () => number {
   };
 }
 
-export function runAnchored(
+/** Synchronous run (for small graphs, scripts and tests). See `runAnchoredAsync` for the browser. */
+export function runAnchored(nodes: SimNode[], edges: SimEdge[], space: FeatureSpace, opts: AnchoredOptions = {}): SimResult {
+  const steps = anchoredSteps(nodes, edges, space, opts);
+  for (;;) {
+    const r = steps.next();
+    if (r.done) return r.value;
+  }
+}
+
+export interface AsyncRunOptions {
+  /** Milliseconds of work before yielding to the browser (keeps the page responsive). Default 12. */
+  budgetMs?: number;
+  /** Called after each yield with the fraction of iterations done (0..1). */
+  onProgress?: (fraction: number) => void;
+  /** Return true to abandon the run (the promise then resolves with `null`). */
+  cancelled?: () => boolean;
+}
+
+/**
+ * Same result as `runAnchored`, but works in time slices and yields to the event loop between them,
+ * so a large network does not freeze the page. Deterministic: identical output to the synchronous run.
+ */
+export async function runAnchoredAsync(
   nodes: SimNode[],
   edges: SimEdge[],
   space: FeatureSpace,
   opts: AnchoredOptions = {},
-): SimResult {
+  run: AsyncRunOptions = {},
+): Promise<SimResult | null> {
+  const budget = run.budgetMs ?? 12;
+  const total = Math.max(1, opts.iterations ?? 300);
+  const steps = anchoredSteps(nodes, edges, space, opts);
+  const now = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
+  let sliceStart = now();
+  for (;;) {
+    const r = steps.next();
+    if (r.done) return r.value;
+    if (now() - sliceStart >= budget) {
+      run.onProgress?.((r.value + 1) / total);
+      await new Promise<void>((resolve) => setTimeout(resolve, 0));
+      if (run.cancelled?.()) return null;
+      sliceStart = now();
+    }
+  }
+}
+
+/** The simulation as a generator: yields the iteration index after each iteration, returns the result. */
+export function* anchoredSteps(
+  nodes: SimNode[],
+  edges: SimEdge[],
+  space: FeatureSpace,
+  opts: AnchoredOptions = {},
+): Generator<number, SimResult, void> {
   const n = nodes.length;
   const L = opts.idealEdgeLength ?? 75;
   const lambda = opts.strength ?? 0.3;
@@ -413,6 +531,7 @@ export function runAnchored(
       }
       stabiliseCentres(centre, initRms, R * 0.15);
     }
+    yield it;
   }
 
   const positions = new Map<string, { x: number; y: number }>();

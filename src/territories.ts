@@ -1,0 +1,315 @@
+/**
+ * Territory map: a background field that colours each area by the compartment that dominates there.
+ *
+ * Every visible node spreads its compartment shares over its surroundings with a Gaussian kernel.
+ * A grid cell belongs to the compartment with the highest density, so territories never overlap,
+ * and a multi-localised protein ends up near the border between its compartments.
+ */
+
+export interface TerritoryPoint {
+  x: number;
+  y: number;
+  /** Compartment id -> share of this node (0..1). */
+  shares: ReadonlyMap<string, number>;
+}
+
+export interface TerritoryFieldOptions {
+  /** Kernel standard deviation in model units. Default: Scott's rule on the point cloud, at least 30. */
+  bandwidth?: number;
+  /** Upper bound on the number of grid cells. Default 40 000. */
+  maxCells?: number;
+}
+
+export interface TerritoryRegion {
+  id: string;
+  /** Number of grid cells owned. */
+  cells: number;
+  /** Model position for a label: the densest owned cell that is clear of nodes (or the densest, if none is). */
+  labelX: number;
+  labelY: number;
+}
+
+export interface TerritoryField {
+  /** Model coordinates of the top-left corner of cell (0, 0). */
+  x0: number;
+  y0: number;
+  /** Cell edge length in model units. */
+  cell: number;
+  cols: number;
+  rows: number;
+  bandwidth: number;
+  /** Compartment ids, in the order `owner` indexes them. */
+  ids: string[];
+  /** Per cell: index into `ids`, or -1 where no compartment is dense enough. */
+  owner: Int16Array;
+  /** Per cell: 0..1, how firmly the cell is inside its territory (fades to 0 at the outer edge). */
+  strength: Float32Array;
+  regions: TerritoryRegion[];
+}
+
+/** Density below which a cell is empty; one isolated node of share 1 reaches this at about 2.1 bandwidths. */
+const EDGE_LOW = 0.1;
+/** Density from which a territory is drawn at full strength. */
+const EDGE_HIGH = 0.35;
+/** Kernel cut-off in bandwidths. */
+const REACH = 3;
+/** Labels avoid cells closer than this to a node (model units, about a node plus its caption). */
+const LABEL_CLEARANCE = 38;
+
+const smoothstep = (lo: number, hi: number, v: number) => {
+  const t = Math.min(1, Math.max(0, (v - lo) / (hi - lo)));
+  return t * t * (3 - 2 * t);
+};
+
+/** Scott's rule for two dimensions, narrowed because node clouds are clustered rather than normal. */
+export function defaultBandwidth(points: readonly TerritoryPoint[]): number {
+  const n = points.length;
+  if (n < 2) return 60;
+  let mx = 0;
+  let my = 0;
+  for (const p of points) {
+    mx += p.x;
+    my += p.y;
+  }
+  mx /= n;
+  my /= n;
+  let v = 0;
+  for (const p of points) v += (p.x - mx) ** 2 + (p.y - my) ** 2;
+  const sigma = Math.sqrt(v / (2 * n));
+  return Math.max(30, 0.6 * sigma * n ** (-1 / 6));
+}
+
+/** Compute the territory field for a set of points. Returns null when there is nothing to draw. */
+export function computeTerritoryField(
+  points: readonly TerritoryPoint[],
+  ids: readonly string[],
+  options: TerritoryFieldOptions = {},
+): TerritoryField | null {
+  const pts = points.filter((p) => Number.isFinite(p.x) && Number.isFinite(p.y));
+  if (!pts.length || !ids.length) return null;
+  const h = options.bandwidth && options.bandwidth > 0 ? options.bandwidth : defaultBandwidth(pts);
+  const maxCells = Math.max(100, options.maxCells ?? 40_000);
+
+  let minX = Infinity;
+  let minY = Infinity;
+  let maxX = -Infinity;
+  let maxY = -Infinity;
+  for (const p of pts) {
+    if (p.x < minX) minX = p.x;
+    if (p.x > maxX) maxX = p.x;
+    if (p.y < minY) minY = p.y;
+    if (p.y > maxY) maxY = p.y;
+  }
+  const pad = REACH * h;
+  const width = maxX - minX + 2 * pad;
+  const height = maxY - minY + 2 * pad;
+  const cell = Math.max(h / 3, Math.sqrt((width * height) / maxCells));
+  const cols = Math.max(1, Math.ceil(width / cell));
+  const rows = Math.max(1, Math.ceil(height / cell));
+  const x0 = minX - pad;
+  const y0 = minY - pad;
+
+  const index = new Map(ids.map((id, i) => [id, i]));
+  const density = ids.map(() => new Float32Array(cols * rows));
+  const reach = Math.ceil(pad / cell);
+  const inv = 1 / (2 * h * h);
+  const occupied = new Uint8Array(cols * rows);
+  const clear = LABEL_CLEARANCE * LABEL_CLEARANCE;
+  for (const p of pts) {
+    const active: Array<[Float32Array, number]> = [];
+    for (const [id, share] of p.shares) {
+      const k = index.get(id);
+      if (k !== undefined && share > 0) active.push([density[k], share]);
+    }
+    if (!active.length) continue;
+    const ci = Math.floor((p.x - x0) / cell);
+    const cj = Math.floor((p.y - y0) / cell);
+    for (let j = Math.max(0, cj - reach); j <= Math.min(rows - 1, cj + reach); j++) {
+      const dy = y0 + (j + 0.5) * cell - p.y;
+      for (let i = Math.max(0, ci - reach); i <= Math.min(cols - 1, ci + reach); i++) {
+        const dx = x0 + (i + 0.5) * cell - p.x;
+        const d2 = dx * dx + dy * dy;
+        if (d2 < clear) occupied[j * cols + i] = 1;
+        const w = Math.exp(-d2 * inv);
+        if (w < 0.01) continue;
+        for (const [grid, share] of active) grid[j * cols + i] += share * w;
+      }
+    }
+  }
+
+  const owner = new Int16Array(cols * rows).fill(-1);
+  const strength = new Float32Array(cols * rows);
+  const count = new Array<number>(ids.length).fill(0);
+  const peak = new Array<number>(ids.length).fill(0);
+  const peakCell = new Array<number>(ids.length).fill(-1);
+  const freePeak = new Array<number>(ids.length).fill(0);
+  const freeCell = new Array<number>(ids.length).fill(-1);
+  for (let c = 0; c < cols * rows; c++) {
+    let best = -1;
+    let bestD = EDGE_LOW;
+    for (let k = 0; k < ids.length; k++) {
+      const d = density[k][c];
+      if (d > bestD) {
+        bestD = d;
+        best = k;
+      }
+    }
+    if (best < 0) continue;
+    owner[c] = best;
+    strength[c] = smoothstep(EDGE_LOW, EDGE_HIGH, bestD);
+    count[best]++;
+    if (bestD > peak[best]) {
+      peak[best] = bestD;
+      peakCell[best] = c;
+    }
+    if (!occupied[c] && bestD >= EDGE_HIGH && bestD > freePeak[best]) {
+      freePeak[best] = bestD;
+      freeCell[best] = c;
+    }
+  }
+
+  const regions: TerritoryRegion[] = [];
+  for (let k = 0; k < ids.length; k++) {
+    if (!count[k]) continue;
+    const c = freeCell[k] >= 0 ? freeCell[k] : peakCell[k];
+    regions.push({
+      id: ids[k],
+      cells: count[k],
+      labelX: x0 + ((c % cols) + 0.5) * cell,
+      labelY: y0 + (Math.floor(c / cols) + 0.5) * cell,
+    });
+  }
+  return { x0, y0, cell, cols, rows, bandwidth: h, ids: [...ids], owner, strength, regions };
+}
+
+function hexToRgb(hex: string): [number, number, number] {
+  const m = /^#?([0-9a-f]{6})/i.exec(hex) ?? /^#?([0-9a-f])([0-9a-f])([0-9a-f])$/i.exec(hex);
+  if (!m) return [128, 128, 128];
+  const full = m.length === 2 ? m[1] : m[1] + m[1] + m[2] + m[2] + m[3] + m[3];
+  const v = parseInt(full, 16);
+  return [(v >> 16) & 255, (v >> 8) & 255, v & 255];
+}
+
+export interface TerritoryStyle {
+  /** Compartment id -> { colour, label }. */
+  defs: ReadonlyMap<string, { color: string; label: string }>;
+  opacity: number;
+  labels: boolean;
+}
+
+/** The parts of a Cytoscape core the layer needs. */
+interface CyLike {
+  container(): HTMLElement | null;
+  zoom(): number;
+  pan(): { x: number; y: number };
+  on(events: string, handler: () => void): unknown;
+  off(events: string, handler: () => void): unknown;
+}
+
+/**
+ * Canvas under the Cytoscape canvases that shows a territory field and follows pan and zoom.
+ * The field is rasterised once per update at grid resolution and scaled smoothly when drawn.
+ */
+export class TerritoryLayer {
+  private readonly canvas: HTMLCanvasElement;
+  private readonly raster: HTMLCanvasElement;
+  private field: TerritoryField | null = null;
+  private style: TerritoryStyle | null = null;
+  private frame = 0;
+  private readonly redraw = () => this.schedule();
+
+  /** Returns null where there is no DOM or no 2D canvas (headless cores, tests). */
+  static create(cy: CyLike): TerritoryLayer | null {
+    const container = cy.container();
+    if (typeof document === 'undefined' || !container || typeof container.insertBefore !== 'function') return null;
+    const canvas = document.createElement('canvas');
+    if (!canvas.getContext?.('2d')) return null;
+    return new TerritoryLayer(cy, container, canvas);
+  }
+
+  private constructor(
+    private readonly cy: CyLike,
+    private readonly container: HTMLElement,
+    canvas: HTMLCanvasElement,
+  ) {
+    this.canvas = canvas;
+    this.raster = document.createElement('canvas');
+    Object.assign(canvas.style, { position: 'absolute', left: '0', top: '0', width: '100%', height: '100%', pointerEvents: 'none', zIndex: '0' });
+    canvas.setAttribute('data-contextnet', 'territories');
+    container.insertBefore(canvas, container.firstChild);
+    cy.on('viewport resize', this.redraw);
+  }
+
+  update(field: TerritoryField | null, style: TerritoryStyle): void {
+    this.field = field;
+    this.style = style;
+    if (field) {
+      this.raster.width = field.cols;
+      this.raster.height = field.rows;
+      const ctx = this.raster.getContext('2d')!;
+      const img = ctx.createImageData(field.cols, field.rows);
+      const rgb = field.ids.map((id) => hexToRgb(style.defs.get(id)?.color ?? '#888888'));
+      for (let c = 0; c < field.owner.length; c++) {
+        const k = field.owner[c];
+        if (k < 0) continue;
+        img.data[4 * c] = rgb[k][0];
+        img.data[4 * c + 1] = rgb[k][1];
+        img.data[4 * c + 2] = rgb[k][2];
+        img.data[4 * c + 3] = Math.round(255 * style.opacity * field.strength[c]);
+      }
+      ctx.putImageData(img, 0, 0);
+    }
+    this.schedule();
+  }
+
+  destroy(): void {
+    this.cy.off('viewport resize', this.redraw);
+    if (this.frame && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(this.frame);
+    this.canvas.remove();
+  }
+
+  private schedule(): void {
+    if (this.frame) return;
+    if (typeof requestAnimationFrame !== 'function') {
+      this.draw();
+      return;
+    }
+    this.frame = requestAnimationFrame(() => {
+      this.frame = 0;
+      this.draw();
+    });
+  }
+
+  private draw(): void {
+    const dpr = (typeof window !== 'undefined' && window.devicePixelRatio) || 1;
+    const w = Math.round(this.container.clientWidth * dpr);
+    const h = Math.round(this.container.clientHeight * dpr);
+    if (this.canvas.width !== w) this.canvas.width = w;
+    if (this.canvas.height !== h) this.canvas.height = h;
+    const ctx = this.canvas.getContext('2d');
+    if (!ctx) return;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    const { field, style } = this;
+    if (!field || !style) return;
+    const zoom = this.cy.zoom();
+    const pan = this.cy.pan();
+    ctx.setTransform(dpr * zoom, 0, 0, dpr * zoom, dpr * pan.x, dpr * pan.y);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(this.raster, field.x0, field.y0, field.cols * field.cell, field.rows * field.cell);
+    if (!style.labels) return;
+    // Labels in screen space, so they keep a readable size at every zoom level.
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.font = '600 12px system-ui, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    for (const r of field.regions) {
+      const def = style.defs.get(r.id);
+      if (!def) continue;
+      const [red, green, blue] = hexToRgb(def.color);
+      ctx.fillStyle = `rgba(${Math.round(red * 0.55)}, ${Math.round(green * 0.55)}, ${Math.round(blue * 0.55)}, 0.85)`;
+      ctx.fillText(def.label, r.labelX * zoom + pan.x, r.labelY * zoom + pan.y);
+    }
+  }
+}

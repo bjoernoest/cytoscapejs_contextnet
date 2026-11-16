@@ -1,0 +1,22 @@
+{
+  "dataset": "photorespiration",
+  "fetched": "2026-11-16",
+  "config": {
+    "minStringScore": {
+      "Ath": 0.9,
+      "Osa": 0.7,
+      "Zma": 0.3
+    },
+    "maxPerSpecies": 1
+  },
+  "uniprotRelease": "2026_04",
+  "unresolvedSeeds": [],
+  "stringVersion": "12.5",
+  "expression": [],
+  "blast": "blastp: 2.12.0+",
+  "proteomes": [
+    "Ath: UP000006548",
+    "Osa: UP000059680",
+    "Zma: UP000007305"
+  ]
+}

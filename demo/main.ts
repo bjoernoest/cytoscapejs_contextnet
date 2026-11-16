@@ -1,13 +1,14 @@
+/// <reference types="vite/client" />
 import cytoscape from 'cytoscape';
 import fcose from 'cytoscape-fcose';
 import bubbleSets from 'cytoscape-bubblesets';
-import contextual from '../src/index';
-import type { CompartmentMode, EdgeFilter, ContextDirection, ContextDisplay, LayoutOptions } from '../src/types';
+import contextnet from '../src/index';
+import type { CompartmentMode, EdgeFilter, ContextDirection, ContextDisplay, LayoutOptions, NetworkData } from '../src/types';
 import { makeDemoData } from './data';
 
 cytoscape.use(fcose);
 cytoscape.use(bubbleSets);
-cytoscape.use(contextual);
+cytoscape.use(contextnet);
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 
@@ -18,14 +19,23 @@ const cy = cytoscape({
   maxZoom: 4,
 });
 
-const net = cy.contextual({ data: makeDemoData(), compartmentMode: 'pie' });
+// `?data=<name>` loads datasets/<name>.json (e.g. ?data=flowering_time, ?data=aba_drought); default: synthetic demo data.
+const datasetLoaders = import.meta.glob('../datasets/*.json', { import: 'default' }) as Record<string, () => Promise<NetworkData>>;
+const wanted = new URLSearchParams(location.search).get('data');
+const loader = wanted ? datasetLoaders[`../datasets/${wanted}.json`] : undefined;
+if (wanted && !loader) console.warn(`[demo] unknown dataset "${wanted}"; available: ${Object.keys(datasetLoaders).join(', ')}`);
+const net = cy.contextnet({ data: loader ? await loader() : makeDemoData(), compartmentMode: loader ? 'orthogroup-nodes' : 'pie' });
 
 // ---- controls -------------------------------------------------------------
 const cond = $<HTMLSelectElement>('cond');
 net.conditions.forEach((c) => cond.add(new Option(c, c)));
 
 const bubbleBy = $<HTMLSelectElement>('bubbleBy');
-net.annotationKeys.forEach((k) => bubbleBy.add(new Option(k, k)));
+// 'compartment' (localisation) and every annotation key can drive the bubbles and, independently, the background hints
+const keyLabel = (k: string) => (k === 'compartment' ? 'compartment (localisation)' : k);
+net.overlayKeys.forEach((k) => bubbleBy.add(new Option(keyLabel(k), k)));
+const hintsBy = $<HTMLSelectElement>('hintsBy');
+net.overlayKeys.forEach((k) => hintsBy.add(new Option(keyLabel(k), k)));
 
 const feat = $<HTMLSelectElement>('feat');
 net.annotationKeys.filter((k) => k !== 'trait').forEach((k) => feat.add(new Option(k, k)));
@@ -138,7 +148,12 @@ const applyBubbles = () => {
 };
 bubbleBy.addEventListener('change', applyBubbles);
 $('crossSpecies').addEventListener('change', applyBubbles);
-$('hints').addEventListener('change', () => net.setCompartmentHints($<HTMLInputElement>('hints').checked ? true : null));
+const applyHints = () => {
+  const style = $<HTMLSelectElement>('hints').value as '' | 'bubbles' | 'territories';
+  net.setCompartmentHints(style ? { style, by: hintsBy.value } : null);
+};
+$('hints').addEventListener('change', applyHints);
+hintsBy.addEventListener('change', applyHints);
 const applyEdges = () => {
   const f: Record<string, EdgeFilter | null> = {
     '': null,
@@ -173,6 +188,13 @@ $('relayout').addEventListener('click', async () => {
   await relayout();
 });
 $('fit').addEventListener('click', () => cy.fit(cy.elements().not('.ctx-hidden'), 30));
+
+// datasets without expression data: switch the expression context off and disable its controls
+if (net.conditions.length === 0) {
+  $<HTMLInputElement>('ctxOn').checked = false;
+  for (const id of ['ctxOn', 'cond', 'dir', 'thr', 'linkers', 'isolated', 'display']) $<HTMLInputElement>(id).disabled = true;
+}
+$<HTMLSelectElement>('mode').value = net.compartmentMode;
 
 renderLegend();
 void refresh();

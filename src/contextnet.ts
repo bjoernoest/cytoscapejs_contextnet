@@ -1,12 +1,13 @@
-import type { Core, ElementDefinition, NodeCollection, LayoutOptions as CyLayoutOptions, NodeSingular, StylesheetJson } from 'cytoscape';
-import { divergingColor, sequentialColor, sizeFor, withAlpha } from './colors';
+import type { Core, ElementDefinition, NodeCollection, LayoutOptions as CyLayoutOptions, NodeSingular, EdgeSingular, StylesheetJson } from 'cytoscape';
+import { categoricalColor, divergingColor, sequentialColor, sizeFor, withAlpha } from './colors';
 import { computeContext, contextKey } from './context';
-import { buildFeatureSpace, pooledVector, runAnchored, type SimEdge, type SimNode } from './anchored';
-import { buildElements, pieData, speciesSlices } from './elements';
+import { buildFeatureSpace, pooledVector, runAnchoredAsync, type SimEdge, type SimNode } from './anchored';
+import { buildElements, hubNodeId, pieData, speciesSlices } from './elements';
 import { CATEGORY_COLORS, type PairStat, categoryOf, computePairStats, conservationOf, pairKey, passesFilter, summarise } from './edges';
 import { countCrossings, type HairballMetrics, type Segment } from './metrics';
-import { DEFAULT_PALETTE, normalizeNetwork } from './normalize';
+import { normalizeNetwork } from './normalize';
 import { defaultStylesheet } from './style';
+import { computeTerritoryField, TerritoryLayer, type TerritoryPoint } from './territories';
 import type {
   CompartmentHintOptions,
   EdgeAnalysis,
@@ -16,12 +17,12 @@ import type {
   ContextOptions,
   ContextResult,
   AnchoredOptions,
-  ContextualOptions,
+  ContextNetOptions,
   LayoutOptions,
   NetworkData,
   NormalizedNetwork,
 } from './types';
-import { MAX_ANALYSIS_UNITS } from './types';
+import { MAX_ANALYSIS_UNITS, COMPARTMENT_KEY } from './types';
 
 type Pos = { x: number; y: number };
 
@@ -36,10 +37,27 @@ interface BubblePluginLike {
 const OFF_SELECTOR = '.ctx-hidden, .ctx-dim, .ef-off';
 
 /**
+ * Order-independent serialisation for cache keys. Object keys are sorted, functions are keyed by
+ * their source text (JSON.stringify would drop them), so equal option objects give equal keys.
+ */
+export function stableKey(value: unknown): string {
+  if (typeof value === 'function') return `fn:${value.toString()}`;
+  if (value === undefined) return 'undefined';
+  if (value === null || typeof value !== 'object') return JSON.stringify(value);
+  if (Array.isArray(value)) return `[${value.map(stableKey).join(',')}]`;
+  const obj = value as Record<string, unknown>;
+  return `{${Object.keys(obj)
+    .filter((k) => obj[k] !== undefined)
+    .sort()
+    .map((k) => `${JSON.stringify(k)}:${stableKey(obj[k])}`)
+    .join(',')}}`;
+}
+
+/**
  * Binds a normalised network, a compartment rendering mode and an expression
  * context to one Cytoscape instance. The instance owns *all* elements of `cy`.
  */
-export class ContextualNetwork {
+export class ContextNet {
   private net!: NormalizedNetwork;
   private mode: CompartmentMode;
   private ctx: ContextResult | null = null;
@@ -50,12 +68,24 @@ export class ContextualNetwork {
   private bubbleKey: string | null = null;
   private bubbleMinSpecies = 1;
   private hints: Required<CompartmentHintOptions> | null = null;
+  private territoryLayer: TerritoryLayer | null = null;
+  private territoryFrame = 0;
+  /** Recompute the territories once per frame while nodes move (drag, running layout). */
+  private readonly onNodeMoved = () => {
+    if (this.territoryFrame || typeof requestAnimationFrame !== 'function') return;
+    this.territoryFrame = requestAnimationFrame(() => {
+      this.territoryFrame = 0;
+      if (!this.destroyed) this.refreshTerritories();
+    });
+  };
   private edgeView: EdgeViewOptions = {};
   private destroyed = false;
+  /** Incremented by every layout() call; a running anchored layout stops when a newer one starts. */
+  private layoutRun = 0;
 
   constructor(
     private readonly cy: Core,
-    options: ContextualOptions & { style?: StylesheetJson; applyDefaultStyle?: boolean },
+    options: ContextNetOptions & { style?: StylesheetJson; applyDefaultStyle?: boolean },
   ) {
     this.mode = options.compartmentMode ?? 'pie';
     if (options.applyDefaultStyle !== false && this.styleEnabled) {
@@ -91,6 +121,10 @@ export class ContextualNetwork {
   /** Annotation keys available for `setBubbleBy`. */
   get annotationKeys(): readonly string[] {
     return this.net.annotationKeys;
+  }
+  /** Keys accepted by `setBubbleBy` and `CompartmentHintOptions.by`: 'compartment' (when the data has compartments) plus the annotation keys. */
+  get overlayKeys(): readonly string[] {
+    return this.net.compartments.size ? [COMPARTMENT_KEY, ...this.net.annotationKeys] : this.net.annotationKeys;
   }
   /** Annotation key currently drawn as bubble overlays, if any. */
   get bubbleBy(): string | null {
@@ -194,36 +228,43 @@ export class ContextualNetwork {
 
   /**
    * Overlay a bubble path on all visible nodes sharing a value of the annotation `key`
-   * (e.g. a GO term or pathway). `null` removes the overlays. Needs cytoscape-bubblesets.
+   * (e.g. a GO term or pathway), or sharing a compartment when `key` is 'compartment'. `null` removes the
+   * overlays. Needs cytoscape-bubblesets.
    * Independent of the compartment mode. `minSpecies: 2` keeps only values shared across species
    * (cross-crop clusters).
    */
   setBubbleBy(key: string | null, options: { minSpecies?: number } = {}): void {
     this.assertAlive();
-    if (key !== null && !this.net.annotationKeys.includes(key)) {
-      throw new Error(
-        `Unknown annotation key "${key}". Available: ${this.net.annotationKeys.join(', ') || '(none)'}.`,
-      );
-    }
+    if (key !== null) this.assertOverlayKey(key);
     this.bubbleKey = key;
     this.bubbleMinSpecies = Math.max(1, options.minSpecies ?? 1);
     this.refreshBubbles();
   }
 
   /**
-   * Faint background territories that hint which compartments are involved, without boxes or clones:
-   * one soft bubble per compartment around the visible nodes that carry it (a node in two compartments
-   * sits in the overlap). Combine freely with `setBubbleBy`. `null` removes them. Needs cytoscape-bubblesets.
+   * Faint background hints that show which compartments are involved, without boxes or clones. With `by` they
+   * can show an annotation (e.g. 'trait') instead, independently of what `setBubbleBy` draws.
+   * `style: 'bubbles'` (default) draws one soft bubble per compartment around the visible nodes that carry
+   * it (a node in two compartments sits in the overlap) and needs cytoscape-bubblesets.
+   * `style: 'territories'` colours the background by the dominant compartment instead (no overlap, no
+   * extra library). Combine freely with `setBubbleBy`. `null` removes them.
    * Not drawn in 'bubbles' mode (it already draws compartment bubbles).
    */
   setCompartmentHints(options: CompartmentHintOptions | boolean | null = true): void {
     this.assertAlive();
+    const o = typeof options === 'object' && options !== null ? options : {};
+    const style = o.style ?? 'bubbles';
+    if (o.by !== undefined) this.assertOverlayKey(o.by);
     this.hints =
       options === null || options === false
         ? null
         : {
-            minFraction: Math.max(0, (typeof options === 'object' && options.minFraction) || 0.2),
-            opacity: Math.min(1, Math.max(0, (typeof options === 'object' && options.opacity) || 0.09)),
+            minFraction: Math.max(0, o.minFraction ?? 0.2),
+            opacity: Math.min(1, Math.max(0, o.opacity ?? (style === 'territories' ? 0.28 : 0.09))),
+            style,
+            by: o.by ?? COMPARTMENT_KEY,
+            bandwidth: Math.max(0, o.bandwidth ?? 0),
+            labels: o.labels ?? true,
           };
     this.refreshBubbles();
   }
@@ -232,14 +273,15 @@ export class ContextualNetwork {
   getAnnotationGroups(key: string | null = this.bubbleKey): AnnotationGroup[] {
     this.assertAlive();
     if (key === null) return [];
-    if (!this.net.annotationKeys.includes(key)) throw new Error(`Unknown annotation key "${key}".`);
+    this.assertOverlayKey(key);
+    if (key === COMPARTMENT_KEY) return this.compartmentGroups();
     const values = new Set<string>();
     for (const n of this.net.nodes) for (const v of n.annotations[key] ?? []) values.add(v);
     const sorted = [...values].sort();
     const groups = new Map<string, AnnotationGroup>(
       sorted.map((value, i) => [
         value,
-        { value, color: DEFAULT_PALETTE[i % DEFAULT_PALETTE.length], proteins: [], nodeIds: [], species: [] },
+        { value, color: categoricalColor(i), proteins: [], nodeIds: [], species: [] },
       ]),
     );
     for (const [pid, cyIds] of this.proteinNodes) {
@@ -267,24 +309,33 @@ export class ContextualNetwork {
   }
 
   /**
-   * Run (or restore from cache) an fcose layout.
-   * Resolves once positions are applied.
+   * Run (or restore from cache) a layout. Resolves once positions are applied.
+   * The anchored layout runs in time slices so large networks do not freeze the page; it emits
+   * `layoutprogress` (fraction 0..1) on the core while running. Starting another layout abandons
+   * a running anchored layout (its promise resolves without changing positions).
    */
   layout(options: LayoutOptions = {}): Promise<void> {
     this.assertAlive();
+    const run = ++this.layoutRun;
     const scope = options.scope ?? 'visible';
     const useCache = options.cache ?? true;
     const fit = options.fit ?? true;
     let algorithm = options.algorithm ?? 'fcose';
     if (algorithm === 'anchored' && (this.mode === 'clones' || this.mode === 'orthogroups')) {
       console.warn(
-        `[cytoscape-compartments] anchored layout does not support compound mode "${this.mode}"; using fcose.`,
+        `[ContextNet] anchored layout does not support compound mode "${this.mode}"; using fcose.`,
       );
       algorithm = 'fcose';
     }
     const anchored = algorithm === 'anchored';
     this.cy.nodes('.compartment').toggleClass('box-off', anchored);
-    const key = `${this.mode}#${scope}#${contextKey(this.ctx?.options ?? null)}#${anchored ? `anchored${JSON.stringify(options.anchored ?? {})}` : 'fcose'}`;
+    const key = [
+      this.mode,
+      scope,
+      contextKey(this.ctx?.options ?? null),
+      stableKey(this.edgeView), // edge filters change which elements a 'visible' layout sees
+      anchored ? `anchored${stableKey(options.anchored ?? {})}` : `fcose${stableKey(options.fcose ?? {})}`,
+    ].join('#');
 
     const eles = scope === 'visible' ? this.cy.elements().not(OFF_SELECTOR) : this.cy.elements();
     if (eles.nodes().empty()) return Promise.resolve();
@@ -303,42 +354,54 @@ export class ContextualNetwork {
     }
 
     if (anchored) {
-      this.runAnchoredLayout(eles, options.anchored ?? {});
-      if (useCache) {
-        const snap = new Map<string, Pos>();
-        eles.nodes().forEach((n) => {
-          snap.set(n.id(), { ...n.position() });
-        });
-        this.positionCache.set(key, snap);
-      }
-      if (fit) this.cy.fit(eles, 30);
-      this.refreshBubbles();
-      return Promise.resolve();
+      return this.runAnchoredLayout(eles, options.anchored ?? {}, run).then((applied) => {
+        if (!applied) return;
+        if (useCache) {
+          const snap = new Map<string, Pos>();
+          eles.nodes().forEach((n) => {
+            snap.set(n.id(), { ...n.position() });
+          });
+          this.positionCache.set(key, snap);
+        }
+        if (fit) this.cy.fit(eles, 30);
+        this.refreshBubbles();
+      });
     }
 
-    return new Promise<void>((resolve) => {
-      const layout = eles.layout({
-        name: 'fcose',
-        animate: false,
-        randomize: true,
-        quality: 'default',
-        packComponents: true,
-        nodeDimensionsIncludeLabels: true,
-        tile: this.styleEnabled,
-        nodeSeparation: 80,
-        nodeRepulsion: () => 9000,
-        idealEdgeLength: (edge: { hasClass(c: string): boolean }) =>
-          edge.hasClass('hubedge') ? 45 : edge.hasClass('identity') ? 220 : 75,
-        edgeElasticity: (edge: { hasClass(c: string): boolean }) =>
-          edge.hasClass('hubedge') ? 0.9 : edge.hasClass('identity') ? 0.05 : 0.45,
-        gravityRangeCompound: 1.5,
-        gravityCompound: 1.0,
-        fit,
-        padding: 30,
-        ...(options.fcose ?? {}),
-      } as unknown as CyLayoutOptions);
+    return new Promise<void>((resolve, reject) => {
+      let layout: ReturnType<typeof eles.layout>;
+      try {
+        layout = eles.layout({
+          name: 'fcose',
+          animate: false,
+          randomize: true,
+          quality: 'default',
+          packComponents: true,
+          nodeDimensionsIncludeLabels: true,
+          tile: this.styleEnabled,
+          nodeSeparation: 80,
+          nodeRepulsion: () => 9000,
+          idealEdgeLength: (edge: { hasClass(c: string): boolean }) =>
+            edge.hasClass('hubedge') ? 45 : edge.hasClass('identity') ? 220 : 75,
+          edgeElasticity: (edge: { hasClass(c: string): boolean }) =>
+            edge.hasClass('hubedge') ? 0.9 : edge.hasClass('identity') ? 0.05 : 0.45,
+          gravityRangeCompound: 1.5,
+          gravityCompound: 1.0,
+          fit,
+          padding: 30,
+          ...(options.fcose ?? {}),
+        } as unknown as CyLayoutOptions);
+      } catch (err) {
+        reject(
+          new Error(
+            "[ContextNet] the default layout needs cytoscape-fcose: install it and call cytoscape.use(fcose), " +
+              `or use layout({ algorithm: 'anchored' }). (${(err as Error).message})`,
+          ),
+        );
+        return;
+      }
       layout.one('layoutstop', () => {
-        if (useCache) {
+        if (useCache && run === this.layoutRun) {
           const snap = new Map<string, Pos>();
           eles.nodes().forEach((n) => {
             if (!n.isParent()) snap.set(n.id(), { ...n.position() });
@@ -352,15 +415,23 @@ export class ContextualNetwork {
     });
   }
 
-  /** Annotation-anchored force layout (see anchored.ts). Positions are applied synchronously. */
-  private runAnchoredLayout(eles: ReturnType<Core['elements']>, opts: AnchoredOptions): void {
+  /** Annotation-anchored force layout (see anchored.ts). Resolves false when abandoned. */
+  private async runAnchoredLayout(eles: ReturnType<Core['elements']>, opts: AnchoredOptions, run: number): Promise<boolean> {
     const space = buildFeatureSpace(this.net, opts);
     const simNodes: SimNode[] = [];
+    const ctx = this.ctx;
+    const speciesOf =
+      opts.orthogroupPooling === 'species' ? (pid: string) => this.net.nodeIndex.get(pid)?.species : undefined;
     eles.nodes().forEach((n) => {
       if (n.hasClass('hub') || n.isParent()) return;
-      const members: string[] | undefined = n.hasClass('ogroup') ? (n.data('members') as string[]) : undefined;
+      let members: string[] | undefined = n.hasClass('ogroup') ? (n.data('members') as string[]) : undefined;
+      // Under a context, an orthogroup is described by its visible members only (as are its pie and size).
+      if (members && ctx) {
+        const shown = members.filter((pid) => ctx.visibleNodes.has(pid));
+        if (shown.length) members = shown;
+      }
       const pid = n.data('protein') as string | undefined;
-      const vec = members ? pooledVector(space, members) : pid ? space.vectors.get(pid) : undefined;
+      const vec = members ? pooledVector(space, members, speciesOf) : pid ? space.vectors.get(pid) : undefined;
       simNodes.push({ id: n.id(), radius: this.styleEnabled ? Math.max(n.outerWidth(), 10) / 2 : 15, vec });
     });
     const ids = new Set(simNodes.map((x) => x.id));
@@ -370,7 +441,11 @@ export class ContextualNetwork {
       if (e.hasClass('hubedge') || !ids.has(e.source().id()) || !ids.has(e.target().id())) return;
       simEdges.push({ source: e.source().id(), target: e.target().id(), length: L, elasticity: 0.45 });
     });
-    const res = runAnchored(simNodes, simEdges, space, opts);
+    const res = await runAnchoredAsync(simNodes, simEdges, space, opts, {
+      cancelled: () => this.destroyed || run !== this.layoutRun,
+      onProgress: (f) => this.cy.emit('layoutprogress', [f] as never),
+    });
+    if (!res || this.destroyed || run !== this.layoutRun) return false;
     this.cy.batch(() => {
       for (const [id, p] of res.positions) this.cy.getElementById(id).position({ ...p });
       eles.nodes('.hub').forEach((hub) => {
@@ -378,6 +453,7 @@ export class ContextualNetwork {
         if (c) hub.position({ ...c });
       });
     });
+    return true;
   }
 
   /**
@@ -387,62 +463,69 @@ export class ContextualNetwork {
   metrics(): HairballMetrics {
     this.assertAlive();
     const shown = this.cy.elements().not(OFF_SELECTOR);
-    if (this.mode === 'orthogroup-nodes') {
-      const segs: Segment[] = [];
-      shown.edges('.ogedge').forEach((e) => {
-        segs.push({
-          a: { ...e.source().position() },
-          b: { ...e.target().position() },
-          u: e.source().id(),
-          v: e.target().id(),
-        });
+    const grouped = this.mode === 'orthogroup-nodes';
+
+    // Visible proteins, independent of how they are drawn (for orthogroup nodes: their visible members).
+    const proteinIds = new Set<string>();
+    if (grouped) {
+      const ctx = this.ctx;
+      shown.nodes('.ogroup').forEach((n) => {
+        for (const pid of n.data('members') as string[]) if (!ctx || ctx.visibleNodes.has(pid)) proteinIds.add(pid);
       });
-      return {
-        visibleNodes: shown.nodes('.ogroup').length,
-        visibleEdges: shown.edges('.ogedge').length,
-        edgeCrossings: countCrossings(segs),
-        nodesPerCompartment: {},
-        maxNodesPerCompartment: 0,
-      };
+    } else {
+      shown.nodes('.protein').forEach((n) => {
+        proteinIds.add(n.data('protein') as string);
+      });
     }
-    const proteins = shown.nodes('.protein');
-    const perCompartment = new Map<string, Set<string>>();
-    const add = (cid: string, pid: string) => {
-      const set = perCompartment.get(cid);
-      if (set) set.add(pid);
-      else perCompartment.set(cid, new Set([pid]));
-    };
-    proteins.forEach((n) => {
-      const pid = n.data('protein') as string;
-      if (this.mode === 'clones') add(n.data('compartment') as string, pid);
-      else if (this.mode === 'pie' || this.mode === 'orthogroups') add(n.data('primary') as string, pid);
-      else for (const c of this.net.nodeIndex.get(pid)?.compartments ?? []) add(c.id, pid);
-    });
+
+    // Same definitions in every mode, so the numbers can be compared across modes.
+    const all = new Map<string, number>();
+    const primary = new Map<string, number>();
+    const inc = (m: Map<string, number>, k: string) => m.set(k, (m.get(k) ?? 0) + 1);
+    for (const pid of proteinIds) {
+      const p = this.net.nodeIndex.get(pid);
+      if (!p) continue;
+      for (const c of p.compartments) inc(all, c.id);
+      inc(primary, p.primary);
+    }
+    const record = (m: Map<string, number>) => Object.fromEntries([...m].sort((x, y) => (x[0] < y[0] ? -1 : 1)));
+    const maxOf = (m: Map<string, number>) => Math.max(0, ...m.values());
 
     const segments: Segment[] = [];
-    const edgeIds = new Set<number>();
-    shown.edges('.interaction').forEach((e) => {
-      edgeIds.add(e.data('index') as number);
+    const seg = (e: EdgeSingular, key?: number): void => {
       segments.push({
+        key,
         a: { ...e.source().position() },
         b: { ...e.target().position() },
         u: e.source().id(),
         v: e.target().id(),
       });
-    });
-
-    const nodesPerCompartment: Record<string, number> = {};
-    let max = 0;
-    for (const [cid, set] of perCompartment) {
-      nodesPerCompartment[cid] = set.size;
-      max = Math.max(max, set.size);
+    };
+    let visibleNodes: number;
+    let visibleEdges: number;
+    if (grouped) {
+      const ogEdges = shown.edges('.ogedge');
+      ogEdges.forEach(seg);
+      visibleNodes = shown.nodes('.ogroup').length;
+      visibleEdges = ogEdges.length;
+    } else {
+      const edgeIds = new Set<number>();
+      shown.edges('.interaction').forEach((e) => {
+        edgeIds.add(e.data('index') as number);
+        seg(e, e.data('index') as number);
+      });
+      visibleNodes = proteinIds.size;
+      visibleEdges = edgeIds.size;
     }
+
     return {
-      visibleNodes: new Set(proteins.map((n) => n.data('protein') as string)).size,
-      visibleEdges: edgeIds.size,
+      visibleNodes,
+      visibleEdges,
       edgeCrossings: countCrossings(segments),
-      nodesPerCompartment,
-      maxNodesPerCompartment: max,
+      nodesPerCompartment: record(all),
+      maxNodesPerCompartment: maxOf(all),
+      nodesPerPrimaryCompartment: record(primary),
+      maxNodesPerPrimaryCompartment: maxOf(primary),
     };
   }
 
@@ -453,6 +536,7 @@ export class ContextualNetwork {
   destroy(): void {
     if (this.destroyed) return;
     this.clearBubbles();
+    this.dropTerritories();
     this.bubblePlugin?.destroy?.();
     this.bubblePlugin = null;
     this.cy.elements().remove();
@@ -468,7 +552,7 @@ export class ContextualNetwork {
   }
 
   private assertAlive(): void {
-    if (this.destroyed) throw new Error('ContextualNetwork was destroyed.');
+    if (this.destroyed) throw new Error('ContextNet was destroyed.');
   }
 
   private rebuild(): void {
@@ -490,7 +574,7 @@ export class ContextualNetwork {
     const ctx = this.ctx;
     cy.batch(() => {
       cy.elements().removeClass('ctx-hidden ctx-dim active linker');
-      cy.nodes('.ogroup').removeData('ctxColor');
+      cy.nodes('.ogroup').removeData('ctxColor expr exprMixed');
       const off = ctx ? (ctx.options.display === 'hide' ? 'ctx-hidden' : 'ctx-dim') : '';
       cy.nodes('.ogroup').forEach((n) => {
         const members = n.data('members') as string[];
@@ -503,8 +587,18 @@ export class ContextualNetwork {
         n.addClass(shown.some((m) => ctx.active.has(m)) ? 'active' : 'linker');
         const vals = shown.map((m) => ctx.values.get(m)).filter((v): v is number => v !== undefined);
         if (vals.length) {
-          const mean = vals.reduce((a, b) => a + b, 0) / vals.length;
-          n.data('ctxColor', ctx.metric === 'log2fc' ? divergingColor(mean, ctx.scaleMax) : sequentialColor(mean, ctx.scaleMax));
+          if (ctx.metric === 'log2fc') {
+            // Strongest change, not the mean: an up- and a down-regulated paralog must not cancel to white.
+            const strongest = vals.reduce((a, b) => (Math.abs(b) > Math.abs(a) ? b : a));
+            n.data('expr', strongest);
+            n.data('ctxColor', divergingColor(strongest, ctx.scaleMax));
+            const act = shown.filter((m) => ctx.active.has(m)).map((m) => ctx.values.get(m) ?? 0);
+            n.data('exprMixed', act.some((v) => v > 0) && act.some((v) => v < 0));
+          } else {
+            const mean = vals.reduce((a, b) => a + b, 0) / vals.length;
+            n.data('expr', mean);
+            n.data('ctxColor', sequentialColor(mean, ctx.scaleMax));
+          }
         }
       });
       cy.edges('.ogedge').removeClass('ef-off');
@@ -531,6 +625,7 @@ export class ContextualNetwork {
         e.data('conservation', conservationOf(st));
         e.data('present', [...st.present]);
         e.data('testable', st.testable);
+        e.data('crossCount', st.cross); // cross-species interactions behind this pair (kept even when the category is not 'cross')
         if (merged) {
           e.data('count', st.indices.length);
           e.data('width', 1.5 + 1.2 * Math.log2(1 + st.indices.length));
@@ -591,6 +686,12 @@ export class ContextualNetwork {
       cy.nodes('.compartment').forEach((c) => {
         if (c.children('.protein').not(OFF_SELECTOR).empty()) c.addClass(off);
       });
+      cy.nodes('.hub').forEach((hub) => {
+        if (hub.connectedEdges('.hubedge').not(OFF_SELECTOR).empty()) {
+          hub.addClass(off);
+          hub.connectedEdges('.hubedge').addClass(off);
+        }
+      });
     });
     cy.emit('contextualize', [ctx] as never);
     this.refreshBubbles();
@@ -609,10 +710,137 @@ export class ContextualNetwork {
     this.bubblePaths = [];
   }
 
+  private get wantsTerritories(): boolean {
+    return this.hints?.style === 'territories' && this.mode !== 'bubbles';
+  }
+
+  private dropTerritories(): void {
+    if (!this.territoryLayer) return;
+    this.cy.off('position', 'node', this.onNodeMoved);
+    this.territoryLayer.destroy();
+    this.territoryLayer = null;
+  }
+
+  /** Points the territory map is built from: visible nodes with their (pooled) shares over the values of `key`. */
+  private territoryPoints(key: string, minFraction: number): TerritoryPoint[] {
+    const points: TerritoryPoint[] = [];
+    this.cy
+      .nodes('.protein, .ogroup')
+      .not(OFF_SELECTOR)
+      .forEach((n: NodeSingular) => {
+        const shares = this.sharesOfNode(key, n);
+        const kept = new Map([...shares].filter(([, f]) => f >= minFraction));
+        const { x, y } = n.position();
+        points.push({ x, y, shares: kept.size ? kept : shares });
+      });
+    return points;
+  }
+
+  private refreshTerritories(): void {
+    if (!this.wantsTerritories || !this.cy.container()) {
+      this.dropTerritories();
+      return;
+    }
+    if (!this.territoryLayer) {
+      this.territoryLayer = TerritoryLayer.create(this.cy as never);
+      if (!this.territoryLayer) return;
+      this.cy.on('position', 'node', this.onNodeMoved);
+    }
+    const { minFraction, opacity, bandwidth, labels, by } = this.hints!;
+    const defs = this.overlayDefs(by);
+    const field = computeTerritoryField(this.territoryPoints(by, minFraction), [...defs.keys()], { bandwidth });
+    this.territoryLayer.update(field, { defs, opacity, labels });
+  }
+
+  private assertOverlayKey(key: string): void {
+    if (key === COMPARTMENT_KEY ? this.net.compartments.size > 0 : this.net.annotationKeys.includes(key)) return;
+    throw new Error(`Unknown annotation key "${key}". Available: ${this.overlayKeys.join(', ') || '(none)'}.`);
+  }
+
+  /** Values of an overlay key with their colour and label, in a fixed order (same colours as `getAnnotationGroups`). */
+  private overlayDefs(key: string): Map<string, { color: string; label: string }> {
+    if (key === COMPARTMENT_KEY) {
+      return new Map([...this.net.compartments].map(([id, d]) => [id, { color: d.color, label: d.label }]));
+    }
+    const values = new Set<string>();
+    for (const n of this.net.nodes) for (const v of n.annotations[key] ?? []) values.add(v);
+    return new Map([...values].sort().map((v, i) => [v, { color: categoricalColor(i), label: v }]));
+  }
+
+  /** Members of a displayed node that count for it (visible ones under a context, for orthogroup nodes). */
+  private membersOfNode(n: NodeSingular): string[] {
+    let members: string[] = n.hasClass('ogroup') ? (n.data('members') as string[]) : [n.data('protein') as string];
+    const ctx = this.ctx;
+    if (ctx && members.length > 1) {
+      const shown = members.filter((m) => ctx.visibleNodes.has(m));
+      if (shown.length) members = shown;
+    }
+    return members;
+  }
+
+  /** Shares of a displayed node over the values of an overlay key (summing to 1, or empty when it has none). */
+  private sharesOfNode(key: string, n: NodeSingular): Map<string, number> {
+    if (key === COMPARTMENT_KEY) return this.compartmentSharesOfNode(n);
+    const members = this.membersOfNode(n);
+    const sum = new Map<string, number>();
+    for (const m of members) {
+      const vals = this.net.nodeIndex.get(m)?.annotations[key] ?? [];
+      for (const v of vals) sum.set(v, (sum.get(v) ?? 0) + 1 / (members.length * vals.length));
+    }
+    return sum;
+  }
+
+  /** Bubble groups by compartment: one per compartment, over the displayed nodes that carry it (share >= 0.2). */
+  private compartmentGroups(): AnnotationGroup[] {
+    const defs = this.overlayDefs(COMPARTMENT_KEY);
+    const groups = new Map<string, AnnotationGroup>([...defs].map(([id, d]) => [id, { value: d.label, color: d.color, proteins: [], nodeIds: [], species: [] }]));
+    this.cy
+      .nodes('.protein, .ogroup')
+      .not(OFF_SELECTOR)
+      .forEach((n: NodeSingular) => {
+        const members = this.membersOfNode(n);
+        for (const cid of this.compartmentsOfNode(n, 0.2)) {
+          const g = groups.get(cid);
+          if (!g) continue;
+          g.nodeIds.push(n.id());
+          for (const m of members) {
+            if (!g.proteins.includes(m)) g.proteins.push(m);
+            const sp = this.net.nodeIndex.get(m)?.species;
+            if (sp && !g.species.includes(sp)) g.species.push(sp);
+          }
+        }
+      });
+    return [...groups.values()].filter((g) => g.proteins.length > 0);
+  }
+
+  /** Compartment shares of a displayed node, summing to 1 (mean over the visible members for orthogroup nodes). */
+  private compartmentSharesOfNode(n: NodeSingular): Map<string, number> {
+    if (n.hasClass('clone')) return new Map([[n.data('compartment') as string, 1]]);
+    let members: string[] = n.hasClass('ogroup') ? (n.data('members') as string[]) : [n.data('protein') as string];
+    const ctx = this.ctx;
+    if (ctx && members.length > 1) {
+      const shown = members.filter((m) => ctx.visibleNodes.has(m));
+      if (shown.length) members = shown;
+    }
+    const sum = new Map<string, number>();
+    for (const m of members) {
+      for (const c of this.net.nodeIndex.get(m)?.compartments ?? []) {
+        sum.set(c.id, (sum.get(c.id) ?? 0) + c.fraction / members.length);
+      }
+    }
+    return sum;
+  }
+
   /** Compartments a displayed node belongs to with at least `minFraction` (pooled over members for orthogroup nodes). */
   private compartmentsOfNode(n: NodeSingular, minFraction: number): string[] {
     if (n.hasClass('clone')) return [n.data('compartment') as string];
-    const members: string[] = n.hasClass('ogroup') ? (n.data('members') as string[]) : [n.data('protein') as string];
+    let members: string[] = n.hasClass('ogroup') ? (n.data('members') as string[]) : [n.data('protein') as string];
+    // Orthogroup nodes: only the members visible under the context (as for pie, size and layout anchor).
+    const ctx = this.ctx;
+    if (ctx && members.length > 1) {
+      const shown = members.filter((m) => ctx.visibleNodes.has(m));
+      if (shown.length) members = shown;
+    }
     const sum = new Map<string, number>();
     for (const m of members) {
       for (const c of this.net.nodeIndex.get(m)?.compartments ?? []) sum.set(c.id, (sum.get(c.id) ?? 0) + c.fraction);
@@ -625,13 +853,14 @@ export class ContextualNetwork {
 
   private refreshBubbles(): void {
     this.clearBubbles();
+    this.refreshTerritories();
     const wantsCompartments = this.mode === 'bubbles';
-    const wantsHints = this.hints !== null && !wantsCompartments;
+    const wantsHints = this.hints !== null && !wantsCompartments && !this.wantsTerritories;
     if ((!wantsCompartments && !wantsHints && this.bubbleKey === null) || !this.cy.container()) return;
     const anyCy = this.cy as unknown as { bubbleSets?: () => BubblePluginLike };
     if (typeof anyCy.bubbleSets !== 'function') {
       console.warn(
-        '[cytoscape-compartments] bubble overlays need cytoscape-bubblesets: cytoscape.use(bubbleSets).',
+        '[ContextNet] bubble overlays need cytoscape-bubblesets: cytoscape.use(bubbleSets).',
       );
       return;
     }
@@ -652,27 +881,29 @@ export class ContextualNetwork {
     };
 
     if (wantsHints) {
-      const { minFraction } = this.hints!;
-      const byCompartment = new Map<string, Set<string>>();
+      const { minFraction, by } = this.hints!;
+      const byValue = new Map<string, Set<string>>();
       this.cy
         .nodes('.protein, .ogroup')
         .not(OFF_SELECTOR)
         .forEach((n: NodeSingular) => {
-          for (const cid of this.compartmentsOfNode(n, minFraction)) {
-            const set = byCompartment.get(cid);
+          const shares = this.sharesOfNode(by, n);
+          const ids = by === COMPARTMENT_KEY ? this.compartmentsOfNode(n, minFraction) : [...shares].filter(([, f]) => f >= minFraction).map(([v]) => v);
+          for (const v of ids) {
+            const set = byValue.get(v);
             if (set) set.add(n.id());
-            else byCompartment.set(cid, new Set([n.id()]));
+            else byValue.set(v, new Set([n.id()]));
           }
         });
-      for (const def of this.net.compartments.values()) {
-        const ids = byCompartment.get(def.id);
+      for (const [v, def] of this.overlayDefs(by)) {
+        const ids = byValue.get(v);
         if (ids && ids.size > 1) draw(this.cy.nodes().filter((n: NodeSingular) => ids.has(n.id())), def.color, true);
       }
     }
 
     if (wantsCompartments) {
       for (const def of this.net.compartments.values()) {
-        const hub = this.cy.getElementById(`hub:${def.id}`);
+        const hub = this.cy.getElementById(hubNodeId(def.id));
         if (hub.empty() || hub.hasClass('ctx-hidden') || hub.hasClass('ctx-dim')) continue;
         draw(
           hub

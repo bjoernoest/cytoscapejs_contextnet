@@ -23,6 +23,11 @@ export function resolveContextOptions(
   if (!Number.isFinite(opts.threshold)) {
     throw new ContextError('threshold must be a finite number.');
   }
+  if (net.expression.metric === 'abundance' && opts.direction !== undefined && opts.direction !== 'both') {
+    throw new ContextError(
+      `direction "${opts.direction}" only applies to log2fc data; abundance is always filtered as value >= threshold.`,
+    );
+  }
   return {
     condition: opts.condition,
     threshold: opts.threshold,

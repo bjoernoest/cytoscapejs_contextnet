@@ -63,7 +63,7 @@ describe('orthogroups mode', () => {
 describe('setBubbleBy', () => {
   it('groups only visible proteins per annotation value', () => {
     const cy = cytoscape({ headless: true });
-    const net = cy.contextual({ data: data() });
+    const net = cy.contextnet({ data: data() });
     net.setBubbleBy('path');
     expect(net.bubbleBy).toBe('path');
     const groups = Object.fromEntries(net.getAnnotationGroups().map((g) => [g.value, g.proteins.sort()]));
@@ -82,7 +82,7 @@ describe('orthogroup-nodes mode', () => {
     const d = data();
     d.edges.push({ source: 'A1', target: 'A3' }, { source: 'A2', target: 'A3' });
     d.expression = { metric: 'log2fc', values: { A1: { c: 3 }, B1: { c: 0 }, A2: { c: 0 }, A3: { c: 0 }, C1: { c: 0 } } };
-    return { cy, net: cy.contextual({ data: d, compartmentMode: 'orthogroup-nodes' }) };
+    return { cy, net: cy.contextnet({ data: d, compartmentMode: 'orthogroup-nodes' }) };
   };
 
   it('collapses to one node per orthogroup with per-species edges and species pies', () => {

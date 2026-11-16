@@ -1,4 +1,4 @@
-/** Public data types for cytoscape-compartments. */
+/** Public data types for cytoscape-contextnet. */
 
 /**
  * - pie / clones / bubbles: see SPEC.md
@@ -232,13 +232,39 @@ export interface AnchoredOptions {
   scale?: number;
   /** Seed for the deterministic jitter. Default 1. */
   seed?: number;
+  /**
+   * 'orthogroup-nodes' mode: how an orthogroup's anchor is built from its member proteins' term vectors.
+   * 'members' (default): mean over members, so each protein counts once (paralog-rich species weigh more).
+   * 'species': mean per species first, then mean over species, so each species counts once.
+   * Only members visible under the current expression context are pooled.
+   */
+  orthogroupPooling?: 'members' | 'species';
 }
 
+/** Reserved overlay key: group by (sub)cellular compartment instead of an annotation. See `setBubbleBy`, `CompartmentHintOptions.by`. */
+export const COMPARTMENT_KEY = 'compartment';
+
 export interface CompartmentHintOptions {
+  /**
+   * What the hints are drawn from: `'compartment'` (default) or any annotation key (e.g. 'trait'). Lets the hints
+   * and the `setBubbleBy` bubbles show two different things, such as territories by compartment and bubbles by trait.
+   * Nodes without a value of the key contribute nothing, so unannotated nodes stay outside the regions.
+   */
+  by?: string;
   /** Ignore compartments below this share of a node (pooled over members for orthogroup nodes). Default 0.2. */
   minFraction?: number;
-  /** Fill opacity of the faint territories. Default 0.09. */
+  /** Fill opacity. Default 0.09 for 'bubbles', 0.28 for 'territories'. */
   opacity?: number;
+  /**
+   * 'bubbles' (default): one faint outline per compartment, which may overlap. Needs cytoscape-bubblesets.
+   * 'territories': a background map coloured by the compartment that dominates each area. Regions never
+   * overlap, and a node in two compartments lies near their border. Needs no extra library.
+   */
+  style?: 'bubbles' | 'territories';
+  /** 'territories': kernel width in model units (larger = smoother, wider regions). Default 0 = automatic. */
+  bandwidth?: number;
+  /** 'territories': write the compartment name into each region. Default true. */
+  labels?: boolean;
 }
 
 export interface LayoutOptions {
@@ -301,7 +327,7 @@ export interface EdgeAnalysis {
   perUnit: Record<string, number>;
 }
 
-export interface ContextualOptions {
+export interface ContextNetOptions {
   data: NetworkData;
   compartmentMode?: CompartmentMode;
 }

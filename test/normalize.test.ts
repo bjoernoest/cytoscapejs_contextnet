@@ -53,14 +53,39 @@ describe('normalizeNetwork', () => {
     expect(shares[0].fraction).toBeCloseTo(2 / 3);
   });
 
-  it('throws on duplicate node ids, unknown edge endpoints and bad shapes', () => {
+  it('throws on duplicate node ids, reserved id prefixes and bad shapes', () => {
     expect(() =>
       normalizeNetwork({ nodes: [{ id: 'A' }, { id: 'A' }], edges: [] }),
     ).toThrow(NetworkDataError);
-    expect(() =>
-      normalizeNetwork({ nodes: [{ id: 'A' }], edges: [{ source: 'A', target: 'Z' }] }),
-    ).toThrow(/unknown node/);
+    expect(() => normalizeNetwork({ nodes: [{ id: 'edge:0' }], edges: [] })).toThrow(/reserved prefix/);
     expect(() => normalizeNetwork({} as NetworkData)).toThrow(NetworkDataError);
+  });
+
+  it('drops edges to unknown nodes with a warning', () => {
+    const net = normalizeNetwork({ nodes: [{ id: 'A' }, { id: 'B' }], edges: [{ source: 'A', target: 'Z' }, { source: 'A', target: 'B' }] });
+    expect(net.edges).toHaveLength(1);
+    expect(net.edges[0].index).toBe(0);
+    expect(net.warnings.some((w) => w.includes('unknown node'))).toBe(true);
+  });
+
+  it('merges duplicate interactions in either direction and keeps the highest weight', () => {
+    const net = normalizeNetwork({
+      nodes: [{ id: 'A' }, { id: 'B' }, { id: 'C' }],
+      edges: [
+        { source: 'A', target: 'B', weight: 0.2 },
+        { source: 'B', target: 'A', weight: 0.9 },
+        { source: 'A', target: 'B', weight: 0.5 },
+        { source: 'B', target: 'C' },
+      ],
+    });
+    expect(net.edges.map((e) => [e.source, e.target, e.weight])).toEqual([['A', 'B', 0.9], ['B', 'C', 1]]);
+    expect(net.warnings.some((w) => w.startsWith('2 duplicate'))).toBe(true);
+  });
+
+  it('keeps protein ids that merely look like generated ids', () => {
+    // "e0" used to collide with the first edge id and silently drop that edge.
+    const net = normalizeNetwork({ nodes: [{ id: 'e0' }, { id: 'A@n' }], edges: [{ source: 'e0', target: 'A@n' }] });
+    expect(net.edges).toHaveLength(1);
   });
 
   it('cleans expression data and derives conditions', () => {

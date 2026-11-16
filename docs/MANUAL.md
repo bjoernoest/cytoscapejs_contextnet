@@ -1,4 +1,4 @@
-# ContextNet (`cytoscape-compartments`): User Manual
+# ContextNet (`cytoscape-contextnet`): User Manual
 
 Version 0.1.0 · MIT licence
 
@@ -29,14 +29,14 @@ For design notes see [SPEC.md](../SPEC.md). For a feature overview, see [FEATURE
 ## 1. Installation
 
 ```bash
-npm install cytoscape cytoscape-fcose cytoscape-compartments
+npm install cytoscape cytoscape-fcose cytoscape-contextnet
 npm install cytoscape-bubblesets   # optional, see below
 ```
 
 | Package | Needed for |
 |---|---|
 | `cytoscape` ≥ 3.30 | everything |
-| `cytoscape-fcose` ≥ 2.2 | the default layout |
+| `cytoscape-fcose` ≥ 2.2 | the default layout (optional if you only use `algorithm: 'anchored'`; calling the default layout without it throws a clear error) |
 | `cytoscape-bubblesets` ≥ 4 | `bubbles` mode, `setBubbleBy`, `setCompartmentHints` (optional) |
 
 Register the extensions once:
@@ -45,18 +45,18 @@ Register the extensions once:
 import cytoscape from 'cytoscape';
 import fcose from 'cytoscape-fcose';
 import bubbleSets from 'cytoscape-bubblesets'; // optional
-import contextual from 'cytoscape-compartments';
+import contextnet from 'cytoscape-contextnet';
 
 cytoscape.use(fcose);
 cytoscape.use(bubbleSets);
-cytoscape.use(contextual);
+cytoscape.use(contextnet);
 ```
 
 ## 2. Quick start
 
 ```ts
 const cy = cytoscape({ container: document.getElementById('cy') });
-const net = cy.contextual({ data, compartmentMode: 'pie' });
+const net = cy.contextnet({ data, compartmentMode: 'pie' });
 
 net.contextualize({ condition: 'heat_1h', threshold: 1, keepLinkers: true });
 await net.layout();               // lays out the visible sub-network
@@ -66,7 +66,7 @@ net.clearContext();               // back to the full network
 net.destroy();
 ```
 
-`cy.contextual()` without arguments returns the controller that was created earlier on the same Cytoscape instance.
+`cy.contextnet()` without arguments returns the controller that was created earlier on the same Cytoscape instance.
 
 ---
 
@@ -114,11 +114,18 @@ One `NetworkData` object. Only `nodes` and `edges` are required.
 
 ### Validation
 
-Structural errors throw `NetworkDataError`: duplicate or empty ids, a species in two groups, a malformed orthogroup. Recoverable problems do not throw. They are collected in `net.warnings`:
+Structural errors throw `NetworkDataError`: duplicate or empty ids, a node id starting with a reserved prefix (`cmp:`, `og:`, `hub:`, `solo:`, `clone:`, `edge:`, `oge:`, `hubedge:`, `identity:`, used for generated elements), a species in two groups, a malformed compartment, species, group or orthogroup. Recoverable problems do not throw. The item is dropped or repaired and a message is collected in `net.warnings`:
 
+- an edge to an unknown node is ignored;
+- duplicate interactions (the same pair, in either direction) are merged, keeping the highest weight;
+- self-loops are ignored, and a non-finite edge weight becomes 1;
+- compartment assignments without id or with a non-positive score are ignored;
+- annotations without usable string values are ignored;
 - unknown orthogroup members are dropped;
 - a protein listed in several orthogroups keeps its first one;
 - orthogroups with fewer than two members are ignored;
+- unknown species in a species group are ignored, and a group with no species on any node is dropped;
+- expression values for unknown proteins are ignored;
 - more than 3 species or groups are present (edge analysis then needs groups).
 
 Always check `net.warnings` after loading.
@@ -147,9 +154,12 @@ In `pie`, `clones`, `orthogroups` and `orthogroup-nodes` modes, `net.setCompartm
 net.setCompartmentHints();                                  // defaults
 net.setCompartmentHints({ minFraction: 0.3, opacity: 0.12 });
 net.setCompartmentHints(null);                              // off
+net.setCompartmentHints({ style: 'territories', by: 'trait' }); // hints from an annotation instead of the compartments
 ```
 
-Needs `cytoscape-bubblesets`. Not drawn in `bubbles` mode, which already draws compartment bubbles.
+`by` (default `'compartment'`) is any key from `net.overlayKeys`. It lets the hints and the `setBubbleBy` bubbles show different things, for example territories by compartment with bubbles by trait, or the reverse. Nodes without a value of the key add nothing to the territories, so unannotated nodes stay outside them.
+
+`minFraction` (default 0.2) is the minimum share of a compartment for a node to count as carrying it; 0 includes every compartment. `opacity` (default 0.09) is the fill opacity; 0 draws outlines only. For orthogroup nodes the shares are pooled over the members visible under the current context. Needs `cytoscape-bubblesets`. Not drawn in `bubbles` mode, which already draws compartment bubbles.
 
 ---
 
@@ -173,7 +183,7 @@ const result = net.contextualize({
 | Option | Effect |
 |---|---|
 | `condition`, `threshold` | `abundance`: active if `value ≥ threshold`. `log2fc`: active if `\|value\| ≥ threshold`. |
-| `direction` | Restricts log2fc to up (`≥ t`) or down (`≤ −t`). |
+| `direction` | Restricts log2fc to up (`≥ t`) or down (`≤ −t`). With abundance data only `'both'` is allowed; `'up'`/`'down'` throw a `ContextError`. |
 | `keepLinkers` | Keeps inactive proteins that bridge at least `minActiveNeighbors` active ones, so signalling paths are not cut. |
 | `minEdgeWeight` | Drops weak interactions. |
 | `hideIsolated` | Drops visible proteins that have no visible edge. |
@@ -187,7 +197,7 @@ Nothing is removed from the graph. `clearContext()` restores everything, and pos
 
 `contextualize` returns a `ContextResult` with the `active`, `linkers`, `visibleNodes` and `visibleEdges` sets and a `stats` summary. `net.getContext()` returns the same result later. A Cytoscape `contextualize` event is emitted on every change.
 
-In `orthogroup-nodes` mode a group is shown when any member is. Its pie, size, border colour (mean expression of the shown members) and edge widths are recomputed from what remains.
+In `orthogroup-nodes` mode a group is shown when any member is. Its pie, size, border colour and edge widths are recomputed from what remains. For log2FC the border shows the strongest change among the shown members (data field `expr`), so an up- and a down-regulated paralog do not cancel to white; a double border (`exprMixed`) marks orthogroups whose active members change in both directions. For abundance the mean is used.
 
 ---
 
@@ -240,12 +250,14 @@ How the anchor is built:
 | `features` | compartments | Annotation keys that shape the anchor, each with an optional `weight`. |
 | `maxFraction`, `maxTerms` | 0.8, 400 | Vocabulary limits. |
 | `iterations`, `idealEdgeLength`, `scale`, `seed` | 300, 75, 1, 1 | Simulation controls. The layout is deterministic for a given seed. |
+| `orthogroupPooling` | `'members'` | `orthogroup-nodes` mode: how an orthogroup's anchor is built from its members. `'members'`: mean over member proteins (a species with many paralogs weighs more). `'species'`: mean within each species, then over species (each species counts once). |
 
 Notes:
 
 - Works in `pie`, `bubbles` and `orthogroup-nodes` modes. In `clones` and `orthogroups` (compound boxes) it falls back to fcose with a console warning, because a box must enclose its members.
+- The layout runs in short time slices, so the page stays responsive on large networks. While it runs, the core emits `layoutprogress` with the fraction done (`cy.on('layoutprogress', (e, f) => ...)`). Calling `layout()` again abandons a running anchored layout. `runAnchoredAsync` and the synchronous `runAnchored` are also exported.
 - In anchored layouts the compartment boxes are hidden (class `box-off`). Combine with `setCompartmentHints()` to keep a visual cue.
-- Orthogroup nodes use the pooled vectors of their members.
+- Orthogroup nodes are anchored by the pooled term vectors of their member proteins (see `orthogroupPooling`). Under an expression context only the visible members are pooled, like the node's pie and size. The term map itself is always built from the proteins, so orthogroup and protein views share one map.
 - Do not use an exploratory annotation such as `trait` as a layout feature if you also overlay it as a bubble. The overlay is no longer independent evidence.
 - With thousands of distinct terms use a coarse vocabulary (e.g. GO slim). A 2D map cannot separate them.
 
@@ -274,7 +286,7 @@ net.setEdgeView({ style: 'split' });         // back to per-species edges (defau
 net.edgeAnalysis();
 ```
 
-**Testable vs absent.** For a pair of orthogroups, a unit is *testable* if both orthogroups have members in it. A paralog self-loop needs at least two members. The interaction is *present* in a unit if two members in that unit interact. It is *absent* only where it is testable and not present. A unit where one orthogroup has no member does not count as absent, because nothing could have been observed there.
+**Testable vs absent.** For a pair of orthogroups, a unit is *testable* if, for at least one species in it, both orthogroups have members of that species. A paralog self-loop needs at least two members of the same species. The interaction is *present* in a unit if two members of the same species in that unit interact (an interaction between two species of one group counts as cross-species). It is *absent* only where it is testable and not present. A unit where one orthogroup has no member does not count as absent, because nothing could have been observed there.
 
 **Edge categories** (merged style, in `edge.data('category')`):
 
@@ -330,9 +342,13 @@ Each bubble then outlines orthogroups whose members share a trait term in at lea
 net.setBubbleBy('pathway');                      // one bubble per value over all visible nodes carrying it
 net.setBubbleBy('trait', { minSpecies: 2 });     // only values seen in ≥ 2 species
 net.getAnnotationGroups();                       // [{ value, color, proteins, nodeIds, species }]
-net.annotationKeys;                              // available keys
+net.annotationKeys;                              // annotation keys
+net.overlayKeys;                                 // 'compartment' + the annotation keys
+net.setBubbleBy('compartment');                  // one bubble per compartment (localisation)
 net.setBubbleBy(null);                           // remove
 ```
+
+The key `'compartment'` is reserved for the compartments, so keep annotation names such as `localisation` for something else (the datasets store where a compartment came from as `localisation_source`).
 
 - Values carried by one node are skipped.
 - Overlays follow contextualisation: hidden nodes drop out.
@@ -348,8 +364,11 @@ net.setBubbleBy(null);                           // remove
 | Field | Meaning |
 |---|---|
 | `visibleNodes`, `visibleEdges` | Shown counts. |
-| `edgeCrossings` | Straight-line edge crossings in the **current layout**, so call it after `layout()`. |
-| `nodesPerCompartment`, `maxNodesPerCompartment` | Visible proteins per compartment. A multi-localised protein counts once per compartment. |
+| `edgeCrossings` | Pairs of crossing interactions (straight lines) in the **current layout**, so call it after `layout()`. In `clones` mode an interaction drawn in several compartments counts once per crossing pair. |
+| `nodesPerCompartment`, `maxNodesPerCompartment` | Visible proteins per compartment, counting a protein in every compartment it carries. |
+| `nodesPerPrimaryCompartment`, `maxNodesPerPrimaryCompartment` | Visible proteins per primary compartment (each protein counted once). |
+
+Both per-compartment counts are computed from the data, not from the drawing, so they are identical in every compartment mode and can be compared across modes. In `orthogroup-nodes` mode they count the visible member proteins of the shown orthogroups.
 
 The helpers `countCrossings(segments)` and `segmentsCross(a, b)` are exported for use outside the controller.
 
@@ -358,7 +377,8 @@ The helpers `countCrossings(segments)` and `segmentsCross(a, b)` are exported fo
 ```bash
 npm run case-study                  # markdown tables
 npm run case-study -- --csv         # CSV
-npm run case-study -- --runs=10     # more repeats (fcose is randomised)
+npm run case-study -- --runs=50     # more repeats (default 20; fcose is randomised)
+npm run case-study -- --seed=7      # another random seed (default 42); same seed, same numbers
 ```
 
 It runs every compartment mode on the synthetic demo network, full against contextualised, and compares the layout algorithms (crossings and compartment *cohesion*: the mean distance between proteins sharing a primary compartment divided by the mean distance between all other pairs; lower means tighter groups).
@@ -371,8 +391,8 @@ It runs every compartment mode on the synthetic demo network, full against conte
 
 | Call | Description |
 |---|---|
-| `cy.contextual({ data, compartmentMode? })` | Create the controller. Optional `style` and `applyDefaultStyle: false` control the stylesheet. |
-| `cy.contextual()` | Return the existing controller. |
+| `cy.contextnet({ data, compartmentMode? })` | Create the controller. Optional `style` and `applyDefaultStyle: false` control the stylesheet. |
+| `cy.contextnet()` | Return the existing controller. |
 | `net.destroy()` | Remove overlays and listeners. |
 
 ### Controller methods
@@ -381,7 +401,7 @@ It runs every compartment mode on the synthetic demo network, full against conte
 |---|---|
 | `setData(data)` | Replace the data. Keeps the mode and clears the context. |
 | `setCompartmentMode(mode)` | See section 4. |
-| `setCompartmentHints(opts \| boolean \| null)` | Faint compartment territories. |
+| `setCompartmentHints(opts \| boolean \| null)` | Faint territories or outlines, by compartment or (`by`) any annotation. |
 | `contextualize(options)` → `ContextResult` | Section 5. |
 | `clearContext()`, `getContext()` | Reset or read the context. |
 | `layout(options)` → `Promise<void>` | Section 6. |
@@ -400,7 +420,7 @@ It runs every compartment mode on the synthetic demo network, full against conte
 
 ### Exports
 
-`ContextualNetwork`, `computeContext`, `normalizeNetwork`, `NetworkDataError`, `ContextError`, `buildElements`, `buildFeatureSpace`, `runAnchored`, `computePairStats`, `categoryOf`, `conservationOf`, `passesFilter`, `defaultStylesheet`, `divergingColor`, `sequentialColor`, `sizeFor`, `countCrossings`, `segmentsCross`, `MAX_ANALYSIS_UNITS`, and all types (`NetworkData`, `LayoutOptions`, `EdgeFilter`, `EdgeAnalysis`, …).
+`ContextNet`, `computeContext`, `normalizeNetwork`, `NetworkDataError`, `ContextError`, `buildElements`, `buildFeatureSpace`, `runAnchored`, `computePairStats`, `categoryOf`, `conservationOf`, `passesFilter`, `defaultStylesheet`, `divergingColor`, `sequentialColor`, `sizeFor`, `countCrossings`, `segmentsCross`, `MAX_ANALYSIS_UNITS`, and all types (`NetworkData`, `LayoutOptions`, `EdgeFilter`, `EdgeAnalysis`, …).
 
 ### Errors
 
@@ -442,7 +462,7 @@ npm run build:demo     # static build in demo-dist/
 
 The demo uses a synthetic three-species dataset (*A. thaliana*, *O. sativa*, *Z. mays*, with the two grasses grouped as "monocots"). The sidebar offers:
 
-- **Mode**, **bubble by annotation**, **faint compartment hints**, **only values spanning ≥ 2 species**
+- **Mode**, **bubbles by** (compartment or any annotation), **background hints** with **hints by** (compartment or any annotation), **only values spanning ≥ 2 species**. `?data=<name>` loads `datasets/<name>.json`
 - **Orthogroup edges**: split or merged style, and presets such as "Ath, absent in monocots"
 - **Expression context**: condition, direction, threshold, linkers, isolated, display
 - **Layout**: fcose or anchored (emergent / fixed), λ, extra feature
