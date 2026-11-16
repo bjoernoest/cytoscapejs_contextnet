@@ -18,6 +18,8 @@ export interface TerritoryFieldOptions {
   bandwidth?: number;
   /** Upper bound on the number of grid cells. Default 40 000. */
   maxCells?: number;
+  /** Finest cell edge as a fraction of the bandwidth. Default 1/3; exports use a smaller value for sharp edges. */
+  minCellFraction?: number;
 }
 
 export interface TerritoryRegion {
@@ -103,7 +105,7 @@ export function computeTerritoryField(
   const pad = REACH * h;
   const width = maxX - minX + 2 * pad;
   const height = maxY - minY + 2 * pad;
-  const cell = Math.max(h / 3, Math.sqrt((width * height) / maxCells));
+  const cell = Math.max(h * (options.minCellFraction ?? 1 / 3), Math.sqrt((width * height) / maxCells));
   const cols = Math.max(1, Math.ceil(width / cell));
   const rows = Math.max(1, Math.ceil(height / cell));
   const x0 = minX - pad;
@@ -190,6 +192,24 @@ function hexToRgb(hex: string): [number, number, number] {
   return [(v >> 16) & 255, (v >> 8) & 255, v & 255];
 }
 
+/** Draws a territory field into a canvas of one pixel per grid cell. */
+function paintField(canvas: HTMLCanvasElement, field: TerritoryField, style: TerritoryStyle): void {
+  canvas.width = field.cols;
+  canvas.height = field.rows;
+  const ctx = canvas.getContext('2d')!;
+  const img = ctx.createImageData(field.cols, field.rows);
+  const rgb = field.ids.map((id) => hexToRgb(style.defs.get(id)?.color ?? '#888888'));
+  for (let c = 0; c < field.owner.length; c++) {
+    const k = field.owner[c];
+    if (k < 0) continue;
+    img.data[4 * c] = rgb[k][0];
+    img.data[4 * c + 1] = rgb[k][1];
+    img.data[4 * c + 2] = rgb[k][2];
+    img.data[4 * c + 3] = Math.round(255 * style.opacity * field.strength[c]);
+  }
+  ctx.putImageData(img, 0, 0);
+}
+
 export interface TerritoryStyle {
   /** Compartment id -> { colour, label }. */
   defs: ReadonlyMap<string, { color: string; label: string }>;
@@ -252,26 +272,20 @@ export class TerritoryLayer {
     this.field = field;
     this.style = style;
     if (field) {
-      this.raster.width = field.cols;
-      this.raster.height = field.rows;
-      const ctx = this.raster.getContext('2d')!;
-      const img = ctx.createImageData(field.cols, field.rows);
-      const rgb = field.ids.map((id) => hexToRgb(style.defs.get(id)?.color ?? '#888888'));
-      for (let c = 0; c < field.owner.length; c++) {
-        const k = field.owner[c];
-        if (k < 0) continue;
-        img.data[4 * c] = rgb[k][0];
-        img.data[4 * c + 1] = rgb[k][1];
-        img.data[4 * c + 2] = rgb[k][2];
-        img.data[4 * c + 3] = Math.round(255 * style.opacity * field.strength[c]);
-      }
-      ctx.putImageData(img, 0, 0);
+      paintField(this.raster, field, style);
     }
     this.schedule();
   }
 
+  private rasterOf(field: TerritoryField, style: TerritoryStyle): HTMLCanvasElement {
+    if (field === this.field) return this.raster;
+    const canvas = document.createElement('canvas');
+    paintField(canvas, field, style);
+    return canvas;
+  }
+
   /** The map as an image in model coordinates, with its labels (for export). */
-  snapshot(): {
+  snapshot(fine?: TerritoryField): {
     dataUrl: string;
     x: number;
     y: number;
@@ -279,7 +293,8 @@ export class TerritoryLayer {
     height: number;
     labels: Array<{ x: number; y: number; text: string; color: string }>;
   } | null {
-    const { field, style } = this;
+    const { style } = this;
+    const field = fine ?? this.field;
     if (!field || !style) return null;
     const labels = style.labels
       ? field.regions.flatMap((r) => {
@@ -297,7 +312,7 @@ export class TerritoryLayer {
         })
       : [];
     return {
-      dataUrl: this.raster.toDataURL('image/png'),
+      dataUrl: this.rasterOf(field, style).toDataURL('image/png'),
       x: field.x0,
       y: field.y0,
       width: field.cols * field.cell,

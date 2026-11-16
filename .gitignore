@@ -13,3 +13,6 @@ datasets/.cache/
 
 # raw browser captures; only the tiled final figures in docs/figures/ are committed
 docs/figures/data/shots/
+
+test-results/
+playwright-report/

@@ -12,7 +12,11 @@ All notable changes to this project are documented here. The format follows [Kee
 - Demo: `?data=<name>` loader, "Bubbles by" / "Hints by" selectors, Export PNG / SVG buttons.
 - CI (lint, format, typecheck, tests, build, browser smoke test, dataset rebuild check), ESLint and Prettier configuration, `.nvmrc`.
 
+- Scaling benchmark (`scripts/bench.ts`), a performance regression test, and a Playwright smoke test of the demo (`npm run test:browser`).
+- `npm run figures:capture`: headless capture of the browser figures.
+
 ### Changed
+- Territory exports are rendered on a finer grid than the live map, so edges are sharper (`TerritoryFieldOptions.minCellFraction`).
 - Source files renamed `contextual.ts` -> `contextnet.ts`.
 - The annotation recording where a compartment came from is now `localisation_source`.
 

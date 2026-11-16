@@ -13,5 +13,5 @@
     "resolveJsonModule": true,
     "types": ["node"]
   },
-  "include": ["src", "test", "demo", "scripts", "vite.config.ts", "vite.demo.config.ts"]
+  "include": ["src", "test", "demo", "scripts", "browser-tests", "vite.config.ts", "vite.demo.config.ts", "playwright.config.ts"]
 }

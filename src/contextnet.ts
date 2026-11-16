@@ -16,7 +16,7 @@ import { countCrossings, type HairballMetrics, type Segment } from './metrics';
 import { normalizeNetwork } from './normalize';
 import { defaultStylesheet } from './style';
 import { buildSvg, svgToPng, type ExportOptions, type LegendSection, type SceneOverlays } from './export';
-import { computeTerritoryField, TerritoryLayer, type TerritoryPoint } from './territories';
+import { computeTerritoryField, TerritoryLayer, type TerritoryField, type TerritoryPoint } from './territories';
 import type {
   CompartmentHintOptions,
   EdgeAnalysis,
@@ -330,8 +330,19 @@ export class ContextNet {
     return svgToPng(svg, width, height, options.scale ?? 2);
   }
 
+  /** The territory field again on a fine grid, so exports are sharp (the live layer uses a coarse one). */
+  private fineTerritoryField(): TerritoryField | null {
+    if (!this.wantsTerritories || !this.hints) return null;
+    const { minFraction, bandwidth, by } = this.hints;
+    return computeTerritoryField(this.territoryPoints(by, minFraction), [...this.overlayDefs(by).keys()], {
+      bandwidth,
+      maxCells: 250_000,
+      minCellFraction: 0.08,
+    });
+  }
+
   private sceneOverlays(): SceneOverlays {
-    const territory = this.territoryLayer?.snapshot() ?? null;
+    const territory = this.territoryLayer?.snapshot(this.fineTerritoryField() ?? undefined) ?? null;
     const bubbles: SceneOverlays['bubbles'] = [];
     const container = this.cy.container();
     if (container && this.bubblePaths.length) {
@@ -359,7 +370,7 @@ export class ContextNet {
     }
     if (territory && this.hints) {
       const defs = this.overlayDefs(this.hints.by);
-      const present = new Set(this.territoryLayer!.snapshot()?.labels.map((l) => l.text));
+      const present = new Set(territory.labels.map((l) => l.text));
       legend.push({
         kind: 'swatch',
         title: `Background: ${this.hints.by === COMPARTMENT_KEY ? 'compartment' : this.hints.by}`,
