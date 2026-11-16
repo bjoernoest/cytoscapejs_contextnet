@@ -10,7 +10,13 @@ const net = () =>
       { id: 'c', color: '#00ff00' },
     ],
     nodes: [
-      { id: 'A', compartments: [{ id: 'n', score: 0.7 }, { id: 'c', score: 0.3 }] },
+      {
+        id: 'A',
+        compartments: [
+          { id: 'n', score: 0.7 },
+          { id: 'c', score: 0.3 },
+        ],
+      },
       { id: 'B', compartments: ['c'] },
       { id: 'D', compartments: ['n'] },
     ],
@@ -20,8 +26,7 @@ const net = () =>
     ],
   });
 
-const byGroup = (els: ReturnType<typeof buildElements>['elements'], g: 'nodes' | 'edges') =>
-  els.filter((e) => e.group === g);
+const byGroup = (els: ReturnType<typeof buildElements>['elements'], g: 'nodes' | 'edges') => els.filter((e) => e.group === g);
 
 describe('buildElements', () => {
   it('pie: one node per protein, parent = primary, pie slices sum to 100', () => {

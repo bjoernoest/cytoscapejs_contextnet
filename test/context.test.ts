@@ -48,15 +48,9 @@ describe('computeContext', () => {
 
   it('log2fc: uses |value| and respects direction', () => {
     const net = normalizeNetwork(data('log2fc'));
-    expect(ids(computeContext(net, { condition: 'c', threshold: 4 }).active)).toEqual([
-      'A', 'B', 'D', 'E',
-    ]);
-    expect(
-      ids(computeContext(net, { condition: 'c', threshold: 4, direction: 'down' }).active),
-    ).toEqual(['E']);
-    expect(
-      ids(computeContext(net, { condition: 'c', threshold: 4, direction: 'up' }).active),
-    ).toEqual(['A', 'B', 'D']);
+    expect(ids(computeContext(net, { condition: 'c', threshold: 4 }).active)).toEqual(['A', 'B', 'D', 'E']);
+    expect(ids(computeContext(net, { condition: 'c', threshold: 4, direction: 'down' }).active)).toEqual(['E']);
+    expect(ids(computeContext(net, { condition: 'c', threshold: 4, direction: 'up' }).active)).toEqual(['A', 'B', 'D']);
   });
 
   it('keeps linker nodes that bridge >= 2 active neighbours', () => {
@@ -71,7 +65,10 @@ describe('computeContext', () => {
   it('minActiveNeighbors = 1 turns every neighbour of an active node into a linker', () => {
     const net = normalizeNetwork(data('abundance'));
     const r = computeContext(net, {
-      condition: 'c', threshold: 5, keepLinkers: true, minActiveNeighbors: 1,
+      condition: 'c',
+      threshold: 5,
+      keepLinkers: true,
+      minActiveNeighbors: 1,
     });
     expect(ids(r.linkers)).toEqual(['C', 'E', 'L']);
   });
@@ -79,7 +76,11 @@ describe('computeContext', () => {
   it('minEdgeWeight drops weak edges and prevents linkers through them', () => {
     const net = normalizeNetwork(data('abundance'));
     const r = computeContext(net, {
-      condition: 'c', threshold: 5, keepLinkers: true, minActiveNeighbors: 1, minEdgeWeight: 0.5,
+      condition: 'c',
+      threshold: 5,
+      keepLinkers: true,
+      minActiveNeighbors: 1,
+      minEdgeWeight: 0.5,
     });
     expect(r.linkers.has('C')).toBe(false);
   });
@@ -87,7 +88,10 @@ describe('computeContext', () => {
   it('hideIsolated removes visible nodes without visible edges', () => {
     const net = normalizeNetwork(data('abundance'));
     const r = computeContext(net, {
-      condition: 'c', threshold: 5, keepLinkers: true, hideIsolated: true,
+      condition: 'c',
+      threshold: 5,
+      keepLinkers: true,
+      hideIsolated: true,
     });
     expect(r.visibleNodes.has('D')).toBe(false);
     expect(r.active.has('D')).toBe(false);

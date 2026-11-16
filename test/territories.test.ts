@@ -48,8 +48,7 @@ describe('computeTerritoryField', () => {
 
   it('is strongest inside a cluster and fades towards the edge', () => {
     const f = computeTerritoryField(points(), ['nuc', 'cyt'], { bandwidth: 60 })!;
-    const at = (x: number, y: number) =>
-      f.strength[Math.floor((y - f.y0) / f.cell) * f.cols + Math.floor((x - f.x0) / f.cell)];
+    const at = (x: number, y: number) => f.strength[Math.floor((y - f.y0) / f.cell) * f.cols + Math.floor((x - f.x0) / f.cell)];
     expect(at(0, 0)).toBe(1);
     expect(at(0, 165)).toBeGreaterThan(0);
     expect(at(0, 165)).toBeLessThan(1);

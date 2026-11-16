@@ -4,22 +4,86 @@
     <meta charset="utf-8" />
     <title>cytoscape-contextnet demo</title>
     <style>
-      * { box-sizing: border-box; }
-      body { margin: 0; font: 14px system-ui, sans-serif; color: #222; display: flex; height: 100vh; }
-      aside { width: 300px; padding: 16px; border-right: 1px solid #ddd; overflow-y: auto; background: #fafafa; }
-      h1 { font-size: 16px; margin: 0 0 12px; }
-      fieldset { border: 1px solid #ddd; border-radius: 6px; margin: 0 0 12px; padding: 8px 10px; }
-      legend { font-weight: 600; padding: 0 4px; }
-      label { display: block; margin: 6px 0; }
-      select, button { width: 100%; padding: 4px 6px; margin-top: 2px; }
-      button { cursor: pointer; margin-top: 6px; }
-      input[type='range'] { width: 100%; }
-      main { flex: 1; position: relative; }
-      #cy { position: absolute; inset: 0; }
-      #stats { font-family: ui-monospace, monospace; font-size: 12px; white-space: pre; }
-      #legend { position: absolute; right: 12px; bottom: 12px; background: #fffd; border: 1px solid #ddd;
-        border-radius: 6px; padding: 8px 10px; font-size: 12px; }
-      #legend span.sw { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 50%; }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font:
+          14px system-ui,
+          sans-serif;
+        color: #222;
+        display: flex;
+        height: 100vh;
+      }
+      aside {
+        width: 300px;
+        padding: 16px;
+        border-right: 1px solid #ddd;
+        overflow-y: auto;
+        background: #fafafa;
+      }
+      h1 {
+        font-size: 16px;
+        margin: 0 0 12px;
+      }
+      fieldset {
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        margin: 0 0 12px;
+        padding: 8px 10px;
+      }
+      legend {
+        font-weight: 600;
+        padding: 0 4px;
+      }
+      label {
+        display: block;
+        margin: 6px 0;
+      }
+      select,
+      button {
+        width: 100%;
+        padding: 4px 6px;
+        margin-top: 2px;
+      }
+      button {
+        cursor: pointer;
+        margin-top: 6px;
+      }
+      input[type='range'] {
+        width: 100%;
+      }
+      main {
+        flex: 1;
+        position: relative;
+      }
+      #cy {
+        position: absolute;
+        inset: 0;
+      }
+      #stats {
+        font-family: ui-monospace, monospace;
+        font-size: 12px;
+        white-space: pre;
+      }
+      #legend {
+        position: absolute;
+        right: 12px;
+        bottom: 12px;
+        background: #fffd;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        padding: 8px 10px;
+        font-size: 12px;
+      }
+      #legend span.sw {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        margin-right: 6px;
+        border-radius: 50%;
+      }
     </style>
   </head>
   <body>
@@ -27,7 +91,8 @@
       <h1>Contextual compartments</h1>
       <fieldset>
         <legend>Compartments</legend>
-        <label>Mode
+        <label
+          >Mode
           <select id="mode">
             <option value="pie">pie (one node, slices)</option>
             <option value="clones">clones (one node per compartment)</option>
@@ -36,30 +101,37 @@
             <option value="orthogroup-nodes">orthogroup nodes (collapsed, pie = species)</option>
           </select>
         </label>
-        <label>Bubbles by
-          <select id="bubbleBy"><option value="">(none)</option></select>
+        <label
+          >Bubbles by
+          <select id="bubbleBy">
+            <option value="">(none)</option>
+          </select>
         </label>
-        <label>Background hints
+        <label
+          >Background hints
           <select id="hints">
             <option value="">(none)</option>
             <option value="territories">territories (background map)</option>
             <option value="bubbles">bubbles (faint outlines)</option>
           </select>
         </label>
-        <label>Hints by
+        <label
+          >Hints by
           <select id="hintsBy"></select>
         </label>
         <label><input type="checkbox" id="crossSpecies" /> Only values spanning ≥ 2 species</label>
       </fieldset>
       <fieldset>
         <legend>Orthogroup edges (collapsed view)</legend>
-        <label>Edge style
+        <label
+          >Edge style
           <select id="edgeStyle">
             <option value="split">split (one edge per species)</option>
             <option value="merged">merged (conservation across Ath / monocots)</option>
           </select>
         </label>
-        <label>Show edges
+        <label
+          >Show edges
           <select id="edgeFilter">
             <option value="">all</option>
             <option value="conserved">conserved (present in every testable unit)</option>
@@ -73,20 +145,26 @@
       <fieldset>
         <legend>Expression context</legend>
         <label><input type="checkbox" id="ctxOn" checked /> Enabled</label>
-        <label>Condition <select id="cond"></select></label>
-        <label>Direction
+        <label
+          >Condition
+          <select id="cond"></select
+        ></label>
+        <label
+          >Direction
           <select id="dir">
             <option value="both">both</option>
             <option value="up">up</option>
             <option value="down">down</option>
           </select>
         </label>
-        <label>|log2FC| ≥ <b id="thrVal">1.0</b>
+        <label
+          >|log2FC| ≥ <b id="thrVal">1.0</b>
           <input type="range" id="thr" min="0" max="3" step="0.1" value="1" />
         </label>
         <label><input type="checkbox" id="linkers" checked /> Keep linker proteins</label>
         <label><input type="checkbox" id="isolated" /> Hide isolated</label>
-        <label>Inactive display
+        <label
+          >Inactive display
           <select id="display">
             <option value="hide">hide</option>
             <option value="dim">dim</option>
@@ -95,18 +173,23 @@
       </fieldset>
       <fieldset>
         <legend>Layout</legend>
-        <label>Algorithm
+        <label
+          >Algorithm
           <select id="algo">
             <option value="fcose">fcose (structure only)</option>
             <option value="emergent">anchored – emergent term centres</option>
             <option value="fixed">anchored – fixed term map</option>
           </select>
         </label>
-        <label>Annotation pull λ = <b id="lamVal">0.30</b>
+        <label
+          >Annotation pull λ = <b id="lamVal">0.30</b>
           <input type="range" id="lam" min="0" max="1" step="0.05" value="0.3" />
         </label>
-        <label>Extra feature (besides compartments)
-          <select id="feat"><option value="">(none)</option></select>
+        <label
+          >Extra feature (besides compartments)
+          <select id="feat">
+            <option value="">(none)</option>
+          </select>
         </label>
         <button id="relayout">Re-run layout</button>
         <button id="fit">Fit view</button>

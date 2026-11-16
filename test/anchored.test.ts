@@ -17,7 +17,10 @@ const data = (): NetworkData => {
   for (let i = 0; i < 6; i++) nodes.push({ id: `n${i}`, compartments: ['nuc', 'all'] });
   for (let i = 0; i < 6; i++) nodes.push({ id: `c${i}`, compartments: ['cyt', 'all'] });
   for (let i = 0; i < 4; i++) nodes.push({ id: `b${i}`, compartments: ['nuc', 'cyt', 'all'] });
-  const edges = [{ source: 'n0', target: 'c0' }, { source: 'b0', target: 'b1' }];
+  const edges = [
+    { source: 'n0', target: 'c0' },
+    { source: 'b0', target: 'b1' },
+  ];
   return { nodes, edges } as unknown as NetworkData;
 };
 
@@ -53,7 +56,11 @@ describe('anchored layout', () => {
       const net = cy.contextnet({ data: data(), compartmentMode: 'pie' });
       await net.layout({ algorithm: 'anchored', anchored: { centres, strength: 0.5, maxFraction: 0.7 }, cache: false, fit: false });
       const pos = (prefix: string) =>
-        cy.nodes().toArray().filter((n) => n.id().startsWith(prefix)).map((n) => n.position());
+        cy
+          .nodes()
+          .toArray()
+          .filter((n) => n.id().startsWith(prefix))
+          .map((n) => n.position());
       const nuc = centroid(pos('n'));
       const cyt = centroid(pos('c'));
       const both = centroid(pos('b'));
@@ -72,9 +79,17 @@ describe('anchored layout', () => {
     const net = cy.contextnet({ data: data() });
     const opts = { algorithm: 'anchored' as const, anchored: { centres: 'fixed' as const, maxFraction: 0.7 }, fit: false };
     await net.layout({ ...opts, cache: false });
-    const first = cy.nodes().toArray().map((n) => ({ ...n.position() }));
+    const first = cy
+      .nodes()
+      .toArray()
+      .map((n) => ({ ...n.position() }));
     await net.layout({ ...opts, cache: false });
-    expect(cy.nodes().toArray().map((n) => ({ ...n.position() }))).toEqual(first);
+    expect(
+      cy
+        .nodes()
+        .toArray()
+        .map((n) => ({ ...n.position() })),
+    ).toEqual(first);
     net.destroy();
     cy.destroy();
   });
@@ -85,7 +100,12 @@ describe('anchored layout', () => {
     await expect(net.layout({ algorithm: 'anchored', fit: false })).resolves.toBeUndefined();
     net.setCompartmentMode('bubbles');
     await net.layout({ algorithm: 'anchored', fit: false });
-    expect(cy.nodes('.protein').toArray().every((n) => Number.isFinite(n.position().x))).toBe(true);
+    expect(
+      cy
+        .nodes('.protein')
+        .toArray()
+        .every((n) => Number.isFinite(n.position().x)),
+    ).toBe(true);
     net.destroy();
     cy.destroy();
   });

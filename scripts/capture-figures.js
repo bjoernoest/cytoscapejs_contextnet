@@ -6,7 +6,16 @@
 (async () => {
   const dataset = new URLSearchParams(location.search).get('data');
   const SERVER = 'http://127.0.0.1:5199';
-  const seeded = (seed) => { let a = seed >>> 0; Math.random = () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+  const seeded = (seed) => {
+    let a = seed >>> 0;
+    Math.random = () => {
+      a = (a + 0x6d2b79f5) >>> 0;
+      let t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  };
   const send = async (name, png = true) => {
     const body = png ? await net.exportPng({ scale: 2 }) : net.exportSvg();
     await fetch(`${SERVER}/${name}.${png ? 'png' : 'svg'}`, { method: 'POST', body });
@@ -26,7 +35,11 @@
   };
   const anchored = { algorithm: 'anchored', anchored: { centres: 'fixed', strength: 0.3 } };
   const done = [];
-  const shot = async (name, opts) => { await view(opts); await send(name); done.push(name); };
+  const shot = async (name, opts) => {
+    await view(opts);
+    await send(name);
+    done.push(name);
+  };
   if (dataset === 'photorespiration') {
     for (const mode of ['pie', 'clones', 'bubbles']) await shot(`fig2_${mode}`, { mode });
     await shot('fig7_fcose', { hints: { style: 'territories', by: 'compartment' } });

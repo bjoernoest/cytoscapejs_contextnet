@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use ContextNet, please cite it as below."
+title: "ContextNet: multi-compartment, condition-aware network views for Cytoscape.js"
+version: 0.1.0
+license: MIT
+type: software
+# TODO: replace with the real authors, repository URL and DOI before release
+authors:
+  - name: "ContextNet contributors"

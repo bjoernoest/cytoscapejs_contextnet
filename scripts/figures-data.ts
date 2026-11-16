@@ -38,7 +38,9 @@ function snapshot(cy: cytoscape.Core) {
       children: n.children().length,
     };
   });
-  const edges = cy.edges(':visible').map((e) => ({ source: e.source().id(), target: e.target().id(), classes: e.classes(), data: e.data() }));
+  const edges = cy
+    .edges(':visible')
+    .map((e) => ({ source: e.source().id(), target: e.target().id(), classes: e.classes(), data: e.data() }));
   return { nodes, edges };
 }
 
@@ -46,7 +48,12 @@ const dump = (name: string, obj: unknown) => writeFileSync(`${out}/${name}.json`
 dump('network_photorespiration', { nodes: photo.nodes, compartments: photo.compartments, species: photo.species });
 dump('network_aba_drought', { nodes: aba.nodes, compartments: aba.compartments, species: aba.species });
 
-async function view(name: string, mode: CompartmentMode, setup: (net: ReturnType<cytoscape.Core['contextnet']>) => void, layout: LayoutOptions = {}) {
+async function view(
+  name: string,
+  mode: CompartmentMode,
+  setup: (net: ReturnType<cytoscape.Core['contextnet']>) => void,
+  layout: LayoutOptions = {},
+) {
   seedMathRandom(SEED); // each view is reproducible on its own, whatever ran before
   const cy = cytoscape({ headless: true, styleEnabled: true });
   const net = cy.contextnet({ data, compartmentMode: mode });
@@ -59,7 +66,14 @@ async function view(name: string, mode: CompartmentMode, setup: (net: ReturnType
   cy.destroy();
 }
 
-const ctx = (condition: string) => ({ condition, threshold: 1, direction: 'both' as const, keepLinkers: true, hideIsolated: true, display: 'hide' as const });
+const ctx = (condition: string) => ({
+  condition,
+  threshold: 1,
+  direction: 'both' as const,
+  keepLinkers: true,
+  hideIsolated: true,
+  display: 'hide' as const,
+});
 
 // Fig 2: three compartment representations (photorespiration)
 data = photo;
@@ -72,19 +86,30 @@ for (const c of CTX_CONDITIONS) await view(`ctx_${c}`, 'pie', (n) => n.contextua
 data = photo;
 // Fig 4: layouts
 await view('layout_fcose', 'pie', () => {});
-for (const lam of [0, 0.3, 0.6]) await view(`layout_anchored_${lam}`, 'pie', () => {}, { algorithm: 'anchored', anchored: { centres: 'fixed', strength: lam } });
+for (const lam of [0, 0.3, 0.6])
+  await view(`layout_anchored_${lam}`, 'pie', () => {}, { algorithm: 'anchored', anchored: { centres: 'fixed', strength: lam } });
 await view('layout_anchored_emergent_0.3', 'pie', () => {}, { algorithm: 'anchored', anchored: { centres: 'emergent', strength: 0.3 } });
 // Fig 5: orthogroup view, split vs merged
 await view('og_split', 'orthogroup-nodes', () => {});
 await view('og_merged', 'orthogroup-nodes', (n) => n.setEdgeView({ style: 'merged' }));
-await view('og_ath_specific', 'orthogroup-nodes', (n) => n.setEdgeView({ style: 'merged', filter: { include: ['Ath'], absent: ['monocots'] } }));
+await view('og_ath_specific', 'orthogroup-nodes', (n) =>
+  n.setEdgeView({ style: 'merged', filter: { include: ['Ath'], absent: ['monocots'] } }),
+);
 // Fig 6: bubbles-mode layout of the ABA network (GO-process overlays are drawn from annotations in render.py)
 data = aba;
 await view('process_bubbles', 'bubbles', () => {}, { algorithm: 'anchored', anchored: { centres: 'fixed', strength: 0.3 } });
 data = photo;
 
 // benchmark tables (single source for the numbers in README and docs/chapter.md)
-const ctxRows: Array<{ mode: string; condition: string; nodes: number; edges: number; crossings: Stat; maxPerCompartment: number; maxPerPrimary: number }> = [];
+const ctxRows: Array<{
+  mode: string;
+  condition: string;
+  nodes: number;
+  edges: number;
+  crossings: Stat;
+  maxPerCompartment: number;
+  maxPerPrimary: number;
+}> = [];
 data = aba;
 for (const mode of ['pie', 'clones', 'bubbles'] as const) {
   for (const c of [null, ...CTX_CONDITIONS]) {
@@ -93,10 +118,22 @@ for (const mode of ['pie', 'clones', 'bubbles'] as const) {
     const net = cy.contextnet({ data, compartmentMode: mode });
     if (c) net.contextualize(ctx(c));
     const cr: number[] = [];
-    for (let i = 0; i < RUNS; i++) { await net.layout({ scope: 'visible', cache: false, fit: false }); cr.push(net.metrics().edgeCrossings); }
+    for (let i = 0; i < RUNS; i++) {
+      await net.layout({ scope: 'visible', cache: false, fit: false });
+      cr.push(net.metrics().edgeCrossings);
+    }
     const m = net.metrics();
-    ctxRows.push({ mode, condition: c ?? 'full', nodes: m.visibleNodes, edges: m.visibleEdges, crossings: meanSd(cr), maxPerCompartment: m.maxNodesPerCompartment, maxPerPrimary: m.maxNodesPerPrimaryCompartment });
-    net.destroy(); cy.destroy();
+    ctxRows.push({
+      mode,
+      condition: c ?? 'full',
+      nodes: m.visibleNodes,
+      edges: m.visibleEdges,
+      crossings: meanSd(cr),
+      maxPerCompartment: m.maxNodesPerCompartment,
+      maxPerPrimary: m.maxNodesPerPrimaryCompartment,
+    });
+    net.destroy();
+    cy.destroy();
   }
 }
 dump('table_context', ctxRows);
@@ -108,15 +145,22 @@ const layRows: Array<{ name: string; centres: string; lambda: number; crossings:
   const net = cy.contextnet({ data, compartmentMode: 'pie' });
   const variants: [string, string, number, LayoutOptions][] = [['fcose', '-', 0, {}]];
   for (const centres of ['fixed', 'emergent'] as const)
-    for (const lam of [0, 0.1, 0.2, 0.3, 0.45, 0.6, 0.8]) variants.push([`anchored-${centres}`, centres, lam, { algorithm: 'anchored', anchored: { centres, strength: lam } }]);
+    for (const lam of [0, 0.1, 0.2, 0.3, 0.45, 0.6, 0.8])
+      variants.push([`anchored-${centres}`, centres, lam, { algorithm: 'anchored', anchored: { centres, strength: lam } }]);
   for (const [name, centres, lam, opts] of variants) {
     seedMathRandom(SEED);
     const runs = opts.algorithm === 'anchored' ? 1 : RUNS; // seeded, so repeats are identical
-    const cr: number[] = [], co: number[] = [];
-    for (let i = 0; i < runs; i++) { await net.layout({ ...opts, cache: false, fit: false }); cr.push(net.metrics().edgeCrossings); co.push(cohesion(cy)); }
+    const cr: number[] = [],
+      co: number[] = [];
+    for (let i = 0; i < runs; i++) {
+      await net.layout({ ...opts, cache: false, fit: false });
+      cr.push(net.metrics().edgeCrossings);
+      co.push(cohesion(cy));
+    }
     layRows.push({ name, centres, lambda: lam, crossings: meanSd(cr), cohesion: meanSd(co) });
   }
-  net.destroy(); cy.destroy();
+  net.destroy();
+  cy.destroy();
 }
 dump('table_layout', layRows);
 
@@ -137,18 +181,23 @@ const dual = { n: 0, near: 0, ratios: [] as number[] };
   for (const n of data.nodes) {
     const cs = comps(n.id);
     if (cs.length !== 2 || !pos.has(n.id)) continue;
-    const [a, b] = [centre(cs[0]), centre(cs[1])], p = pos.get(n.id)!;
+    const [a, b] = [centre(cs[0]), centre(cs[1])],
+      p = pos.get(n.id)!;
     const d = Math.hypot(a.x - b.x, a.y - b.y);
     const ratio = (Math.hypot(p.x - a.x, p.y - a.y) + Math.hypot(p.x - b.x, p.y - b.y)) / d;
     dual.n++;
     dual.ratios.push(ratio);
     if (ratio <= 1.5) dual.near++;
   }
-  net.destroy(); cy.destroy();
+  net.destroy();
+  cy.destroy();
 }
 dump('table_dual', dual);
 
-let edgeTables: { all: ReturnType<ReturnType<cytoscape.Core['contextnet']>['edgeAnalysis']>; athSpecific: ReturnType<ReturnType<cytoscape.Core['contextnet']>['edgeAnalysis']> };
+let edgeTables: {
+  all: ReturnType<ReturnType<cytoscape.Core['contextnet']>['edgeAnalysis']>;
+  athSpecific: ReturnType<ReturnType<cytoscape.Core['contextnet']>['edgeAnalysis']>;
+};
 {
   const cy = cytoscape({ headless: true, styleEnabled: true });
   const net = cy.contextnet({ data, compartmentMode: 'orthogroup-nodes' });
@@ -157,7 +206,8 @@ let edgeTables: { all: ReturnType<ReturnType<cytoscape.Core['contextnet']>['edge
   net.setEdgeView({ style: 'merged', filter: { include: ['Ath'], absent: ['monocots'] } });
   edgeTables = { all, athSpecific: net.edgeAnalysis() };
   dump('table_edges', edgeTables);
-  net.destroy(); cy.destroy();
+  net.destroy();
+  cy.destroy();
 }
 
 // Markdown version of the tables, to copy into README / chapter.
@@ -168,13 +218,18 @@ const md: string[] = [
   '',
   '| Mode | State | Nodes | Edges | Crossings | Max / compartment | Max / primary compartment |',
   '|---|---|---|---|---|---|---|',
-  ...ctxRows.map((r) => `| ${r.mode} | ${r.condition} | ${r.nodes} | ${r.edges} | ${fmt(r.crossings)} | ${r.maxPerCompartment} | ${r.maxPerPrimary} |`),
+  ...ctxRows.map(
+    (r) => `| ${r.mode} | ${r.condition} | ${r.nodes} | ${r.edges} | ${fmt(r.crossings)} | ${r.maxPerCompartment} | ${r.maxPerPrimary} |`,
+  ),
   '',
   `**Table 2. Layouts on the full photorespiration network, pie mode (fCoSE: mean ± SD of ${RUNS}; anchored layouts are seeded and deterministic, one run).**`,
   '',
   '| Layout | λ | Crossings | Cohesion (lower = tighter) |',
   '|---|---|---|---|',
-  ...layRows.map((r) => `| ${r.name === 'fcose' ? 'fCoSE (compound)' : `anchored, ${r.centres}`} | ${r.name === 'fcose' ? '–' : r.lambda} | ${fmt(r.crossings)} | ${fmt(r.cohesion, 2)} |`),
+  ...layRows.map(
+    (r) =>
+      `| ${r.name === 'fcose' ? 'fCoSE (compound)' : `anchored, ${r.centres}`} | ${r.name === 'fcose' ? '–' : r.lambda} | ${fmt(r.crossings)} | ${fmt(r.cohesion, 2)} |`,
+  ),
   '',
   '**Edge analysis (photorespiration, orthogroup-nodes, merged).**',
   '',

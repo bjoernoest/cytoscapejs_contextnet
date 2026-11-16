@@ -89,7 +89,12 @@ describe('merged edge view', () => {
     const { cy, net } = make();
     net.setEdgeView({ style: 'merged', filter: { absent: ['monocots'] } });
     // OG1-OG3: monocots testable (Osa) and absent. OG1-OG4: not testable in monocots, so not "absent".
-    expect(cy.edges('.ogedge').not('.ef-off').map((e) => e.data('category'))).toEqual(['specific']);
+    expect(
+      cy
+        .edges('.ogedge')
+        .not('.ef-off')
+        .map((e) => e.data('category')),
+    ).toEqual(['specific']);
     net.setEdgeView({ style: 'merged', filter: { include: ['monocots', 'Ath'] } });
     expect(cy.edges('.ogedge').not('.ef-off').length).toBe(1);
     net.setEdgeView({ style: 'merged', filter: { minConservation: 0.5, selfLoops: false } });

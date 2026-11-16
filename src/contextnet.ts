@@ -1,4 +1,12 @@
-import type { Core, ElementDefinition, NodeCollection, LayoutOptions as CyLayoutOptions, NodeSingular, EdgeSingular, StylesheetJson } from 'cytoscape';
+import type {
+  Core,
+  ElementDefinition,
+  NodeCollection,
+  LayoutOptions as CyLayoutOptions,
+  NodeSingular,
+  EdgeSingular,
+  StylesheetJson,
+} from 'cytoscape';
 import { categoricalColor, divergingColor, sequentialColor, sizeFor, withAlpha } from './colors';
 import { computeContext, contextKey } from './context';
 import { buildFeatureSpace, pooledVector, runAnchoredAsync, type SimEdge, type SimNode } from './anchored';
@@ -90,7 +98,10 @@ export class ContextNet {
   ) {
     this.mode = options.compartmentMode ?? 'pie';
     if (options.applyDefaultStyle !== false && this.styleEnabled) {
-      this.cy.style().fromJson([...defaultStylesheet(), ...(options.style ?? [])] as never).update();
+      this.cy
+        .style()
+        .fromJson([...defaultStylesheet(), ...(options.style ?? [])] as never)
+        .update();
     }
     this.setData(options.data);
   }
@@ -216,7 +227,10 @@ export class ContextNet {
           shown.push(st);
         }
       });
-    return summarise(shown, this.net.units.map((u) => u.id));
+    return summarise(
+      shown,
+      this.net.units.map((u) => u.id),
+    );
   }
 
   /** Activate an expression context (see `ContextOptions`). Returns the computed result. */
@@ -280,10 +294,7 @@ export class ContextNet {
     for (const n of this.net.nodes) for (const v of n.annotations[key] ?? []) values.add(v);
     const sorted = [...values].sort();
     const groups = new Map<string, AnnotationGroup>(
-      sorted.map((value, i) => [
-        value,
-        { value, color: categoricalColor(i), proteins: [], nodeIds: [], species: [] },
-      ]),
+      sorted.map((value, i) => [value, { value, color: categoricalColor(i), proteins: [], nodeIds: [], species: [] }]),
     );
     for (const [pid, cyIds] of this.proteinNodes) {
       const vals = this.net.nodeIndex.get(pid)?.annotations[key];
@@ -328,24 +339,40 @@ export class ContextNet {
         const p = el as SVGPathElement;
         const d = p.getAttribute('d');
         if (!d) return;
-        bubbles.push({ d, fill: p.style.fill || p.getAttribute('fill') || 'none', stroke: p.style.stroke || p.getAttribute('stroke') || 'none', strokeWidth: p.style.strokeWidth || p.getAttribute('stroke-width') || '1' });
+        bubbles.push({
+          d,
+          fill: p.style.fill || p.getAttribute('fill') || 'none',
+          stroke: p.style.stroke || p.getAttribute('stroke') || 'none',
+          strokeWidth: p.style.strokeWidth || p.getAttribute('stroke-width') || '1',
+        });
       });
     }
     const legend: LegendSection[] = [];
-    if (this.net.species.size) legend.push({ kind: 'dot', entries: [...this.net.species.values()].map((s) => ({ color: s.color, label: s.label })) });
+    if (this.net.species.size)
+      legend.push({ kind: 'dot', entries: [...this.net.species.values()].map((s) => ({ color: s.color, label: s.label })) });
     if (this.mode !== 'orthogroup-nodes' && this.net.compartments.size && !(territory && this.hints?.by === COMPARTMENT_KEY)) {
-      legend.push({ kind: 'swatch', title: 'Compartment', entries: [...this.net.compartments.values()].map((c) => ({ color: c.color, label: c.label })) });
+      legend.push({
+        kind: 'swatch',
+        title: 'Compartment',
+        entries: [...this.net.compartments.values()].map((c) => ({ color: c.color, label: c.label })),
+      });
     }
     if (territory && this.hints) {
       const defs = this.overlayDefs(this.hints.by);
       const present = new Set(this.territoryLayer!.snapshot()?.labels.map((l) => l.text));
-      legend.push({ kind: 'swatch', title: `Background: ${this.hints.by === COMPARTMENT_KEY ? 'compartment' : this.hints.by}`, entries: [...defs.values()].filter((d) => !present.size || present.has(d.label)).map((d) => ({ color: d.color, label: d.label })) });
+      legend.push({
+        kind: 'swatch',
+        title: `Background: ${this.hints.by === COMPARTMENT_KEY ? 'compartment' : this.hints.by}`,
+        entries: [...defs.values()].filter((d) => !present.size || present.has(d.label)).map((d) => ({ color: d.color, label: d.label })),
+      });
     }
     if (this.bubbleKey !== null && bubbles.length) {
       legend.push({
         kind: 'swatch',
         title: `Bubbles: ${this.bubbleKey === COMPARTMENT_KEY ? 'compartment' : this.bubbleKey}`,
-        entries: this.getAnnotationGroups().filter((g) => g.nodeIds.length >= 2 && g.species.length >= this.bubbleMinSpecies).map((g) => ({ color: g.color, label: `${g.value} (${g.proteins.length})` })),
+        entries: this.getAnnotationGroups()
+          .filter((g) => g.nodeIds.length >= 2 && g.species.length >= this.bubbleMinSpecies)
+          .map((g) => ({ color: g.color, label: `${g.value} (${g.proteins.length})` })),
       });
     }
     return { territory, bubbles, legend };
@@ -372,9 +399,7 @@ export class ContextNet {
     const fit = options.fit ?? true;
     let algorithm = options.algorithm ?? 'fcose';
     if (algorithm === 'anchored' && (this.mode === 'clones' || this.mode === 'orthogroups')) {
-      console.warn(
-        `[ContextNet] anchored layout does not support compound mode "${this.mode}"; using fcose.`,
-      );
+      console.warn(`[ContextNet] anchored layout does not support compound mode "${this.mode}"; using fcose.`);
       algorithm = 'fcose';
     }
     const anchored = algorithm === 'anchored';
@@ -444,7 +469,7 @@ export class ContextNet {
       } catch (err) {
         reject(
           new Error(
-            "[ContextNet] the default layout needs cytoscape-fcose: install it and call cytoscape.use(fcose), " +
+            '[ContextNet] the default layout needs cytoscape-fcose: install it and call cytoscape.use(fcose), ' +
               `or use layout({ algorithm: 'anchored' }). (${(err as Error).message})`,
           ),
         );
@@ -470,8 +495,7 @@ export class ContextNet {
     const space = buildFeatureSpace(this.net, opts);
     const simNodes: SimNode[] = [];
     const ctx = this.ctx;
-    const speciesOf =
-      opts.orthogroupPooling === 'species' ? (pid: string) => this.net.nodeIndex.get(pid)?.species : undefined;
+    const speciesOf = opts.orthogroupPooling === 'species' ? (pid: string) => this.net.nodeIndex.get(pid)?.species : undefined;
     eles.nodes().forEach((n) => {
       if (n.hasClass('hub') || n.isParent()) return;
       let members: string[] | undefined = n.hasClass('ogroup') ? (n.data('members') as string[]) : undefined;
@@ -679,10 +703,7 @@ export class ContextNet {
         if (merged) {
           e.data('count', st.indices.length);
           e.data('width', 1.5 + 1.2 * Math.log2(1 + st.indices.length));
-          e.data(
-            'color',
-            cat === 'specific' ? units.get([...st.present][0])!.color : CATEGORY_COLORS[cat],
-          );
+          e.data('color', cat === 'specific' ? units.get([...st.present][0])!.color : CATEGORY_COLORS[cat]);
         }
         if (!passesFilter(st, this.edgeView.filter)) e.addClass('ef-off');
       });
@@ -712,12 +733,7 @@ export class ContextNet {
           node.addClass(cls);
           if (v !== undefined) {
             node.data('expr', v);
-            node.data(
-              'ctxColor',
-              ctx.metric === 'log2fc'
-                ? divergingColor(v, ctx.scaleMax)
-                : sequentialColor(v, ctx.scaleMax),
-            );
+            node.data('ctxColor', ctx.metric === 'log2fc' ? divergingColor(v, ctx.scaleMax) : sequentialColor(v, ctx.scaleMax));
             node.data('ctxSize', sizeFor(v, ctx.scaleMax));
           }
         }
@@ -843,7 +859,9 @@ export class ContextNet {
   /** Bubble groups by compartment: one per compartment, over the displayed nodes that carry it (share >= 0.2). */
   private compartmentGroups(): AnnotationGroup[] {
     const defs = this.overlayDefs(COMPARTMENT_KEY);
-    const groups = new Map<string, AnnotationGroup>([...defs].map(([id, d]) => [id, { value: d.label, color: d.color, proteins: [], nodeIds: [], species: [] }]));
+    const groups = new Map<string, AnnotationGroup>(
+      [...defs].map(([id, d]) => [id, { value: d.label, color: d.color, proteins: [], nodeIds: [], species: [] }]),
+    );
     this.cy
       .nodes('.protein, .ogroup')
       .not(OFF_SELECTOR)
@@ -909,9 +927,7 @@ export class ContextNet {
     if ((!wantsCompartments && !wantsHints && this.bubbleKey === null) || !this.cy.container()) return;
     const anyCy = this.cy as unknown as { bubbleSets?: () => BubblePluginLike };
     if (typeof anyCy.bubbleSets !== 'function') {
-      console.warn(
-        '[ContextNet] bubble overlays need cytoscape-bubblesets: cytoscape.use(bubbleSets).',
-      );
+      console.warn('[ContextNet] bubble overlays need cytoscape-bubblesets: cytoscape.use(bubbleSets).');
       return;
     }
     this.bubblePlugin ??= anyCy.bubbleSets();
@@ -938,7 +954,10 @@ export class ContextNet {
         .not(OFF_SELECTOR)
         .forEach((n: NodeSingular) => {
           const shares = this.sharesOfNode(by, n);
-          const ids = by === COMPARTMENT_KEY ? this.compartmentsOfNode(n, minFraction) : [...shares].filter(([, f]) => f >= minFraction).map(([v]) => v);
+          const ids =
+            by === COMPARTMENT_KEY
+              ? this.compartmentsOfNode(n, minFraction)
+              : [...shares].filter(([, f]) => f >= minFraction).map(([v]) => v);
           for (const v of ids) {
             const set = byValue.get(v);
             if (set) set.add(n.id());
@@ -947,7 +966,12 @@ export class ContextNet {
         });
       for (const [v, def] of this.overlayDefs(by)) {
         const ids = byValue.get(v);
-        if (ids && ids.size > 1) draw(this.cy.nodes().filter((n: NodeSingular) => ids.has(n.id())), def.color, true);
+        if (ids && ids.size > 1)
+          draw(
+            this.cy.nodes().filter((n: NodeSingular) => ids.has(n.id())),
+            def.color,
+            true,
+          );
       }
     }
 
@@ -970,7 +994,10 @@ export class ContextNet {
         if (g.nodeIds.length < 2) continue; // a bubble around one node says nothing
         if (g.species.length < this.bubbleMinSpecies) continue;
         const ids = new Set(g.nodeIds);
-        draw(this.cy.nodes().filter((n) => ids.has(n.id())), g.color);
+        draw(
+          this.cy.nodes().filter((n) => ids.has(n.id())),
+          g.color,
+        );
       }
     }
   }

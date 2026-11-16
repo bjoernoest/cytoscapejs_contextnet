@@ -234,7 +234,15 @@ export class TerritoryLayer {
   ) {
     this.canvas = canvas;
     this.raster = document.createElement('canvas');
-    Object.assign(canvas.style, { position: 'absolute', left: '0', top: '0', width: '100%', height: '100%', pointerEvents: 'none', zIndex: '0' });
+    Object.assign(canvas.style, {
+      position: 'absolute',
+      left: '0',
+      top: '0',
+      width: '100%',
+      height: '100%',
+      pointerEvents: 'none',
+      zIndex: '0',
+    });
     canvas.setAttribute('data-contextnet', 'territories');
     container.insertBefore(canvas, container.firstChild);
     cy.on('viewport resize', this.redraw);
@@ -263,7 +271,14 @@ export class TerritoryLayer {
   }
 
   /** The map as an image in model coordinates, with its labels (for export). */
-  snapshot(): { dataUrl: string; x: number; y: number; width: number; height: number; labels: Array<{ x: number; y: number; text: string; color: string }> } | null {
+  snapshot(): {
+    dataUrl: string;
+    x: number;
+    y: number;
+    width: number;
+    height: number;
+    labels: Array<{ x: number; y: number; text: string; color: string }>;
+  } | null {
     const { field, style } = this;
     if (!field || !style) return null;
     const labels = style.labels
@@ -271,10 +286,24 @@ export class TerritoryLayer {
           const def = style.defs.get(r.id);
           if (!def) return [];
           const [red, green, blue] = hexToRgb(def.color);
-          return [{ x: r.labelX, y: r.labelY, text: def.label, color: `rgb(${Math.round(red * 0.55)}, ${Math.round(green * 0.55)}, ${Math.round(blue * 0.55)})` }];
+          return [
+            {
+              x: r.labelX,
+              y: r.labelY,
+              text: def.label,
+              color: `rgb(${Math.round(red * 0.55)}, ${Math.round(green * 0.55)}, ${Math.round(blue * 0.55)})`,
+            },
+          ];
         })
       : [];
-    return { dataUrl: this.raster.toDataURL('image/png'), x: field.x0, y: field.y0, width: field.cols * field.cell, height: field.rows * field.cell, labels };
+    return {
+      dataUrl: this.raster.toDataURL('image/png'),
+      x: field.x0,
+      y: field.y0,
+      width: field.cols * field.cell,
+      height: field.rows * field.cell,
+      labels,
+    };
   }
 
   destroy(): void {

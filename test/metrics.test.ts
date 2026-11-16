@@ -26,7 +26,13 @@ describe('countCrossings', () => {
     const a2 = { ...seg('a2', 'b2', [1, 0], [11, 10]), key: 1 };
     const c = { ...seg('c', 'd', [0, 10], [12, 0]), key: 2 };
     expect(countCrossings([a1, a2, c])).toBe(1);
-    expect(countCrossings([{ ...a1, key: undefined }, { ...a2, key: undefined }, { ...c, key: undefined }])).toBe(2);
+    expect(
+      countCrossings([
+        { ...a1, key: undefined },
+        { ...a2, key: undefined },
+        { ...c, key: undefined },
+      ]),
+    ).toBe(2);
   });
 });
 

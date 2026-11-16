@@ -77,7 +77,7 @@ export function defaultStylesheet(): StylesheetJson {
         'border-style': 'dashed',
         'font-size': 11,
         'font-weight': 'normal',
-        'padding': '12px',
+        padding: '12px',
       },
     },
     // orthogroup-nodes mode: pie = species composition, size = member count

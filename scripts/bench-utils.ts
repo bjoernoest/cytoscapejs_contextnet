@@ -30,8 +30,7 @@ export function meanSd(xs: number[]): Stat {
   return { mean, sd, n };
 }
 
-export const fmt = (s: Stat, digits = 1) =>
-  s.n > 1 ? `${s.mean.toFixed(digits)} ± ${s.sd.toFixed(digits)}` : s.mean.toFixed(digits);
+export const fmt = (s: Stat, digits = 1) => (s.n > 1 ? `${s.mean.toFixed(digits)} ± ${s.sd.toFixed(digits)}` : s.mean.toFixed(digits));
 
 /**
  * Cohesion: mean distance between proteins sharing a primary compartment divided by the mean
@@ -39,12 +38,22 @@ export const fmt = (s: Stat, digits = 1) =>
  */
 export function cohesion(cy: cytoscape.Core): number {
   const ns = cy.nodes('.protein').toArray();
-  let s = 0, sn = 0, d = 0, dn = 0;
+  let s = 0,
+    sn = 0,
+    d = 0,
+    dn = 0;
   for (let i = 0; i < ns.length; i++)
     for (let j = i + 1; j < ns.length; j++) {
-      const a = ns[i].position(), b = ns[j].position();
+      const a = ns[i].position(),
+        b = ns[j].position();
       const dist = Math.hypot(a.x - b.x, a.y - b.y);
-      if (ns[i].data('primary') === ns[j].data('primary')) { s += dist; sn++; } else { d += dist; dn++; }
+      if (ns[i].data('primary') === ns[j].data('primary')) {
+        s += dist;
+        sn++;
+      } else {
+        d += dist;
+        dn++;
+      }
     }
   return s / sn / (d / dn);
 }

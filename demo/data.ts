@@ -46,13 +46,10 @@ const CONDITIONS = ['drought_1h', 'drought_24h', 'heat_stress'];
 
 export function makeDemoData(n = 110, seed = 42): NetworkData {
   const rnd = mulberry32(seed);
-  const pick = <T,>(arr: T[]): T => arr[Math.floor(rnd() * arr.length)];
+  const pick = <T>(arr: T[]): T => arr[Math.floor(rnd() * arr.length)];
 
   const speciesOf = (i: number) => SPECIES[Math.floor(i / 6) % SPECIES.length];
-  const ids = Array.from(
-    { length: n },
-    (_, i) => `${speciesOf(i).id}${1 + (i % 5)}G${String(10000 + i * 37).slice(-5)}`,
-  );
+  const ids = Array.from({ length: n }, (_, i) => `${speciesOf(i).id}${1 + (i % 5)}G${String(10000 + i * 37).slice(-5)}`);
   const home: string[] = [];
 
   const nodes = ids.map((id, i) => {

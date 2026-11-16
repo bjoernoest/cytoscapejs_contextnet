@@ -111,7 +111,9 @@ if (!csv) {
       ]),
     ),
   ];
-  console.log(`\n| layout (pie, full network) | crossings (fCoSE: mean ± SD of ${runs}; anchored: seeded, 1 run) | cohesion (lower = tighter) |`);
+  console.log(
+    `\n| layout (pie, full network) | crossings (fCoSE: mean ± SD of ${runs}; anchored: seeded, 1 run) | cohesion (lower = tighter) |`,
+  );
   console.log('|---|---|---|');
   for (const [name, opts] of variants) {
     seedMathRandom(seed);

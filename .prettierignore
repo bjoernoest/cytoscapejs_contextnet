@@ -1,0 +1,6 @@
+dist
+demo-dist
+datasets
+docs/figures
+package-lock.json
+*.md

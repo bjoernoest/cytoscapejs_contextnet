@@ -100,11 +100,7 @@ function docFreq(maps: Iterable<Map<string, number>>): Map<string, number> {
 }
 
 /** Pool several protein vectors (orthogroup nodes) into one normalised vector. */
-export function pooledVector(
-  space: FeatureSpace,
-  pids: string[],
-  speciesOf?: (pid: string) => string | undefined,
-): TermVector | undefined {
+export function pooledVector(space: FeatureSpace, pids: string[], speciesOf?: (pid: string) => string | undefined): TermVector | undefined {
   const mean = (ids: string[]): TermVector | undefined => {
     const out: TermVector = new Map();
     let total = 0;

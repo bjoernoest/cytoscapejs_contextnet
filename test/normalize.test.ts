@@ -7,9 +7,18 @@ const base = (): NetworkData => ({
   nodes: [
     { id: 'A', compartments: ['nucleus', { id: 'cytosol', score: 3 }] },
     { id: 'B' },
-    { id: 'C', compartments: [{ id: 'nucleus', score: 0.7 }, { id: 'cytosol', score: 0.3 }] },
+    {
+      id: 'C',
+      compartments: [
+        { id: 'nucleus', score: 0.7 },
+        { id: 'cytosol', score: 0.3 },
+      ],
+    },
   ],
-  edges: [{ source: 'A', target: 'B', weight: 0.5 }, { source: 'B', target: 'C' }],
+  edges: [
+    { source: 'A', target: 'B', weight: 0.5 },
+    { source: 'B', target: 'C' },
+  ],
 });
 
 describe('normalizeNetwork', () => {
@@ -54,15 +63,19 @@ describe('normalizeNetwork', () => {
   });
 
   it('throws on duplicate node ids, reserved id prefixes and bad shapes', () => {
-    expect(() =>
-      normalizeNetwork({ nodes: [{ id: 'A' }, { id: 'A' }], edges: [] }),
-    ).toThrow(NetworkDataError);
+    expect(() => normalizeNetwork({ nodes: [{ id: 'A' }, { id: 'A' }], edges: [] })).toThrow(NetworkDataError);
     expect(() => normalizeNetwork({ nodes: [{ id: 'edge:0' }], edges: [] })).toThrow(/reserved prefix/);
     expect(() => normalizeNetwork({} as NetworkData)).toThrow(NetworkDataError);
   });
 
   it('drops edges to unknown nodes with a warning', () => {
-    const net = normalizeNetwork({ nodes: [{ id: 'A' }, { id: 'B' }], edges: [{ source: 'A', target: 'Z' }, { source: 'A', target: 'B' }] });
+    const net = normalizeNetwork({
+      nodes: [{ id: 'A' }, { id: 'B' }],
+      edges: [
+        { source: 'A', target: 'Z' },
+        { source: 'A', target: 'B' },
+      ],
+    });
     expect(net.edges).toHaveLength(1);
     expect(net.edges[0].index).toBe(0);
     expect(net.warnings.some((w) => w.includes('unknown node'))).toBe(true);
@@ -78,7 +91,10 @@ describe('normalizeNetwork', () => {
         { source: 'B', target: 'C' },
       ],
     });
-    expect(net.edges.map((e) => [e.source, e.target, e.weight])).toEqual([['A', 'B', 0.9], ['B', 'C', 1]]);
+    expect(net.edges.map((e) => [e.source, e.target, e.weight])).toEqual([
+      ['A', 'B', 0.9],
+      ['B', 'C', 1],
+    ]);
     expect(net.warnings.some((w) => w.startsWith('2 duplicate'))).toBe(true);
   });
 

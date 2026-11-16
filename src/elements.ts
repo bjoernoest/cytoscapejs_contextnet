@@ -145,11 +145,7 @@ export interface BuildResult {
  *  - color        : fill colour (primary compartment or clone's compartment)
  *  - pc1..pc16 / pf1..pf16 : pie slice colours / percentages (pie mode)
  */
-export function buildElements(
-  net: NormalizedNetwork,
-  mode: CompartmentMode,
-  view: Pick<EdgeViewOptions, 'style'> = {},
-): BuildResult {
+export function buildElements(net: NormalizedNetwork, mode: CompartmentMode, view: Pick<EdgeViewOptions, 'style'> = {}): BuildResult {
   if (mode === 'orthogroup-nodes') return buildOrthogroupGraph(net, view);
   const elements: ElementDefinition[] = [];
   const proteinNodes = new Map<string, string[]>();
@@ -158,7 +154,8 @@ export function buildElements(
   const used = new Set<string>();
   for (const n of net.nodes) {
     if (isOG) continue;
-    if (mode === 'pie') used.add(n.primary); // pie nodes only have their primary as parent
+    if (mode === 'pie')
+      used.add(n.primary); // pie nodes only have their primary as parent
     else for (const c of n.compartments) used.add(c.id);
   }
   const hubIds = new Set<string>();
@@ -306,9 +303,7 @@ export function buildElements(
     // clones: connect inside every shared compartment, otherwise primary <-> primary
     const bSet = new Set(b.compartments.map((c) => c.id));
     const shared = a.compartments.map((c) => c.id).filter((id) => bSet.has(id));
-    const pairs: Array<[string, string]> = shared.length
-      ? shared.map((id) => [id, id])
-      : [[a.primary, b.primary]];
+    const pairs: Array<[string, string]> = shared.length ? shared.map((id) => [id, id]) : [[a.primary, b.primary]];
     for (const [ca, cb] of pairs) {
       elements.push({
         group: 'edges',

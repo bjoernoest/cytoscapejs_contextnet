@@ -54,8 +54,7 @@ function layoutOptions(): LayoutOptions {
 }
 
 function renderLegend(): void {
-  const row = (color: string, label: string) =>
-    `<div><span class="sw" style="background:${color}"></span>${label}</div>`;
+  const row = (color: string, label: string) => `<div><span class="sw" style="background:${color}"></span>${label}</div>`;
   const collapsed = net.compartmentMode === 'orthogroup-nodes';
   const parts = collapsed ? [] : net.compartments.map((c) => row(c.color, c.label));
   const merged = collapsed && $<HTMLSelectElement>('edgeStyle').value === 'merged';
@@ -97,18 +96,19 @@ function renderStats(): void {
           return `\npairs ${a.pairs}: conserved ${a.conserved}, partial ${a.partial}, specific ${a.specific}, untestable ${a.untestable}`;
         })()
       : '';
-  $('stats').textContent = (ctx
-    ? [
-        `proteins     ${ctx.stats.totalNodes}`,
-        `active       ${ctx.stats.activeNodes}`,
-        `linkers      ${ctx.stats.linkerNodes}`,
-        `visible      ${ctx.stats.visibleNodes}`,
-        `edges        ${ctx.stats.visibleEdges} / ${ctx.stats.totalEdges}`,
-        `cy nodes     ${protein}`,
-        `crossings    ${m.edgeCrossings}`,
-        `max/compart. ${m.maxNodesPerCompartment}`,
-      ].join('\n')
-    : `no context\ncy protein nodes ${protein}\ncrossings    ${m.edgeCrossings}\nmax/compart. ${m.maxNodesPerCompartment}`) + ea;
+  $('stats').textContent =
+    (ctx
+      ? [
+          `proteins     ${ctx.stats.totalNodes}`,
+          `active       ${ctx.stats.activeNodes}`,
+          `linkers      ${ctx.stats.linkerNodes}`,
+          `visible      ${ctx.stats.visibleNodes}`,
+          `edges        ${ctx.stats.visibleEdges} / ${ctx.stats.totalEdges}`,
+          `cy nodes     ${protein}`,
+          `crossings    ${m.edgeCrossings}`,
+          `max/compart. ${m.maxNodesPerCompartment}`,
+        ].join('\n')
+      : `no context\ncy protein nodes ${protein}\ncrossings    ${m.edgeCrossings}\nmax/compart. ${m.maxNodesPerCompartment}`) + ea;
 }
 
 function applyContext(): void {
@@ -163,7 +163,10 @@ const applyEdges = () => {
     shared: { include: ['Ath', 'monocots'] },
     nopara: { selfLoops: false },
   };
-  net.setEdgeView({ style: $<HTMLSelectElement>('edgeStyle').value as 'split' | 'merged', filter: f[$<HTMLSelectElement>('edgeFilter').value] });
+  net.setEdgeView({
+    style: $<HTMLSelectElement>('edgeStyle').value as 'split' | 'merged',
+    filter: f[$<HTMLSelectElement>('edgeFilter').value],
+  });
   renderLegend();
   renderStats();
 };

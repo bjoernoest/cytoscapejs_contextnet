@@ -50,8 +50,7 @@ export function computePairStats(
   const testableUnits = (x: string, y: string): string[] => {
     const mx = membersBySpecies.get(x) ?? new Map<string, number>();
     const my = membersBySpecies.get(y) ?? new Map<string, number>();
-    const testableIn = (sp: string) =>
-      x === y ? (mx.get(sp) ?? 0) >= 2 : (mx.get(sp) ?? 0) >= 1 && (my.get(sp) ?? 0) >= 1;
+    const testableIn = (sp: string) => (x === y ? (mx.get(sp) ?? 0) >= 2 : (mx.get(sp) ?? 0) >= 1 && (my.get(sp) ?? 0) >= 1);
     return net.units.filter((u) => u.species.some(testableIn)).map((u) => u.id);
   };
   const stats = new Map<string, PairStat>();

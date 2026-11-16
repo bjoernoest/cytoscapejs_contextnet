@@ -10,7 +10,10 @@ beforeAll(() => {
 });
 
 const data = (): NetworkData => ({
-  compartments: [{ id: 'nuc', label: 'Nucleus', color: '#4e79a7' }, { id: 'cyt', label: 'Cytosol', color: '#f28e2b' }],
+  compartments: [
+    { id: 'nuc', label: 'Nucleus', color: '#4e79a7' },
+    { id: 'cyt', label: 'Cytosol', color: '#f28e2b' },
+  ],
   species: [{ id: 'Ath' }, { id: 'Osa' }],
   orthogroups: [{ id: 'OG1', members: ['A1', 'B1'] }],
   nodes: [
@@ -19,7 +22,10 @@ const data = (): NetworkData => ({
     { id: 'A3', compartments: ['nuc', 'cyt'], species: 'Ath', annotations: { trait: 'flowering' } },
     { id: 'B1', compartments: ['nuc'], species: 'Osa' },
   ],
-  edges: [{ source: 'A1', target: 'A2' }, { source: 'A1', target: 'B1' }],
+  edges: [
+    { source: 'A1', target: 'A2' },
+    { source: 'A1', target: 'B1' },
+  ],
 });
 
 const build = (mode: CompartmentMode = 'pie') => {

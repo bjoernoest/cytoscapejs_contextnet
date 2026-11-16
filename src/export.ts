@@ -27,7 +27,14 @@ export interface LegendSection {
   kind: 'dot' | 'swatch';
 }
 export interface SceneOverlays {
-  territory: { dataUrl: string; x: number; y: number; width: number; height: number; labels: Array<{ x: number; y: number; text: string; color: string }> } | null;
+  territory: {
+    dataUrl: string;
+    x: number;
+    y: number;
+    width: number;
+    height: number;
+    labels: Array<{ x: number; y: number; text: string; color: string }>;
+  } | null;
   bubbles: Array<{ d: string; fill: string; stroke: string; strokeWidth: string }>;
   legend: LegendSection[];
 }
@@ -62,7 +69,12 @@ function pieWedges(n: NodeSingular, cx: number, cy: number, r: number): string {
   return out;
 }
 
-const dash = (style: string, w: number) => (style === 'dashed' ? ` stroke-dasharray="${num(w * 4)} ${num(w * 3)}"` : style === 'dotted' ? ` stroke-dasharray="${num(w)} ${num(w * 2)}"` : '');
+const dash = (style: string, w: number) =>
+  style === 'dashed'
+    ? ` stroke-dasharray="${num(w * 4)} ${num(w * 3)}"`
+    : style === 'dotted'
+      ? ` stroke-dasharray="${num(w)} ${num(w * 2)}"`
+      : '';
 
 /**
  * Builds a self-contained SVG of the visible network: territories as an embedded raster, bubble sets and
@@ -74,21 +86,39 @@ export function buildSvg(cy: Core, overlays: SceneOverlays, o: ExportOptions = {
   const bg = o.background ?? '#ffffff';
   const showLabels = o.labels ?? true;
   const nodes = cy.nodes().filter((n: NodeSingular) => n.style('display') !== 'none' && !n.hasClass('hub'));
-  const edges = cy.edges().filter((e: EdgeSingular) => e.style('display') !== 'none' && !e.hasClass('hubedge') && e.source().style('display') !== 'none' && e.target().style('display') !== 'none');
+  const edges = cy
+    .edges()
+    .filter(
+      (e: EdgeSingular) =>
+        e.style('display') !== 'none' &&
+        !e.hasClass('hubedge') &&
+        e.source().style('display') !== 'none' &&
+        e.target().style('display') !== 'none',
+    );
 
   // frame: all visible nodes with their labels, plus the territory map where it overlaps
-  let x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity;
+  let x1 = Infinity,
+    y1 = Infinity,
+    x2 = -Infinity,
+    y2 = -Infinity;
   const grow = (a: number, b: number, c: number, d: number) => {
-    x1 = Math.min(x1, a); y1 = Math.min(y1, b); x2 = Math.max(x2, c); y2 = Math.max(y2, d);
+    x1 = Math.min(x1, a);
+    y1 = Math.min(y1, b);
+    x2 = Math.max(x2, c);
+    y2 = Math.max(y2, d);
   };
   nodes.forEach((n: NodeSingular) => {
     const bb = n.boundingBox({ includeLabels: showLabels, includeOverlays: false });
     grow(bb.x1, bb.y1, bb.x2, bb.y2);
   });
   if (!Number.isFinite(x1)) {
-    x1 = y1 = 0; x2 = y2 = 100;
+    x1 = y1 = 0;
+    x2 = y2 = 100;
   }
-  x1 -= pad; y1 -= pad; x2 += pad; y2 += pad;
+  x1 -= pad;
+  y1 -= pad;
+  x2 += pad;
+  y2 += pad;
   const width = x2 - x1;
   let height = y2 - y1;
 
@@ -109,9 +139,10 @@ export function buildSvg(cy: Core, overlays: SceneOverlays, o: ExportOptions = {
       sec.entries.forEach((e, i) => {
         const cx = x1 + pad + (i % perRow) * colW;
         const cyy = y + Math.floor(i / perRow) * rowH;
-        legendSvg += sec.kind === 'dot'
-          ? `<circle cx="${num(cx + fs * 0.45)}" cy="${num(cyy - fs * 0.3)}" r="${num(fs * 0.42)}" fill="${esc(e.color)}" stroke="#333" stroke-width="0.5"/>`
-          : `<rect x="${num(cx)}" y="${num(cyy - fs * 0.8)}" width="${num(fs * 0.9)}" height="${num(fs * 0.9)}" fill="${esc(e.color)}" fill-opacity="0.45" stroke="${esc(e.color)}" stroke-width="1"/>`;
+        legendSvg +=
+          sec.kind === 'dot'
+            ? `<circle cx="${num(cx + fs * 0.45)}" cy="${num(cyy - fs * 0.3)}" r="${num(fs * 0.42)}" fill="${esc(e.color)}" stroke="#333" stroke-width="0.5"/>`
+            : `<rect x="${num(cx)}" y="${num(cyy - fs * 0.8)}" width="${num(fs * 0.9)}" height="${num(fs * 0.9)}" fill="${esc(e.color)}" fill-opacity="0.45" stroke="${esc(e.color)}" stroke-width="1"/>`;
         legendSvg += `<text x="${num(cx + fs * 1.4)}" y="${num(cyy)}" font-size="${fs}" fill="#222">${esc(e.label)}</text>`;
       });
       y += Math.ceil(sec.entries.length / perRow) * rowH + fs * 0.4;
@@ -120,31 +151,49 @@ export function buildSvg(cy: Core, overlays: SceneOverlays, o: ExportOptions = {
   }
 
   const parts: string[] = [];
-  if (bg !== 'transparent') parts.push(`<rect x="${num(x1)}" y="${num(y1)}" width="${num(width)}" height="${num(height)}" fill="${esc(bg)}"/>`);
+  if (bg !== 'transparent')
+    parts.push(`<rect x="${num(x1)}" y="${num(y1)}" width="${num(width)}" height="${num(height)}" fill="${esc(bg)}"/>`);
 
   // compartment / orthogroup boxes
-  nodes.filter((n: NodeSingular) => n.isParent()).forEach((n: NodeSingular) => {
-    const bb = n.boundingBox({ includeLabels: false, includeOverlays: false });
-    const col = colorOf(n, 'background-color');
-    const bo = n.numericStyle('background-opacity');
-    const bw = n.numericStyle('border-width');
-    const stroke = bw > 0 ? ` stroke="${esc(colorOf(n, 'border-color'))}" stroke-opacity="${n.numericStyle('border-opacity')}" stroke-width="${num(bw)}"${dash(n.style('border-style'), bw)}` : '';
-    parts.push(`<rect x="${num(bb.x1)}" y="${num(bb.y1)}" width="${num(bb.w)}" height="${num(bb.h)}" rx="8" fill="${esc(col)}" fill-opacity="${bo}"${stroke}/>`);
-    const label = n.style('label');
-    if (showLabels && label) parts.push(`<text x="${num((bb.x1 + bb.x2) / 2)}" y="${num(bb.y1 - 4)}" text-anchor="middle" font-size="${num(fs * 1.15)}" font-weight="bold" fill="#333">${esc(label)}</text>`);
-  });
+  nodes
+    .filter((n: NodeSingular) => n.isParent())
+    .forEach((n: NodeSingular) => {
+      const bb = n.boundingBox({ includeLabels: false, includeOverlays: false });
+      const col = colorOf(n, 'background-color');
+      const bo = n.numericStyle('background-opacity');
+      const bw = n.numericStyle('border-width');
+      const stroke =
+        bw > 0
+          ? ` stroke="${esc(colorOf(n, 'border-color'))}" stroke-opacity="${n.numericStyle('border-opacity')}" stroke-width="${num(bw)}"${dash(n.style('border-style'), bw)}`
+          : '';
+      parts.push(
+        `<rect x="${num(bb.x1)}" y="${num(bb.y1)}" width="${num(bb.w)}" height="${num(bb.h)}" rx="8" fill="${esc(col)}" fill-opacity="${bo}"${stroke}/>`,
+      );
+      const label = n.style('label');
+      if (showLabels && label)
+        parts.push(
+          `<text x="${num((bb.x1 + bb.x2) / 2)}" y="${num(bb.y1 - 4)}" text-anchor="middle" font-size="${num(fs * 1.15)}" font-weight="bold" fill="#333">${esc(label)}</text>`,
+        );
+    });
 
   if (overlays.territory) {
     const t = overlays.territory;
-    parts.push(`<image x="${num(t.x)}" y="${num(t.y)}" width="${num(t.width)}" height="${num(t.height)}" href="${t.dataUrl}" preserveAspectRatio="none"/>`);
-    for (const l of overlays.territory.labels) parts.push(`<text x="${num(l.x)}" y="${num(l.y)}" text-anchor="middle" dominant-baseline="middle" font-size="${num(fs * 1.1)}" font-weight="600" fill="${esc(l.color)}" fill-opacity="0.9">${esc(l.text)}</text>`);
+    parts.push(
+      `<image x="${num(t.x)}" y="${num(t.y)}" width="${num(t.width)}" height="${num(t.height)}" href="${t.dataUrl}" preserveAspectRatio="none"/>`,
+    );
+    for (const l of overlays.territory.labels)
+      parts.push(
+        `<text x="${num(l.x)}" y="${num(l.y)}" text-anchor="middle" dominant-baseline="middle" font-size="${num(fs * 1.1)}" font-weight="600" fill="${esc(l.color)}" fill-opacity="0.9">${esc(l.text)}</text>`,
+      );
   }
-  for (const b of overlays.bubbles) parts.push(`<path d="${b.d}" fill="${esc(b.fill)}" stroke="${esc(b.stroke)}" stroke-width="${esc(b.strokeWidth)}"/>`);
+  for (const b of overlays.bubbles)
+    parts.push(`<path d="${b.d}" fill="${esc(b.fill)}" stroke="${esc(b.stroke)}" stroke-width="${esc(b.strokeWidth)}"/>`);
 
   // edges: straight, parallel edges bent apart
   const seen = new Map<string, number>();
   edges.forEach((e: EdgeSingular) => {
-    const s = e.source().position(), t = e.target().position();
+    const s = e.source().position(),
+      t = e.target().position();
     const w = e.numericStyle('width');
     const op = e.numericStyle('opacity');
     const col = colorOf(e, 'line-color', '#9aa0a6');
@@ -158,32 +207,44 @@ export function buildSvg(cy: Core, overlays: SceneOverlays, o: ExportOptions = {
     } else if (k === 0) {
       parts.push(`<line x1="${num(s.x)}" y1="${num(s.y)}" x2="${num(t.x)}" y2="${num(t.y)}" ${attr}/>`);
     } else {
-      const mx = (s.x + t.x) / 2, my = (s.y + t.y) / 2;
-      const dx = t.x - s.x, dy = t.y - s.y;
+      const mx = (s.x + t.x) / 2,
+        my = (s.y + t.y) / 2;
+      const dx = t.x - s.x,
+        dy = t.y - s.y;
       const len = Math.hypot(dx, dy) || 1;
       const off = 14 * Math.ceil(k / 2) * (k % 2 ? 1 : -1);
-      parts.push(`<path d="M${num(s.x)} ${num(s.y)} Q${num(mx - (dy / len) * off)} ${num(my + (dx / len) * off)} ${num(t.x)} ${num(t.y)}" ${attr}/>`);
+      parts.push(
+        `<path d="M${num(s.x)} ${num(s.y)} Q${num(mx - (dy / len) * off)} ${num(my + (dx / len) * off)} ${num(t.x)} ${num(t.y)}" ${attr}/>`,
+      );
     }
   });
 
   // nodes
-  nodes.filter((n: NodeSingular) => !n.isParent()).forEach((n: NodeSingular) => {
-    const { x, y } = n.position();
-    const r = n.numericStyle('width') / 2;
-    const op = n.numericStyle('opacity');
-    const g: string[] = [];
-    const halo = n.data('speciesColor');
-    if (halo) g.push(`<circle cx="${num(x)}" cy="${num(y)}" r="${num(r + 4)}" fill="${esc(String(halo))}" fill-opacity="0.55"/>`);
-    g.push(`<circle cx="${num(x)}" cy="${num(y)}" r="${num(r)}" fill="${esc(colorOf(n, 'background-color'))}"/>`);
-    if (n.hasClass('pie')) g.push(pieWedges(n, x, y, r * 0.92));
-    const bw = n.numericStyle('border-width');
-    if (bw > 0) g.push(`<circle cx="${num(x)}" cy="${num(y)}" r="${num(r - bw / 2)}" fill="none" stroke="${esc(colorOf(n, 'border-color'))}" stroke-width="${num(bw)}"${dash(n.style('border-style'), bw)}/>`);
-    else g.push(`<circle cx="${num(x)}" cy="${num(y)}" r="${num(r)}" fill="none" stroke="#333" stroke-opacity="0.35" stroke-width="0.6"/>`);
-    parts.push(`<g opacity="${op}">${g.join('')}</g>`);
-    const label = n.style('label');
-    if (showLabels && label && n.numericStyle('text-opacity') > 0)
-      parts.push(`<text x="${num(x)}" y="${num(y + r + fs * 0.9)}" text-anchor="middle" font-size="${num(fs * 0.75)}" fill="#333" opacity="${op}">${esc(label.length > 22 ? label.slice(0, 21) + '…' : label)}</text>`);
-  });
+  nodes
+    .filter((n: NodeSingular) => !n.isParent())
+    .forEach((n: NodeSingular) => {
+      const { x, y } = n.position();
+      const r = n.numericStyle('width') / 2;
+      const op = n.numericStyle('opacity');
+      const g: string[] = [];
+      const halo = n.data('speciesColor');
+      if (halo) g.push(`<circle cx="${num(x)}" cy="${num(y)}" r="${num(r + 4)}" fill="${esc(String(halo))}" fill-opacity="0.55"/>`);
+      g.push(`<circle cx="${num(x)}" cy="${num(y)}" r="${num(r)}" fill="${esc(colorOf(n, 'background-color'))}"/>`);
+      if (n.hasClass('pie')) g.push(pieWedges(n, x, y, r * 0.92));
+      const bw = n.numericStyle('border-width');
+      if (bw > 0)
+        g.push(
+          `<circle cx="${num(x)}" cy="${num(y)}" r="${num(r - bw / 2)}" fill="none" stroke="${esc(colorOf(n, 'border-color'))}" stroke-width="${num(bw)}"${dash(n.style('border-style'), bw)}/>`,
+        );
+      else
+        g.push(`<circle cx="${num(x)}" cy="${num(y)}" r="${num(r)}" fill="none" stroke="#333" stroke-opacity="0.35" stroke-width="0.6"/>`);
+      parts.push(`<g opacity="${op}">${g.join('')}</g>`);
+      const label = n.style('label');
+      if (showLabels && label && n.numericStyle('text-opacity') > 0)
+        parts.push(
+          `<text x="${num(x)}" y="${num(y + r + fs * 0.9)}" text-anchor="middle" font-size="${num(fs * 0.75)}" fill="#333" opacity="${op}">${esc(label.length > 22 ? label.slice(0, 21) + '…' : label)}</text>`,
+        );
+    });
   parts.push(legendSvg);
 
   const svg =

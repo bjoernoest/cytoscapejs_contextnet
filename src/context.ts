@@ -8,17 +8,12 @@ export class ContextError extends Error {
 }
 
 /** Fill in defaults and validate. */
-export function resolveContextOptions(
-  net: NormalizedNetwork,
-  opts: ContextOptions,
-): Required<ContextOptions> {
+export function resolveContextOptions(net: NormalizedNetwork, opts: ContextOptions): Required<ContextOptions> {
   if (!net.expression) {
     throw new ContextError('No expression data was provided in NetworkData.expression.');
   }
   if (!net.expression.conditions.includes(opts.condition)) {
-    throw new ContextError(
-      `Unknown condition "${opts.condition}". Available: ${net.expression.conditions.join(', ')}`,
-    );
+    throw new ContextError(`Unknown condition "${opts.condition}". Available: ${net.expression.conditions.join(', ')}`);
   }
   if (!Number.isFinite(opts.threshold)) {
     throw new ContextError('threshold must be a finite number.');
@@ -94,11 +89,7 @@ export function computeContext(net: NormalizedNetwork, options: ContextOptions):
   let visibleNodes = new Set<string>([...active, ...linkers]);
   const visibleEdges = new Set<number>();
   for (const e of edges) {
-    if (
-      visibleNodes.has(e.source) &&
-      visibleNodes.has(e.target) &&
-      (active.has(e.source) || active.has(e.target))
-    ) {
+    if (visibleNodes.has(e.source) && visibleNodes.has(e.target) && (active.has(e.source) || active.has(e.target))) {
       visibleEdges.add(e.index);
     }
   }
@@ -139,14 +130,5 @@ export function computeContext(net: NormalizedNetwork, options: ContextOptions):
 /** Stable key describing everything that influences which elements are visible. */
 export function contextKey(o: Required<ContextOptions> | null): string {
   if (!o) return 'none';
-  return [
-    o.condition,
-    o.threshold,
-    o.direction,
-    o.keepLinkers,
-    o.minActiveNeighbors,
-    o.minEdgeWeight,
-    o.hideIsolated,
-    o.display,
-  ].join('|');
+  return [o.condition, o.threshold, o.direction, o.keepLinkers, o.minActiveNeighbors, o.minEdgeWeight, o.hideIsolated, o.display].join('|');
 }

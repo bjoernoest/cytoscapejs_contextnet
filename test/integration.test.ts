@@ -16,7 +16,13 @@ const data: NetworkData = {
     { id: 'cytosol', label: 'Cytosol' },
   ],
   nodes: [
-    { id: 'A', compartments: [{ id: 'nucleus', score: 0.8 }, { id: 'cytosol', score: 0.2 }] },
+    {
+      id: 'A',
+      compartments: [
+        { id: 'nucleus', score: 0.8 },
+        { id: 'cytosol', score: 0.2 },
+      ],
+    },
     { id: 'B', compartments: ['nucleus'] },
     { id: 'C', compartments: ['cytosol'] },
     { id: 'D', compartments: ['cytosol'] },
@@ -37,8 +43,7 @@ const data: NetworkData = {
   },
 };
 
-const visible = (cy: cytoscape.Core, sel: string) =>
-  cy.$(sel).filter((e) => !e.hasClass('ctx-hidden') && !e.hasClass('ctx-dim'));
+const visible = (cy: cytoscape.Core, sel: string) => cy.$(sel).filter((e) => !e.hasClass('ctx-hidden') && !e.hasClass('ctx-dim'));
 
 describe('ContextNet (headless cytoscape)', () => {
   it('registers cy.contextnet and returns the same controller without options', () => {
@@ -54,7 +59,11 @@ describe('ContextNet (headless cytoscape)', () => {
     const net = cy.contextnet({ data, compartmentMode: 'pie' });
     const res = net.contextualize({ condition: 'heat', threshold: 2 });
     expect(res.stats.activeNodes).toBe(3);
-    expect(visible(cy, 'node.protein').map((n) => n.id()).sort()).toEqual(['A', 'B', 'D']);
+    expect(
+      visible(cy, 'node.protein')
+        .map((n) => n.id())
+        .sort(),
+    ).toEqual(['A', 'B', 'D']);
     expect(visible(cy, 'edge.interaction').map((e) => e.id())).toEqual(['edge:0']); // A-B only
     expect(cy.getElementById('C').hasClass('ctx-hidden')).toBe(true);
     // nucleus keeps A and B; cytosol is a primary parent for D only => still shown
