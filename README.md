@@ -119,6 +119,10 @@ Both respect the active expression context. Proteins without a value of the test
 
 `net.describe()` returns a plain-language summary of what is shown (counts, species, compartments, context, overlays, conservation, top candidates) as `text` and as data; `net.findCandidates()` ranks nodes and (collapsed view) orthogroup interactions with the reasons. Exported SVGs carry `role="img"`, a `<title>`, a `<desc>` (the description above, or your own via `ExportOptions.title` / `description`) and a `<title>` on every node and edge. `net.enableKeyboard()` makes the canvas focusable (arrow keys move between nodes, Enter expands or collapses, Esc clears, D describes, +/- zoom) and announces the selection in a live region. The demo uses all of these.
 
+### Plotly Dash
+
+[examples/dash](./examples/dash) is a Dash app that loads the browser bundle from `assets/` and drives it with a clientside callback; metrics and the selection flow back to Python.
+
 ## Scripts
 
 `npm test` · `npm run test:browser` (Playwright smoke test of the demo) · `npm run lint` · `npm run format:check` · `npm run typecheck` · `npm run build` · `npm run check` (all of these) · `npm run dev` (demo) · `npm run build:demo` · `npx tsx scripts/bench.ts` (scaling benchmark, writes `docs/figures/data/bench.md`) · `npm run figures:capture` (browser figures 2, 6, 7, 8; needs `npx playwright install chromium`)
