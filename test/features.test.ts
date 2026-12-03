@@ -306,7 +306,7 @@ describe('inspection, search and selection', () => {
     const edge = cy.edges('.ogedge').filter((e) => e.data('category') === 'conserved')[0];
     const info = net.info(edge.id())!;
     expect(info.kind).toBe('interaction');
-    if (info.kind === 'interaction') expect(info.summary).toContain('conserved in all testable units');
+    if (info.kind === 'interaction') expect(info.summary).toContain('recorded in all comparable units');
   });
 
   it('searches ids, labels and annotations, best match first', () => {
@@ -394,7 +394,7 @@ describe('description and ranking', () => {
     expect(c.nodes[0].score).toBeGreaterThanOrEqual(c.nodes[1].score);
     expect(c.nodes[0].reasons.length).toBeGreaterThan(0);
     expect(c.interactions.length).toBeGreaterThan(0);
-    expect(c.interactions[0].reasons.join(' ')).toMatch(/conserved|only in|testable/);
+    expect(c.interactions[0].reasons.join(' ')).toMatch(/recorded|comparable|cross-species/);
     expect(build('pie').net.findCandidates().interactions).toEqual([]);
   });
 

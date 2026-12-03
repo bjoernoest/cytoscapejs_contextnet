@@ -19,20 +19,20 @@
 | Layout | λ | Crossings | Cohesion (lower = tighter) |
 |---|---|---|---|
 | fCoSE (compound) | – | 424.4 ± 20.7 | 0.32 ± 0.01 |
-| anchored, fixed | 0 | 154.0 | 0.81 |
-| anchored, fixed | 0.1 | 167.0 | 0.64 |
-| anchored, fixed | 0.2 | 262.0 | 0.57 |
-| anchored, fixed | 0.3 | 357.0 | 0.52 |
-| anchored, fixed | 0.45 | 297.0 | 0.50 |
-| anchored, fixed | 0.6 | 497.0 | 0.47 |
-| anchored, fixed | 0.8 | 522.0 | 0.44 |
-| anchored, emergent | 0 | 154.0 | 0.81 |
-| anchored, emergent | 0.1 | 154.0 | 0.62 |
-| anchored, emergent | 0.2 | 171.0 | 0.58 |
-| anchored, emergent | 0.3 | 319.0 | 0.53 |
-| anchored, emergent | 0.45 | 294.0 | 0.49 |
-| anchored, emergent | 0.6 | 356.0 | 0.47 |
-| anchored, emergent | 0.8 | 411.0 | 0.43 |
+| anchored, fixed | 0 | 154.0 | 0.77 |
+| anchored, fixed | 0.1 | 176.0 | 0.64 |
+| anchored, fixed | 0.2 | 346.0 | 0.57 |
+| anchored, fixed | 0.3 | 352.0 | 0.54 |
+| anchored, fixed | 0.45 | 382.0 | 0.52 |
+| anchored, fixed | 0.6 | 468.0 | 0.49 |
+| anchored, fixed | 0.8 | 515.0 | 0.47 |
+| anchored, emergent | 0 | 154.0 | 0.77 |
+| anchored, emergent | 0.1 | 166.0 | 0.63 |
+| anchored, emergent | 0.2 | 205.0 | 0.57 |
+| anchored, emergent | 0.3 | 268.0 | 0.53 |
+| anchored, emergent | 0.45 | 227.0 | 0.49 |
+| anchored, emergent | 0.6 | 369.0 | 0.47 |
+| anchored, emergent | 0.8 | 416.0 | 0.43 |
 
 **Edge analysis (photorespiration, orthogroup-nodes, merged).**
 
@@ -41,6 +41,6 @@
 | all pairs | 58 | 20 | 0 | 33 | 5 | 0 |
 | present in Ath, absent in monocots | 16 | 0 | 0 | 16 | 0 | 0 |
 
-**Dual-localised proteins (anchored, fixed, λ = 0.3, photorespiration).** 5 of 8 proteins with two compartments lie within 1.5 × the distance between their two compartment centres (path length ratio); median ratio 1.39.
+**Dual-localised proteins (anchored, fixed, λ = 0.3, photorespiration).** 7 of 7 measurable proteins with two compartments lie within 1.5 × the distance between their two compartment centres (path length ratio); median ratio 1.08. Not measurable (a compartment has no single-compartment proteins to define its centre): Q10S82.
 
 **Datasets.** photorespiration: 78 proteins, 118 edges, 23 orthogroups; aba_drought: 84 proteins, 85 edges, 24 orthogroups (see datasets/README.md).

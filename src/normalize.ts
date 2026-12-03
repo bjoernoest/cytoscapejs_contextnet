@@ -274,7 +274,16 @@ export function normalizeNetwork(data: NetworkData): NormalizedNetwork {
       }
       clean[pid] = row;
     }
-    expression = { metric, conditions: [...conds], values: clean };
+    const pClean: Record<string, Record<string, number>> = {};
+    for (const [pid, perCond] of Object.entries(data.expression.pValues ?? {})) {
+      if (!nodeIndex.has(pid)) continue; // already reported for values, or harmless
+      const row: Record<string, number> = {};
+      for (const [cond, v] of Object.entries(perCond ?? {})) {
+        if (typeof v === 'number' && v >= 0 && v <= 1) row[cond] = v;
+      }
+      pClean[pid] = row;
+    }
+    expression = { metric, conditions: [...conds], values: clean, pValues: pClean };
   }
 
   return {

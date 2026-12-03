@@ -9,10 +9,21 @@ import type {
 } from 'cytoscape';
 import { categoricalColor, divergingColor, sequentialColor, sizeFor, withAlpha } from './colors';
 import { computeContext, contextKey } from './context';
-import { buildFeatureSpace, pooledVector, runAnchoredAsync, type SimEdge, type SimNode } from './anchored';
+import { anchorPurity, buildFeatureSpace, pooledVector, runAnchoredAsync, type SimEdge, type SimNode } from './anchored';
 import { buildElements, hubNodeId, orthogroupNodeId, pieData, speciesSlices } from './elements';
 import { conservationTest as runConservationTest, enrichmentRows, type PairList } from './stats';
-import { CATEGORY_COLORS, type PairStat, categoryOf, computePairStats, conservationOf, pairKey, passesFilter, summarise } from './edges';
+import {
+  CATEGORY_COLORS,
+  CATEGORY_LABELS,
+  CATEGORY_NOTE,
+  type PairStat,
+  categoryOf,
+  computePairStats,
+  conservationOf,
+  pairKey,
+  passesFilter,
+  summarise,
+} from './edges';
 import { countCrossings, type HairballMetrics, type Segment } from './metrics';
 import { normalizeNetwork } from './normalize';
 import { defaultStylesheet } from './style';
@@ -20,6 +31,7 @@ import { attachKeyboard } from './a11y';
 import { buildSvg, svgToPng, type ExportOptions, type LegendSection, type SceneOverlays } from './export';
 import { computeTerritoryField, TerritoryLayer, type TerritoryField, type TerritoryPoint } from './territories';
 import type {
+  AnchorDiagnostics,
   CompartmentHintOptions,
   EdgeAnalysis,
   EdgeViewOptions,
@@ -121,6 +133,7 @@ export class ContextNet {
   };
   private edgeView: EdgeViewOptions = {};
   private destroyed = false;
+  private warnedMapStress = false;
   /** protein id -> collapsed node id ('orthogroup-nodes' mode). */
   private groupOf = new Map<string, string>();
   private baseProteinNodes = new Map<string, string[]>();
@@ -279,7 +292,7 @@ export class ContextNet {
     return this.net.units;
   }
 
-  /** Conserved / lineage-specific / untestable counts of the orthogroup pairs currently shown. */
+  /** Counts per category (recorded in all / some / one, not comparable, cross-species only) of the orthogroup pairs shown. */
   edgeAnalysis(): EdgeAnalysis {
     this.assertAlive();
     if (this.mode !== 'orthogroup-nodes') throw new Error("edgeAnalysis() needs the 'orthogroup-nodes' mode.");
@@ -604,9 +617,34 @@ export class ContextNet {
     });
   }
 
+  /**
+   * How well the anchored layout's 2D term map represents the term relations, for the given features.
+   * `anchorPurity` below about 0.9, or `stress` above about 0.35, means anchors may land nearest a term the
+   * protein does not carry; consider fewer or coarser terms.
+   */
+  anchorDiagnostics(opts: AnchoredOptions = {}): AnchorDiagnostics {
+    this.assertAlive();
+    const space = buildFeatureSpace(this.net, opts);
+    const p = anchorPurity(space);
+    return {
+      terms: [...space.coords].map(([term, [x, y]]) => ({ term, x, y })),
+      stress: space.mapStress,
+      anchorPurity: p.purity,
+      proteins: p.proteins,
+      offTerm: p.offTerm,
+    };
+  }
+
   /** Annotation-anchored force layout (see anchored.ts). Resolves false when abandoned. */
   private async runAnchoredLayout(eles: ReturnType<Core['elements']>, opts: AnchoredOptions, run: number): Promise<boolean> {
     const space = buildFeatureSpace(this.net, opts);
+    if (space.mapStress > 0.35 && !this.warnedMapStress) {
+      this.warnedMapStress = true;
+      console.warn(
+        `[ContextNet] the anchored layout's term map fits the term relations poorly (stress ${space.mapStress.toFixed(2)}); ` +
+          'anchors may land near terms a protein does not carry. See anchorDiagnostics().',
+      );
+    }
     const simNodes: SimNode[] = [];
     const ctx = this.ctx;
     const speciesOf = opts.orthogroupPooling === 'species' ? (pid: string) => this.net.nodeIndex.get(pid)?.species : undefined;
@@ -1106,14 +1144,14 @@ export class ContextNet {
     if (category && this.edgeView.style === 'merged') {
       parts.push(
         category === 'conserved'
-          ? 'conserved in all testable units'
+          ? `${CATEGORY_LABELS.conserved} comparable units`
           : category === 'specific'
-            ? `only in ${(present ?? []).join(', ')}`
+            ? `${CATEGORY_LABELS.specific} unit: ${(present ?? []).join(', ')}`
             : category === 'partial'
-              ? `in ${(present ?? []).join(', ')} of ${(testable ?? []).join(', ')}`
+              ? `${CATEGORY_LABELS.partial} units: ${(present ?? []).join(', ')} of ${(testable ?? []).join(', ')}`
               : category === 'untestable'
-                ? 'not testable (fewer than two units)'
-                : 'cross-species only',
+                ? `${CATEGORY_LABELS.untestable} (fewer than two comparable units)`
+                : CATEGORY_LABELS.cross,
       );
     }
     parts.push(
@@ -1410,7 +1448,7 @@ export class ContextNet {
     if (ctx) {
       const o = ctx.options;
       text.push(
-        `Expression context: condition "${o.condition}", ${ctx.metric === 'log2fc' ? `|log2FC| >= ${o.threshold} (${o.direction})` : `abundance >= ${o.threshold}`}; ${ctx.stats.activeNodes} active proteins and ${ctx.stats.linkerNodes} linkers.`,
+        `Expression context: condition "${o.condition}", ${ctx.metric === 'log2fc' ? `|log2FC| >= ${o.threshold} (${o.direction})` : `abundance >= ${o.threshold}`}${o.maxP === Infinity ? '' : `, p <= ${o.maxP}`}; ${ctx.stats.activeNodes} active proteins and ${ctx.stats.linkerNodes} linkers.`,
       );
     }
     if (this.bubbleKey)
@@ -1422,7 +1460,7 @@ export class ContextNet {
     if (this.hints) text.push(`The background shows ${this.hints.style} by ${keyName(this.hints.by)}.`);
     if (edgeAnalysis)
       text.push(
-        `Orthogroup pairs: ${edgeAnalysis.pairs}; conserved ${edgeAnalysis.conserved}, partial ${edgeAnalysis.partial}, lineage-specific ${edgeAnalysis.specific}, untestable ${edgeAnalysis.untestable}, cross-species only ${edgeAnalysis.crossOnly}.`,
+        `Orthogroup pairs: ${edgeAnalysis.pairs}; ${CATEGORY_LABELS.conserved} comparable units ${edgeAnalysis.conserved}, ${CATEGORY_LABELS.partial} ${edgeAnalysis.partial}, ${CATEGORY_LABELS.specific} ${edgeAnalysis.specific}, ${CATEGORY_LABELS.untestable} ${edgeAnalysis.untestable}, ${CATEGORY_LABELS.cross} ${edgeAnalysis.crossOnly} (${CATEGORY_NOTE}).`,
       );
     if (this.expanded.size)
       text.push(
@@ -1532,11 +1570,12 @@ export class ContextNet {
           const present = (e.data('present') as string[] | undefined) ?? [];
           const testable = (e.data('testable') as string[] | undefined) ?? [];
           const reasons: string[] = [];
-          if (cat === 'conserved') reasons.push(`conserved in all ${testable.length} testable units`);
-          else if (cat === 'specific') reasons.push(`only in ${present.join(', ')} although testable in ${testable.length} units`);
-          else if (cat === 'partial') reasons.push(`in ${present.length} of ${testable.length} testable units`);
-          else if (cat === 'untestable') reasons.push('conservation cannot be assessed');
-          else reasons.push('cross-species only');
+          if (cat === 'conserved') reasons.push(`recorded in all ${testable.length} comparable units`);
+          else if (cat === 'specific')
+            reasons.push(`recorded only in ${present.join(', ')} although comparable in ${testable.length} units`);
+          else if (cat === 'partial') reasons.push(`recorded in ${present.length} of ${testable.length} comparable units`);
+          else if (cat === 'untestable') reasons.push(`${CATEGORY_LABELS.untestable} (fewer than two comparable units)`);
+          else reasons.push(CATEGORY_LABELS.cross);
           reasons.push(`${count} underlying interaction${count === 1 ? '' : 's'}`);
           interactions.push({
             kind: 'interaction',

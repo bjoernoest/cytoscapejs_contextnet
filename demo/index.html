@@ -113,6 +113,11 @@
         background: #fff;
         padding: 4px 8px;
       }
+      #legend .note {
+        font-size: 11px;
+        color: #666;
+        margin-top: 4px;
+      }
       #legend span.sw {
         display: inline-block;
         width: 10px;
@@ -171,10 +176,10 @@
           >Show edges
           <select id="edgeFilter">
             <option value="">all</option>
-            <option value="conserved">conserved (present in every testable unit)</option>
-            <option value="Ath-only">Ath, absent in monocots</option>
-            <option value="monocots-only">monocots, absent in Ath</option>
-            <option value="shared">present in both</option>
+            <option value="conserved">recorded in all comparable units</option>
+            <option value="Ath-only">recorded in Ath, not in monocots</option>
+            <option value="monocots-only">recorded in monocots, not in Ath</option>
+            <option value="shared">recorded in both</option>
             <option value="nopara">no paralog self-loops</option>
           </select>
         </label>

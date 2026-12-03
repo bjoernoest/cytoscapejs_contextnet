@@ -1,0 +1,41 @@
+# Same jobs as .github/workflows/ci.yml (the repository is hosted on GitLab, where that file does not run).
+stages: [check]
+
+.node:
+  stage: check
+  cache:
+    key:
+      files: [package-lock.json]
+    paths: [.npm/]
+  before_script:
+    - npm ci --cache .npm --prefer-offline
+
+check:
+  extends: .node
+  parallel:
+    matrix:
+      - NODE: ['20', '22']
+  image: node:${NODE}
+  script:
+    - npm run lint
+    - npm run format:check
+    - npm run typecheck
+    - npm test
+    - npm run build
+
+browser:
+  # smoke test of the demo (export, overlays, modes) in headless Chromium
+  extends: .node
+  image: mcr.microsoft.com/playwright:v1.65.1-noble
+  script:
+    - npm run test:browser
+
+datasets:
+  # the committed raw downloads must rebuild the committed dataset JSON byte for byte
+  extends: .node
+  image: node:22
+  script:
+    - npx tsx scripts/datasets/build.ts all --assemble-only
+    - npx tsx scripts/datasets/build-trait.ts --assemble-only
+    - npx tsx scripts/datasets/summary.ts --check
+    - git diff --exit-code -- datasets/*.json datasets/README.md

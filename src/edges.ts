@@ -2,6 +2,22 @@ import type { EdgeAnalysis, EdgeFilter, NormalizedNetwork } from './types';
 
 export type EdgeCategory = 'conserved' | 'partial' | 'specific' | 'untestable' | 'cross';
 
+/**
+ * Display labels of the categories. They describe what the input records, not biology: an interaction absent from
+ * a unit may be missing from the database rather than from the organism. (The enum values stay for API stability.)
+ */
+export const CATEGORY_LABELS: Record<EdgeCategory, string> = {
+  conserved: 'recorded in all',
+  partial: 'recorded in some',
+  specific: 'recorded in one',
+  untestable: 'not comparable',
+  cross: 'cross-species only',
+};
+
+/** One-line explanation for legends. */
+export const CATEGORY_NOTE =
+  'recorded = present in the input at the analysis cut-off; comparable = both orthogroups have members in the unit';
+
 export const CATEGORY_COLORS: Record<Exclude<EdgeCategory, 'specific'>, string> = {
   conserved: '#2a9d8f',
   partial: '#e9a23b',

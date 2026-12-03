@@ -61,11 +61,12 @@ function renderLegend(): void {
   if (collapsed) parts.push('<div>Node = orthogroup (pie = species)</div>');
   if (merged) {
     parts.push(
-      row('#2a9d8f', 'conserved (all testable units)'),
-      row('#e9a23b', 'partial'),
-      ...net.units.map((u) => row(u.color, `${u.label} only (dashed)`)),
-      row('#9aa0a6', 'untestable (dotted)'),
+      row('#2a9d8f', 'recorded in all comparable units'),
+      row('#e9a23b', 'recorded in some'),
+      ...net.units.map((u) => row(u.color, `recorded in ${u.label} only (dashed)`)),
+      row('#9aa0a6', 'not comparable (dotted)'),
       row('#7a7f85', 'cross-species only'),
+      '<div class="note">recorded = present in the input at the analysis cut-off</div>',
     );
   } else if (collapsed) parts.push('<div>Edge colour = species</div>');
   if (net.species.length) {

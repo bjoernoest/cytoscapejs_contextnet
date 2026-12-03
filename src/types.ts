@@ -72,6 +72,11 @@ export interface ExpressionData {
   conditions?: string[];
   /** protein id -> condition -> value. Missing / null / non-finite = no measurement. */
   values: Record<string, Record<string, number | null | undefined>>;
+  /**
+   * Optional p-values (state in your data whether raw or adjusted), same shape as `values`.
+   * Used by `ContextOptions.maxP`. Values outside [0, 1] are ignored.
+   */
+  pValues?: Record<string, Record<string, number | null | undefined>>;
 }
 
 export interface NetworkData {
@@ -172,6 +177,11 @@ export interface ContextOptions {
   threshold: number;
   /** Only meaningful for log2fc. Default 'both'. */
   direction?: ContextDirection;
+  /**
+   * Also require p ≤ maxP (from `ExpressionData.pValues`); a protein without a p-value for the condition is then
+   * not active. Default: no p-value filter.
+   */
+  maxP?: number;
   /** Keep inactive proteins that bridge >= `minActiveNeighbors` active ones. Default false. */
   keepLinkers?: boolean;
   /** Default 2. */
@@ -216,7 +226,7 @@ export interface FeatureSpec {
 }
 
 export interface AnchoredOptions {
-  /** 'emergent': term centres follow the nodes (default). 'fixed': term map computed once from all data. */
+  /** 'fixed' (default): term map computed once from all data. 'emergent': term centres follow the nodes. */
   centres?: 'emergent' | 'fixed';
   /** Features that define a node's anchor. Default `[{ key: 'compartments' }]`. */
   features?: FeatureSpec[];
@@ -243,6 +253,20 @@ export interface AnchoredOptions {
    * Only members visible under the current expression context are pooled.
    */
   orthogroupPooling?: 'members' | 'species';
+}
+
+/** Quality of the anchored layout's term map, see `ContextNet.anchorDiagnostics`. */
+export interface AnchorDiagnostics {
+  /** Terms of the map with their unit-RMS positions. */
+  terms: Array<{ term: string; x: number; y: number }>;
+  /** Kruskal stress-1 of the 2D map (0 = exact). Above about 0.35 the map distorts the term relations. */
+  stress: number;
+  /** Share of proteins with terms whose anchor lies nearest one of their own terms. */
+  anchorPurity: number;
+  /** Proteins counted in `anchorPurity`. */
+  proteins: number;
+  /** Proteins whose anchor lies nearest a term they do not carry. */
+  offTerm: string[];
 }
 
 /** Reserved overlay key: group by (sub)cellular compartment instead of an annotation. See `setBubbleBy`, `CompartmentHintOptions.by`. */

@@ -267,6 +267,7 @@ function assembleDataset(cfg: DatasetCfg) {
   // expression (log2 fold change vs the experiment's control)
   const conditions: string[] = [];
   const values: Record<string, Record<string, number | null>> = {};
+  const pValues: Record<string, Record<string, number | null>> = {};
   for (const ex of cfg.expression ?? []) {
     const rows = readTsv(`${raw}/expression_${ex.accession}.tsv`);
     const byGene = new Map(rows.map((r) => [r['Gene ID'], r]));
@@ -279,6 +280,8 @@ function assembleDataset(cfg: DatasetCfg) {
         const row = ids.map((g) => byGene.get(g)).find(Boolean);
         const v = row ? Number(row[`${c.id}.log2foldchange`]) : NaN;
         (values[acc] ??= {})[c.condition] = Number.isFinite(v) ? v : null;
+        const p = row ? Number(row[`${c.id}.p-value`]) : NaN;
+        (pValues[acc] ??= {})[c.condition] = Number.isFinite(p) ? p : null;
       }
     }
   }
@@ -291,22 +294,27 @@ function assembleDataset(cfg: DatasetCfg) {
     orthogroups,
     nodes,
     edges,
-    ...(conditions.length ? { expression: { metric: 'log2fc' as const, conditions, values } } : {}),
+    ...(conditions.length ? { expression: { metric: 'log2fc' as const, conditions, values, pValues } } : {}),
   };
   writeFileSync(`${ROOT}/${cfg.name}.json`, JSON.stringify(data, null, 1) + '\n');
 
   const perSp = Object.fromEntries(SPECIES.map((s) => [s.id, nodes.filter((n) => n.species === s.id).length]));
+  const spOf = new Map(nodes.map((n) => [n.id, n.species]));
+  const edgesPerSp = Object.fromEntries(SPECIES.map((s) => [s.id, edges.filter((e) => spOf.get(e.source) === s.id).length]));
   const manifest = {
     title: cfg.title,
     ...sources,
-    counts: { nodes: nodes.length, perSpecies: perSp, edges: edges.length, orthogroups: orthogroups.length, conditions: conditions.length, withoutCompartment: nodes.filter((n) => !n.compartments).length, multiLocalised: nodes.filter((n) => (n.compartments?.length ?? 0) > 1).length },
+    // the configuration this JSON was assembled with (sources.json may hold an older one from fetch time;
+    // the raw STRING files keep every score >= 0.3, so the cut-off is applied here)
+    config: { minStringScore: cfg.minStringScore, maxPerSpecies: cfg.maxPerSpecies },
+    counts: { nodes: nodes.length, perSpecies: perSp, edges: edges.length, edgesPerSpecies: edgesPerSp, orthogroups: orthogroups.length, conditions: conditions.length, withoutCompartment: nodes.filter((n) => !n.compartments).length, multiLocalised: nodes.filter((n) => (n.compartments?.length ?? 0) > 1).length },
     localisationSource: locSource,
     method: {
       seeds: `datasets/seeds/${cfg.name}.tsv (curated Arabidopsis AGI identifiers)`,
       orthology: 'blastp (e<=1e-10) of seeds against the Osa/Zma reference proteomes; a hit is kept if its best Arabidopsis hit is a seed (reciprocal best hit, identity >= 35 %); seed paralogs scoring >= 90 % of the primary seed are linked to the same hit; orthogroups = connected components',
       localisation: 'UniProt curated subcellular location; else GO cellular component; else inherited from the orthologous seed. Provenance in annotations.localisation_source',
       interactions: `STRING functional network within each species, combined score >= ${JSON.stringify(cfg.minStringScore)} (per species)`,
-      expression: 'Expression Atlas differential analytics, log2 fold change vs the experiment control (conditions are species-specific, see sources.json)',
+      expression: 'Expression Atlas differential analytics, log2 fold change vs the experiment control and the p-value column of the same contrast (conditions are species-specific, see sources.json)',
     },
   };
   writeFileSync(`${ROOT}/${cfg.name}.manifest.json`, JSON.stringify(manifest, null, 2) + '\n');

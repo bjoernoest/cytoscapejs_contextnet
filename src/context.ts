@@ -18,6 +18,12 @@ export function resolveContextOptions(net: NormalizedNetwork, opts: ContextOptio
   if (!Number.isFinite(opts.threshold)) {
     throw new ContextError('threshold must be a finite number.');
   }
+  if (opts.maxP !== undefined && !(opts.maxP >= 0 && opts.maxP <= 1)) {
+    throw new ContextError('maxP must be a number between 0 and 1.');
+  }
+  if (opts.maxP !== undefined && !Object.keys(net.expression.pValues).length) {
+    throw new ContextError('maxP needs p-values in NetworkData.expression.pValues.');
+  }
   if (net.expression.metric === 'abundance' && opts.direction !== undefined && opts.direction !== 'both') {
     throw new ContextError(
       `direction "${opts.direction}" only applies to log2fc data; abundance is always filtered as value >= threshold.`,
@@ -27,6 +33,7 @@ export function resolveContextOptions(net: NormalizedNetwork, opts: ContextOptio
     condition: opts.condition,
     threshold: opts.threshold,
     direction: opts.direction ?? 'both',
+    maxP: opts.maxP ?? Infinity, // Infinity = no p-value filter
     keepLinkers: opts.keepLinkers ?? false,
     minActiveNeighbors: Math.max(1, opts.minActiveNeighbors ?? 2),
     minEdgeWeight: opts.minEdgeWeight ?? 0,
@@ -64,7 +71,12 @@ export function computeContext(net: NormalizedNetwork, options: ContextOptions):
   };
 
   const active = new Set<string>();
-  for (const [id, v] of values) if (passes(v)) active.add(id);
+  const significant = (id: string): boolean => {
+    if (o.maxP === Infinity) return true;
+    const p = expr.pValues[id]?.[o.condition];
+    return typeof p === 'number' && p <= o.maxP;
+  };
+  for (const [id, v] of values) if (passes(v) && significant(id)) active.add(id);
 
   const edges = net.edges.filter((e) => e.weight >= o.minEdgeWeight);
 
@@ -130,5 +142,15 @@ export function computeContext(net: NormalizedNetwork, options: ContextOptions):
 /** Stable key describing everything that influences which elements are visible. */
 export function contextKey(o: Required<ContextOptions> | null): string {
   if (!o) return 'none';
-  return [o.condition, o.threshold, o.direction, o.keepLinkers, o.minActiveNeighbors, o.minEdgeWeight, o.hideIsolated, o.display].join('|');
+  return [
+    o.condition,
+    o.threshold,
+    o.direction,
+    o.keepLinkers,
+    o.minActiveNeighbors,
+    o.minEdgeWeight,
+    o.hideIsolated,
+    o.display,
+    o.maxP,
+  ].join('|');
 }

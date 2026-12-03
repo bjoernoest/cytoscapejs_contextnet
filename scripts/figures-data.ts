@@ -69,6 +69,7 @@ async function view(
 const ctx = (condition: string) => ({
   condition,
   threshold: 1,
+  maxP: 0.05, // every |log2FC| >= 1 protein already has p < 0.05 here, so this changes nothing, but it is the stated rule
   direction: 'both' as const,
   keepLinkers: true,
   hideIsolated: true,
@@ -166,7 +167,14 @@ dump('table_layout', layRows);
 
 // Dual-localised proteins vs the line between their two compartment centres (anchored, fixed centres, lambda 0.3).
 // A centre is the centroid of the single-compartment proteins of that compartment in the layout.
-const dual = { n: 0, near: 0, ratios: [] as number[] };
+// A protein is measurable only if both of its compartments have single-compartment proteins to define a centre.
+const dual = { n: 0, near: 0, ratios: [] as number[], skipped: [] as string[] };
+const median = (xs: number[]) => {
+  const s = xs.filter(Number.isFinite).sort((a, b) => a - b);
+  if (!s.length) return NaN;
+  const m = Math.floor(s.length / 2);
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+};
 {
   seedMathRandom(SEED);
   const cy = cytoscape({ headless: true, styleEnabled: true });
@@ -176,6 +184,7 @@ const dual = { n: 0, near: 0, ratios: [] as number[] };
   const comps = (id: string) => (data.nodes.find((x) => x.id === id)!.compartments ?? []).map((c) => (typeof c === 'string' ? c : c.id));
   const centre = (cid: string) => {
     const pts = data.nodes.filter((x) => comps(x.id).length === 1 && comps(x.id)[0] === cid && pos.has(x.id)).map((x) => pos.get(x.id)!);
+    if (!pts.length) return null;
     return { x: pts.reduce((a, q) => a + q.x, 0) / pts.length, y: pts.reduce((a, q) => a + q.y, 0) / pts.length };
   };
   for (const n of data.nodes) {
@@ -183,6 +192,10 @@ const dual = { n: 0, near: 0, ratios: [] as number[] };
     if (cs.length !== 2 || !pos.has(n.id)) continue;
     const [a, b] = [centre(cs[0]), centre(cs[1])],
       p = pos.get(n.id)!;
+    if (!a || !b) {
+      dual.skipped.push(n.id); // e.g. a compartment that no protein carries alone
+      continue;
+    }
     const d = Math.hypot(a.x - b.x, a.y - b.y);
     const ratio = (Math.hypot(p.x - a.x, p.y - a.y) + Math.hypot(p.x - b.x, p.y - b.y)) / d;
     dual.n++;
@@ -240,7 +253,7 @@ const md: string[] = [
     return `| ${k === 'all' ? 'all pairs' : 'present in Ath, absent in monocots'} | ${e.pairs} | ${e.conserved} | ${e.partial} | ${e.specific} | ${e.untestable} | ${e.crossOnly} |`;
   }),
   '',
-  `**Dual-localised proteins (anchored, fixed, λ = 0.3, photorespiration).** ${dual.near} of ${dual.n} proteins with two compartments lie within 1.5 × the distance between their two compartment centres (path length ratio); median ratio ${[...dual.ratios].sort((a, b) => a - b)[Math.floor(dual.ratios.length / 2)]?.toFixed(2)}.`,
+  `**Dual-localised proteins (anchored, fixed, λ = 0.3, photorespiration).** ${dual.near} of ${dual.n} measurable proteins with two compartments lie within 1.5 × the distance between their two compartment centres (path length ratio); median ratio ${median(dual.ratios).toFixed(2)}.${dual.skipped.length ? ` Not measurable (a compartment has no single-compartment proteins to define its centre): ${dual.skipped.join(', ')}.` : ''}`,
   '',
   `**Datasets.** photorespiration: ${photo.nodes.length} proteins, ${photo.edges.length} edges, ${photo.orthogroups!.length} orthogroups; aba_drought: ${aba.nodes.length} proteins, ${aba.edges.length} edges, ${aba.orthogroups!.length} orthogroups (see datasets/README.md).`,
   '',

@@ -290,13 +290,15 @@ net.edgeAnalysis();
 
 **Edge categories** (merged style, in `edge.data('category')`):
 
-| Category | Condition | Drawn |
-|---|---|---|
-| `conserved` | present in all testable units, testable in ≥ 2 | teal |
-| `partial` | present in several, but not all, testable units | amber |
-| `specific` | present in exactly one unit although testable in ≥ 2 | that unit's colour, dashed |
-| `untestable` | testable in fewer than 2 units | grey, dotted |
-| `cross` | only interactions between different species | grey |
+| Category | Label shown | Condition | Drawn |
+|---|---|---|---|
+| `conserved` | recorded in all | present in all testable units, testable in ≥ 2 | teal |
+| `partial` | recorded in some | present in several, but not all, testable units | amber |
+| `specific` | recorded in one | present in exactly one unit although testable in ≥ 2 | that unit's colour, dashed |
+| `untestable` | not comparable | testable in fewer than 2 units | grey, dotted |
+| `cross` | cross-species only | only interactions between different species | grey |
+
+"Recorded" means present in the input at the analysis cut-off (`CATEGORY_LABELS` and `CATEGORY_NOTE` are exported for your own legends).
 
 Each merged edge also carries `conservation` (present ÷ testable, or `null`), `present`, `testable`, `count` and `indices` (indices into the original edge list, so you can list the underlying protein pairs).
 

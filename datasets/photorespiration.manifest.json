@@ -4,7 +4,7 @@
   "fetched": "2026-11-16",
   "config": {
     "minStringScore": {
-      "Ath": 0.9,
+      "Ath": 0.95,
       "Osa": 0.7,
       "Zma": 0.3
     },
@@ -28,6 +28,11 @@
       "Zma": 23
     },
     "edges": 118,
+    "edgesPerSpecies": {
+      "Ath": 80,
+      "Osa": 28,
+      "Zma": 10
+    },
     "orthogroups": 23,
     "conditions": 0,
     "withoutCompartment": 0,
@@ -44,6 +49,6 @@
     "orthology": "blastp (e<=1e-10) of seeds against the Osa/Zma reference proteomes; a hit is kept if its best Arabidopsis hit is a seed (reciprocal best hit, identity >= 35 %); seed paralogs scoring >= 90 % of the primary seed are linked to the same hit; orthogroups = connected components",
     "localisation": "UniProt curated subcellular location; else GO cellular component; else inherited from the orthologous seed. Provenance in annotations.localisation_source",
     "interactions": "STRING functional network within each species, combined score >= {\"Ath\":0.95,\"Osa\":0.7,\"Zma\":0.3} (per species)",
-    "expression": "Expression Atlas differential analytics, log2 fold change vs the experiment control (conditions are species-specific, see sources.json)"
+    "expression": "Expression Atlas differential analytics, log2 fold change vs the experiment control and the p-value column of the same contrast (conditions are species-specific, see sources.json)"
   }
 }

@@ -115,3 +115,30 @@ describe('computeContext', () => {
     expect(() => computeContext(net, { condition: 'c', threshold: Number.NaN })).toThrow(ContextError);
   });
 });
+
+describe('p-value filter (maxP)', () => {
+  const net = normalizeNetwork({
+    nodes: [{ id: 'a' }, { id: 'b' }, { id: 'c' }],
+    edges: [
+      { source: 'a', target: 'b' },
+      { source: 'b', target: 'c' },
+    ],
+    expression: {
+      metric: 'log2fc',
+      values: { a: { x: 2 }, b: { x: 3 }, c: { x: -2 } },
+      pValues: { a: { x: 0.01 }, b: { x: 0.2 }, c: { x: 7 } }, // c: out of range, ignored
+    },
+  });
+
+  it('keeps only proteins that pass both the fold change and maxP', () => {
+    expect([...computeContext(net, { condition: 'x', threshold: 1 }).active].sort()).toEqual(['a', 'b', 'c']);
+    expect([...computeContext(net, { condition: 'x', threshold: 1, maxP: 0.05 }).active]).toEqual(['a']);
+    expect([...computeContext(net, { condition: 'x', threshold: 1, maxP: 0.5 }).active].sort()).toEqual(['a', 'b']);
+  });
+
+  it('rejects maxP outside [0, 1] or without p-values', () => {
+    expect(() => computeContext(net, { condition: 'x', threshold: 1, maxP: 2 })).toThrow(ContextError);
+    const noP = normalizeNetwork({ nodes: [{ id: 'a' }], edges: [], expression: { metric: 'log2fc', values: { a: { x: 2 } } } });
+    expect(() => computeContext(noP, { condition: 'x', threshold: 1, maxP: 0.05 })).toThrow(/pValues/);
+  });
+});

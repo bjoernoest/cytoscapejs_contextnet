@@ -5,6 +5,13 @@ All notable changes to this project are documented here. The format follows [Kee
 ## [Unreleased]
 
 ### Added
+- `net.anchorDiagnostics()` (term-map stress, anchor purity) and `anchorPurity`, `smacof`, `stress1` exports; a console warning when the term map fits poorly.
+- `ExpressionData.pValues` and `ContextOptions.maxP` (p-value filter for contextualisation); the ABA dataset carries the Expression Atlas p-values.
+- `CATEGORY_LABELS` and `CATEGORY_NOTE` for legends.
+- `scripts/datasets/summary.ts`: generates the dataset tables in `datasets/README.md` and checks README and manifests against the JSON (`--check`, also in CI).
+- `.gitlab-ci.yml` with the same jobs as the GitHub workflow.
+- Benchmark: warm-up run, median and interquartile range, machine and version details.
+
 - Events: `net.on(name, handler)` and `contextnet:<name>` on the core for `data`, `mode`, `context`, `layout`, `overlay`, `edgeview`, `select`, `expand`, `collapse`.
 - Semantic zoom: `expandOrthogroup`, `collapseOrthogroup`, `expandAll`, `collapseAll` and `setSemanticZoom` turn orthogroup nodes into boxes of their member proteins and back.
 - Anchored layout in `clones` and `orthogroups` modes (it used to fall back to fcose).
@@ -26,6 +33,14 @@ All notable changes to this project are documented here. The format follows [Kee
 - Territory exports are rendered on a finer grid than the live map, so edges are sharper (`TerritoryFieldOptions.minCellFraction`).
 - Source files renamed `contextual.ts` -> `contextnet.ts`.
 - The annotation recording where a compartment came from is now `localisation_source`.
+- Anchored layout: the term map is refined by stress majorisation (SMACOF) after classical MDS, so terms that share few proteins no longer collapse onto each other. Anchored layouts differ from earlier versions.
+- Anchored layout: `centres` now defaults to `'fixed'` (was `'emergent'`).
+- Edge categories are shown as "recorded in all / some / one", "not comparable" and "cross-species only"; the `category` values are unchanged.
+
+### Fixed
+- Dual-localised proteins whose compartment has no single-compartment members no longer produce NaN in the figure tables.
+- Dataset manifests record the STRING cut-off the JSON was assembled with (Arabidopsis 0.95, not 0.9).
+- ESLint no longer crawls `examples/` (including a Python virtualenv).
 
 ## [0.1.0]
 - Initial version: pie / clone / bubble compartment modes, orthogroup views, expression contextualisation, anchored layout, edge analysis.

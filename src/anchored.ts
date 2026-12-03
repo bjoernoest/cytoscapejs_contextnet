@@ -21,8 +21,13 @@ export interface FeatureSpace {
   vectors: Map<string, TermVector>;
   /** Vocabulary after frequency filtering, ordered by document frequency. */
   terms: string[];
-  /** Unit-RMS 2D map of the terms (co-occurrence MDS). */
+  /** Unit-RMS 2D map of the terms (co-occurrence MDS refined by stress majorisation). */
   coords: Map<string, Vec2>;
+  /**
+   * Kruskal stress-1 of the 2D map against the term distances (0 = exact; above about 0.3 the map distorts
+   * the term relations noticeably). 0 when there are fewer than three terms.
+   */
+  mapStress: number;
 }
 
 export const DEFAULT_FEATURES: FeatureSpec[] = [{ key: 'compartments' }];
@@ -86,7 +91,8 @@ export function buildFeatureSpace(net: NormalizedNetwork, opts: AnchoredOptions 
     vectors.set(pid, v);
   }
 
-  return { vectors, terms, coords: termMap(terms, strengths) };
+  const map = termMap(terms, strengths);
+  return { vectors, terms, coords: map.coords, mapStress: map.stress };
 }
 
 function addTo(m: Map<string, number>, k: string, v: number): void {
@@ -138,11 +144,14 @@ export function pooledVector(space: FeatureSpace, pids: string[], speciesOf?: (p
 
 /* ------------------------------------------------------------------ term map (classical MDS) */
 
-function termMap(terms: string[], strengths: Map<string, Map<string, number>>): Map<string, Vec2> {
+/** Stress-majorisation (SMACOF) iterations run after classical MDS. */
+const SMACOF_ITERATIONS = 100;
+
+function termMap(terms: string[], strengths: Map<string, Map<string, number>>): { coords: Map<string, Vec2>; stress: number } {
   const K = terms.length;
   const out = new Map<string, Vec2>();
-  if (K === 0) return out;
-  if (K === 1) return out.set(terms[0], [0, 0]);
+  if (K === 0) return { coords: out, stress: 0 };
+  if (K === 1) return { coords: out.set(terms[0], [0, 0]), stress: 0 };
 
   const idx = new Map(terms.map((t, i) => [t, i]));
   const sum = new Float64Array(K);
@@ -159,13 +168,15 @@ function termMap(terms: string[], strengths: Map<string, Map<string, number>>): 
     }
   }
 
-  /* squared distance = (1 − weighted Jaccard)² */
+  /* distance = 1 − weighted Jaccard */
+  const D = Array.from({ length: K }, () => new Float64Array(K));
   const D2 = Array.from({ length: K }, () => new Float64Array(K));
   for (let i = 0; i < K; i++) {
     for (let j = 0; j < K; j++) {
       if (i === j) continue;
       const union = sum[i] + sum[j] - mn[i][j];
       const d = 1 - (union > 0 ? mn[i][j] / union : 0);
+      D[i][j] = d;
       D2[i][j] = d * d;
     }
   }
@@ -181,16 +192,124 @@ function termMap(terms: string[], strengths: Map<string, Map<string, number>>): 
     axes.push(vector.map((x) => x * Math.sqrt(Math.max(value, 0))));
   }
 
+  /*
+   * Classical MDS only keeps the two largest eigen-directions. When terms share few proteins the distances
+   * are nearly all equal and far from two-dimensional, so some terms land close together although they
+   * share nothing. A short stress majorisation on the same distances, started from the MDS solution,
+   * spreads them out and otherwise keeps the MDS arrangement.
+   */
+  let X: Vec2[] = terms.map((_, i) => [axes[0][i], axes[1][i]]);
+  if (rms2(X) < 1e-9) X = terms.map((_, i) => [Math.cos((2 * Math.PI * i) / K), Math.sin((2 * Math.PI * i) / K)]);
+  const stress = K >= 3 ? smacof(D, X, SMACOF_ITERATIONS) : 0;
+
+  const rms = rms2(X);
+  terms.forEach((t, i) => out.set(t, rms < 1e-9 ? [0, 0] : [X[i][0] / rms, X[i][1] / rms]));
+  return { coords: out, stress };
+}
+
+function rms2(X: Vec2[]): number {
   let ss = 0;
-  for (let i = 0; i < K; i++) ss += axes[0][i] ** 2 + axes[1][i] ** 2;
-  const rms = Math.sqrt(ss / K);
-  terms.forEach((t, i) => {
-    if (rms < 1e-9) {
-      const a = (2 * Math.PI * i) / K;
-      out.set(t, [Math.cos(a), Math.sin(a)]);
-    } else out.set(t, [axes[0][i] / rms, axes[1][i] / rms]);
-  });
-  return out;
+  for (const [x, y] of X) ss += x * x + y * y;
+  return Math.sqrt(ss / Math.max(1, X.length));
+}
+
+/** Kruskal stress-1 of positions `X` against target distances `D`. */
+export function stress1(D: ArrayLike<number>[], X: Vec2[]): number {
+  let num = 0;
+  let den = 0;
+  for (let i = 0; i < X.length; i++) {
+    for (let j = i + 1; j < X.length; j++) {
+      const d = Math.hypot(X[i][0] - X[j][0], X[i][1] - X[j][1]);
+      num += (D[i][j] - d) ** 2;
+      den += D[i][j] ** 2;
+    }
+  }
+  return den > 0 ? Math.sqrt(num / den) : 0;
+}
+
+/**
+ * SMACOF with unit weights (Guttman transform), in place. The start is first scaled to the distances.
+ * Returns the final stress-1.
+ */
+export function smacof(D: ArrayLike<number>[], X: Vec2[], iterations: number): number {
+  const K = X.length;
+  // optimal scale of the start: argmin_s sum (d_ij − s·dist_ij)²
+  let sd = 0;
+  let ss = 0;
+  for (let i = 0; i < K; i++) {
+    for (let j = i + 1; j < K; j++) {
+      const d = Math.hypot(X[i][0] - X[j][0], X[i][1] - X[j][1]);
+      sd += D[i][j] * d;
+      ss += d * d;
+    }
+  }
+  const s = ss > 0 ? sd / ss : 1;
+  for (const p of X) {
+    p[0] *= s;
+    p[1] *= s;
+  }
+  let prev = stress1(D, X);
+  for (let it = 0; it < iterations; it++) {
+    const next: Vec2[] = X.map(() => [0, 0]);
+    for (let i = 0; i < K; i++) {
+      let bx = 0;
+      let by = 0;
+      let bii = 0;
+      for (let j = 0; j < K; j++) {
+        if (i === j) continue;
+        const d = Math.hypot(X[i][0] - X[j][0], X[i][1] - X[j][1]);
+        const b = d > 1e-12 ? -D[i][j] / d : 0;
+        bx += b * X[j][0];
+        by += b * X[j][1];
+        bii -= b;
+      }
+      next[i] = [(bii * X[i][0] + bx) / K, (bii * X[i][1] + by) / K];
+    }
+    for (let i = 0; i < K; i++) X[i] = next[i];
+    const cur = stress1(D, X);
+    if (prev - cur < 1e-7) {
+      prev = cur;
+      break;
+    }
+    prev = cur;
+  }
+  return prev;
+}
+
+/**
+ * Share of proteins (with at least one term) whose anchor – the weighted mean of their term positions –
+ * lies nearer to one of their own terms than to any other term of the map. 1 when there are no terms.
+ */
+export function anchorPurity(space: FeatureSpace, ids?: Iterable<string>): { purity: number; proteins: number; offTerm: string[] } {
+  const terms = [...space.coords];
+  let ok = 0;
+  let n = 0;
+  const offTerm: string[] = [];
+  for (const pid of ids ?? space.vectors.keys()) {
+    const v = space.vectors.get(pid);
+    if (!v || !terms.length) continue;
+    let ax = 0;
+    let ay = 0;
+    for (const [t, w] of v) {
+      const c = space.coords.get(t);
+      if (!c) continue;
+      ax += w * c[0];
+      ay += w * c[1];
+    }
+    let best = '';
+    let bestD = Infinity;
+    for (const [t, [x, y]] of terms) {
+      const d = Math.hypot(x - ax, y - ay);
+      if (d < bestD) {
+        bestD = d;
+        best = t;
+      }
+    }
+    n++;
+    if (v.has(best)) ok++;
+    else offTerm.push(pid);
+  }
+  return { purity: n ? ok / n : 1, proteins: n, offTerm };
 }
 
 /**
@@ -353,7 +472,7 @@ export function* anchoredSteps(
   const L = opts.idealEdgeLength ?? 75;
   const lambda = opts.strength ?? 0.3;
   const iterations = opts.iterations ?? 300;
-  const emergent = (opts.centres ?? 'emergent') === 'emergent';
+  const emergent = (opts.centres ?? 'fixed') === 'emergent';
   const freezeAt = opts.freezeAfter ?? Infinity;
   const rand = rng(opts.seed ?? 1);
   const R = (opts.scale ?? 1) * L * Math.sqrt(Math.max(n, 4)) * 0.55;

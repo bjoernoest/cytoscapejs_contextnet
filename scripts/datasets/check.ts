@@ -5,9 +5,15 @@ import fcose from 'cytoscape-fcose';
 import contextnet from '../../src/index';
 import { DATASETS } from './config';
 import type { NetworkData } from '../../src/types';
+import { summaryProblems } from './summary';
 
 cytoscape.use(fcose);
 cytoscape.use(contextnet);
+
+// documentation and manifests must agree with the JSON
+const problems = summaryProblems();
+for (const p of problems) console.error('MISMATCH', p);
+if (problems.length) process.exit(1);
 for (const name of [...Object.keys(DATASETS), 'flowering_time']) {
   const data = JSON.parse(readFileSync(`datasets/${name}.json`, 'utf8')) as NetworkData;
   for (const mode of ['pie', 'bubbles', 'orthogroup-nodes'] as const) {
