@@ -5,6 +5,7 @@ All notable changes to this project are documented here. The format follows [Kee
 ## [Unreleased]
 
 ### Added
+- `setBubbleBy(key, { avoid })`: outlines are routed around nearby non-members (Bubble Sets avoid set). Default `'auto'` (on up to 200 shown nodes). Without it, 10–17 % of nodes sat inside another group's bubble when all groups were shown (`scripts/bubble-check.ts`).
 - `metrics()` reports `territoryPurity` and `territoryStrayArea`; `territoryQuality(field, points)` is exported. `scripts/territory-quality.ts`, `scripts/lambda-sweep.ts` and `scripts/role-grouping.ts` produce the layout evaluations of the chapter.
 - `ContextOptions.unmeasured: 'keep'`: proteins without a value for the condition (e.g. other species) stay visible as *unmeasured* instead of being treated as non-responders; `ContextResult.unmeasured`, `stats.unmeasuredNodes`, `info()` state `'unmeasured'`. Demo checkbox "Keep unmeasured species" (on by default).
 - Edge layers: `EdgeInput.layer` and `EdgeInput.scores`; `net.layers`, `net.setEdgeLayers(layers)` (context, layouts, edge analysis and statistics then use only those edges), `layers` event, `withLayers`, `DEFAULT_LAYER`. The demo has an evidence-layer selector.
@@ -42,6 +43,7 @@ All notable changes to this project are documented here. The format follows [Kee
 - Edge categories are shown as "recorded in all / some / one", "not comparable" and "cross-species only"; the `category` values are unchanged.
 
 ### Fixed
+- Annotation bubbles were not drawn at all for data without species (the default `minSpecies: 1` dropped every group).
 - Dual-localised proteins whose compartment has no single-compartment members no longer produce NaN in the figure tables.
 - Dataset manifests record the STRING cut-off the JSON was assembled with (Arabidopsis 0.95, not 0.9).
 - ESLint no longer crawls `examples/` (including a Python virtualenv).

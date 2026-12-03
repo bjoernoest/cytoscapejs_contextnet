@@ -73,6 +73,11 @@ interface BubblePluginLike {
 }
 
 const OFF_SELECTOR = '.ctx-hidden, .ctx-dim, .ef-off';
+/**
+ * `setBubbleBy({ avoid: 'auto' })` routes bubbles around non-members up to this many shown nodes. Routing removes
+ * almost all enclosed non-members but costs drawing time (about 1 s at 80 nodes and 10 s at 350 nodes, Chromium).
+ */
+const AVOID_AUTO_MAX = 200;
 /** Collapsed-view edges replaced by the member-level edges of an expanded orthogroup (kept out of layouts and exports). */
 const EXPANDED_OFF = '.ex-off';
 const EVENT_PREFIX = 'contextnet:';
@@ -128,6 +133,7 @@ export class ContextNet {
   private bubblePaths: BubblePathLike[] = [];
   private bubbleKey: string | null = null;
   private bubbleMinSpecies = 1;
+  private bubbleAvoid: boolean | 'auto' = 'auto';
   private hints: Required<CompartmentHintOptions> | null = null;
   private territoryLayer: TerritoryLayer | null = null;
   private territoryFrame = 0;
@@ -379,13 +385,16 @@ export class ContextNet {
    * (e.g. a GO term or pathway), or sharing a compartment when `key` is 'compartment'. `null` removes the
    * overlays. Needs cytoscape-bubblesets.
    * Independent of the compartment mode. `minSpecies: 2` keeps only values shared across species
-   * (cross-crop clusters).
+   * (cross-crop clusters). `avoid` routes each outline around the shown nodes that are not in the group, so a
+   * bubble does not enclose non-members: `true`, `false`, or `'auto'` (default: on up to 200 shown nodes, where
+   * the extra drawing time stays near a second).
    */
-  setBubbleBy(key: string | null, options: { minSpecies?: number } = {}): void {
+  setBubbleBy(key: string | null, options: { minSpecies?: number; avoid?: boolean | 'auto' } = {}): void {
     this.assertAlive();
     if (key !== null) this.assertOverlayKey(key);
     this.bubbleKey = key;
     this.bubbleMinSpecies = Math.max(1, options.minSpecies ?? 1);
+    this.bubbleAvoid = options.avoid ?? 'auto';
     this.refreshBubbles();
     this.emitOverlay();
   }
@@ -524,7 +533,7 @@ export class ContextNet {
         kind: 'swatch',
         title: `Bubbles: ${this.bubbleKey === COMPARTMENT_KEY ? 'compartment' : this.bubbleKey}`,
         entries: this.getAnnotationGroups()
-          .filter((g) => g.nodeIds.length >= 2 && g.species.length >= this.bubbleMinSpecies)
+          .filter((g) => g.nodeIds.length >= 2 && (this.bubbleMinSpecies <= 1 || g.species.length >= this.bubbleMinSpecies))
           .map((g) => ({ color: g.color, label: `${g.value} (${g.proteins.length})` })),
       });
     }
@@ -1476,7 +1485,7 @@ export class ContextNet {
     const maxGroups = options.maxGroups ?? 6;
     const groups = this.bubbleKey
       ? this.getAnnotationGroups()
-          .filter((g) => g.nodeIds.length >= 2 && g.species.length >= this.bubbleMinSpecies)
+          .filter((g) => g.nodeIds.length >= 2 && (this.bubbleMinSpecies <= 1 || g.species.length >= this.bubbleMinSpecies))
           .sort((a, b) => b.proteins.length - a.proteins.length)
           .slice(0, maxGroups)
           .map((g) => ({ value: g.value, proteins: g.proteins.length, species: g.species.length }))
@@ -2066,11 +2075,17 @@ export class ContextNet {
     }
     this.bubblePlugin ??= anyCy.bubbleSets();
     const plugin = this.bubblePlugin;
-    const draw = (members: NodeCollection, color: string, faint: boolean, meta: { key: string; value: string }) => {
+    const draw = (
+      members: NodeCollection,
+      color: string,
+      faint: boolean,
+      meta: { key: string; value: string },
+      avoid: NodeCollection | null = null,
+    ) => {
       if (members.empty()) return;
       this.bubbleMeta.push({ ...meta, color, nodeIds: members.map((n: NodeSingular) => n.id()) });
       this.bubblePaths.push(
-        plugin.addPath(members, null, null, {
+        plugin.addPath(members, null, avoid, {
           virtualEdges: true,
           style: {
             fill: withAlpha(color, faint ? this.hints!.opacity : 0.18),
@@ -2127,14 +2142,22 @@ export class ContextNet {
     if (this.bubbleKey !== null) {
       for (const g of this.getAnnotationGroups(this.bubbleKey)) {
         if (g.nodeIds.length < 2) continue; // a bubble around one node says nothing
-        if (g.species.length < this.bubbleMinSpecies) continue;
+        if (this.bubbleMinSpecies > 1 && g.species.length < this.bubbleMinSpecies) continue; // data without species: no filter
         const ids = new Set(g.nodeIds);
-        draw(
-          this.cy.nodes().filter((n) => ids.has(n.id())),
-          g.color,
-          false,
-          { key: this.bubbleKey, value: g.value },
-        );
+        const members = this.cy.nodes().filter((n) => ids.has(n.id()));
+        // avoid: route the outline around shown non-members (Bubble Sets' avoid set). Only nodes near the group can
+        // end up inside its outline, so the set is limited to its bounding box plus a margin, which keeps it fast.
+        let avoid: NodeCollection | null = null;
+        if (this.bubbleAvoid === true || (this.bubbleAvoid === 'auto' && this.shownNodes().length <= AVOID_AUTO_MAX)) {
+          const bb = members.boundingBox({ includeLabels: false });
+          const m = 40;
+          avoid = this.shownNodes().filter((n: NodeSingular) => {
+            if (ids.has(n.id())) return false;
+            const { x, y } = n.position();
+            return x >= bb.x1 - m && x <= bb.x2 + m && y >= bb.y1 - m && y <= bb.y2 + m;
+          });
+        }
+        draw(members, g.color, false, { key: this.bubbleKey, value: g.value }, avoid);
       }
     }
   }

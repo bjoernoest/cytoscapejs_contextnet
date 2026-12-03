@@ -112,3 +112,81 @@ describe('export', () => {
     expect(net.exportSvg({ legend: false })).not.toBe(all);
   });
 });
+
+describe('bubble avoid set', () => {
+  // two groups side by side; 'x' sits between the members of group A
+  const data = {
+    nodes: [
+      { id: 'a1', annotations: { g: 'A' } },
+      { id: 'a2', annotations: { g: 'A' } },
+      { id: 'b1', annotations: { g: 'B' } },
+      { id: 'b2', annotations: { g: 'B' } },
+      { id: 'x' },
+      { id: 'far' },
+    ],
+    edges: [],
+  };
+  const setup = () => {
+    const cy = cytoscape({ headless: true, styleEnabled: true });
+    const calls: Array<{ members: string[]; avoid: string[] | null }> = [];
+    const anyCy = cy as unknown as { container: () => unknown; bubbleSets: () => unknown };
+    anyCy.container = () => ({});
+    anyCy.bubbleSets = () => ({
+      addPath: (
+        nodes: { map: (f: (n: { id(): string }) => string) => string[] },
+        _e: unknown,
+        avoid: { map: (f: (n: { id(): string }) => string) => string[] } | null,
+      ) => {
+        calls.push({ members: nodes.map((n) => n.id()), avoid: avoid ? avoid.map((n) => n.id()) : null });
+        return { remove: () => undefined };
+      },
+    });
+    const net = cy.contextnet({ data, compartmentMode: 'pie' });
+    const at: Record<string, [number, number]> = { a1: [0, 0], a2: [100, 0], x: [50, 0], b1: [400, 0], b2: [500, 0], far: [5000, 5000] };
+    for (const [id, [x, y]] of Object.entries(at)) cy.getElementById(id).position({ x, y });
+    return { cy, net, calls, anyCy };
+  };
+
+  it("routes around nearby non-members by default ('auto' on small networks)", () => {
+    const { cy, net, calls, anyCy } = setup();
+    net.setBubbleBy('g');
+    const a = calls.find((c) => c.members.includes('a1'))!;
+    expect(a.avoid).toContain('x'); // between the members
+    expect(a.avoid).not.toContain('far'); // far outside the group: not needed
+    expect(a.avoid).not.toContain('a1');
+    net.destroy();
+    anyCy.container = () => null;
+    cy.destroy();
+  });
+
+  it('can be switched off', () => {
+    const { cy, net, calls, anyCy } = setup();
+    net.setBubbleBy('g', { avoid: false });
+    expect(calls.every((c) => c.avoid === null)).toBe(true);
+    net.destroy();
+    anyCy.container = () => null;
+    cy.destroy();
+  });
+});
+
+it('draws bubbles for data without species (minSpecies only filters when above 1)', () => {
+  const cy = cytoscape({ headless: true, styleEnabled: true });
+  let paths = 0;
+  const anyCy = cy as unknown as { container: () => unknown; bubbleSets: () => unknown };
+  anyCy.container = () => ({});
+  anyCy.bubbleSets = () => ({ addPath: () => (paths++, { remove: () => undefined }) });
+  const net = cy.contextnet({
+    data: {
+      nodes: [
+        { id: 'p', annotations: { g: 'A' } },
+        { id: 'q', annotations: { g: 'A' } },
+      ],
+      edges: [],
+    },
+  });
+  net.setBubbleBy('g');
+  expect(paths).toBe(1);
+  net.destroy();
+  anyCy.container = () => null;
+  cy.destroy();
+});
