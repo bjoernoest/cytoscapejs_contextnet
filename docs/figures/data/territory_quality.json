@@ -1,0 +1,221 @@
+{
+ "seeds": 10,
+ "reference": {
+  "purity": 1,
+  "strayArea": 0.375,
+  "points": 24,
+  "cells": 528
+ },
+ "rows": [
+  {
+   "dataset": "photorespiration",
+   "mode": "pie",
+   "layout": "fCoSE",
+   "purity": {
+    "mean": 0.9782051282051281,
+    "sd": 0.008653186637314795,
+    "n": 10
+   },
+   "stray": {
+    "mean": 0.18847394140325377,
+    "sd": 0.016527775987886056,
+    "n": 10
+   }
+  },
+  {
+   "dataset": "photorespiration",
+   "mode": "clones",
+   "layout": "fCoSE",
+   "purity": {
+    "mean": 1,
+    "sd": 0,
+    "n": 10
+   },
+   "stray": {
+    "mean": 0.13573095002319943,
+    "sd": 0.0040124853431400265,
+    "n": 10
+   }
+  },
+  {
+   "dataset": "photorespiration",
+   "mode": "bubbles",
+   "layout": "fCoSE",
+   "purity": {
+    "mean": 0.9666666666666666,
+    "sd": 0.016216808513684008,
+    "n": 10
+   },
+   "stray": {
+    "mean": 0.07105271941931456,
+    "sd": 0.004278764389936834,
+    "n": 10
+   }
+  },
+  {
+   "dataset": "photorespiration",
+   "mode": "pie",
+   "layout": "anchored λ=0",
+   "purity": {
+    "mean": 0.8756410256410257,
+    "sd": 0.012162606385263007,
+    "n": 10
+   },
+   "stray": {
+    "mean": 0.05166116896907848,
+    "sd": 0.002375506434676772,
+    "n": 10
+   }
+  },
+  {
+   "dataset": "photorespiration",
+   "mode": "pie",
+   "layout": "anchored λ=0.3",
+   "purity": {
+    "mean": 0.9358974358974359,
+    "sd": 0.01709401709401707,
+    "n": 10
+   },
+   "stray": {
+    "mean": 0.061026142527813264,
+    "sd": 0.004837230684464802,
+    "n": 10
+   }
+  },
+  {
+   "dataset": "photorespiration",
+   "mode": "pie",
+   "layout": "anchored λ=0.6",
+   "purity": {
+    "mean": 0.9615384615384615,
+    "sd": 0.014803853056144272,
+    "n": 10
+   },
+   "stray": {
+    "mean": 0.06671451473006655,
+    "sd": 0.002890524376137464,
+    "n": 10
+   }
+  },
+  {
+   "dataset": "photorespiration",
+   "mode": "clones",
+   "layout": "anchored λ=0.3",
+   "purity": {
+    "mean": 0.9604651162790698,
+    "sd": 0.013648695241596126,
+    "n": 10
+   },
+   "stray": {
+    "mean": 0.06455946409214727,
+    "sd": 0.0029161502936515204,
+    "n": 10
+   }
+  },
+  {
+   "dataset": "aba_core",
+   "mode": "pie",
+   "layout": "fCoSE",
+   "purity": {
+    "mean": 0.9755681818181818,
+    "sd": 0.006019033553814659,
+    "n": 10
+   },
+   "stray": {
+    "mean": 0.11764479442529571,
+    "sd": 0.010795667584710029,
+    "n": 10
+   }
+  },
+  {
+   "dataset": "aba_core",
+   "mode": "clones",
+   "layout": "fCoSE",
+   "purity": {
+    "mean": 0.9890350877192982,
+    "sd": 0.002923976608187153,
+    "n": 10
+   },
+   "stray": {
+    "mean": 0.10657474707071593,
+    "sd": 0.007254641361421979,
+    "n": 10
+   }
+  },
+  {
+   "dataset": "aba_core",
+   "mode": "bubbles",
+   "layout": "fCoSE",
+   "purity": {
+    "mean": 0.928409090909091,
+    "sd": 0.011426593279544196,
+    "n": 10
+   },
+   "stray": {
+    "mean": 0.06699065228450626,
+    "sd": 0.0021887269607942317,
+    "n": 10
+   }
+  },
+  {
+   "dataset": "aba_core",
+   "mode": "pie",
+   "layout": "anchored λ=0",
+   "purity": {
+    "mean": 0.8474431818181818,
+    "sd": 0.013125013664779285,
+    "n": 10
+   },
+   "stray": {
+    "mean": 0.034415252669935795,
+    "sd": 0.002455612882293482,
+    "n": 10
+   }
+  },
+  {
+   "dataset": "aba_core",
+   "mode": "pie",
+   "layout": "anchored λ=0.3",
+   "purity": {
+    "mean": 0.9167613636363635,
+    "sd": 0.008786939931562153,
+    "n": 10
+   },
+   "stray": {
+    "mean": 0.056825668898435856,
+    "sd": 0.0011827513166267531,
+    "n": 10
+   }
+  },
+  {
+   "dataset": "aba_core",
+   "mode": "pie",
+   "layout": "anchored λ=0.6",
+   "purity": {
+    "mean": 0.9303977272727272,
+    "sd": 0.00449187167637553,
+    "n": 10
+   },
+   "stray": {
+    "mean": 0.06903640939075634,
+    "sd": 0.00177364064126068,
+    "n": 10
+   }
+  },
+  {
+   "dataset": "aba_core",
+   "mode": "clones",
+   "layout": "anchored λ=0.3",
+   "purity": {
+    "mean": 0.9344298245614034,
+    "sd": 0.00561011223811401,
+    "n": 10
+   },
+   "stray": {
+    "mean": 0.06885203508428842,
+    "sd": 0.0022101624097964332,
+    "n": 10
+   }
+  }
+ ]
+}

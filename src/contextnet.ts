@@ -29,7 +29,7 @@ import { normalizeNetwork, withLayers } from './normalize';
 import { defaultStylesheet } from './style';
 import { attachKeyboard } from './a11y';
 import { buildSvg, svgToPng, type ExportOptions, type LegendSection, type SceneOverlays } from './export';
-import { computeTerritoryField, TerritoryLayer, type TerritoryField, type TerritoryPoint } from './territories';
+import { computeTerritoryField, territoryQuality, TerritoryLayer, type TerritoryField, type TerritoryPoint } from './territories';
 import type {
   AnchorDiagnostics,
   CompartmentHintOptions,
@@ -811,6 +811,7 @@ export class ContextNet {
       maxNodesPerCompartment: maxOf(all),
       nodesPerPrimaryCompartment: record(primary),
       maxNodesPerPrimaryCompartment: maxOf(primary),
+      ...this.territoryMetrics(),
     };
   }
 
@@ -1915,6 +1916,14 @@ export class ContextNet {
     this.cy.off('position', 'node', this.onNodeMoved);
     this.territoryLayer.destroy();
     this.territoryLayer = null;
+  }
+
+  private territoryMetrics(): { territoryPurity: number | null; territoryStrayArea: number | null } {
+    const points = this.territoryPoints(COMPARTMENT_KEY, 0.2);
+    const field = computeTerritoryField(points, [...this.overlayDefs(COMPARTMENT_KEY).keys()]);
+    if (!field) return { territoryPurity: null, territoryStrayArea: null };
+    const q = territoryQuality(field, points, 0.2);
+    return { territoryPurity: q.purity, territoryStrayArea: q.strayArea };
   }
 
   /** Points the territory map is built from: visible nodes with their (pooled) shares over the values of `key`. */

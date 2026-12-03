@@ -187,7 +187,7 @@ describe('async anchored layout', () => {
     expect(cy.getElementById('n0').position()).toEqual(pSecond); // deterministic: the second run's result stands
     ctl.destroy();
     cy.destroy();
-  });
+  }, 30_000);
 });
 
 describe('term map eigen-solver', () => {

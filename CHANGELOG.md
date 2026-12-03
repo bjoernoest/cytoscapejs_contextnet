@@ -5,6 +5,7 @@ All notable changes to this project are documented here. The format follows [Kee
 ## [Unreleased]
 
 ### Added
+- `metrics()` reports `territoryPurity` and `territoryStrayArea`; `territoryQuality(field, points)` is exported. `scripts/territory-quality.ts`, `scripts/lambda-sweep.ts` and `scripts/role-grouping.ts` produce the layout evaluations of the chapter.
 - `ContextOptions.unmeasured: 'keep'`: proteins without a value for the condition (e.g. other species) stay visible as *unmeasured* instead of being treated as non-responders; `ContextResult.unmeasured`, `stats.unmeasuredNodes`, `info()` state `'unmeasured'`. Demo checkbox "Keep unmeasured species" (on by default).
 - Edge layers: `EdgeInput.layer` and `EdgeInput.scores`; `net.layers`, `net.setEdgeLayers(layers)` (context, layouts, edge analysis and statistics then use only those edges), `layers` event, `withLayers`, `DEFAULT_LAYER`. The demo has an evidence-layer selector.
 - `aba_core` dataset: the core ABA module in A. thaliana, rice and maize from PLAZA 5.0 orthogroups, ATTED-II v13 co-expression and direct STRING evidence as separate layers, DeepLoc 2.1 localisation with UniProt/GO as an experimental layer, and ABA expression in Arabidopsis and rice (`scripts/datasets/build-aba-core.ts`).

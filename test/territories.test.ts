@@ -1,7 +1,7 @@
 import cytoscape from 'cytoscape';
 import { beforeAll, describe, expect, it } from 'vitest';
 import register from '../src/index';
-import { computeTerritoryField, defaultBandwidth, type TerritoryField, type TerritoryPoint } from '../src/territories';
+import { computeTerritoryField, defaultBandwidth, territoryQuality, type TerritoryField, type TerritoryPoint } from '../src/territories';
 import type { NetworkData } from '../src/types';
 
 beforeAll(() => {
@@ -94,5 +94,42 @@ describe('territory hints on a core', () => {
     net.destroy();
     anyCy.container = () => null;
     cy.destroy();
+  });
+});
+
+describe('territoryQuality', () => {
+  const cluster = (cx: number, id: string, n = 12) =>
+    Array.from({ length: n }, (_, i) => ({ x: cx + 20 * Math.cos(i), y: 20 * Math.sin(i * 1.7), shares: new Map([[id, 1]]) }));
+
+  it('is pure with little stray area for two separate compartments', () => {
+    const pts = [...cluster(0, 'a'), ...cluster(400, 'b')];
+    const field = computeTerritoryField(pts, ['a', 'b'])!;
+    const q = territoryQuality(field, pts);
+    expect(q.purity).toBe(1);
+    expect(q.points).toBe(24);
+    expect(q.strayArea).toBeLessThan(0.5);
+    expect(q.cells).toBeGreaterThan(0);
+  });
+
+  it('drops when a node sits inside the other compartment', () => {
+    const pts = [...cluster(0, 'a'), ...cluster(400, 'b'), { x: 405, y: 2, shares: new Map([['a', 1]]) }];
+    const q = territoryQuality(computeTerritoryField(pts, ['a', 'b'])!, pts);
+    expect(q.purity).toBeCloseTo(24 / 25);
+  });
+
+  it('counts a dual-localised node as pure in either of its territories', () => {
+    const pts = [
+      ...cluster(0, 'a'),
+      ...cluster(400, 'b'),
+      {
+        x: 400,
+        y: 0,
+        shares: new Map([
+          ['a', 0.4],
+          ['b', 0.6],
+        ]),
+      },
+    ];
+    expect(territoryQuality(computeTerritoryField(pts, ['a', 'b'])!, pts).purity).toBe(1);
   });
 });

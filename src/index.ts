@@ -16,8 +16,8 @@ export type { KeyboardHost } from './a11y';
 export { conservationTest, enrichmentRows, hypergeometricUpper, benjaminiHochberg } from './stats';
 export { buildElements, orthogroupNodeId } from './elements';
 export { defaultStylesheet } from './style';
-export { computeTerritoryField, defaultBandwidth } from './territories';
-export type { TerritoryField, TerritoryPoint, TerritoryRegion, TerritoryFieldOptions } from './territories';
+export { computeTerritoryField, defaultBandwidth, territoryQuality } from './territories';
+export type { TerritoryField, TerritoryPoint, TerritoryRegion, TerritoryFieldOptions, TerritoryQuality } from './territories';
 export { divergingColor, sequentialColor, sizeFor } from './colors';
 export type * from './types';
 

@@ -184,6 +184,66 @@ export function computeTerritoryField(
   return { x0, y0, cell, cols, rows, bandwidth: h, ids: [...ids], owner, strength, regions };
 }
 
+export interface TerritoryQuality {
+  /** Share of points whose own grid cell belongs to one of their compartments (share >= minShare). */
+  purity: number;
+  /** Share of territory area (owned cells) farther than `strayDistance` bandwidths from every point of the owning compartment. */
+  strayArea: number;
+  /** Points counted in `purity`. */
+  points: number;
+  /** Owned cells. */
+  cells: number;
+}
+
+/**
+ * How faithfully a territory field represents its points. `purity` asks whether each node sits in a territory of
+ * one of its own compartments; `strayArea` asks how much territory is drawn where no member of that compartment is
+ * nearby. "Nearby" defaults to 2 bandwidths, about where the territory of a single isolated node ends (EDGE_LOW), so
+ * that a cleanly separated compartment scores close to 0. Both are 0..1; high purity and low stray area are good.
+ */
+export function territoryQuality(
+  field: TerritoryField,
+  points: readonly TerritoryPoint[],
+  minShare = 0.2,
+  strayDistance = 2,
+): TerritoryQuality {
+  const index = new Map(field.ids.map((id, i) => [id, i]));
+  const n = field.cols * field.rows;
+  const covered = field.ids.map(() => new Uint8Array(n));
+  const h = strayDistance * field.bandwidth;
+  const reach = Math.ceil(h / field.cell);
+  let counted = 0;
+  let pure = 0;
+  for (const p of points) {
+    if (!Number.isFinite(p.x) || !Number.isFinite(p.y)) continue;
+    const entries = [...p.shares].filter(([id, f]) => index.has(id) && f > 0);
+    if (!entries.length) continue;
+    const top = Math.max(...entries.map(([, f]) => f));
+    const own = new Set(entries.filter(([, f]) => f >= minShare || f === top).map(([id]) => index.get(id)!));
+    const ci = Math.floor((p.x - field.x0) / field.cell);
+    const cj = Math.floor((p.y - field.y0) / field.cell);
+    counted++;
+    if (ci >= 0 && cj >= 0 && ci < field.cols && cj < field.rows && own.has(field.owner[cj * field.cols + ci])) pure++;
+    for (let j = Math.max(0, cj - reach); j <= Math.min(field.rows - 1, cj + reach); j++) {
+      const dy = field.y0 + (j + 0.5) * field.cell - p.y;
+      for (let i = Math.max(0, ci - reach); i <= Math.min(field.cols - 1, ci + reach); i++) {
+        const dx = field.x0 + (i + 0.5) * field.cell - p.x;
+        if (dx * dx + dy * dy > h * h) continue;
+        for (const k of own) covered[k][j * field.cols + i] = 1;
+      }
+    }
+  }
+  let owned = 0;
+  let stray = 0;
+  for (let c = 0; c < n; c++) {
+    const k = field.owner[c];
+    if (k < 0) continue;
+    owned++;
+    if (!covered[k][c]) stray++;
+  }
+  return { purity: counted ? pure / counted : 1, strayArea: owned ? stray / owned : 0, points: counted, cells: owned };
+}
+
 function hexToRgb(hex: string): [number, number, number] {
   const m = /^#?([0-9a-f]{6})/i.exec(hex) ?? /^#?([0-9a-f])([0-9a-f])([0-9a-f])$/i.exec(hex);
   if (!m) return [128, 128, 128];

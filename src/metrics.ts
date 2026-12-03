@@ -35,6 +35,13 @@ export interface HairballMetrics {
   /** Visible proteins per *primary* compartment (each protein counted once). Same in every mode. */
   nodesPerPrimaryCompartment: Record<string, number>;
   maxNodesPerPrimaryCompartment: number;
+  /**
+   * Territory map by compartment (default bandwidth, shares >= 0.2) for the current positions: share of shown nodes
+   * whose own cell belongs to one of their compartments, and share of territory area farther than two bandwidths from
+   * any member of the owning compartment (see `territoryQuality`). null when there is nothing to map.
+   */
+  territoryPurity: number | null;
+  territoryStrayArea: number | null;
 }
 
 const orient = (p: Point, q: Point, r: Point) => (q.x - p.x) * (r.y - p.y) - (q.y - p.y) * (r.x - p.x);
