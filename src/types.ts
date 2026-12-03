@@ -193,6 +193,13 @@ export interface ContextOptions {
    * not active. Default: no p-value filter.
    */
   maxP?: number;
+  /**
+   * Proteins without a measurement for the condition, typically other species when each condition was measured in one.
+   * 'inactive' (default): treated like proteins that did not respond, so they are hidden or dimmed.
+   * 'keep': shown as *unmeasured* (neither active nor inactive), with the interactions among them, so the other
+   * species stay visible next to the responding one. They never count as active or as linkers.
+   */
+  unmeasured?: 'inactive' | 'keep';
   /** Keep inactive proteins that bridge >= `minActiveNeighbors` active ones. Default false. */
   keepLinkers?: boolean;
   /** Default 2. */
@@ -210,6 +217,8 @@ export interface ContextStats {
   totalEdges: number;
   activeNodes: number;
   linkerNodes: number;
+  /** Shown without a measurement (`unmeasured: 'keep'`). */
+  unmeasuredNodes: number;
   visibleNodes: number;
   visibleEdges: number;
 }
@@ -223,6 +232,8 @@ export interface ContextResult {
   scaleMax: number;
   active: Set<string>;
   linkers: Set<string>;
+  /** Visible proteins without a measurement for the condition (only with `unmeasured: 'keep'`). */
+  unmeasured: Set<string>;
   visibleNodes: Set<string>;
   /** Indices into `NormalizedNetwork.edges`. */
   visibleEdges: Set<number>;
@@ -417,7 +428,7 @@ export interface NodeInfo {
   orthogroup?: string;
   /** Orthogroup nodes: the members (visible ones first). */
   members?: Array<{ id: string; label: string; species?: string; visible: boolean }>;
-  state: 'active' | 'linker' | 'plain';
+  state: 'active' | 'linker' | 'unmeasured' | 'plain';
   /** One plain-language sentence, also used as the accessible name. */
   summary: string;
 }

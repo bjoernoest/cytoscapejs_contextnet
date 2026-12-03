@@ -142,3 +142,45 @@ describe('p-value filter (maxP)', () => {
     expect(() => computeContext(noP, { condition: 'x', threshold: 1, maxP: 0.05 })).toThrow(/pValues/);
   });
 });
+
+describe('unmeasured proteins', () => {
+  // Ath measured (a1 responds, a2 does not); Osa has no value for the condition
+  const net = normalizeNetwork({
+    species: [{ id: 'Ath' }, { id: 'Osa' }],
+    nodes: [
+      { id: 'a1', species: 'Ath' },
+      { id: 'a2', species: 'Ath' },
+      { id: 'a3', species: 'Ath' },
+      { id: 'o1', species: 'Osa' },
+      { id: 'o2', species: 'Osa' },
+    ],
+    edges: [
+      { source: 'a1', target: 'a2' },
+      { source: 'a2', target: 'a3' },
+      { source: 'o1', target: 'o2' },
+    ],
+    expression: { metric: 'log2fc', values: { a1: { ABA_Ath: 2 }, a2: { ABA_Ath: 0.1 }, a3: { ABA_Ath: 0 } } },
+  });
+
+  it('are hidden by default, like proteins that did not respond', () => {
+    const r = computeContext(net, { condition: 'ABA_Ath', threshold: 1, keepLinkers: true, minActiveNeighbors: 1 });
+    expect([...r.visibleNodes].sort()).toEqual(['a1', 'a2']);
+    expect(r.unmeasured.size).toBe(0);
+  });
+
+  it("'keep' shows them and their interactions, never as active or linker", () => {
+    const r = computeContext(net, {
+      condition: 'ABA_Ath',
+      threshold: 1,
+      keepLinkers: true,
+      minActiveNeighbors: 1,
+      unmeasured: 'keep',
+      hideIsolated: true,
+    });
+    expect([...r.unmeasured].sort()).toEqual(['o1', 'o2']);
+    expect([...r.visibleNodes].sort()).toEqual(['a1', 'a2', 'o1', 'o2']); // a3: inactive, not a linker
+    expect([...r.linkers]).toEqual(['a2']);
+    expect(r.visibleEdges.size).toBe(2); // a1-a2 (active end) and o1-o2 (both unmeasured); a2-a3 hidden
+    expect(r.stats.unmeasuredNodes).toBe(2);
+  });
+});

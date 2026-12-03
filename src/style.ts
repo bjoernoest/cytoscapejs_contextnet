@@ -154,6 +154,11 @@ export function defaultStylesheet(): StylesheetJson {
       },
     },
     { selector: 'edge.hubedge', style: { opacity: 0, events: 'no', width: 0.1 } },
+    // no measurement for the condition (ContextOptions.unmeasured: 'keep'): faded, dotted outline
+    {
+      selector: 'node.protein.unmeasured, node.ogroup.unmeasured',
+      style: { opacity: 0.55, 'border-width': 2, 'border-style': 'dotted', 'border-color': '#8a8f96' },
+    },
     { selector: '.ctx-hidden, .ef-off, .ex-off', style: { display: 'none' } },
     { selector: '.ctx-dim', style: { opacity: 0.08, 'text-opacity': 0 } },
     { selector: 'node:selected', style: { 'overlay-color': '#000', 'overlay-opacity': 0.12 } },

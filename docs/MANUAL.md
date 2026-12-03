@@ -176,6 +176,8 @@ const result = net.contextualize({
   minActiveNeighbors: 2,
   minEdgeWeight: 0,
   hideIsolated: false,
+  maxP: 0.05,             // optional, needs expression.pValues
+  unmeasured: 'keep',     // or 'inactive' (default)
   display: 'hide',        // or 'dim'
 });
 ```
@@ -187,9 +189,11 @@ const result = net.contextualize({
 | `keepLinkers` | Keeps inactive proteins that bridge at least `minActiveNeighbors` active ones, so signalling paths are not cut. |
 | `minEdgeWeight` | Drops weak interactions. |
 | `hideIsolated` | Drops visible proteins that have no visible edge. |
+| `maxP` | Also requires `p ≤ maxP` from `expression.pValues`; a protein without a p-value for the condition is then not active. |
+| `unmeasured` | Proteins with no value for the condition, typically other species when each condition was measured in one. `'inactive'` (default) treats them like non-responders. `'keep'` shows them faded with a dotted outline (class `unmeasured`), with the interactions among them; they never count as active or linker. |
 | `display` | `hide` sets `display:none`. `dim` fades the inactive part so the global mental map is kept. |
 
-A **visible edge** has both ends visible, at least one end active, and a weight of at least `minEdgeWeight`. Empty compartment boxes and orthogroup boxes disappear.
+A **visible edge** has both ends visible, at least one end active (or, with `unmeasured: 'keep'`, both ends unmeasured), and a weight of at least `minEdgeWeight`. Empty compartment boxes and orthogroup boxes disappear.
 
 Nodes get the data fields `expr`, `ctxColor` and `ctxSize`. The colour scale is blue–white–red for log2FC and sequential for abundance. A node's border shows its value.
 

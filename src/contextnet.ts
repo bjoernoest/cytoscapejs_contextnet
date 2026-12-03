@@ -93,6 +93,10 @@ function cloneVector(vec: Map<string, number>, compartment: string): Map<string,
  * Order-independent serialisation for cache keys. Object keys are sorted, functions are keyed by
  * their source text (JSON.stringify would drop them), so equal option objects give equal keys.
  */
+/** Class of a visible protein under a context. */
+const stateClass = (ctx: ContextResult, pid: string) =>
+  ctx.active.has(pid) ? 'active' : ctx.unmeasured.has(pid) ? 'unmeasured' : 'linker';
+
 export function stableKey(value: unknown): string {
   if (typeof value === 'function') return `fn:${value.toString()}`;
   if (value === undefined) return 'undefined';
@@ -1019,7 +1023,7 @@ export class ContextNet {
           } as ElementDefinition);
           this.proteinNodes.set(pid, [pid]);
           if (!ctx) return;
-          node.addClass(ctx.visibleNodes.has(pid) ? (ctx.active.has(pid) ? 'active' : 'linker') : off);
+          node.addClass(ctx.visibleNodes.has(pid) ? stateClass(ctx, pid) : off);
           const v = ctx.values.get(pid);
           if (v !== undefined) {
             node.data('expr', v);
@@ -1106,7 +1110,7 @@ export class ContextNet {
     const expr = n.data('expr') as number | undefined;
     const expression =
       this.ctx && expr !== undefined ? { condition: this.ctx.options.condition, metric: this.ctx.metric, value: expr } : null;
-    const state = n.hasClass('active') ? 'active' : n.hasClass('linker') ? 'linker' : 'plain';
+    const state = n.hasClass('active') ? 'active' : n.hasClass('linker') ? 'linker' : n.hasClass('unmeasured') ? 'unmeasured' : 'plain';
     const degree = this.degreeOf(n);
     const label = (n.data('label') as string | undefined) ?? n.id();
     const sp = isGroup ? undefined : this.net.nodeIndex.get(pid!)?.species;
@@ -1131,6 +1135,7 @@ export class ContextNet {
     if (expression)
       parts.push(`${expression.metric === 'log2fc' ? 'log2FC' : 'abundance'} ${expression.value.toFixed(2)} in ${expression.condition}`);
     if (state === 'linker') parts.push('shown as a linker');
+    if (state === 'unmeasured') parts.push(`not measured in ${this.ctx?.options.condition ?? 'this condition'}`);
     const ann = Object.entries(annotations)
       .map(([k, v]) => `${k}: ${v.slice(0, 3).join(', ')}${v.length > 3 ? ', ...' : ''}`)
       .join('; ');
@@ -1501,7 +1506,7 @@ export class ContextNet {
     if (ctx) {
       const o = ctx.options;
       text.push(
-        `Expression context: condition "${o.condition}", ${ctx.metric === 'log2fc' ? `|log2FC| >= ${o.threshold} (${o.direction})` : `abundance >= ${o.threshold}`}${o.maxP === Infinity ? '' : `, p <= ${o.maxP}`}; ${ctx.stats.activeNodes} active proteins and ${ctx.stats.linkerNodes} linkers.`,
+        `Expression context: condition "${o.condition}", ${ctx.metric === 'log2fc' ? `|log2FC| >= ${o.threshold} (${o.direction})` : `abundance >= ${o.threshold}`}${o.maxP === Infinity ? '' : `, p <= ${o.maxP}`}; ${ctx.stats.activeNodes} active proteins and ${ctx.stats.linkerNodes} linkers${ctx.stats.unmeasuredNodes ? `, ${ctx.stats.unmeasuredNodes} shown without a measurement` : ''}.`,
       );
     }
     if (this.bubbleKey)
@@ -1771,7 +1776,7 @@ export class ContextNet {
     const ctx = this.ctx;
     const open = this.dropMembers();
     cy.batch(() => {
-      cy.elements().removeClass('ctx-hidden ctx-dim active linker');
+      cy.elements().removeClass('ctx-hidden ctx-dim active linker unmeasured');
       cy.nodes('.ogroup').removeData('ctxColor expr exprMixed');
       const off = ctx ? (ctx.options.display === 'hide' ? 'ctx-hidden' : 'ctx-dim') : '';
       cy.nodes('.ogroup').forEach((n) => {
@@ -1782,7 +1787,7 @@ export class ContextNet {
         n.data('size', 22 + 7 * Math.sqrt(shown.length || members.length));
         if (!ctx) return;
         if (shown.length === 0) return void n.addClass(off);
-        n.addClass(shown.some((m) => ctx.active.has(m)) ? 'active' : 'linker');
+        n.addClass(shown.some((m) => ctx.active.has(m)) ? 'active' : shown.every((m) => ctx.unmeasured.has(m)) ? 'unmeasured' : 'linker');
         const vals = shown.map((m) => ctx.values.get(m)).filter((v): v is number => v !== undefined);
         if (vals.length) {
           if (ctx.metric === 'log2fc') {
@@ -1840,7 +1845,7 @@ export class ContextNet {
     const { cy } = this;
     const ctx = this.ctx;
     cy.batch(() => {
-      cy.elements().removeClass('ctx-hidden ctx-dim active linker');
+      cy.elements().removeClass('ctx-hidden ctx-dim active linker unmeasured');
       cy.nodes('.protein').removeData('expr ctxColor ctxSize');
       if (!ctx) return;
 
@@ -1849,7 +1854,7 @@ export class ContextNet {
 
       for (const [pid, cyIds] of this.proteinNodes) {
         const visible = isVisibleProtein(pid);
-        const cls = visible ? (ctx.active.has(pid) ? 'active' : 'linker') : off;
+        const cls = visible ? stateClass(ctx, pid) : off;
         const v = ctx.values.get(pid);
         for (const id of cyIds) {
           const node = cy.getElementById(id);

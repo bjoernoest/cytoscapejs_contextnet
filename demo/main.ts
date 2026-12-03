@@ -122,6 +122,7 @@ function applyContext(): void {
       direction: $<HTMLSelectElement>('dir').value as ContextDirection,
       keepLinkers: $<HTMLInputElement>('linkers').checked,
       hideIsolated: $<HTMLInputElement>('isolated').checked,
+      unmeasured: $<HTMLInputElement>('unmeasured').checked ? 'keep' : 'inactive',
       display: $<HTMLSelectElement>('display').value as ContextDisplay,
     });
   }
@@ -197,7 +198,7 @@ for (const opt of [...$<HTMLSelectElement>('edgeFilter').options]) {
 $('thr').addEventListener('input', () => {
   $('thrVal').textContent = Number($<HTMLInputElement>('thr').value).toFixed(1);
 });
-for (const id of ['ctxOn', 'cond', 'dir', 'thr', 'linkers', 'isolated', 'display']) {
+for (const id of ['ctxOn', 'cond', 'dir', 'thr', 'linkers', 'isolated', 'unmeasured', 'display']) {
   $(id).addEventListener('change', () => void refresh());
 }
 $('lam').addEventListener('input', () => {
@@ -341,7 +342,7 @@ syncExplore();
 // datasets without expression data: switch the expression context off and disable its controls
 if (net.conditions.length === 0) {
   $<HTMLInputElement>('ctxOn').checked = false;
-  for (const id of ['ctxOn', 'cond', 'dir', 'thr', 'linkers', 'isolated', 'display']) $<HTMLInputElement>(id).disabled = true;
+  for (const id of ['ctxOn', 'cond', 'dir', 'thr', 'linkers', 'isolated', 'unmeasured', 'display']) $<HTMLInputElement>(id).disabled = true;
 }
 $<HTMLSelectElement>('mode').value = net.compartmentMode;
 

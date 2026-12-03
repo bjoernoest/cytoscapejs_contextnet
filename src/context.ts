@@ -34,6 +34,7 @@ export function resolveContextOptions(net: NormalizedNetwork, opts: ContextOptio
     threshold: opts.threshold,
     direction: opts.direction ?? 'both',
     maxP: opts.maxP ?? Infinity, // Infinity = no p-value filter
+    unmeasured: opts.unmeasured ?? 'inactive',
     keepLinkers: opts.keepLinkers ?? false,
     minActiveNeighbors: Math.max(1, opts.minActiveNeighbors ?? 2),
     minEdgeWeight: opts.minEdgeWeight ?? 0,
@@ -47,7 +48,8 @@ export function resolveContextOptions(net: NormalizedNetwork, opts: ContextOptio
  *
  * - active: passes the expression threshold
  * - linker: inactive, but adjacent to >= minActiveNeighbors active proteins (optional)
- * - visible edge: weight >= minEdgeWeight, both ends visible, at least one end active
+ * - unmeasured (option 'keep'): no value for the condition; shown, never active or linker
+ * - visible edge: weight >= minEdgeWeight, both ends visible, and at least one end active or both ends unmeasured
  */
 export function computeContext(net: NormalizedNetwork, options: ContextOptions): ContextResult {
   const o = resolveContextOptions(net, options);
@@ -85,6 +87,7 @@ export function computeContext(net: NormalizedNetwork, options: ContextOptions):
     const activeNeighbors = new Map<string, Set<string>>();
     const note = (node: string, other: string) => {
       if (active.has(node) || !active.has(other)) return;
+      if (o.unmeasured === 'keep' && !values.has(node)) return; // unmeasured proteins are never linkers
       let s = activeNeighbors.get(node);
       if (!s) activeNeighbors.set(node, (s = new Set()));
       s.add(other);
@@ -98,12 +101,15 @@ export function computeContext(net: NormalizedNetwork, options: ContextOptions):
     }
   }
 
-  let visibleNodes = new Set<string>([...active, ...linkers]);
+  const unmeasured = new Set<string>();
+  if (o.unmeasured === 'keep') for (const n of net.nodes) if (!values.has(n.id)) unmeasured.add(n.id);
+
+  let visibleNodes = new Set<string>([...active, ...linkers, ...unmeasured]);
   const visibleEdges = new Set<number>();
   for (const e of edges) {
-    if (visibleNodes.has(e.source) && visibleNodes.has(e.target) && (active.has(e.source) || active.has(e.target))) {
-      visibleEdges.add(e.index);
-    }
+    if (!visibleNodes.has(e.source) || !visibleNodes.has(e.target)) continue;
+    const informative = active.has(e.source) || active.has(e.target) || (unmeasured.has(e.source) && unmeasured.has(e.target));
+    if (informative) visibleEdges.add(e.index);
   }
 
   if (o.hideIsolated) {
@@ -117,6 +123,7 @@ export function computeContext(net: NormalizedNetwork, options: ContextOptions):
     visibleNodes = new Set([...visibleNodes].filter((id) => connected.has(id)));
     for (const id of [...active]) if (!visibleNodes.has(id)) active.delete(id);
     for (const id of [...linkers]) if (!visibleNodes.has(id)) linkers.delete(id);
+    for (const id of [...unmeasured]) if (!visibleNodes.has(id)) unmeasured.delete(id);
   }
 
   return {
@@ -126,6 +133,7 @@ export function computeContext(net: NormalizedNetwork, options: ContextOptions):
     scaleMax,
     active,
     linkers,
+    unmeasured,
     visibleNodes,
     visibleEdges,
     stats: {
@@ -133,6 +141,7 @@ export function computeContext(net: NormalizedNetwork, options: ContextOptions):
       totalEdges: net.edges.length,
       activeNodes: active.size,
       linkerNodes: linkers.size,
+      unmeasuredNodes: unmeasured.size,
       visibleNodes: visibleNodes.size,
       visibleEdges: visibleEdges.size,
     },
@@ -148,6 +157,7 @@ export function contextKey(o: Required<ContextOptions> | null): string {
     o.direction,
     o.keepLinkers,
     o.minActiveNeighbors,
+    o.unmeasured,
     o.minEdgeWeight,
     o.hideIsolated,
     o.display,

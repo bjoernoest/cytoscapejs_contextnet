@@ -75,3 +75,29 @@ describe('edge layers', () => {
     cy.destroy();
   });
 });
+
+describe('unmeasured species in the view', () => {
+  it('marks them, keeps their pies and reports the state', () => {
+    const cy = cytoscape({ headless: true, styleEnabled: true });
+    const net = cy.contextnet({
+      data: {
+        species: [{ id: 'Ath' }, { id: 'Osa' }],
+        nodes: [
+          { id: 'a1', species: 'Ath' },
+          { id: 'o1', species: 'Osa' },
+          { id: 'o2', species: 'Osa' },
+        ],
+        edges: [{ source: 'o1', target: 'o2' }],
+        expression: { metric: 'log2fc', values: { a1: { x: 2 } } },
+      },
+      compartmentMode: 'pie',
+    });
+    net.contextualize({ condition: 'x', threshold: 1, unmeasured: 'keep' });
+    expect(cy.getElementById('o1').hasClass('unmeasured')).toBe(true);
+    expect(cy.getElementById('a1').hasClass('active')).toBe(true);
+    expect(net.info('o1')?.summary).toContain('not measured in x');
+    expect(net.describe().text).toContain('2 shown without a measurement');
+    net.destroy();
+    cy.destroy();
+  });
+});
