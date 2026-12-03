@@ -1,0 +1,135 @@
+[
+ {
+  "layer": "coexpression",
+  "cutoff": 1.5,
+  "used": false,
+  "edgesPerSpecies": {
+   "Ath": 305,
+   "Osa": 298,
+   "Zma": 464
+  },
+  "pairs": 113,
+  "all": 46,
+  "some": 28,
+  "one": 20,
+  "notComparable": 19,
+  "observed": 36,
+  "expected": 29.172,
+  "sd": 2.0953319546076608,
+  "pValue": 0.000999000999000999
+ },
+ {
+  "layer": "coexpression",
+  "cutoff": 2,
+  "used": true,
+  "edgesPerSpecies": {
+   "Ath": 205,
+   "Osa": 183,
+   "Zma": 284
+  },
+  "pairs": 88,
+  "all": 28,
+  "some": 18,
+  "one": 28,
+  "notComparable": 14,
+  "observed": 18,
+  "expected": 11.086,
+  "sd": 1.895416576903345,
+  "pValue": 0.000999000999000999
+ },
+ {
+  "layer": "coexpression",
+  "cutoff": 2.5,
+  "used": false,
+  "edgesPerSpecies": {
+   "Ath": 138,
+   "Osa": 111,
+   "Zma": 189
+  },
+  "pairs": 64,
+  "all": 17,
+  "some": 11,
+  "one": 24,
+  "notComparable": 12,
+  "observed": 7,
+  "expected": 2.738,
+  "sd": 1.2858289155249234,
+  "pValue": 0.003996003996003996
+ },
+ {
+  "layer": "coexpression",
+  "cutoff": 3,
+  "used": false,
+  "edgesPerSpecies": {
+   "Ath": 93,
+   "Osa": 78,
+   "Zma": 126
+  },
+  "pairs": 39,
+  "all": 9,
+  "some": 9,
+  "one": 16,
+  "notComparable": 5,
+  "observed": 3,
+  "expected": 1.034,
+  "sd": 0.7815650964571025,
+  "pValue": 0.03696303696303696
+ },
+ {
+  "layer": "string",
+  "cutoff": 150,
+  "used": false,
+  "edgesPerSpecies": {
+   "Ath": 363,
+   "Osa": 4,
+   "Zma": 427
+  },
+  "pairs": 27,
+  "all": 3,
+  "some": 5,
+  "one": 17,
+  "notComparable": 2,
+  "observed": 3,
+  "expected": 1.129,
+  "sd": 0.6755434849067824,
+  "pValue": 0.013986013986013986
+ },
+ {
+  "layer": "string",
+  "cutoff": 400,
+  "used": true,
+  "edgesPerSpecies": {
+   "Ath": 323,
+   "Osa": 4,
+   "Zma": 427
+  },
+  "pairs": 24,
+  "all": 3,
+  "some": 5,
+  "one": 14,
+  "notComparable": 2,
+  "observed": 3,
+  "expected": 1.036,
+  "sd": 0.6072100130926695,
+  "pValue": 0.006993006993006993
+ },
+ {
+  "layer": "string",
+  "cutoff": 700,
+  "used": false,
+  "edgesPerSpecies": {
+   "Ath": 108,
+   "Osa": 2,
+   "Zma": 11
+  },
+  "pairs": 19,
+  "all": 0,
+  "some": 5,
+  "one": 13,
+  "notComparable": 1,
+  "observed": 0,
+  "expected": 0,
+  "sd": 0,
+  "pValue": 1
+ }
+]

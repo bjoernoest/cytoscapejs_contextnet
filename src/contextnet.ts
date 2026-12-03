@@ -573,7 +573,8 @@ export class ContextNet {
   private runLayout(options: LayoutOptions): Promise<{ algorithm: 'fcose' | 'anchored'; nodes: number; cached: boolean } | null> {
     const run = ++this.layoutRun;
     const scope = options.scope ?? 'visible';
-    const useCache = options.cache ?? true;
+    const incremental = options.incremental ?? false;
+    const useCache = (options.cache ?? true) && !incremental;
     const fit = options.fit ?? true;
     const algorithm = options.algorithm ?? 'fcose';
     const anchored = algorithm === 'anchored';
@@ -608,7 +609,7 @@ export class ContextNet {
     }
 
     if (anchored) {
-      return this.runAnchoredLayout(eles, options.anchored ?? {}, run).then((applied) => {
+      return this.runAnchoredLayout(eles, options.anchored ?? {}, run, incremental).then((applied) => {
         if (!applied) return null;
         if (useCache) {
           const snap = new Map<string, Pos>();
@@ -629,7 +630,7 @@ export class ContextNet {
         layout = eles.layout({
           name: 'fcose',
           animate: false,
-          randomize: true,
+          randomize: !incremental,
           quality: 'default',
           packComponents: true,
           nodeDimensionsIncludeLabels: true,
@@ -689,7 +690,12 @@ export class ContextNet {
   }
 
   /** Annotation-anchored force layout (see anchored.ts). Resolves false when abandoned. */
-  private async runAnchoredLayout(eles: ReturnType<Core['elements']>, opts: AnchoredOptions, run: number): Promise<boolean> {
+  private async runAnchoredLayout(
+    eles: ReturnType<Core['elements']>,
+    opts: AnchoredOptions,
+    run: number,
+    incremental = false,
+  ): Promise<boolean> {
     const space = buildFeatureSpace(this.net, opts);
     if (space.mapStress > 0.35 && !this.warnedMapStress) {
       this.warnedMapStress = true;
@@ -713,7 +719,12 @@ export class ContextNet {
       let vec = members ? pooledVector(space, members, speciesOf) : pid ? space.vectors.get(pid) : undefined;
       // A clone sits in one compartment: its compartment terms collapse onto that compartment.
       if (vec && n.hasClass('clone')) vec = cloneVector(vec, n.data('compartment') as string);
-      simNodes.push({ id: n.id(), radius: this.styleEnabled ? Math.max(n.outerWidth(), 10) / 2 : 15, vec });
+      simNodes.push({
+        id: n.id(),
+        radius: this.styleEnabled ? Math.max(n.outerWidth(), 10) / 2 : 15,
+        vec,
+        ...(incremental ? { start: { ...n.position() } } : {}),
+      });
     });
     const ids = new Set(simNodes.map((x) => x.id));
     const simEdges: SimEdge[] = [];

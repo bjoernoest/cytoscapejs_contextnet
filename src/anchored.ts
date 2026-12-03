@@ -391,6 +391,8 @@ export interface SimNode {
   id: string;
   radius: number;
   vec?: TermVector;
+  /** Start position (incremental layouts); otherwise the node starts at its anchor. */
+  start?: { x: number; y: number };
 }
 export interface SimEdge {
   source: string;
@@ -531,6 +533,11 @@ export function* anchoredSteps(
   }
   for (let i = 0; i < n; i++) {
     if (!placed[i]) pos[i] = [(rand() - 0.5) * R, (rand() - 0.5) * R];
+  }
+  // incremental layouts: nodes with a known position start there (after the draws above, so the generator is unchanged)
+  for (let i = 0; i < n; i++) {
+    const s = nodes[i].start;
+    if (s && Number.isFinite(s.x) && Number.isFinite(s.y)) pos[i] = [s.x, s.y];
   }
 
   /* emergent: per-term node weights */

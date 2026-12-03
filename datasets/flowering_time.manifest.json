@@ -101,6 +101,10 @@
       "Ath": 52,
       "Osa": 50
     },
+    "annotatedCurated": {
+      "Ath": 22,
+      "Osa": 25
+    },
     "edges": 287,
     "edgesPerSpecies": {
       "Ath": 112,
@@ -122,6 +126,7 @@
     "traitOsa": "funRiceGenes: genes with the keywords flowering time, heading date, flowering are annotated (>= 1 paper); the network is seeded from genes with >= 2 papers",
     "network": "STRING functional network of the trait genes plus up to 30 best-connected partners per species (score >= {\"Ath\":0.9,\"Osa\":0.7}); ortholog partners of all nodes are added, then edges among all nodes",
     "orthology": "blastp reciprocal best hit between the node sets and the other species proteome (e <= 1e-10); one-sided best hits with identity >= 40 % join the group of their hit",
-    "trait": "annotations.trait = \"flowering time\" only where the source supports it; un-annotated nodes are STRING partners or orthologs of annotated ones"
+    "trait": "annotations.trait = \"flowering time\" only where the source supports it; un-annotated nodes are STRING partners or orthologs of annotated ones",
+    "traitCurated": "annotations.trait_curated: FLOR-ID (306 hand-curated Arabidopsis flowering genes, Bouché et al. 2016; read from the last Internet Archive snapshot of the offline site) and funRiceGenes for rice, so both species have literature-curated evidence"
   }
 }

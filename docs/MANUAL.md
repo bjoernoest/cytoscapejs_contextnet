@@ -218,6 +218,7 @@ await net.layout({ scope: 'visible', cache: true, fit: true });
 | `cache` | `true` | Positions are cached per (mode, context, layout settings). Returning to a seen state is instant. |
 | `fit` | `true` | Fit the viewport afterwards. |
 | `fcose` | `{}` | Extra options merged into the fcose options. |
+| `incremental` | `false` | Start from the current positions (fCoSE without randomisation; the anchored layout from each node's position instead of its anchor). Use it when switching conditions: nodes move 2–4× less than with a fresh fCoSE layout. Never cached. |
 
 `net.clearLayoutCache()` forgets the cached positions.
 

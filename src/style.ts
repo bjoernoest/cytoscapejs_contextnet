@@ -7,10 +7,15 @@ import { MAX_PIE_SLICES } from './elements';
  */
 export function defaultStylesheet(): StylesheetJson {
   const pie: Record<string, unknown> = { 'pie-size': '92%' };
-  for (let i = 1; i <= MAX_PIE_SLICES; i++) {
-    pie[`pie-${i}-background-color`] = `data(pc${i})`;
-    pie[`pie-${i}-background-size`] = `data(pf${i})`;
-  }
+  // One rule per slice, applied only where the slice is used: most nodes have one to three slices, and mapping all
+  // MAX_PIE_SLICES colours and sizes on every node made the first style pass about three times slower.
+  const sliceRules = Array.from({ length: MAX_PIE_SLICES }, (_, k) => {
+    const i = k + 1;
+    return {
+      selector: `node.protein.pie[pf${i} > 0], node.ogroup[pf${i} > 0]`,
+      style: { [`pie-${i}-background-color`]: `data(pc${i})`, [`pie-${i}-background-size`]: `data(pf${i})` },
+    };
+  });
 
   return [
     {
@@ -98,6 +103,7 @@ export function defaultStylesheet(): StylesheetJson {
       },
     },
     { selector: 'node.ogroup.singleton', style: { 'border-style': 'dotted' } },
+    ...sliceRules,
     // expanded orthogroup (semantic zoom): a box around its member proteins
     {
       selector: 'node.ogroup.og-open',

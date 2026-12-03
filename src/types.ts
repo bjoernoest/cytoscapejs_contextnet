@@ -330,6 +330,12 @@ export interface LayoutOptions {
   fit?: boolean;
   /** Extra options merged into the fcose layout options. */
   fcose?: Record<string, unknown>;
+  /**
+   * Start from the current positions instead of a fresh start (fCoSE without randomisation; the anchored layout
+   * from each node's current position instead of its anchor), so that switching a condition moves nodes as little
+   * as possible. Incremental layouts depend on where the nodes are, so they are never cached. Default false.
+   */
+  incremental?: boolean;
 }
 
 /**
@@ -526,6 +532,8 @@ export interface ConservationTestOptions {
   seed?: number;
   /** Edge swaps per edge and randomisation. Default 5. */
   swapsPerEdge?: number;
+  /** A pair counts as shared when it is recorded in at least this many units. Default 2 (all: the number of units). */
+  minUnits?: number;
 }
 
 /**

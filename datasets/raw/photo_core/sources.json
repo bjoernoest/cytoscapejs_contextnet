@@ -1,0 +1,12 @@
+{
+  "dataset": "photo_core",
+  "fetched": "2026-12-03",
+  "plaza": "PLAZA 5.0 Monocots (https://ftp.psb.ugent.be/pub/plaza/plaza_public_monocots_05), OrthoFinder orthogroups (ORTHOFAM)",
+  "seedsWithoutOrthogroup": [],
+  "droppedOrthogroups": [],
+  "stringVersion": "12.5 (protein.links.full)",
+  "ambiguousStringIds": 24,
+  "atted": "ATTED-II v13.0 union co-expression, Zenodo 10.5281/zenodo.18688599 (CC BY 4.0)",
+  "expression": [],
+  "go": "PLAZA 5.0 Monocots GO (primary, not propagated), biological process with evidence EXP, IDA, IPI, IMP, IGI, IEP, HTP, HDA, HMP, HGI, HEP; GO releases/2026-07-26"
+}

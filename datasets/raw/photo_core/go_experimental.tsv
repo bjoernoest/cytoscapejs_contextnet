@@ -1,0 +1,246 @@
+gene	go	evidence	term
+AT1G11860	GO:0046686	IEP	response to cadmium ion
+AT1G12550	GO:0009853	IMP	photorespiration
+AT1G12550	GO:0009853	IMP	photorespiration
+AT1G20620	GO:0006995	IEP	cellular response to nitrogen starvation
+AT1G20620	GO:0006995	IEP	cellular response to nitrogen starvation
+AT1G20620	GO:0009409	IEP	response to cold
+AT1G20620	GO:0009409	IEP	response to cold
+AT1G20620	GO:0009416	IEP	response to light stimulus
+AT1G20620	GO:0009416	IEP	response to light stimulus
+AT1G20620	GO:0009970	IEP	cellular response to sulfate starvation
+AT1G20620	GO:0009970	IEP	cellular response to sulfate starvation
+AT1G20620	GO:0016036	IEP	cellular response to phosphate starvation
+AT1G20620	GO:0016036	IEP	cellular response to phosphate starvation
+AT1G20620	GO:0035606	IDA	peptidyl-cysteine S-trans-nitrosylation
+AT1G20620	GO:0035606	IDA	peptidyl-cysteine S-trans-nitrosylation
+AT1G20620	GO:0042744	IGI	hydrogen peroxide catabolic process
+AT1G20620	GO:0042744	IGI	hydrogen peroxide catabolic process
+AT1G20620	GO:0046686	IEP	response to cadmium ion
+AT1G20630	GO:0006995	IEP	cellular response to nitrogen starvation
+AT1G20630	GO:0006995	IEP	cellular response to nitrogen starvation
+AT1G20630	GO:0009416	IEP	response to light stimulus
+AT1G20630	GO:0009416	IEP	response to light stimulus
+AT1G20630	GO:0009737	IEP	response to abscisic acid
+AT1G20630	GO:0009737	IEP	response to abscisic acid
+AT1G20630	GO:0009970	IEP	cellular response to sulfate starvation
+AT1G20630	GO:0009970	IEP	cellular response to sulfate starvation
+AT1G20630	GO:0016036	IEP	cellular response to phosphate starvation
+AT1G20630	GO:0016036	IEP	cellular response to phosphate starvation
+AT1G20630	GO:0042542	IEP	response to hydrogen peroxide
+AT1G20630	GO:0042542	IEP	response to hydrogen peroxide
+AT1G20630	GO:0042744	IGI	hydrogen peroxide catabolic process
+AT1G20630	GO:0042744	IGI	hydrogen peroxide catabolic process
+AT1G20630	GO:0046686	IEP	response to cadmium ion
+AT1G23310	GO:0001666	IEP	response to hypoxia
+AT1G23310	GO:0001666	IEP	response to hypoxia
+AT1G23310	GO:0009853	IMP	photorespiration
+AT1G32080	GO:0009658	IMP	chloroplast organization
+AT1G32080	GO:0009658	IMP	chloroplast organization
+AT1G32080	GO:0009737	IMP	response to abscisic acid
+AT1G32080	GO:0009737	IMP	response to abscisic acid
+AT1G32080	GO:0009853	IMP	photorespiration
+AT1G32080	GO:0010118	IMP	stomatal movement
+AT1G32080	GO:0010118	IMP	stomatal movement
+AT1G32080	GO:0042631	IMP	cellular response to water deprivation
+AT1G32080	GO:0042631	IMP	cellular response to water deprivation
+AT1G32080	GO:0048527	IMP	lateral root development
+AT1G32080	GO:0048527	IMP	lateral root development
+AT1G32080	GO:0097339	IMP	glycolate transmembrane transport
+AT1G32080	GO:1901975	IMP	glycerate transmembrane transport
+AT1G48030	GO:0009416	IEP	response to light stimulus
+AT1G48030	GO:0046686	IEP	response to cadmium ion
+AT1G48030	GO:0046686	IEP	response to cadmium ion
+AT1G67090	GO:0009409	IEP	response to cold
+AT1G67090	GO:0009409	IEP	response to cold
+AT1G67090	GO:0015979	IMP	photosynthesis
+AT1G67090	GO:0015979	IMP	photosynthesis
+AT1G67090	GO:0110102	IMP	ribulose bisphosphate carboxylase complex assembly
+AT1G67090	GO:0110102	IMP	ribulose bisphosphate carboxylase complex assembly
+AT1G68010	GO:0009854	IMP	oxidative photosynthetic carbon pathway
+AT1G68010	GO:0009854	IMP	oxidative photosynthetic carbon pathway
+AT1G68010	GO:0042631	IEP	cellular response to water deprivation
+AT1G68010	GO:0042631	IEP	cellular response to water deprivation
+AT1G68010	GO:0071482	IEP	cellular response to light stimulus
+AT1G68010	GO:0071482	IEP	cellular response to light stimulus
+AT1G78560	GO:0015887	IGI	pantothenate transmembrane transport
+AT1G78560	GO:0098717	IMP	pantothenate import across plasma membrane
+AT1G78560	GO:0098717	IMP	pantothenate import across plasma membrane
+AT1G79870	GO:0009854	IMP	oxidative photosynthetic carbon pathway
+AT1G79870	GO:0009854	IMP	oxidative photosynthetic carbon pathway
+AT1G79900	GO:0006561	IMP	proline biosynthetic process
+AT1G79900	GO:0006561	IMP	proline biosynthetic process
+AT1G79900	GO:0006972	IEP	hyperosmotic response
+AT1G79900	GO:0006972	IEP	hyperosmotic response
+AT1G80380	GO:0009853	IMP	photorespiration
+AT1G80380	GO:0009853	IMP	photorespiration
+AT2G26900	GO:0006849	IDA	plasma membrane pyruvate transport
+AT2G26900	GO:0006849	IDA	plasma membrane pyruvate transport
+AT2G39730	GO:0009409	IEP	response to cold
+AT2G39730	GO:0009409	IEP	response to cold
+AT2G39730	GO:0009416	IEP	response to light stimulus
+AT2G39730	GO:0009416	IEP	response to light stimulus
+AT2G39730	GO:0009753	IEP	response to jasmonic acid
+AT2G39730	GO:0009753	IEP	response to jasmonic acid
+AT2G39730	GO:0010150	IMP	leaf senescence
+AT2G39730	GO:0010150	IMP	leaf senescence
+AT2G39730	GO:0042742	IEP	defense response to bacterium
+AT3G14130	GO:0042742	IMP	defense response to bacterium
+AT3G14130	GO:0042742	IMP	defense response to bacterium
+AT3G14130	GO:0050665	IMP	hydrogen peroxide biosynthetic process
+AT3G14130	GO:0050665	IMP	hydrogen peroxide biosynthetic process
+AT3G14150	GO:0002758	IMP	innate immune response-activating signal transduction
+AT3G14150	GO:0002758	IMP	innate immune response-activating signal transduction
+AT3G14150	GO:0042742	IMP	defense response to bacterium
+AT3G14150	GO:0042742	IMP	defense response to bacterium
+AT3G14150	GO:0050665	IMP	hydrogen peroxide biosynthetic process
+AT3G14150	GO:0050665	IMP	hydrogen peroxide biosynthetic process
+AT3G14415	GO:0042742	IMP	defense response to bacterium
+AT3G14415	GO:0050665	IMP	hydrogen peroxide biosynthetic process
+AT3G14420	GO:0042742	IMP	defense response to bacterium
+AT3G14420	GO:0042742	IMP	defense response to bacterium
+AT3G14420	GO:0050665	IMP	hydrogen peroxide biosynthetic process
+AT3G14420	GO:0050665	IMP	hydrogen peroxide biosynthetic process
+AT3G17240	GO:0046686	IEP	response to cadmium ion
+AT3G17820	GO:0046686	IEP	response to cadmium ion
+AT4G12030	GO:0009611	IDA	response to wounding
+AT4G12030	GO:0009611	IDA	response to wounding
+AT4G12030	GO:0009611	IEP	response to wounding
+AT4G12030	GO:0009611	IEP	response to wounding
+AT4G12030	GO:0009753	IEP	response to jasmonic acid
+AT4G12030	GO:0009753	IEP	response to jasmonic acid
+AT4G12030	GO:0019761	IMP	glucosinolate biosynthetic process
+AT4G12030	GO:0019761	IMP	glucosinolate biosynthetic process
+AT4G12030	GO:0033506	IMP	glucosinolate biosynthetic process from homomethionine
+AT4G12030	GO:0033506	IMP	glucosinolate biosynthetic process from homomethionine
+AT4G18360	GO:0002758	IMP	innate immune response-activating signal transduction
+AT4G18360	GO:0002758	IMP	innate immune response-activating signal transduction
+AT4G18360	GO:0042742	IMP	defense response to bacterium
+AT4G18360	GO:0042742	IMP	defense response to bacterium
+AT4G18360	GO:0050665	IMP	hydrogen peroxide biosynthetic process
+AT4G18360	GO:0050665	IMP	hydrogen peroxide biosynthetic process
+AT4G22840	GO:0009853	IGI	photorespiration
+AT4G22840	GO:0097339	IMP	glycolate transmembrane transport
+AT4G33010	GO:0006546	IMP	glycine catabolic process
+AT4G33010	GO:0006546	IMP	glycine catabolic process
+AT4G33010	GO:0046686	IEP	response to cadmium ion
+AT4G33010	GO:0046686	IEP	response to cadmium ion
+AT4G35090	GO:0006979	IMP	response to oxidative stress
+AT4G35090	GO:0006979	IMP	response to oxidative stress
+AT4G35090	GO:0006995	IEP	cellular response to nitrogen starvation
+AT4G35090	GO:0006995	IEP	cellular response to nitrogen starvation
+AT4G35090	GO:0008219	IMP	cell death
+AT4G35090	GO:0008219	IMP	cell death
+AT4G35090	GO:0009409	IEP	response to cold
+AT4G35090	GO:0009409	IEP	response to cold
+AT4G35090	GO:0009416	IEP	response to light stimulus
+AT4G35090	GO:0009416	IEP	response to light stimulus
+AT4G35090	GO:0009648	IMP	photoperiodism
+AT4G35090	GO:0009648	IMP	photoperiodism
+AT4G35090	GO:0009970	IEP	cellular response to sulfate starvation
+AT4G35090	GO:0009970	IEP	cellular response to sulfate starvation
+AT4G35090	GO:0016036	IEP	cellular response to phosphate starvation
+AT4G35090	GO:0016036	IEP	cellular response to phosphate starvation
+AT4G35090	GO:0045454	IMP	cell redox homeostasis
+AT4G35090	GO:0045454	IMP	cell redox homeostasis
+AT4G37930	GO:0006544	IDA	glycine metabolic process
+AT4G37930	GO:0006544	IDA	glycine metabolic process
+AT4G37930	GO:0006563	IDA	L-serine metabolic process
+AT4G37930	GO:0006563	IDA	L-serine metabolic process
+AT4G37930	GO:0007623	IEP	circadian rhythm
+AT4G37930	GO:0007623	IEP	circadian rhythm
+AT4G37930	GO:0009409	IEP	response to cold
+AT4G37930	GO:0009409	IEP	response to cold
+AT4G37930	GO:0009416	IEP	response to light stimulus
+AT4G37930	GO:0009416	IEP	response to light stimulus
+AT4G37930	GO:0009853	IMP	photorespiration
+AT4G37930	GO:0009853	IMP	photorespiration
+AT4G37930	GO:0019464	IMP	glycine decarboxylation via glycine cleavage system
+AT4G37930	GO:0046686	IEP	response to cadmium ion
+AT5G04140	GO:0009416	IEP	response to light stimulus
+AT5G04140	GO:0009416	IEP	response to light stimulus
+AT5G04140	GO:0009744	IEP	response to sucrose
+AT5G04140	GO:0009744	IEP	response to sucrose
+AT5G04140	GO:0009853	IMP	photorespiration
+AT5G04140	GO:0009853	IMP	photorespiration
+AT5G04140	GO:0080114	IDA	positive regulation of glycine hydroxymethyltransferase activity
+AT5G04140	GO:0080114	IDA	positive regulation of glycine hydroxymethyltransferase activity
+AT5G12860	GO:0009624	HEP	response to nematode
+AT5G12860	GO:0009624	HEP	response to nematode
+AT5G12860	GO:0015729	IDA	oxaloacetate transport
+AT5G12860	GO:0015729	IDA	oxaloacetate transport
+AT5G12860	GO:0015742	IDA	alpha-ketoglutarate transport
+AT5G12860	GO:0015742	IDA	alpha-ketoglutarate transport
+AT5G12860	GO:0019676	IMP	ammonia assimilation cycle
+AT5G12860	GO:0019676	IMP	ammonia assimilation cycle
+AT5G12860	GO:0071423	IDA	malate transmembrane transport
+AT5G12860	GO:0071423	IDA	malate transmembrane transport
+AT5G26780	GO:0006544	IDA	glycine metabolic process
+AT5G26780	GO:0006544	IDA	glycine metabolic process
+AT5G26780	GO:0006563	IDA	L-serine metabolic process
+AT5G26780	GO:0006563	IDA	L-serine metabolic process
+AT5G35630	GO:0046686	IEP	response to cadmium ion
+AT5G35630	GO:0046686	IEP	response to cadmium ion
+AT5G37600	GO:0010150	IEP	leaf senescence
+AT5G37600	GO:0010150	IEP	leaf senescence
+AT5G38410	GO:0015979	IMP	photosynthesis
+AT5G38410	GO:0110102	IMP	ribulose bisphosphate carboxylase complex assembly
+AT5G46800	GO:0006839	IDA	mitochondrial transport
+AT5G46800	GO:0006839	IDA	mitochondrial transport
+AT5G46800	GO:0015822	IGI	ornithine transport
+AT5G64290	GO:0009624	HEP	response to nematode
+AT5G64290	GO:0009624	HEP	response to nematode
+AT5G64290	GO:0015729	IDA	oxaloacetate transport
+AT5G64290	GO:0015729	IDA	oxaloacetate transport
+AT5G64290	GO:0015813	IDA	L-glutamate transmembrane transport
+AT5G64290	GO:0015813	IDA	L-glutamate transmembrane transport
+AT5G64290	GO:0019676	IMP	ammonia assimilation cycle
+AT5G64290	GO:0019676	IMP	ammonia assimilation cycle
+AT5G64290	GO:0071423	IDA	malate transmembrane transport
+AT5G64290	GO:0071423	IDA	malate transmembrane transport
+Os02g0115700	GO:0007623	IEP	circadian rhythm
+Os02g0115700	GO:0009408	IEP	response to heat
+Os02g0115700	GO:0009414	IEP	response to water deprivation
+Os02g0115700	GO:0009416	IEP	response to light stimulus
+Os02g0115700	GO:0009617	IEP	response to bacterium
+Os02g0115700	GO:0009737	IEP	response to abscisic acid
+Os02g0115700	GO:0042542	IEP	response to hydrogen peroxide
+Os02g0115700	GO:1902074	IEP	response to salt
+Os03g0131200	GO:0007623	IEP	circadian rhythm
+Os03g0131200	GO:0009414	IEP	response to water deprivation
+Os03g0131200	GO:0009416	IEP	response to light stimulus
+Os03g0131200	GO:0009617	IEP	response to bacterium
+Os03g0131200	GO:0009737	IEP	response to abscisic acid
+Os03g0131200	GO:0017014	IMP	protein nitrosylation
+Os03g0131200	GO:0033484	IMP	nitric oxide homeostasis
+Os03g0131200	GO:0042542	IEP	response to hydrogen peroxide
+Os03g0131200	GO:0045454	IMP	cell redox homeostasis
+Os03g0131200	GO:0046686	IEP	response to cadmium ion
+Os03g0131200	GO:0050665	IMP	hydrogen peroxide biosynthetic process
+Os03g0131200	GO:1902074	IEP	response to salt
+Os03g0786100	GO:0009853	IMP	photorespiration
+Os03g0786100	GO:0010109	IMP	regulation of photosynthesis
+Os03g0786100	GO:0019048	IPI	modulation by virus of host process
+Os06g0727200	GO:0007623	IEP	circadian rhythm
+Os06g0727200	GO:0009408	IEP	response to heat
+Os06g0727200	GO:0009414	IEP	response to water deprivation
+Os06g0727200	GO:0009646	IEP	response to absence of light
+Os06g0727200	GO:0009737	IEP	response to abscisic acid
+Os06g0727200	GO:0009751	IEP	response to salicylic acid
+Os06g0727200	GO:0042542	IEP	response to hydrogen peroxide
+Os06g0727200	GO:0046686	IEP	response to cadmium ion
+Os06g0727200	GO:1900034	IDA	regulation of cellular response to heat
+Os06g0727200	GO:1902074	IEP	response to salt
+Zm00001eb002510	GO:0000302	IEP	response to reactive oxygen species
+Zm00001eb002510	GO:0009410	IEP	response to xenobiotic stimulus
+Zm00001eb002510	GO:0009733	IEP	response to auxin
+Zm00001eb209570	GO:0000302	IEP	response to reactive oxygen species
+Zm00001eb209570	GO:0006979	IDA	response to oxidative stress
+Zm00001eb209570	GO:0009410	IEP	response to xenobiotic stimulus
+Zm00001eb209570	GO:0009631	IMP	cold acclimation
+Zm00001eb209570	GO:0009733	IEP	response to auxin
+Zm00001eb228570	GO:0000302	IEP	response to reactive oxygen species
+Zm00001eb228570	GO:0006979	IDA	response to oxidative stress
+Zm00001eb228570	GO:0009410	IEP	response to xenobiotic stimulus
+Zm00001eb228570	GO:0009631	IMP	cold acclimation
+Zm00001eb228570	GO:0009733	IEP	response to auxin

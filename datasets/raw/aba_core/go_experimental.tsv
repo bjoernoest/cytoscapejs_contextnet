@@ -1,0 +1,679 @@
+gene	go	evidence	term
+AT1G01360	GO:0009738	IDA	abscisic acid-activated signaling pathway
+AT1G01360	GO:0009738	IDA	abscisic acid-activated signaling pathway
+AT1G04580	GO:0009414	IEP	response to water deprivation
+AT1G04580	GO:0009414	IEP	response to water deprivation
+AT1G04580	GO:0019760	IMP	glucosinolate metabolic process
+AT1G04580	GO:0019760	IMP	glucosinolate metabolic process
+AT1G04580	GO:0042542	IEP	response to hydrogen peroxide
+AT1G04580	GO:0042542	IEP	response to hydrogen peroxide
+AT1G04580	GO:0110096	IEP	cellular response to aldehyde
+AT1G04580	GO:0110096	IEP	cellular response to aldehyde
+AT1G07430	GO:0009788	IMP	negative regulation of abscisic acid-activated signaling pathway
+AT1G07430	GO:0009788	IMP	negative regulation of abscisic acid-activated signaling pathway
+AT1G07430	GO:0009939	IMP	positive regulation of gibberellic acid mediated signaling pathway
+AT1G07430	GO:0009939	IMP	positive regulation of gibberellic acid mediated signaling pathway
+AT1G07430	GO:0010030	IMP	positive regulation of seed germination
+AT1G07430	GO:0010030	IMP	positive regulation of seed germination
+AT1G07430	GO:0048838	IMP	release of seed from dormancy
+AT1G07430	GO:0048838	IMP	release of seed from dormancy
+AT1G07430	GO:1902039	IMP	negative regulation of seed dormancy process
+AT1G07430	GO:1902039	IMP	negative regulation of seed dormancy process
+AT1G09090	GO:0009408	IMP	response to heat
+AT1G09090	GO:0009408	IMP	response to heat
+AT1G09090	GO:0009845	IMP	seed germination
+AT1G09090	GO:0009845	IMP	seed germination
+AT1G10940	GO:0006970	IDA	response to osmotic stress
+AT1G10940	GO:0006970	IGI	response to osmotic stress
+AT1G10940	GO:0009651	IDA	response to salt stress
+AT1G10940	GO:0080022	IMP	primary root development
+AT1G12480	GO:0006820	IMP	anion transport
+AT1G12480	GO:0006820	IMP	anion transport
+AT1G12480	GO:0006873	IMP	cellular ion homeostasis
+AT1G12480	GO:0006873	IMP	cellular ion homeostasis
+AT1G12480	GO:0009270	IMP	response to humidity
+AT1G12480	GO:0009270	IMP	response to humidity
+AT1G12480	GO:0009416	IMP	response to light stimulus
+AT1G12480	GO:0009416	IMP	response to light stimulus
+AT1G12480	GO:0009737	IMP	response to abscisic acid
+AT1G12480	GO:0009737	IMP	response to abscisic acid
+AT1G12480	GO:0010037	IMP	response to carbon dioxide
+AT1G12480	GO:0010037	IMP	response to carbon dioxide
+AT1G12480	GO:0010118	IMP	stomatal movement
+AT1G12480	GO:0010118	IMP	stomatal movement
+AT1G12480	GO:0010193	IMP	response to ozone
+AT1G12480	GO:0010193	IMP	response to ozone
+AT1G12480	GO:0015698	IDA	inorganic anion transport
+AT1G12480	GO:0015711	IDA	organic anion transport
+AT1G12480	GO:0050891	IMP	multicellular organismal water homeostasis
+AT1G12480	GO:0050891	IMP	multicellular organismal water homeostasis
+AT1G12480	GO:0090332	IMP	stomatal closure
+AT1G12480	GO:0090332	IMP	stomatal closure
+AT1G12480	GO:0090333	IMP	regulation of stomatal closure
+AT1G12480	GO:0090333	IMP	regulation of stomatal closure
+AT1G12480	GO:1902456	IMP	regulation of stomatal opening
+AT1G12480	GO:1902456	IMP	regulation of stomatal opening
+AT1G16540	GO:0006970	IMP	response to osmotic stress
+AT1G16540	GO:0006970	IMP	response to osmotic stress
+AT1G16540	GO:0009408	IMP	response to heat
+AT1G16540	GO:0009408	IMP	response to heat
+AT1G16540	GO:0009409	IMP	response to cold
+AT1G16540	GO:0009409	IMP	response to cold
+AT1G16540	GO:0009651	IMP	response to salt stress
+AT1G16540	GO:0009651	IMP	response to salt stress
+AT1G16540	GO:0009688	IMP	abscisic acid biosynthetic process
+AT1G16540	GO:0009688	IMP	abscisic acid biosynthetic process
+AT1G16540	GO:0009734	IMP	auxin-activated signaling pathway
+AT1G16540	GO:0009734	IMP	auxin-activated signaling pathway
+AT1G16540	GO:0009749	IMP	response to glucose
+AT1G16540	GO:0009749	IMP	response to glucose
+AT1G16540	GO:0010118	IMP	stomatal movement
+AT1G16540	GO:0010118	IMP	stomatal movement
+AT1G16540	GO:0018315	IDA	molybdenum incorporation into molybdenum-molybdopterin complex
+AT1G16540	GO:0018315	IDA	molybdenum incorporation into molybdenum-molybdopterin complex
+AT1G16540	GO:0042742	IMP	defense response to bacterium
+AT1G16540	GO:0042742	IMP	defense response to bacterium
+AT1G16540	GO:0045037	IMP	protein import into chloroplast stroma
+AT1G16540	GO:0045037	IMP	protein import into chloroplast stroma
+AT1G30100	GO:0009414	IGI	response to water deprivation
+AT1G30100	GO:0009414	IGI	response to water deprivation
+AT1G30100	GO:0009688	IMP	abscisic acid biosynthetic process
+AT1G30100	GO:0009688	IMP	abscisic acid biosynthetic process
+AT1G30100	GO:0010162	IGI	seed dormancy process
+AT1G30100	GO:0010162	IGI	seed dormancy process
+AT1G31770	GO:0009736	IMP	cytokinin-activated signaling pathway
+AT1G31770	GO:0009736	IMP	cytokinin-activated signaling pathway
+AT1G31770	GO:0010184	IMP	cytokinin transport
+AT1G31770	GO:0010184	IMP	cytokinin transport
+AT1G31770	GO:0010222	IGI	stem vascular tissue pattern formation
+AT1G31770	GO:0010222	IGI	stem vascular tissue pattern formation
+AT1G31770	GO:0010588	IGI	cotyledon vascular tissue pattern formation
+AT1G31770	GO:0010588	IGI	cotyledon vascular tissue pattern formation
+AT1G31770	GO:0010588	IMP	cotyledon vascular tissue pattern formation
+AT1G31770	GO:0010588	IMP	cotyledon vascular tissue pattern formation
+AT1G31770	GO:0042542	IEP	response to hydrogen peroxide
+AT1G31770	GO:0042542	IEP	response to hydrogen peroxide
+AT1G31770	GO:0042542	IMP	response to hydrogen peroxide
+AT1G31770	GO:0042542	IMP	response to hydrogen peroxide
+AT1G31770	GO:0042742	IMP	defense response to bacterium
+AT1G31770	GO:0042742	IMP	defense response to bacterium
+AT1G31770	GO:0140115	IDA	export across plasma membrane
+AT1G31770	GO:0140115	IDA	export across plasma membrane
+AT1G31770	GO:0140352	IDA	export from cell
+AT1G31770	GO:0140352	IDA	export from cell
+AT1G45249	GO:0009414	IEP	response to water deprivation
+AT1G45249	GO:0009414	IMP	response to water deprivation
+AT1G45249	GO:0009651	IEP	response to salt stress
+AT1G45249	GO:0009737	IEP	response to abscisic acid
+AT1G45249	GO:0009738	IPI	abscisic acid-activated signaling pathway
+AT1G45249	GO:0010255	IMP	glucose mediated signaling pathway
+AT1G45249	GO:0045893	IDA	positive regulation of transcription, DNA-templated
+AT1G49720	GO:0045893	IDA	positive regulation of transcription, DNA-templated
+AT1G52340	GO:0006561	IMP	proline biosynthetic process
+AT1G52340	GO:0006561	IMP	proline biosynthetic process
+AT1G52340	GO:0009408	IMP	response to heat
+AT1G52340	GO:0009408	IMP	response to heat
+AT1G52340	GO:0009414	IMP	response to water deprivation
+AT1G52340	GO:0009414	IMP	response to water deprivation
+AT1G52340	GO:0009688	IMP	abscisic acid biosynthetic process
+AT1G52340	GO:0009688	IMP	abscisic acid biosynthetic process
+AT1G52340	GO:0009750	IMP	response to fructose
+AT1G52340	GO:0009750	IMP	response to fructose
+AT1G52340	GO:0010115	IMP	regulation of abscisic acid biosynthetic process
+AT1G52340	GO:0010115	IMP	regulation of abscisic acid biosynthetic process
+AT1G60940	GO:0006970	IDA	response to osmotic stress
+AT1G60940	GO:0006970	IDA	response to osmotic stress
+AT1G60940	GO:0006970	IGI	response to osmotic stress
+AT1G60940	GO:0006970	IGI	response to osmotic stress
+AT1G60940	GO:0009651	IDA	response to salt stress
+AT1G60940	GO:0009651	IDA	response to salt stress
+AT1G60940	GO:0048527	IMP	lateral root development
+AT1G60940	GO:0048527	IMP	lateral root development
+AT1G62280	GO:0006821	IMP	chloride transport
+AT1G62280	GO:0006821	IMP	chloride transport
+AT1G62280	GO:0006873	IMP	cellular ion homeostasis
+AT1G62280	GO:0006873	IMP	cellular ion homeostasis
+AT1G62280	GO:0009414	IEP	response to water deprivation
+AT1G62280	GO:0009414	IEP	response to water deprivation
+AT1G62280	GO:0009651	IEP	response to salt stress
+AT1G62280	GO:0009651	IEP	response to salt stress
+AT1G62280	GO:1901529	IDA	positive regulation of anion channel activity
+AT1G62280	GO:1901529	IDA	positive regulation of anion channel activity
+AT1G64060	GO:0002679	IMP	respiratory burst involved in defense response
+AT1G64060	GO:0002679	IMP	respiratory burst involved in defense response
+AT1G64060	GO:0006952	IMP	defense response
+AT1G64060	GO:0007231	IMP	osmosensory signaling pathway
+AT1G64060	GO:0007231	IMP	osmosensory signaling pathway
+AT1G64060	GO:0009723	IMP	response to ethylene
+AT1G64060	GO:0009723	IMP	response to ethylene
+AT1G64060	GO:0010119	IMP	regulation of stomatal movement
+AT1G64060	GO:0010119	IMP	regulation of stomatal movement
+AT1G64060	GO:0033500	IMP	carbohydrate homeostasis
+AT1G64060	GO:0033500	IMP	carbohydrate homeostasis
+AT1G64060	GO:0043069	IMP	negative regulation of programmed cell death
+AT1G64060	GO:0043069	IMP	negative regulation of programmed cell death
+AT1G64060	GO:0050665	IMP	hydrogen peroxide biosynthetic process
+AT1G64060	GO:0050665	IMP	hydrogen peroxide biosynthetic process
+AT1G64060	GO:0050832	IMP	defense response to fungus
+AT1G64060	GO:0050832	IMP	defense response to fungus
+AT1G64060	GO:0052542	IMP	defense response by callose deposition
+AT1G64060	GO:0052542	IMP	defense response by callose deposition
+AT1G64060	GO:0072593	IMP	reactive oxygen species metabolic process
+AT1G71960	GO:0009408	IEP	response to heat
+AT1G71960	GO:0009408	IEP	response to heat
+AT1G71960	GO:0009409	IEP	response to cold
+AT1G71960	GO:0009409	IEP	response to cold
+AT1G71960	GO:0009737	IEP	response to abscisic acid
+AT1G71960	GO:0009737	IEP	response to abscisic acid
+AT1G71960	GO:0009737	IMP	response to abscisic acid
+AT1G71960	GO:0009737	IMP	response to abscisic acid
+AT1G71960	GO:0009738	IDA	abscisic acid-activated signaling pathway
+AT1G71960	GO:0009738	IDA	abscisic acid-activated signaling pathway
+AT1G71960	GO:0009738	IMP	abscisic acid-activated signaling pathway
+AT1G71960	GO:0009738	IMP	abscisic acid-activated signaling pathway
+AT1G71960	GO:0010496	IDA	intercellular transport
+AT1G71960	GO:0010496	IDA	intercellular transport
+AT1G71960	GO:0010496	IMP	intercellular transport
+AT1G71960	GO:0010496	IMP	intercellular transport
+AT1G71960	GO:0048581	IMP	negative regulation of post-embryonic development
+AT1G71960	GO:0048581	IMP	negative regulation of post-embryonic development
+AT1G71960	GO:0055085	IDA	transmembrane transport
+AT1G71960	GO:0055085	IDA	transmembrane transport
+AT1G71960	GO:0055085	IMP	transmembrane transport
+AT1G71960	GO:0055085	IMP	transmembrane transport
+AT1G71960	GO:0080168	IDA	abscisic acid transport
+AT1G71960	GO:0080168	IDA	abscisic acid transport
+AT1G71960	GO:0140352	IDA	export from cell
+AT1G71960	GO:0140352	IDA	export from cell
+AT1G71960	GO:0140352	IMP	export from cell
+AT1G71960	GO:0140352	IMP	export from cell
+AT1G73000	GO:0009738	IDA	abscisic acid-activated signaling pathway
+AT1G73000	GO:0009738	IDA	abscisic acid-activated signaling pathway
+AT1G78290	GO:0006970	IGI	response to osmotic stress
+AT1G78290	GO:0006970	IGI	response to osmotic stress
+AT1G78290	GO:0080167	IEP	response to karrikin
+AT1G78390	GO:0010162	IGI	seed dormancy process
+AT1G78390	GO:0010162	IGI	seed dormancy process
+AT2G23030	GO:0006970	IGI	response to osmotic stress
+AT2G23030	GO:0006970	IGI	response to osmotic stress
+AT2G25600	GO:0009860	IDA	pollen tube growth
+AT2G26040	GO:0009738	IDA	abscisic acid-activated signaling pathway
+AT2G26040	GO:0009738	IDA	abscisic acid-activated signaling pathway
+AT2G26040	GO:0009738	IGI	abscisic acid-activated signaling pathway
+AT2G26040	GO:0009738	IGI	abscisic acid-activated signaling pathway
+AT2G26650	GO:0006813	IMP	potassium ion transport
+AT2G26650	GO:0006813	IMP	potassium ion transport
+AT2G26650	GO:0009414	IMP	response to water deprivation
+AT2G26650	GO:0009414	IMP	response to water deprivation
+AT2G26650	GO:0009651	IMP	response to salt stress
+AT2G26650	GO:0009651	IMP	response to salt stress
+AT2G26650	GO:0048767	IMP	root hair elongation
+AT2G26650	GO:0048767	IMP	root hair elongation
+AT2G26650	GO:0090333	IMP	regulation of stomatal closure
+AT2G26650	GO:0090333	IMP	regulation of stomatal closure
+AT2G26650	GO:1990573	IDA	potassium ion import across plasma membrane
+AT2G26650	GO:1990573	IDA	potassium ion import across plasma membrane
+AT2G27150	GO:0009688	IMP	abscisic acid biosynthetic process
+AT2G27150	GO:0009688	IMP	abscisic acid biosynthetic process
+AT2G36270	GO:0006355	IMP	regulation of transcription, DNA-templated
+AT2G36270	GO:0006355	IMP	regulation of transcription, DNA-templated
+AT2G36270	GO:0009414	IEP	response to water deprivation
+AT2G36270	GO:0009414	IEP	response to water deprivation
+AT2G36270	GO:0009651	IEP	response to salt stress
+AT2G36270	GO:0009651	IEP	response to salt stress
+AT2G36270	GO:0009737	IEP	response to abscisic acid
+AT2G36270	GO:0009737	IEP	response to abscisic acid
+AT2G36270	GO:0009737	IMP	response to abscisic acid
+AT2G36270	GO:0009737	IMP	response to abscisic acid
+AT2G36270	GO:0009739	IEP	response to gibberellin
+AT2G36270	GO:0009739	IEP	response to gibberellin
+AT2G36270	GO:0009845	IEP	seed germination
+AT2G36270	GO:0009845	IEP	seed germination
+AT2G36270	GO:0010187	IMP	negative regulation of seed germination
+AT2G36270	GO:0010187	IMP	negative regulation of seed germination
+AT2G36270	GO:0010200	IEP	response to chitin
+AT2G36270	GO:0045893	IDA	positive regulation of transcription, DNA-templated
+AT2G36270	GO:0045893	IDA	positive regulation of transcription, DNA-templated
+AT2G36270	GO:0048316	IMP	seed development
+AT2G36270	GO:0048316	IMP	seed development
+AT2G38310	GO:0009738	IDA	abscisic acid-activated signaling pathway
+AT2G38310	GO:0009738	IDA	abscisic acid-activated signaling pathway
+AT2G38310	GO:0009738	IGI	abscisic acid-activated signaling pathway
+AT2G38310	GO:0009738	IGI	abscisic acid-activated signaling pathway
+AT2G40330	GO:0009867	IMP	jasmonic acid mediated signaling pathway
+AT2G40330	GO:0009867	IMP	jasmonic acid mediated signaling pathway
+AT2G47130	GO:0009688	IMP	abscisic acid biosynthetic process
+AT2G47130	GO:0009688	IMP	abscisic acid biosynthetic process
+AT2G47130	GO:0042742	IMP	defense response to bacterium
+AT2G47130	GO:0042742	IMP	defense response to bacterium
+AT3G02850	GO:0006813	IDA	potassium ion transport
+AT3G02850	GO:0006813	IDA	potassium ion transport
+AT3G02850	GO:0006813	IMP	potassium ion transport
+AT3G02850	GO:0006813	IMP	potassium ion transport
+AT3G02850	GO:0009737	IEP	response to abscisic acid
+AT3G02850	GO:0055075	IGI	potassium ion homeostasis
+AT3G02850	GO:0055075	IGI	potassium ion homeostasis
+AT3G02850	GO:0055075	IMP	potassium ion homeostasis
+AT3G02850	GO:0055075	IMP	potassium ion homeostasis
+AT3G02850	GO:0071805	IDA	potassium ion transmembrane transport
+AT3G11410	GO:0009409	IEP	response to cold
+AT3G11410	GO:0009409	IEP	response to cold
+AT3G11410	GO:0009414	IEP	response to water deprivation
+AT3G11410	GO:0009414	IEP	response to water deprivation
+AT3G11410	GO:0009737	IEP	response to abscisic acid
+AT3G11410	GO:0009737	IEP	response to abscisic acid
+AT3G11410	GO:0009737	IMP	response to abscisic acid
+AT3G11410	GO:0009737	IMP	response to abscisic acid
+AT3G11410	GO:0009738	IMP	abscisic acid-activated signaling pathway
+AT3G11410	GO:0009738	IMP	abscisic acid-activated signaling pathway
+AT3G11410	GO:0009788	IMP	negative regulation of abscisic acid-activated signaling pathway
+AT3G11410	GO:0009788	IMP	negative regulation of abscisic acid-activated signaling pathway
+AT3G11410	GO:0010119	IMP	regulation of stomatal movement
+AT3G11410	GO:0010119	IMP	regulation of stomatal movement
+AT3G11410	GO:0010360	IDA	negative regulation of anion channel activity
+AT3G11410	GO:0051607	IMP	defense response to virus
+AT3G11410	GO:0051607	IMP	defense response to virus
+AT3G13220	GO:0009555	IMP	pollen development
+AT3G13220	GO:0009555	IMP	pollen development
+AT3G13220	GO:0010152	IMP	pollen maturation
+AT3G13220	GO:0010152	IMP	pollen maturation
+AT3G13220	GO:0010584	IMP	pollen exine formation
+AT3G13220	GO:0010584	IMP	pollen exine formation
+AT3G13220	GO:0030638	IMP	polyketide metabolic process
+AT3G13220	GO:0030638	IMP	polyketide metabolic process
+AT3G13220	GO:0055085	IMP	transmembrane transport
+AT3G13220	GO:0055085	IMP	transmembrane transport
+AT3G13220	GO:0080110	IMP	sporopollenin biosynthetic process
+AT3G13220	GO:0080110	IMP	sporopollenin biosynthetic process
+AT3G14440	GO:0006970	IMP	response to osmotic stress
+AT3G14440	GO:0006970	IMP	response to osmotic stress
+AT3G14440	GO:0009414	IMP	response to water deprivation
+AT3G14440	GO:0009414	IMP	response to water deprivation
+AT3G14440	GO:0042538	IMP	hyperosmotic salinity response
+AT3G14440	GO:0042538	IMP	hyperosmotic salinity response
+AT3G19290	GO:0009414	IEP	response to water deprivation
+AT3G19290	GO:0009651	IEP	response to salt stress
+AT3G19290	GO:0009737	IEP	response to abscisic acid
+AT3G19290	GO:0009738	IMP	abscisic acid-activated signaling pathway
+AT3G19290	GO:0019760	IMP	glucosinolate metabolic process
+AT3G19290	GO:0045893	IDA	positive regulation of transcription, DNA-templated
+AT3G19290	GO:1900057	IMP	positive regulation of leaf senescence
+AT3G19290	GO:1903648	IMP	positive regulation of chlorophyll catabolic process
+AT3G24220	GO:0009639	IEP	response to red or far red light
+AT3G24220	GO:0009639	IEP	response to red or far red light
+AT3G24220	GO:0010114	IEP	response to red light
+AT3G24220	GO:0010114	IEP	response to red light
+AT3G44460	GO:0045893	IDA	positive regulation of transcription, DNA-templated
+AT3G44460	GO:0045893	IDA	positive regulation of transcription, DNA-templated
+AT3G50500	GO:0006970	IDA	response to osmotic stress
+AT3G50500	GO:0006970	IGI	response to osmotic stress
+AT3G50500	GO:0009414	IGI	response to water deprivation
+AT3G50500	GO:0009651	IDA	response to salt stress
+AT3G50500	GO:0009737	IDA	response to abscisic acid
+AT3G50500	GO:0009739	IGI	response to gibberellin
+AT3G50500	GO:0009789	IGI	positive regulation of abscisic acid-activated signaling pathway
+AT3G50500	GO:0010029	IGI	regulation of seed germination
+AT3G63520	GO:0009414	IEP	response to water deprivation
+AT3G63520	GO:0016118	IDA	carotenoid catabolic process
+AT3G63520	GO:0016118	IDA	carotenoid catabolic process
+AT3G63520	GO:0016121	IMP	carotene catabolic process
+AT3G63520	GO:0016121	IMP	carotene catabolic process
+AT3G63520	GO:0016124	IMP	xanthophyll catabolic process
+AT3G63520	GO:0016124	IMP	xanthophyll catabolic process
+AT4G11230	GO:0006970	IMP	response to osmotic stress
+AT4G11230	GO:0006970	IMP	response to osmotic stress
+AT4G17870	GO:0009738	IDA	abscisic acid-activated signaling pathway
+AT4G17870	GO:0009738	IDA	abscisic acid-activated signaling pathway
+AT4G17870	GO:0009738	IPI	abscisic acid-activated signaling pathway
+AT4G17870	GO:0080163	IDA	regulation of protein serine/threonine phosphatase activity
+AT4G17870	GO:0080163	IDA	regulation of protein serine/threonine phosphatase activity
+AT4G17870	GO:1902584	IMP	positive regulation of response to water deprivation
+AT4G17870	GO:1902584	IMP	positive regulation of response to water deprivation
+AT4G18290	GO:0007623	IMP	circadian rhythm
+AT4G18290	GO:0007623	IMP	circadian rhythm
+AT4G18290	GO:0009644	IMP	response to high light intensity
+AT4G18290	GO:0009644	IMP	response to high light intensity
+AT4G18290	GO:0010118	IMP	stomatal movement
+AT4G18290	GO:0010118	IMP	stomatal movement
+AT4G19170	GO:1901811	IMP	beta-carotene catabolic process
+AT4G22200	GO:0009737	IEP	response to abscisic acid
+AT4G22200	GO:0009737	IEP	response to abscisic acid
+AT4G22200	GO:0042391	IMP	regulation of membrane potential
+AT4G22200	GO:0042391	IMP	regulation of membrane potential
+AT4G26080	GO:0006470	IDA	protein dephosphorylation
+AT4G26080	GO:0006470	IDA	protein dephosphorylation
+AT4G26080	GO:0009408	IMP	response to heat
+AT4G26080	GO:0009408	IMP	response to heat
+AT4G26080	GO:0009409	IMP	response to cold
+AT4G26080	GO:0009409	IMP	response to cold
+AT4G26080	GO:0009737	IEP	response to abscisic acid
+AT4G26080	GO:0009737	IEP	response to abscisic acid
+AT4G26080	GO:0009737	IMP	response to abscisic acid
+AT4G26080	GO:0009737	IMP	response to abscisic acid
+AT4G26080	GO:0009787	IMP	regulation of abscisic acid-activated signaling pathway
+AT4G26080	GO:0009787	IMP	regulation of abscisic acid-activated signaling pathway
+AT4G26080	GO:0009788	IGI	negative regulation of abscisic acid-activated signaling pathway
+AT4G26080	GO:0009788	IGI	negative regulation of abscisic acid-activated signaling pathway
+AT4G26080	GO:0009788	IMP	negative regulation of abscisic acid-activated signaling pathway
+AT4G26080	GO:0009788	IMP	negative regulation of abscisic acid-activated signaling pathway
+AT4G26080	GO:0010119	IMP	regulation of stomatal movement
+AT4G26080	GO:0010119	IMP	regulation of stomatal movement
+AT4G27420	GO:0010208	IMP	pollen wall assembly
+AT4G27420	GO:0010208	IMP	pollen wall assembly
+AT4G27420	GO:0010222	IGI	stem vascular tissue pattern formation
+AT4G27420	GO:0010222	IGI	stem vascular tissue pattern formation
+AT4G27420	GO:0010588	IGI	cotyledon vascular tissue pattern formation
+AT4G27420	GO:0010588	IGI	cotyledon vascular tissue pattern formation
+AT4G27420	GO:0010588	IMP	cotyledon vascular tissue pattern formation
+AT4G27420	GO:0010588	IMP	cotyledon vascular tissue pattern formation
+AT4G27420	GO:1901656	IMP	glycoside transport
+AT4G27420	GO:1901656	IMP	glycoside transport
+AT4G27920	GO:0080163	IDA	regulation of protein serine/threonine phosphatase activity
+AT4G27920	GO:0080163	IDA	regulation of protein serine/threonine phosphatase activity
+AT4G32650	GO:0009624	HEP	response to nematode
+AT4G32650	GO:0009624	HEP	response to nematode
+AT4G32650	GO:0071805	IMP	potassium ion transmembrane transport
+AT4G32650	GO:0071805	IMP	potassium ion transmembrane transport
+AT4G33950	GO:0005985	IMP	sucrose metabolic process
+AT4G33950	GO:0005985	IMP	sucrose metabolic process
+AT4G33950	GO:0006636	IMP	unsaturated fatty acid biosynthetic process
+AT4G33950	GO:0006636	IMP	unsaturated fatty acid biosynthetic process
+AT4G33950	GO:0006970	IDA	response to osmotic stress
+AT4G33950	GO:0006970	IDA	response to osmotic stress
+AT4G33950	GO:0006970	IGI	response to osmotic stress
+AT4G33950	GO:0006970	IGI	response to osmotic stress
+AT4G33950	GO:0009414	IGI	response to water deprivation
+AT4G33950	GO:0009414	IGI	response to water deprivation
+AT4G33950	GO:0009414	IMP	response to water deprivation
+AT4G33950	GO:0009414	IMP	response to water deprivation
+AT4G33950	GO:0009651	IDA	response to salt stress
+AT4G33950	GO:0009651	IDA	response to salt stress
+AT4G33950	GO:0009737	IDA	response to abscisic acid
+AT4G33950	GO:0009737	IDA	response to abscisic acid
+AT4G33950	GO:0009737	IMP	response to abscisic acid
+AT4G33950	GO:0009737	IMP	response to abscisic acid
+AT4G33950	GO:0009789	IMP	positive regulation of abscisic acid-activated signaling pathway
+AT4G33950	GO:0009789	IMP	positive regulation of abscisic acid-activated signaling pathway
+AT4G33950	GO:0010118	IMP	stomatal movement
+AT4G33950	GO:0010118	IMP	stomatal movement
+AT4G33950	GO:0010119	IMP	regulation of stomatal movement
+AT4G33950	GO:0010119	IMP	regulation of stomatal movement
+AT4G33950	GO:0010359	IDA	regulation of anion channel activity
+AT4G33950	GO:0019432	IMP	triglyceride biosynthetic process
+AT4G33950	GO:0019432	IMP	triglyceride biosynthetic process
+AT4G33950	GO:0042742	IMP	defense response to bacterium
+AT4G33950	GO:0042742	IMP	defense response to bacterium
+AT4G33950	GO:0046777	IDA	protein autophosphorylation
+AT4G33950	GO:0046777	IDA	protein autophosphorylation
+AT4G33950	GO:0048366	IMP	leaf development
+AT4G33950	GO:0048366	IMP	leaf development
+AT4G33950	GO:0071244	IMP	cellular response to carbon dioxide
+AT4G33950	GO:0071244	IMP	cellular response to carbon dioxide
+AT4G33950	GO:0071485	IMP	cellular response to absence of light
+AT4G33950	GO:0071485	IMP	cellular response to absence of light
+AT4G33950	GO:0090333	IMP	regulation of stomatal closure
+AT4G33950	GO:0090333	IMP	regulation of stomatal closure
+AT4G33950	GO:1902456	IMP	regulation of stomatal opening
+AT4G33950	GO:1902456	IMP	regulation of stomatal opening
+AT4G33950	GO:2000377	IMP	regulation of reactive oxygen species metabolic process
+AT4G33950	GO:2000377	IMP	regulation of reactive oxygen species metabolic process
+AT4G34000	GO:0009414	IEP	response to water deprivation
+AT4G34000	GO:0009414	IEP	response to water deprivation
+AT4G34000	GO:0009651	IEP	response to salt stress
+AT4G34000	GO:0009651	IEP	response to salt stress
+AT4G34000	GO:0009737	IDA	response to abscisic acid
+AT4G34000	GO:0009737	IEP	response to abscisic acid
+AT4G34000	GO:0009737	IEP	response to abscisic acid
+AT4G34000	GO:0009738	IMP	abscisic acid-activated signaling pathway
+AT4G34000	GO:0009738	IMP	abscisic acid-activated signaling pathway
+AT4G34000	GO:0045893	IDA	positive regulation of transcription, DNA-templated
+AT4G40010	GO:0006970	IDA	response to osmotic stress
+AT4G40010	GO:0006970	IDA	response to osmotic stress
+AT4G40010	GO:0006970	IGI	response to osmotic stress
+AT4G40010	GO:0006970	IGI	response to osmotic stress
+AT4G40010	GO:0009651	IDA	response to salt stress
+AT4G40010	GO:0009651	IDA	response to salt stress
+AT5G05440	GO:0009738	IDA	abscisic acid-activated signaling pathway
+AT5G05440	GO:0009738	IDA	abscisic acid-activated signaling pathway
+AT5G06530	GO:0009414	IMP	response to water deprivation
+AT5G06530	GO:0009414	IMP	response to water deprivation
+AT5G06530	GO:0010148	IMP	transpiration
+AT5G06530	GO:0010148	IMP	transpiration
+AT5G08590	GO:0006970	IDA	response to osmotic stress
+AT5G08590	GO:0006970	IDA	response to osmotic stress
+AT5G08590	GO:0006970	IGI	response to osmotic stress
+AT5G08590	GO:0006970	IGI	response to osmotic stress
+AT5G08590	GO:0009651	IDA	response to salt stress
+AT5G08590	GO:0009651	IDA	response to salt stress
+AT5G20960	GO:0009851	IMP	auxin biosynthetic process
+AT5G20960	GO:0009851	IMP	auxin biosynthetic process
+AT5G24030	GO:0006821	IMP	chloride transport
+AT5G24030	GO:0006821	IMP	chloride transport
+AT5G24030	GO:0006873	IMP	cellular ion homeostasis
+AT5G24030	GO:0006873	IMP	cellular ion homeostasis
+AT5G24030	GO:0009414	IEP	response to water deprivation
+AT5G24030	GO:0009414	IEP	response to water deprivation
+AT5G24030	GO:0009651	IEP	response to salt stress
+AT5G24030	GO:0009651	IEP	response to salt stress
+AT5G37500	GO:0006811	IMP	ion transport
+AT5G37500	GO:0006811	IMP	ion transport
+AT5G37500	GO:0009409	IEP	response to cold
+AT5G37500	GO:0009409	IEP	response to cold
+AT5G37500	GO:0009414	IEP	response to water deprivation
+AT5G37500	GO:0009414	IEP	response to water deprivation
+AT5G37500	GO:0009737	IEP	response to abscisic acid
+AT5G37500	GO:0009737	IEP	response to abscisic acid
+AT5G37500	GO:0009753	IMP	response to jasmonic acid
+AT5G37500	GO:0009753	IMP	response to jasmonic acid
+AT5G37500	GO:0034220	IMP	ion transmembrane transport
+AT5G46240	GO:0006813	IGI	potassium ion transport
+AT5G46790	GO:0006952	IEP	defense response
+AT5G46790	GO:0006952	IEP	defense response
+AT5G46790	GO:0009738	IDA	abscisic acid-activated signaling pathway
+AT5G46790	GO:0009738	IDA	abscisic acid-activated signaling pathway
+AT5G46790	GO:0009738	IGI	abscisic acid-activated signaling pathway
+AT5G46790	GO:0009738	IGI	abscisic acid-activated signaling pathway
+AT5G46790	GO:0080163	IDA	regulation of protein serine/threonine phosphatase activity
+AT5G46790	GO:0080163	IDA	regulation of protein serine/threonine phosphatase activity
+AT5G47910	GO:0006952	IMP	defense response
+AT5G47910	GO:0007231	IMP	osmosensory signaling pathway
+AT5G47910	GO:0007231	IMP	osmosensory signaling pathway
+AT5G47910	GO:0009408	IMP	response to heat
+AT5G47910	GO:0009408	IMP	response to heat
+AT5G47910	GO:0009611	IEP	response to wounding
+AT5G47910	GO:0009611	IEP	response to wounding
+AT5G47910	GO:0033500	IMP	carbohydrate homeostasis
+AT5G47910	GO:0033500	IMP	carbohydrate homeostasis
+AT5G47910	GO:0043069	IGI	negative regulation of programmed cell death
+AT5G47910	GO:0043069	IGI	negative regulation of programmed cell death
+AT5G47910	GO:0050832	IMP	defense response to fungus
+AT5G47910	GO:0050832	IMP	defense response to fungus
+AT5G47910	GO:0071456	HEP	cellular response to hypoxia
+AT5G47910	GO:0071456	HEP	cellular response to hypoxia
+AT5G47910	GO:0072593	IGI	reactive oxygen species metabolic process
+AT5G47910	GO:0072593	IGI	reactive oxygen species metabolic process
+AT5G47910	GO:0072593	IMP	reactive oxygen species metabolic process
+AT5G47910	GO:0072593	IMP	reactive oxygen species metabolic process
+AT5G51060	GO:0009060	IMP	aerobic respiration
+AT5G51060	GO:0009060	IMP	aerobic respiration
+AT5G51060	GO:0010053	IMP	root epidermal cell differentiation
+AT5G51060	GO:0010053	IMP	root epidermal cell differentiation
+AT5G51060	GO:0033198	IMP	response to ATP
+AT5G51060	GO:0033198	IMP	response to ATP
+AT5G51760	GO:0009737	IMP	response to abscisic acid
+AT5G51760	GO:0009737	IMP	response to abscisic acid
+AT5G52300	GO:0009409	IEP	response to cold
+AT5G52300	GO:0009409	IEP	response to cold
+AT5G52300	GO:0009414	IEP	response to water deprivation
+AT5G52300	GO:0009414	IEP	response to water deprivation
+AT5G52300	GO:0009651	IEP	response to salt stress
+AT5G52300	GO:0009651	IEP	response to salt stress
+AT5G52300	GO:0009737	IEP	response to abscisic acid
+AT5G52300	GO:0009737	IEP	response to abscisic acid
+AT5G52300	GO:0009738	IEP	abscisic acid-activated signaling pathway
+AT5G52300	GO:0009738	IEP	abscisic acid-activated signaling pathway
+AT5G52300	GO:0010150	IMP	leaf senescence
+AT5G52300	GO:0010150	IMP	leaf senescence
+AT5G52310	GO:0000302	IEP	response to reactive oxygen species
+AT5G52310	GO:0000302	IEP	response to reactive oxygen species
+AT5G52310	GO:0006970	IGI	response to osmotic stress
+AT5G52310	GO:0006970	IGI	response to osmotic stress
+AT5G52310	GO:0007623	IEP	circadian rhythm
+AT5G52310	GO:0007623	IEP	circadian rhythm
+AT5G52310	GO:0009269	IMP	response to desiccation
+AT5G52310	GO:0009409	IEP	response to cold
+AT5G52310	GO:0009409	IEP	response to cold
+AT5G52310	GO:0009414	IEP	response to water deprivation
+AT5G52310	GO:0009414	IEP	response to water deprivation
+AT5G52310	GO:0009609	IEP	response to symbiotic bacterium
+AT5G52310	GO:0009609	IEP	response to symbiotic bacterium
+AT5G52310	GO:0009611	IEP	response to wounding
+AT5G52310	GO:0009611	IEP	response to wounding
+AT5G52310	GO:0009651	IEP	response to salt stress
+AT5G52310	GO:0009651	IEP	response to salt stress
+AT5G52310	GO:0009737	IEP	response to abscisic acid
+AT5G52310	GO:0009737	IEP	response to abscisic acid
+AT5G52310	GO:0010150	IMP	leaf senescence
+AT5G52310	GO:0010150	IMP	leaf senescence
+AT5G52310	GO:0010555	IEP	response to mannitol
+AT5G52310	GO:0010555	IEP	response to mannitol
+AT5G52310	GO:0042538	IEP	hyperosmotic salinity response
+AT5G52310	GO:0042538	IEP	hyperosmotic salinity response
+AT5G52310	GO:1902074	IEP	response to salt
+AT5G52310	GO:1902074	IEP	response to salt
+AT5G52310	GO:2000280	IDA	regulation of root development
+AT5G52310	GO:2000280	IDA	regulation of root development
+AT5G53160	GO:0009737	IDA	response to abscisic acid
+AT5G53160	GO:0009737	IDA	response to abscisic acid
+AT5G53160	GO:0009738	IDA	abscisic acid-activated signaling pathway
+AT5G53160	GO:0009738	IDA	abscisic acid-activated signaling pathway
+AT5G53160	GO:0009789	IMP	positive regulation of abscisic acid-activated signaling pathway
+AT5G53160	GO:0009789	IMP	positive regulation of abscisic acid-activated signaling pathway
+AT5G57050	GO:0006469	IDA	negative regulation of protein kinase activity
+AT5G57050	GO:0006469	IDA	negative regulation of protein kinase activity
+AT5G57050	GO:0006970	IMP	response to osmotic stress
+AT5G57050	GO:0006970	IMP	response to osmotic stress
+AT5G57050	GO:0009408	IMP	response to heat
+AT5G57050	GO:0009408	IMP	response to heat
+AT5G57050	GO:0009414	IMP	response to water deprivation
+AT5G57050	GO:0009414	IMP	response to water deprivation
+AT5G57050	GO:0009737	IMP	response to abscisic acid
+AT5G57050	GO:0009737	IMP	response to abscisic acid
+AT5G57050	GO:0009788	IGI	negative regulation of abscisic acid-activated signaling pathway
+AT5G57050	GO:0010205	IMP	photoinhibition
+AT5G57050	GO:0010205	IMP	photoinhibition
+AT5G57050	GO:1902456	IMP	regulation of stomatal opening
+AT5G57050	GO:1902456	IMP	regulation of stomatal opening
+AT5G59220	GO:0009414	IEP	response to water deprivation
+AT5G59220	GO:0009414	IEP	response to water deprivation
+AT5G59220	GO:0009658	IMP	chloroplast organization
+AT5G59220	GO:0009658	IMP	chloroplast organization
+AT5G59220	GO:0009737	IEP	response to abscisic acid
+AT5G59220	GO:0009737	IEP	response to abscisic acid
+AT5G59220	GO:0009788	IGI	negative regulation of abscisic acid-activated signaling pathway
+AT5G59220	GO:0009788	IGI	negative regulation of abscisic acid-activated signaling pathway
+AT5G59220	GO:0010118	IMP	stomatal movement
+AT5G59220	GO:0010118	IMP	stomatal movement
+AT5G59220	GO:0010150	IMP	leaf senescence
+AT5G59220	GO:0010150	IMP	leaf senescence
+AT5G63650	GO:0006970	IDA	response to osmotic stress
+AT5G63650	GO:0006970	IDA	response to osmotic stress
+AT5G63650	GO:0006970	IGI	response to osmotic stress
+AT5G63650	GO:0006970	IGI	response to osmotic stress
+AT5G63650	GO:0009651	IDA	response to salt stress
+AT5G63650	GO:0009651	IDA	response to salt stress
+AT5G66400	GO:0009414	IEP	response to water deprivation
+AT5G66400	GO:0009414	IEP	response to water deprivation
+AT5G66400	GO:0009631	IGI	cold acclimation
+AT5G66400	GO:0009631	IGI	cold acclimation
+AT5G66400	GO:0009737	IEP	response to abscisic acid
+AT5G66400	GO:0009737	IEP	response to abscisic acid
+AT5G66400	GO:0009961	IEP	response to 1-aminocyclopropane-1-carboxylic acid
+AT5G66400	GO:0009961	IEP	response to 1-aminocyclopropane-1-carboxylic acid
+AT5G66880	GO:0006970	IDA	response to osmotic stress
+AT5G66880	GO:0006970	IDA	response to osmotic stress
+AT5G66880	GO:0006970	IGI	response to osmotic stress
+AT5G66880	GO:0006970	IGI	response to osmotic stress
+AT5G66880	GO:0009414	IGI	response to water deprivation
+AT5G66880	GO:0009414	IGI	response to water deprivation
+AT5G66880	GO:0009651	IDA	response to salt stress
+AT5G66880	GO:0009651	IDA	response to salt stress
+AT5G66880	GO:0009737	IDA	response to abscisic acid
+AT5G66880	GO:0009737	IDA	response to abscisic acid
+AT5G66880	GO:0009739	IGI	response to gibberellin
+AT5G66880	GO:0009739	IGI	response to gibberellin
+AT5G66880	GO:0009789	IGI	positive regulation of abscisic acid-activated signaling pathway
+AT5G66880	GO:0010029	IGI	regulation of seed germination
+AT5G66880	GO:0010029	IGI	regulation of seed germination
+AT5G67030	GO:0006970	IMP	response to osmotic stress
+AT5G67030	GO:0009408	IMP	response to heat
+AT5G67030	GO:0009408	IMP	response to heat
+AT5G67030	GO:0009414	IMP	response to water deprivation
+AT5G67030	GO:0009414	IMP	response to water deprivation
+AT5G67030	GO:0010114	IEP	response to red light
+AT5G67030	GO:0010114	IEP	response to red light
+AT5G67030	GO:0016123	IMP	xanthophyll biosynthetic process
+AT5G67030	GO:0016123	IMP	xanthophyll biosynthetic process
+Os01g0859300	GO:0006355	IDA	regulation of transcription, DNA-templated
+Os01g0859300	GO:0009409	IMP	response to cold
+Os01g0859300	GO:0009414	IMP	response to water deprivation
+Os01g0859300	GO:0009651	IMP	response to salt stress
+Os01g0859300	GO:0009737	IMP	response to abscisic acid
+Os01g0859300	GO:0009738	IDA	abscisic acid-activated signaling pathway
+Os01g0859300	GO:0009845	IMP	seed germination
+Os01g0859300	GO:0010152	IMP	pollen maturation
+Os01g0859300	GO:0090351	IMP	seedling development
+Os02g0255500	GO:0009409	IMP	response to cold
+Os02g0255500	GO:0009414	IMP	response to water deprivation
+Os02g0255500	GO:0009738	IDA	abscisic acid-activated signaling pathway
+Os02g0255500	GO:0009738	IMP	abscisic acid-activated signaling pathway
+Os02g0255500	GO:0009845	IMP	seed germination
+Os02g0255500	GO:1905183	IDA	negative regulation of protein serine/threonine phosphatase activity
+Os02g0551100	GO:0006468	IDA	protein phosphorylation
+Os02g0766700	GO:0009414	IMP	response to water deprivation
+Os02g0766700	GO:0009651	IMP	response to salt stress
+Os02g0766700	GO:0009738	IDA	abscisic acid-activated signaling pathway
+Os03g0268600	GO:0009738	IMP	abscisic acid-activated signaling pathway
+Os03g0268600	GO:0009845	IMP	seed germination
+Os03g0268600	GO:0090351	IMP	seedling development
+Os03g0610900	GO:0009738	IDA	abscisic acid-activated signaling pathway
+Os03g0610900	GO:0009738	IMP	abscisic acid-activated signaling pathway
+Os03g0764800	GO:0009738	IDA	abscisic acid-activated signaling pathway
+Os04g0432000	GO:0042742	IEP	defense response to bacterium
+Os04g0448900	GO:0009414	IMP	response to water deprivation
+Os04g0448900	GO:0009688	IMP	abscisic acid biosynthetic process
+Os04g0448900	GO:0016123	IMP	xanthophyll biosynthetic process
+Os04g0448900	GO:0050891	IMP	multicellular organismal water homeostasis
+Os05g0213500	GO:0006970	IMP	response to osmotic stress
+Os05g0213500	GO:0009414	IMP	response to water deprivation
+Os05g0213500	GO:0009651	IMP	response to salt stress
+Os05g0213500	GO:0009738	IDA	abscisic acid-activated signaling pathway
+Os05g0213500	GO:0009738	IMP	abscisic acid-activated signaling pathway
+Os05g0213500	GO:0009845	IMP	seed germination
+Os05g0213500	GO:0090351	IMP	seedling development
+Os05g0213500	GO:1905183	IDA	negative regulation of protein serine/threonine phosphatase activity
+Os05g0537400	GO:0009738	IMP	abscisic acid-activated signaling pathway
+Os05g0572700	GO:0009788	IMP	negative regulation of abscisic acid-activated signaling pathway
+Os05g0572700	GO:0010030	IMP	positive regulation of seed germination
+Os05g0592800	GO:0009414	IMP	response to water deprivation
+Os05g0592800	GO:0009788	IMP	negative regulation of abscisic acid-activated signaling pathway
+Os05g0592800	GO:0048364	IMP	root development
+Os06g0211200	GO:0006355	IDA	regulation of transcription, DNA-templated
+Os06g0211200	GO:0009414	IMP	response to water deprivation
+Os06g0211200	GO:0009651	IMP	response to salt stress
+Os06g0211200	GO:0009789	IMP	positive regulation of abscisic acid-activated signaling pathway
+Os06g0562200	GO:0009409	IMP	response to cold
+Os06g0562200	GO:0009414	IMP	response to water deprivation
+Os06g0562200	GO:0009738	IMP	abscisic acid-activated signaling pathway
+Os06g0562200	GO:0009845	IMP	seed germination
+Os06g0562200	GO:1905183	IDA	negative regulation of protein serine/threonine phosphatase activity
+Os07g0622000	GO:0006468	IDA	protein phosphorylation
+Os07g0622000	GO:0009738	IMP	abscisic acid-activated signaling pathway
+Os07g0622000	GO:0009845	IMP	seed germination
+Os07g0622000	GO:0090351	IMP	seedling development
+Os08g0472000	GO:0006355	IDA	regulation of transcription, DNA-templated
+Os08g0472000	GO:0009738	IDA	abscisic acid-activated signaling pathway
+Os10g0573400	GO:0009738	IDA	abscisic acid-activated signaling pathway
+Os10g0573400	GO:1905183	IDA	negative regulation of protein serine/threonine phosphatase activity
+Zm00001eb058470	GO:2000070	IMP	regulation of response to water deprivation
+Zm00001eb060250	GO:0009851	IDA	auxin biosynthetic process

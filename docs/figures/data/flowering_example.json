@@ -1,0 +1,62 @@
+{
+ "gwas": {
+  "both": 1,
+  "athOnly": 10,
+  "osaOnly": 16,
+  "neither": 20
+ },
+ "curated": {
+  "both": 13,
+  "athOnly": 7,
+  "osaOnly": 4,
+  "neither": 23
+ },
+ "example": [
+  {
+   "gene": "PHYA",
+   "athGwas": false,
+   "athFlorid": true,
+   "floridPathway": [
+    "Photoperiod pathway",
+    "Time-course regulation of photoperiodic pathway"
+   ],
+   "rice": [
+    {
+     "label": "PHYA",
+     "curated": true
+    }
+   ]
+  },
+  {
+   "gene": "PHYB",
+   "athGwas": false,
+   "athFlorid": true,
+   "floridPathway": [
+    "Photoperiod pathway",
+    "Time-course regulation of photoperiodic pathway"
+   ],
+   "rice": [
+    {
+     "label": "PHYB",
+     "curated": true
+    }
+   ]
+  },
+  {
+   "gene": "ELF3",
+   "athGwas": false,
+   "athFlorid": true,
+   "floridPathway": [
+    "Temperature pathway",
+    "Circadian clock overview",
+    "Photoperiod pathway"
+   ],
+   "rice": [
+    {
+     "label": "Hd17",
+     "curated": true
+    }
+   ]
+  }
+ ]
+}

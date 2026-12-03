@@ -129,15 +129,16 @@ function applyContext(): void {
   renderStats();
 }
 
-async function relayout(): Promise<void> {
-  await net.layout(layoutOptions());
+async function relayout(incremental = false): Promise<void> {
+  await net.layout({ ...layoutOptions(), incremental });
   renderStats();
   renderLegend();
 }
 
 async function refresh(): Promise<void> {
   applyContext();
-  await relayout();
+  // switching a condition keeps nodes near where they were (a fresh layout moved them 2-4x further)
+  await relayout(true);
 }
 
 $('mode').addEventListener('change', async (e) => {

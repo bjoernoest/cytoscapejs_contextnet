@@ -6,6 +6,7 @@ built from public sources instead of the synthetic demo generator.
 - `photorespiration.json`: the glycolate pathway across chloroplast, peroxisome, mitochondrion and cytosol.
 - `aba_drought.json`: ABA perception, signalling, biosynthesis and transport, with expression for six conditions.
 - `flowering_time.json`: two organisms (Ath, Osa) with a **trait overlay** (flowering time), for finding connected proteins that lack the annotation.
+- `photo_core.json`: photorespiration rebuilt with the `aba_core` pipeline (PLAZA orthogroups, ATTED-II co-expression and direct STRING evidence as layers; no expression data). Until DeepLoc is run on `raw/photo_core/proteins.fasta`, its compartments are the annotated ones (`compartment_source: annotated`).
 - `aba_core.json`: the core ABA module (PYR/PYL – clade A PP2C – SnRK2 – ABF, biosynthesis, transport, channels) in Ath, Osa and Zma, built so that the cross-species comparison is not circular (see below).
 
 The tables below are generated from the JSON (`npx tsx scripts/datasets/summary.ts`); `--check` fails when they, or a manifest, disagree with the data.
@@ -15,6 +16,7 @@ The tables below are generated from the JSON (`npx tsx scripts/datasets/summary.
 | File | Species | Proteins | Edges (within species) | Orthogroups | Localisation curated / GO / inherited / none | STRING cut-off | Expression |
 |---|---|---|---|---|---|---|---|
 | `aba_core.json` | Ath / Osa / Zma | 352 (100 / 113 / 139) | 1426 (528 / 187 / 711) | 17 | 122 / 94 / 0 / 136 | see below | 3 conditions |
+| `photo_core.json` | Ath / Osa / Zma | 170 (57 / 56 / 57) | 963 (600 / 154 / 209) | 22 | 108 / 23 / 0 / 39 | see below | none |
 | `photorespiration.json` | Ath / Osa / Zma | 78 (32 / 23 / 23) | 118 (80 / 28 / 10) | 23 | 59 / 12 / 7 / 0 | 0.95 / 0.7 / 0.3 | none |
 | `aba_drought.json` | Ath / Osa / Zma | 84 (36 / 22 / 26) | 85 (61 / 23 / 1) | 24 | 48 / 25 / 11 / 0 | 0.95 / 0.7 / 0.3 | 6 conditions |
 | `flowering_time.json` | Ath / Osa | 141 (66 / 75) | 287 (112 / 175) | 47 | 93 / 28 / 10 / 10 | see below | none |
@@ -84,7 +86,7 @@ It is meant for the collapsed orthogroup view (pie = species) with `setBubbleBy(
 
 ## Core ABA module with independent evidence layers (`aba_core.json`)
 
-Built by `scripts/datasets/build-aba-core.ts` (`--assemble-only` offline from `raw/aba_core/`). Each layer comes from a different kind of evidence, so that "recorded in all species" is not true by construction:
+Built by `scripts/datasets/build-core.ts aba_core` (`--assemble-only` offline from `raw/aba_core/`). Each layer comes from a different kind of evidence, so that "recorded in all species" is not true by construction:
 
 - **Gene set from sequence only.** The 36 Arabidopsis seeds (`seeds/aba_drought.tsv`) are mapped to their PLAZA 5.0 Monocots OrthoFinder orthogroups, and every Arabidopsis, rice and maize member is kept, paralogs included. No protein is added through an interaction. Orthogroups with more than 60 members are dropped (AP2/ERF with DREB2A, CPK6, CYP707A and ABCG40; listed in the manifest), so ABA catabolism and the ABCG40 importer are not part of this module.
 - **`role`** is the role of the seed that brought the orthogroup in (receptor, PP2C, SnRK2, bZIP, biosynthesis, ...). It comes from gene families, not from compartments or edges, so it can serve as an independent label for checking the layout.
@@ -92,3 +94,7 @@ Built by `scripts/datasets/build-aba-core.ts` (`--assemble-only` offline from `r
 - **Edge layer `string`**: STRING 12.5 direct (not transferred) experimental or database subscore ≥ 400, as context. STRING is not used for the comparison: inside this gene set, rice and maize have almost no directly measured STRING co-expression (0 and 1 pairs); nearly all of their STRING evidence is transferred from other species.
 - **Compartments**: UniProt curated subcellular location, else GO cellular component; never inherited from an ortholog (`localisation_source`). Proteins without either are unassigned.
 - **Expression**: ABA in Arabidopsis (`ABA_Ath`, E-GEOD-114379, 100 µM ABA vs none) and rice (`ABA_Osa_root_3h`, `ABA_Osa_shoot_3h`, GEO GSE39429: 50 µM ABA and mock co-hybridised on each two-colour array, log2 ratio; root n = 3, shoot n = 2, one-sample t-test). No usable maize ABA data: the GSE132167 count matrix covers too few of these genes by reference ID.
+
+### FLOR-ID curated key (`flowering_time.json`)
+
+`trait_curated` marks flowering genes from hand-curated sources in both species: the 306 Arabidopsis genes of FLOR-ID (Bouché et al. 2016; the site is offline, so the list is read from its last Internet Archive snapshot into `raw/flowering_time/florid_genes.tsv`, with its pathways as `florid_pathway`) and the funRiceGenes genes for rice. The GWAS-based `trait` key is kept, so curated-against-curated and GWAS-against-curated can be compared (`scripts/flowering-example.ts`).

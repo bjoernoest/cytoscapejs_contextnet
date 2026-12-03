@@ -1,0 +1,307 @@
+agi	symbol	name	category	pathways
+AT1G01040	DCL1	DICER-LIKE 1	General	microRNA biosynthesis; General processes & autonomous pathway
+AT1G01060	LHY	LATE ELONGATED HYPOCOTYL	Circadian Clock Photoperiodism, light perception and signaling	Circadian clock overview
+AT1G02400	GA2ox6	GIBBERELLIN 2-OXIDASE 6	Hormones	Hormone pathway; Photoperiod pathway
+AT1G02740	MRG2	MORF RELATED GENE2	General	Time-course regulation of photoperiodic pathway; General processes & autonomous pathway
+AT1G04400	CRY2	CRYPTOCHROME 2	Photoperiodism, light perception and signaling	Photoperiod pathway; Time-course regulation of photoperiodic pathway
+AT1G04870	ATPRMT10	ARABIDOPSIS THALIANA PROTEIN ARGININE METHYLTRANSFERASE 10	General	General processes & autonomous pathway
+AT1G05830	ATX2	TRITHORAX-LIKE PROTEIN 2	General	Time-course regulation of photoperiodic pathway; FLC regulation through protein complexes; General processes & autonomous pathway
+AT1G06040	STO	SALT TOLERANCE	Photoperiodism, light perception and signaling	Photoperiod pathway
+AT1G08260	ESD7, TIL1, ABO4	EARLY IN SHORT DAYS 7 , TILTED 1 , ABA OVERLY SENSITIVE 4	General	General processes & autonomous pathway
+AT1G08970	NF-YC9, HAP5C	NUCLEAR FACTOR Y, SUBUNIT C9 , HEME ACTIVATOR PROTEIN (YEAST) HOMOLOG 5C	Photoperiodism, light perception and signaling	Hormone pathway; Photoperiod pathway; Time-course regulation of photoperiodic pathway
+AT1G09570	PHYA	PHYTOCHROME A	Photoperiodism, light perception and signaling	Photoperiod pathway; Time-course regulation of photoperiodic pathway
+AT1G10120	CIB4	CRYPTOCHROME-INTERACTING BASIC-HELIX-LOOP-HELIX 4	Photoperiodism, light perception and signaling	
+AT1G10570	OTS2	OVERLY TOLERANT TO SALT 2	General	General processes & autonomous pathway
+AT1G12910	LWD1, ATAN11	LIGHT-REGULATED WD 1, ANTHOCYANIN11	Circadian Clock	Circadian clock overview
+AT1G14400	UBC1	UBIQUITIN CARRIER PROTEIN 1	General	FLC regulation through protein complexes; General processes & autonomous pathway
+AT1G14920	GAI, RGA2	GIBBERELLIC ACID INSENSITIVE, RESTORATION ON GROWTH ON AMMONIA 2	Hormones	Hormone pathway; Gibberellin metabolism; Gibberellin receptors; Aging pathway; Photoperiod pathway
+AT1G15550	GA3OX1	GIBBERELLIN 3-OXIDASE 1	Hormones	Hormone pathway; Gibberellin metabolism; Photoperiod pathway
+AT1G15750	TPL	TOPLESS	Aging Photoperiodism, light perception and signaling	Aging pathway; Photoperiod pathway; Mains targets of ABC(E)genes
+AT1G17760	CSTF77	CLEAVAGE STIMULATING FACTOR 77	General	Vernalization; General processes & autonomous pathway
+AT1G18450	ARP4	ACTIN-RELATED PROTEIN 4	General	FLC regulation through protein complexes; General processes & autonomous pathway
+AT1G19330	AFR2	SAP30 FUNCTION-RELATED 2	Photoperiodism, light perception and signaling	Time-course regulation of photoperiodic pathway
+AT1G22770	GI	GIGANTEA	Circadian Clock Photoperiodism, light perception and signaling	Overview; Aging pathway; Circadian clock overview; Photoperiod pathway; Time-course regulation of photoperiodic pathway; Sugar pathway
+AT1G25540	PFT1, MED25	PHYTOCHROME AND FLOWERING TIME 1, MEDIATOR25	Photoperiodism, light perception and signaling	Photoperiod pathway
+AT1G25560	TEM1, EDF1	TEMPRANILLO 1 , ETHYLENE RESPONSE DNA BINDING FACTOR 1	Photoperiodism, light perception and signaling	Hormone pathway; Photoperiod pathway; Time-course regulation of photoperiodic pathway
+AT1G26260	CIB5	CRYPTOCHROME-INTERACTING BASIC-HELIX-LOOP-HELIX 5	Photoperiodism, light perception and signaling	
+AT1G26830	CUL3A	CULLIN 3A	Vernalization	Vernalization
+AT1G28520	VOZ1	VASCULAR PLANT ONE ZINC FINGER PROTEIN 1	Photoperiodism, light perception and signaling	Photoperiod pathway
+AT1G30040	GA2ox2	GIBBERELLIN 2-OXIDASE 2	Hormones	Hormone pathway; Photoperiod pathway
+AT1G30970	SUF4	SUPPRESSOR OF FRIGIDA4	Vernalization	FLC regulation through protein complexes
+AT1G31814	FRL2	FRIGIDA LIKE 2	Vernalization	FLC regulation through protein complexes
+AT1G32230	RCD1	RADICAL-INDUCED CELL DEATH 1	General	General processes & autonomous pathway
+AT1G35460	FBH1	FLOWERING BHLH 1	Photoperiodism, light perception and signaling	Photoperiod pathway; Time-course regulation of photoperiodic pathway
+AT1G47990	GA2ox4	GIBBERELLIN 2-OXIDASE 4	Hormones	Hormone pathway; Photoperiod pathway
+AT1G50700	CPK33	CALCIUM DEPENDENT PROTEIN KINASE 33	Photoperiodism, light perception and signaling	Photoperiod pathway
+AT1G50960	GA2ox7	GIBBERELLIN 2-OXIDASE 7	Hormones	Hormone pathway; Photoperiod pathway
+AT1G51140	FBH3, AKS1, BHLH122	FLOWERING BHLH 3 , ABA-RESPONSIVE KINASE SUBSTRATE 1 , BASIC HELIX-LOOP-HELIX 122	Photoperiodism, light perception and signaling	Photoperiod pathway; Time-course regulation of photoperiodic pathway
+AT1G51450	ASH2R, TRO	ARABIDOPSIS ASH2 RELATIVE, TRAUCO	General	FLC regulation through protein complexes; General processes & autonomous pathway
+AT1G52740	HTA9	HISTONE H2A 9	General	General processes & autonomous pathway
+AT1G53090	SPA4	SPA1-RELATED 4	Photoperiodism, light perception and signaling	Photoperiod pathway
+AT1G53160	SPL4	SQUAMOSA PROMOTER BINDING PROTEIN-LIKE 4	Aging Photoperiodism, light perception and signaling Hormones	Overview; Hormone pathway; Aging pathway; Photoperiod pathway; Sugar pathway
+AT1G54440	RRP6L1	AtRRP6L1	General	General processes & autonomous pathway
+AT1G54830	NF-YC3	NUCLEAR FACTOR Y, SUBUNIT C3	Photoperiodism, light perception and signaling	Hormone pathway; Photoperiod pathway; Time-course regulation of photoperiodic pathway
+AT1G55250	HUB2	HISTONE MONO-UBIQUITINATION 2	General	FLC regulation through protein complexes; General processes & autonomous pathway
+AT1G55325	MED13, GCT, MAB2	MEDIATOR 13, GRAND CENTRAL, MACCHI-BOU 2	General	General processes & autonomous pathway
+AT1G57820	VIM1, ORTH2	VARIANT IN METHYLATION 1, ORTHRUS 2	General	General processes & autonomous pathway
+AT1G60220	OTS1, ULP1D	OVERLY TOLERANT TO SALT 1, UB-LIKE PROTEASE 1D	General	General processes & autonomous pathway
+AT1G61040	VIP5	VERNALIZATION INDEPENDENCE 5	General	FLC regulation through protein complexes; General processes & autonomous pathway
+AT1G62830	LDL1	LSD1-LIKE 1	General	Time-course regulation of photoperiodic pathway; General processes & autonomous pathway
+AT1G65480	FT	FLOWERING LOCUS T	Flowering time integrator	Overview; Temperature pathway; Hormone pathway; Aging pathway; Circadian clock overview; Photoperiod pathway; Time-course regulation of photoperiodic pathway; Sugar pathway; Specification of flower mersitems; Vernalization
+AT1G66050	VIM2	VARIANT IN METHYLATION 2	General	General processes & autonomous pathway
+AT1G66350	RGL1	RGA-LIKE PROTEIN 1	Hormones	Hormone pathway; Gibberellin metabolism; Gibberellin receptors; Aging pathway; Photoperiod pathway
+AT1G66650	AT-STUbl4	AT-STUbl4	Photoperiodism, light perception and signaling	Photoperiod pathway
+AT1G68050	FKF1, ADO3	FLAVIN-BINDING, KELCH REPEAT, F BOX 1 , ADAGIO 3	Photoperiodism, light perception and signaling	Circadian clock overview; Photoperiod pathway; Time-course regulation of photoperiodic pathway
+AT1G68840	TEM2, RAV2	TEMPRANILLO 2 , RELATED TO ABI3/VP1 2	Ambient temperature Photoperiodism, light perception and signaling	Temperature pathway; Hormone pathway; Photoperiod pathway; Time-course regulation of photoperiodic pathway
+AT1G69120	AP1	APETALA1	Flower development and meristem identity	Overview; Temperature pathway; Aging pathway; Photoperiod pathway; Sugar pathway; Mains targets of ABC(E)genes; Kinetics of ABC(E) genes expression; Specification of flower mersitems; Vernalization
+AT1G69570	CDF5	CYCLING DOF FACTOR 5	Photoperiodism, light perception and signaling	
+AT1G71800	CSTF64	CLEAVAGE STIMULATING FACTOR 64	General	Vernalization; General processes & autonomous pathway
+AT1G72390	PHL	PHYTOCHROME-DEPENDENT LATE-FLOWERING	Photoperiodism, light perception and signaling	Photoperiod pathway; Time-course regulation of photoperiodic pathway
+AT1G75060	AFR1	SAP30 FUNCTION-RELATED 1	Photoperiodism, light perception and signaling	Time-course regulation of photoperiodic pathway
+AT1G76710	SDG26, ASHH1	SET DOMAIN GROUP 26, ASH1-RELATED PROTEIN 1	General	General processes & autonomous pathway
+AT1G77080	FLM, MAF1, AGL27	FLOWERING LOCUS M, MADS AFFECTING FLOWERING 1, AGAMOUS-LIKE 27	Ambient temperature Vernalization	Overview; Temperature pathway; FLC regulation during a cold period
+AT1G77300	EFS, SDG8	EARLY FLOWERING IN SHORT DAYS , SET DOMAIN GROUP 8	General	Time-course regulation of photoperiodic pathway; FLC regulation through protein complexes; General processes & autonomous pathway
+AT1G78440	GA2ox1	GIBBERELLIN 2-OXIDASE 1	Hormones	Hormone pathway; Photoperiod pathway
+AT1G78580	TPS1	TREHALOSE-6-PHOSPHATE SYNTHASE 1	Sugar	Aging pathway; Sugar pathway
+AT1G79430	APL, WDY, FE	ALTERED PHLOEM DEVELOPMENT, WOODY, FE	Photoperiodism, light perception and signaling	Photoperiod pathway
+AT1G79460	GA2, ATKS1	GA REQUIRING 2 , ARABIDOPSIS THALIANA ENT-KAURENE SYNTHASE 1	Hormones	Hormone pathway
+AT1G79730	ELF7	EARLY FLOWERING 7	General	FLC regulation through protein complexes; General processes & autonomous pathway
+AT1G80070	PRP8, SUS2, EMB33	PRE-MRNA PROCESSING 8, ABNORMAL SUSPENSOR 2, EMBRYO DEFECTIVE 33	General	General processes & autonomous pathway
+AT1G80340	GA3OX2	GIBBERELLIN 3-OXIDASE 2	Hormones	Hormone pathway; Gibberellin metabolism; Photoperiod pathway
+AT2G01570	RGA1	REPRESSOR OF GA1-3 1	Hormones	Hormone pathway; Gibberellin metabolism; Gibberellin receptors; Aging pathway; Photoperiod pathway
+AT2G02760	UBC2	UBIQUITIN CARRIER PROTEIN 2	General	FLC regulation through protein complexes; General processes & autonomous pathway
+AT2G03500	EFM	EARLY FLOWERING MYB FLOWERING	Ambient temperature	Temperature pathway
+AT2G06210	ELF8, VIP6	EARLY FLOWERING 8, VERNALIZATION INDEPENDENCE 6	General	FLC regulation through protein complexes; General processes & autonomous pathway
+AT2G13540	ABH1, CBP80	ABA HYPERSENSITIVE 1 , CAP-BINDING PROTEIN 80	General	microRNA biosynthesis; FLC regulation through protein complexes; General processes & autonomous pathway
+AT2G17290	CPK6	CALCIUM DEPENDENT PROTEIN KINASE 6	Photoperiodism, light perception and signaling	Photoperiod pathway
+AT2G17770	FDP, BZIP27	FD PARALOG, BASIC REGION/LEUCINE ZIPPER MOTIF 27	Photoperiodism, light perception and signaling	Temperature pathway; Hormone pathway; Aging pathway; Photoperiod pathway; Sugar pathway
+AT2G18790	PHYB	PHYTOCHROME B	Photoperiodism, light perception and signaling	Photoperiod pathway; Time-course regulation of photoperiodic pathway
+AT2G18880	VIL3, VEL2	VIN3-LIKE 3 , VERNALIZATION5/VIN3-LIKE 2	Vernalization	FLC regulation through protein complexes; FLC regulation during a cold period
+AT2G18915	LKP2	LOV KELCH PROTEIN 2	Circadian Clock Photoperiodism, light perception and signaling	Circadian clock overview; Photoperiod pathway
+AT2G19425	MIR156G	MICRORNA156G	Aging	Overview; Hormone pathway; Aging pathway; Sugar pathway
+AT2G19520	FVE, MSI4	FVE , MULTICOPY SUPPRESSOR OF IRA1 4	General	Temperature pathway; FLC regulation through protein complexes; General processes & autonomous pathway
+AT2G20570	GLK1, GPRI1	GOLDEN2-LIKE 1, GBFS PRO-RICH REGION-INTERACTING FACTOR 1	General	General processes & autonomous pathway
+AT2G21070	FIO1	FIONA 1	Circadian Clock	Circadian clock overview
+AT2G21660	GRP7, CCR2	GLYCINE-RICH RNA-BINDING PROTEIN 7, COLD, CIRCADIAN RHYTHM, AND RNA BINDING 2	General	General processes & autonomous pathway
+AT2G22370	MED18	MEDIATOR 18	General	General processes & autonomous pathway
+AT2G22540	SVP	SHORT VEGETATIVE PHASE	Flowering time integrator	Overview; Temperature pathway; Aging pathway; Photoperiod pathway; Mains targets of ABC(E)genes; Specification of flower mersitems; Vernalization
+AT2G22630	AGL17	AGAMOUS-LIKE 17	Photoperiodism, light perception and signaling	Photoperiod pathway
+AT2G23380	CLF, SDG1	CURLY LEAF , SETDOMAIN GROUP 1	General Vernalization	Time-course regulation of photoperiodic pathway; Mains targets of ABC(E)genes; FLC regulation through protein complexes; General processes & autonomous pathway
+AT2G23740	SUVR5	SU(VAR)3-9-RELATED PROTEIN 5	General	General processes & autonomous pathway
+AT2G25095	MIR156A	MICRORNA156A	Aging	Overview; Hormone pathway; Aging pathway; Sugar pathway
+AT2G25930	ELF3	EARLY FLOWERING 3	Circadian Clock Photoperiodism, light perception and signaling	Temperature pathway; Circadian clock overview; Photoperiod pathway
+AT2G27550	ATC	ARABIDOPSIS THALIANA CENTRORADIALIS	Photoperiodism, light perception and signaling	Photoperiod pathway
+AT2G28056	MIR172A	MICRORNA172A	Aging Photoperiodism, light perception and signaling	Overview; Temperature pathway; Hormone pathway; Aging pathway; Photoperiod pathway; Time-course regulation of photoperiodic pathway; Sugar pathway; Mains targets of ABC(E)genes; Kinetics of ABC(E) genes expression
+AT2G28550	TOE1, RAP2.7	TARGET OF EARLY ACTIVATION TAGGED 1 , RELATED TO AP2.7	Aging Photoperiodism, light perception and signaling	Temperature pathway; Hormone pathway; Aging pathway; Photoperiod pathway; Time-course regulation of photoperiodic pathway; Mains targets of ABC(E)genes; Vernalization
+AT2G28830	PUB12	PLANT U-BOX 12	General	General processes & autonomous pathway
+AT2G30120	FLX	FLC EXPRESSOR	Vernalization	FLC regulation through protein complexes
+AT2G30140	UGT87A2	UDP-GLUCOSYL TRANSFERASE 87A2	General	General processes & autonomous pathway
+AT2G31650	ATX1, SDG27	HOMOLOGUE OF TRITHORAX 1 , SET DOMAIN PROTEIN 27	General	Time-course regulation of photoperiodic pathway; Mains targets of ABC(E)genes; FLC regulation through protein complexes; General processes & autonomous pathway
+AT2G32950	COP1	CONSTITUTIVE PHOTOMORPHOGENIC 1	Photoperiodism, light perception and signaling	Photoperiod pathway; Time-course regulation of photoperiodic pathway
+AT2G33810	SPL3	SQUAMOSA PROMOTER BINDING PROTEIN-LIKE 3	Aging Photoperiodism, light perception and signaling Hormones	Overview; Hormone pathway; Aging pathway; Photoperiod pathway; Sugar pathway
+AT2G33835	FES1	FRIGIDA-ESSENTIAL 1	Vernalization	FLC regulation through protein complexes
+AT2G34140	CDF4	CYCLING DOF FACTOR 4	Photoperiodism, light perception and signaling	
+AT2G34555	GA2ox3	GIBBERELLIN 2-OXIDASE 3	Hormones	Hormone pathway; Photoperiod pathway
+AT2G34720	NF-YA4	NUCLEAR FACTOR Y SUBUNIT A4	Photoperiodism, light perception and signaling	Hormone pathway; Photoperiod pathway; Time-course regulation of photoperiodic pathway
+AT2G34880	JMJ15, MEE27	JUMONJI DOMAIN-CONTAINING PROTEIN 15, MATERNAL EFFECT EMBRYO ARREST 27	General	General processes & autonomous pathway
+AT2G35510	SRO1	SIMILAR TO RCD ONE 1	General	General processes & autonomous pathway
+AT2G37630	AS1	ASYMMETRIC LEAVES 1	Photoperiodism, light perception and signaling	Hormone pathway; Photoperiod pathway; Time-course regulation of photoperiodic pathway
+AT2G38810	HTA8	HISTONE H2A 8	General	General processes & autonomous pathway
+AT2G38880	NF-YB1, HAP3A	NUCLEAR FACTOR Y, SUBUNIT B1, HEME ACTIVATOR PROTEIN (YEAST) HOMOLOG 3A	Photoperiodism, light perception and signaling	Hormone pathway; Photoperiod pathway; Time-course regulation of photoperiodic pathway
+AT2G39250	SNZ	SCHNARCHZAPFEN	Aging Photoperiodism, light perception and signaling	Temperature pathway; Aging pathway; Photoperiod pathway; Time-course regulation of photoperiodic pathway
+AT2G39810	ESD6, HOS1	EARLY IN SHORT DAYS 6, HIGH EXPRESSION OF OSMOTICALLY RESPONSIVE GENES 1	Photoperiodism, light perception and signaling	Photoperiod pathway; Time-course regulation of photoperiodic pathway
+AT2G40080	ELF4	EARLY FLOWERING 4	Circadian Clock Photoperiodism, light perception and signaling	Temperature pathway; Circadian clock overview; Photoperiod pathway
+AT2G42200	SPL9	SQUAMOSA PROMOTER BINDING PROTEIN-LIKE 9	Aging	Overview; Hormone pathway; Aging pathway; Sugar pathway
+AT2G42280	FBH4, AKS3	FLOWERING BHLH 4, ABA-RESPONSIVE KINASE SUBSTRATE 3	Photoperiodism, light perception and signaling	Photoperiod pathway; Time-course regulation of photoperiodic pathway
+AT2G42400	VOZ2	VASCULAR PLANT ONE ZINC FINGER PROTEIN 2	Photoperiodism, light perception and signaling	Photoperiod pathway
+AT2G43010	PIF4	PHYTOCHROME INTERACTING FACTOR 4	Ambient temperature	Overview; Temperature pathway; Hormone pathway; Gibberellin metabolism; Circadian clock overview; Photoperiod pathway
+AT2G43410	FPA	FPA	General	Vernalization; General processes & autonomous pathway
+AT2G44150	SDG7, ASSH3	SET DOMAIN-CONTAINING PROTEIN 7, HISTONE-LYSINE N-METHYLTRANSFERASE ASHH3	Vernalization	Vernalization
+AT2G44680	CKB4	CASEIN KINASE II BETA SUBUNIT 4	Circadian Clock	Circadian clock overview
+AT2G44950	HUB1	HISTONE MONO-UBIQUITINATION 1	General	FLC regulation through protein complexes; General processes & autonomous pathway
+AT2G45430	AHL22	AT-HOOK MOTIF NUCLEAR-LOCALIZED PROTEIN 22	General	Time-course regulation of photoperiodic pathway; General processes & autonomous pathway
+AT2G45650	AGL6	AGAMOUS-LIKE 6	General	General processes & autonomous pathway
+AT2G45660	SOC1, AGL20	SUPPRESSOR OF OVEREXPRESSION OF CO 1 , AGAMOUS-LIKE 20	Flowering time integrator	Overview; Temperature pathway; Hormone pathway; Aging pathway; Photoperiod pathway; Sugar pathway; Mains targets of ABC(E)genes; Specification of flower mersitems; Vernalization
+AT2G46020	BRM, CHR2	BRAHMA, CHROMATIN REMODELING 2	General	General processes & autonomous pathway
+AT2G46260	LRB1	LIGHT-RESPONSE BTB 1	Vernalization	Vernalization
+AT2G46340	SPA1	SPA1-RELATED 1	Photoperiodism, light perception and signaling	Photoperiod pathway; Time-course regulation of photoperiodic pathway
+AT2G46790	PRR9	PSEUDO-RESPONSE REGULATOR 9	Circadian Clock	Circadian clock overview
+AT2G46830	CCA1	CIRCADIAN CLOCK ASSOCIATED 1	Circadian Clock	Circadian clock overview
+AT2G47700	RFI2	RED AND FAR-RED INSENSITIVE 2	Photoperiodism, light perception and signaling	Photoperiod pathway
+AT2G48160	HULK2	HUA2 LIKE 2	General	General processes & autonomous pathway
+AT3G01090	AKIN10, SNRK1.1	ARABIDOPSIS SNF1 KINASE HOMOLOG 10 , SNF1-RELATED PROTEIN KINASE 1.1	Sugar	Sugar pathway
+AT3G01460	MBD9	METHYL-CPG-BINDING DOMAIN 9	General	General processes & autonomous pathway
+AT3G02885	GASA5	GAST1 PROTEIN HOMOLOG 5	Hormones	Hormone pathway
+AT3G03450	RGL2	RGA-LIKE PROTEIN 2	Hormones	Hormone pathway; Gibberellin metabolism; Gibberellin receptors; Aging pathway; Photoperiod pathway
+AT3G04030	MYR2	MYB-RELATED PROTEIN 2	Photoperiodism, light perception and signaling	Photoperiod pathway
+AT3G04610	FLK	FLOWERING LOCUS KH DOMAIN	General	General processes & autonomous pathway
+AT3G05120	GID1A	GA INSENSITIVE DWARF 1A	Hormones	Hormone pathway; Gibberellin metabolism; Gibberellin receptors; Aging pathway; Photoperiod pathway
+AT3G07650	COL9	CONSTANS-LIKE 9	Photoperiodism, light perception and signaling	Photoperiod pathway
+AT3G10390	FLD, RSI1	FLOWERING LOCUS D , REDUCED SYSTEMIC IMMUNITY 1	General	FLC regulation through protein complexes; General processes & autonomous pathway
+AT3G11435	MIR172C	MICRORNA172C	Aging Photoperiodism, light perception and signaling	Overview; Temperature pathway; Hormone pathway; Aging pathway; Photoperiod pathway; Time-course regulation of photoperiodic pathway; Sugar pathway; Mains targets of ABC(E)genes; Kinetics of ABC(E) genes expression
+AT3G11910	UBP13	UBIQUITIN-SPECIFIC PROTEASE 13	General	General processes & autonomous pathway
+AT3G12810	PIE1	PHOTOPERIOD-INDEPENDENT EARLY FLOWERING 1	General	FLC regulation through protein complexes; General processes & autonomous pathway
+AT3G13682	LDL2	LSD1-LIKE 2	General	Time-course regulation of photoperiodic pathway; General processes & autonomous pathway
+AT3G15270	SPL5	SQUAMOSA PROMOTER BINDING PROTEIN-LIKE 5	Aging Photoperiodism, light perception and signaling Hormones	Overview; Hormone pathway; Aging pathway; Photoperiod pathway; Sugar pathway
+AT3G15354	SPA3	SPA1-RELATED 3	Photoperiodism, light perception and signaling	Photoperiod pathway
+AT3G18550	BRC1, TCP18	BRANCHED 1 , TCP DOMAIN PROTEIN 18	Flower development and meristem identity	Photoperiod pathway; Specification of flower mersitems
+AT3G18990	VRN1	REDUCED VERNALIZATION RESPONSE 1	Vernalization	FLC regulation through protein complexes
+AT3G19140	DNF	DAY NEUTRAL FLOWERING	Photoperiodism, light perception and signaling	Photoperiod pathway; Time-course regulation of photoperiodic pathway
+AT3G20740	FIE1, FIS3	FERTILIZATION-INDEPENDENT ENDOSPERM 1 , FERTILIZATION INDEPENDENT SEED 3	General	Mains targets of ABC(E)genes; FLC regulation through protein complexes; General processes & autonomous pathway
+AT3G20810	JMJ30	JUMONJI 30	General	Temperature pathway; Time-course regulation of photoperiodic pathway; General processes & autonomous pathway
+AT3G22380	TIC	TIME FOR COFFEE	Circadian Clock	Circadian clock overview
+AT3G22590	PHP, CDC73	PLANT HOMOLOGOUS TO PARAFIBROMIN , CDC73	Vernalization	FLC regulation through protein complexes
+AT3G23060	AtBMI1C	BMI1C	General	FLC regulation through protein complexes; General processes & autonomous pathway
+AT3G24440	VIL1, VRN5	VIN3-LIKE 1, VERNALIZATION 5	Vernalization	FLC regulation through protein complexes; FLC regulation during a cold period
+AT3G26640	LWD2	LIGHT-REGULATED WD 2	Circadian Clock	Circadian clock overview
+AT3G26744	ICE1, SCRM	INDUCER OF CBF EXPRESSION 1 , SCREAM	Vernalization	Vernalization
+AT3G28730	SSRP1, HMG, NFD	STRUCTURE SPECIFIC RECOGNITION PROTEIN 1, HIGH MOBILITY GROUP, NUCLEOSOME/CHROMATIN ASSEMBLY FACTOR D	General	FLC regulation through protein complexes; General processes & autonomous pathway
+AT3G28910	MYB30	MYB DOMAIN PROTEIN 30	General	General processes & autonomous pathway
+AT3G33520	ARP6, SUF3, ESD1	ACTIN-RELATED PROTEIN 6 , SUPPRESSOR OF FRIGIDA3 , EARLY IN SHORT DAYS 1	General	Temperature pathway; FLC regulation through protein complexes; General processes & autonomous pathway
+AT3G43190	SUS4	SUCROSE SYNTHASE 4	Sugar	Sugar pathway
+AT3G43920	DCL3	DICER-LIKE 3	General	General processes & autonomous pathway
+AT3G44110	ATJ3	DNAJ HOMOLOG 3	General	General processes & autonomous pathway
+AT3G44680	HDA9	HISTONE DEACETYLASE 9	General	General processes & autonomous pathway
+AT3G45880	JMJ32, JMJD5	JUMONJI 32, JUMONJI DOMAIN CONTAINING 5	General	General processes & autonomous pathway
+AT3G46510	PUB13	PLANT U-BOX 13	General	General processes & autonomous pathway
+AT3G46640	LUX, PCL1	LUX ARRHYTHMO, PHYTOCLOCK 1	Circadian Clock	Temperature pathway; Circadian clock overview
+AT3G47500	CDF3	CYCLING DOF FACTOR 3	Photoperiodism, light perception and signaling	Photoperiod pathway; Time-course regulation of photoperiodic pathway
+AT3G48430	REF6, JMJ12	RELATIVE OF EARLY FLOWERING 6 , JUMONJI DOMAIN-CONTAINING PROTEIN 12	General	Time-course regulation of photoperiodic pathway; General processes & autonomous pathway
+AT3G49600	UBP26	UBIQUITIN-SPECIFIC PROTEASE 26	General	Vernalization; General processes & autonomous pathway
+AT3G49660	WDR5A	HUMAN WDR5 HOMOLOG A	Vernalization	FLC regulation through protein complexes
+AT3G54500	LNK2	NIGHT LIGHT-INDUCIBLE AND CLOCK-REGULATED 2	Circadian Clock	Circadian clock overview
+AT3G54560	HTA11	HISTONE H2A 11	General	General processes & autonomous pathway
+AT3G54990	SMZ	SCHLAFMUTZE	Aging Photoperiodism, light perception and signaling	Temperature pathway; Hormone pathway; Aging pathway; Photoperiod pathway; Time-course regulation of photoperiodic pathway; Vernalization
+AT3G57230	AGL16	AGAMOUS-LIKE 16	General	General processes & autonomous pathway
+AT3G57300	INO80	INOSITOL REQUIRING 80	General	General processes & autonomous pathway
+AT3G57390	AGL18	AGAMOUS-LIKE 18	Photoperiodism, light perception and signaling	Time-course regulation of photoperiodic pathway
+AT3G57920	SPL15	SQUAMOSA PROMOTER BINDING PROTEIN-LIKE 15	Aging	Aging pathway; Vernalization
+AT3G59060	PIF5, PIL6	PHYTOCHROME-INTERACTING FACTOR 5, PHYTOCHROME INTERACTING FACTOR 3-LIKE 6	Ambient temperature	Temperature pathway
+AT3G60250	CKB3	CASEIN KINASE II BETA SUBUNIT 3	Circadian Clock	Circadian clock overview
+AT3G61600	LRB2, POB1	LIGHT-RESPONSE BTB 2, POZ/BTB CONTAININ G-PROTEIN 1	Vernalization	Vernalization
+AT3G63010	GID1B	GA INSENSITIVE DWARF 1B	Hormones	Hormone pathway; Gibberellin receptors; Aging pathway; Photoperiod pathway
+AT3G63070	HULK3	HUA2 LIKE 3	General	General processes & autonomous pathway
+AT4G00450	MED12, CCT, CRP	MEDIATOR 12, CENTER CITY, CRYPTIC PRECOCIOUS	General	General processes & autonomous pathway
+AT4G00650	FRI	FRIGIDA	Vernalization	FLC regulation through protein complexes; FLC regulation during a cold period
+AT4G00830	LIF2	LHP1-INTERACTING FACTOR	General	FLC regulation through protein complexes; General processes & autonomous pathway
+AT4G02560	LD	LUMINIDEPENDENS	General	General processes & autonomous pathway
+AT4G02780	GA1	GA REQUIRING 1	Hormones	Hormone pathway
+AT4G03090	AtNDX	NODULIN HOMEOBOX	General	Vernalization; General processes & autonomous pathway
+AT4G04920	MED16, SFR6	MEDIATOR 16, SENSITIVE TO FREEZING 6	General	General processes & autonomous pathway
+AT4G08920	CRY1	CRYPTOCHROME 1	Photoperiodism, light perception and signaling	Photoperiod pathway; Time-course regulation of photoperiodic pathway
+AT4G09180	FBH2	FLOWERING BHLH 2	Photoperiodism, light perception and signaling	Photoperiod pathway; Time-course regulation of photoperiodic pathway
+AT4G10180	DET1, FUS2	DE-ETIOLATED 1 , FUSCA 2	General Photoperiodism, light perception and signaling	General processes & autonomous pathway
+AT4G10710	SPT16	SPT16	General	FLC regulation through protein complexes; General processes & autonomous pathway
+AT4G11880	XAL2, AGL14	XAANTAL2, AGAMOUS-LIKE 14	Flower development and meristem identity	Specification of flower mersitems
+AT4G14540	NF-YB3, HAP3C	NUCLEAR FACTOR Y, SUBUNIT B3, HEME ACTIVATOR PROTEIN (YEAST) HOMOLOG 3C	Photoperiodism, light perception and signaling	Hormone pathway; Photoperiod pathway; Time-course regulation of photoperiodic pathway
+AT4G15880	ESD4	EARLY IN SHORT DAYS 4	General	General processes & autonomous pathway
+AT4G16250	PHYD	PHYTOCHROME D	Photoperiodism, light perception and signaling	Photoperiod pathway
+AT4G16280	FCA	FCA	Ambient temperature General	Temperature pathway; Aging pathway; Vernalization; General processes & autonomous pathway
+AT4G16845	VRN2	REDUCED VERNALIZATION RESPONSE 2	Vernalization	FLC regulation through protein complexes
+AT4G18130	PHYE	PHYTOCHROME E	Photoperiodism, light perception and signaling	Photoperiod pathway
+AT4G20370	TSF	TWIN SISTER OF FT	Flowering time integrator	Overview; Temperature pathway; Hormone pathway; Photoperiod pathway
+AT4G20400	JMJ14, PKDM7B, JMJ4	JUMONJI 14 , PKDM7B , JUMONJI 4	General	Time-course regulation of photoperiodic pathway; General processes & autonomous pathway
+AT4G21200	GA2ox8	GIBBERELLIN 2-OXIDASE 8	Hormones	Hormone pathway; Photoperiod pathway
+AT4G22140	EBS	EARLY BOLTING IN SHORT DAYS	Photoperiodism, light perception and signaling	Time-course regulation of photoperiodic pathway
+AT4G22950	AGL19	AGAMOUS-LIKE 19	Vernalization	Vernalization
+AT4G23100	CAD2, RML1, GSH1	CADMIUM SENSITIVE 2 , ROOT MERISTEMLESS 1 , GLUTAMATE-CYSTEINE LIGASE	General	General processes & autonomous pathway
+AT4G24540	AGL24	AGAMOUS-LIKE 24	Flower development and meristem identity Flowering time integrator	Overview; Mains targets of ABC(E)genes; Specification of flower mersitems; Vernalization
+AT4G24620	PGI1	PHOSPHOGLUCOSE ISOMERASE 1	Sugar	Sugar pathway
+AT4G24680	MOS1	MODIFIER OF SNC1	General	General processes & autonomous pathway
+AT4G25420	GA20ox1	GIBBERELLIN 20-OXIDASE 1	Hormones	Hormone pathway; Gibberellin metabolism; Photoperiod pathway
+AT4G25530	FWA, HDG6	FLOWERING WAGENINGEN, HOMEODOMAIN GLABROUS 6	General	General processes & autonomous pathway
+AT4G26440	WRKY34, MSP3	WRKY DNA-BINDING PROTEIN 34 , MICROSPORE-SPECIFIC PROMOTER 3	Vernalization	Vernalization
+AT4G28190	ULT1	ULTRAPETALA1	Flower development and meristem identity	Mains targets of ABC(E)genes
+AT4G29130	HXK1, GIN2	HEXOKINASE 1, GLUCOSE INSENSITIVE 2	Sugar	Aging pathway; Sugar pathway
+AT4G29830	VIP3, SKI8	VERNALIZATION INDEPENDENCE 3 , ARABIDOPSIS THALIANA HOMOLOG OF YEAST SKI8	General	FLC regulation through protein complexes; General processes & autonomous pathway
+AT4G30200	VIL2, VEL1	VIN3-LIKE 2, VERNALIZATION5/VIN3-LIKE 1	General Vernalization	FLC regulation through protein complexes; FLC regulation during a cold period; General processes & autonomous pathway
+AT4G30972	MIR156B	MICRORNA156B	Aging	Overview; Hormone pathway; Aging pathway; Sugar pathway
+AT4G31120	SKB1, PRMT5	SHK1 BINDING PROTEIN 1 , PROTEIN ARGININE METHYLTRANSFERASE 5	General	General processes & autonomous pathway
+AT4G31877	MIR156C	MICRORNA156C	Aging	Overview; Hormone pathway; Aging pathway; Sugar pathway
+AT4G32980	ATH1	HOMEOBOX GENE 1	Hormones	
+AT4G34530	CIB1	CRYPTOCHROME-INTERACTING BASIC-HELIX-LOOP-HELIX 1	Photoperiodism, light perception and signaling	Photoperiod pathway; Time-course regulation of photoperiodic pathway
+AT4G35900	FD	FD	Photoperiodism, light perception and signaling	Overview; Temperature pathway; Hormone pathway; Aging pathway; Photoperiod pathway; Sugar pathway; Mains targets of ABC(E)genes; Specification of flower mersitems; Vernalization
+AT4G36920	AP2	APETALA2	Flower development and meristem identity	Aging pathway; Photoperiod pathway; Time-course regulation of photoperiodic pathway; Mains targets of ABC(E)genes; Kinetics of ABC(E) genes expression; Specification of flower mersitems
+AT4G37280	MRG1	MORF RELATED GENE1	General	Time-course regulation of photoperiodic pathway; General processes & autonomous pathway
+AT4G38680	CSP2, GRP2	COLD SHOCK PROTEIN 2, GLYCINE RICH PROTEIN 2	General	General processes & autonomous pathway
+AT4G38960	BBX19	B-BOX DOMAIN PROTEIN 19	Photoperiodism, light perception and signaling	Photoperiod pathway
+AT4G39100	SHL1, SHL	SHORT LIFE1 , SHORT LIFE	General	General processes & autonomous pathway
+AT4G40060	HB16, ATHB16	HOMEOBOX PROTEIN 16 , ARABIDOPSIS THALIANA HOMEOBOX PROTEIN 16	Photoperiodism, light perception and signaling	
+AT5G02810	PRR7	PSEUDO-RESPONSE REGULATOR 7	Circadian Clock	Circadian clock overview
+AT5G03840	TFL1	TERMINAL FLOWER1	Flower development and meristem identity	Specification of flower mersitems
+AT5G04240	ELF6	EARLY FLOWERING 6	General	Time-course regulation of photoperiodic pathway; General processes & autonomous pathway
+AT5G04275	MIR172B	MICRORNA172B	Aging Photoperiodism, light perception and signaling	Overview; Temperature pathway; Hormone pathway; Aging pathway; Photoperiod pathway; Time-course regulation of photoperiodic pathway; Sugar pathway; Mains targets of ABC(E)genes; Kinetics of ABC(E) genes expression
+AT5G06170	SUC9	SUCROSE-PROTON SYMPORTER 9	Sugar	Sugar pathway
+AT5G06600	UBP12	UBIQUITIN-SPECIFIC PROTEASE 12	General	General processes & autonomous pathway
+AT5G06850	FTIP1	FT-INTERACTING PROTEIN 1	Photoperiodism, light perception and signaling	Photoperiod pathway
+AT5G07200	GA20OX3	GIBBERELLIN 20-OXIDASE 3	Hormones	Hormone pathway; Gibberellin metabolism; Photoperiod pathway
+AT5G09740	HAM2, HAG5, HAC11	HISTONE ACETYLTRANSFERASE OF THE MYST FAMILY 2, HISTONE ACETYLTRANSFERASE OF THE GNAT/MYST SUPERFAMILY 5, HISTONE ACETYLTRANSFERASE OF THE CBP FAMILY 11	General	General processes & autonomous pathway
+AT5G10140	FLC, AGL25, FLF	FLOWERING LOCUS C, AGAMOUS-LIKE 25, FLOWERING LOCUS F	Flowering time integrator	Overview; Photoperiod pathway; Vernalization; FLC regulation during a cold period
+AT5G10945	MIR156D	MICRORNA156D	Aging	Overview; Hormone pathway; Aging pathway; Sugar pathway
+AT5G11530	EMF1	EMBRYONIC FLOWER 1	General	Mains targets of ABC(E)genes; FLC regulation through protein complexes; General processes & autonomous pathway
+AT5G11977	MIR156E	MICRORNA156E	Aging	Overview; Hormone pathway; Aging pathway; Sugar pathway
+AT5G12840	NF-YA1, HAP2B	NUCLEAR FACTOR Y SUBUNIT A1, HEME ACTIVATOR PROTEIN (YEAST) HOMOLOG 2A	Photoperiodism, light perception and signaling	Photoperiod pathway
+AT5G13480	FY	FY	General	Vernalization; General processes & autonomous pathway
+AT5G13790	AGL15	AGAMOUS-LIKE 15	Photoperiodism, light perception and signaling	Time-course regulation of photoperiodic pathway
+AT5G14170	BAF60, CHC1	BAF60, CHC1	General	General processes & autonomous pathway
+AT5G15840	CO	CONSTANS	Photoperiodism, light perception and signaling	Overview; Circadian clock overview; Photoperiod pathway; Time-course regulation of photoperiodic pathway
+AT5G16320	FRL1, SUF8	FRIGIDA LIKE 1, SUPPRESSOR OF FRI 8	Vernalization	FLC regulation through protein complexes
+AT5G17490	RGL3	RGA-LIKE PROTEIN 3	Hormones	Hormone pathway; Gibberellin metabolism; Gibberellin receptors; Aging pathway; Photoperiod pathway
+AT5G17690	TFL2, LHP1	TERMINAL FLOWER 2, LIKE HETEROCHROMATIN PROTEIN 1	General	Time-course regulation of photoperiodic pathway; Mains targets of ABC(E)genes; FLC regulation through protein complexes; General processes & autonomous pathway
+AT5G18240	MYR1	MYB-RELATED PROTEIN 1	Photoperiodism, light perception and signaling	Photoperiod pathway
+AT5G20320	DCL4	DICER-LIKE 4	General	General processes & autonomous pathway
+AT5G23150	HUA2	ENHANCER OF AG-4 2	General	General processes & autonomous pathway
+AT5G23730	RUP2, EFO2	REPRESSOR OF UV-B PHOTOMORPHOGENESIS 2, EARLY FLOWERING BY OVEREXPRESSION 2	Photoperiodism, light perception and signaling	Photoperiod pathway
+AT5G24470	PRR5	PSEUDO-RESPONSE REGULATOR 5	Circadian Clock	Circadian clock overview
+AT5G24860	FPF1	FLOWERING PROMOTING FACTOR 1	Hormones	Hormone pathway
+AT5G26147	MIR156F	MICRORNA156F	Aging	Overview; Hormone pathway; Aging pathway; Sugar pathway
+AT5G27320	GID1C	GA INSENSITIVE DWARF 1C	Hormones	Hormone pathway; Gibberellin receptors; Aging pathway; Photoperiod pathway
+AT5G35840	PHYC	PHYTOCHROME C	Photoperiodism, light perception and signaling	Photoperiod pathway
+AT5G35910	RRP6L2	AtRRP6L2	General	General processes & autonomous pathway
+AT5G37055	SEF, SWC6	SERRATED LEAVES AND EARLY FLOWERING, ATSWC6	General	FLC regulation through protein complexes; General processes & autonomous pathway
+AT5G37260	RVE2, CIR1	REVEILLE 2, CIRCADIAN 1	Circadian Clock	
+AT5G39550	VIM3, ORTH1	VARIANT IN METHYLATION 3, ORTHRUS 1	General	General processes & autonomous pathway
+AT5G39660	CDF2	CYCLING DOF FACTOR 2	Photoperiodism, light perception and signaling	Photoperiod pathway; Time-course regulation of photoperiodic pathway
+AT5G40490	HLP1	HLP1	General	Vernalization; General processes & autonomous pathway
+AT5G42400	ATXR7, SDG25	ARABIDOPSIS TRITHORAX-RELATED 7 , SET DOMAIN PROTEIN 25	General	Time-course regulation of photoperiodic pathway; FLC regulation through protein complexes; General processes & autonomous pathway
+AT5G44160	IDD8, NUC	INDETERMINATE DOMAIN 8, NUTCRACKER	Sugar	Sugar pathway
+AT5G44190	GLK2	GOLDEN2-LIKE 2	General	General processes & autonomous pathway
+AT5G44200	CBP20	CAP-BINDING PROTEIN 20	General	microRNA biosynthesis; FLC regulation through protein complexes; General processes & autonomous pathway
+AT5G45600	YAF9A, TAF14B, GAS41	HOMOLOG OF YEAST YAF9 A, TBP-ASSOCIATED FACTOR 14B, GLIOMAS 41	General	FLC regulation through protein complexes; General processes & autonomous pathway
+AT5G46210	CUL4	CULLIN 4	General	Time-course regulation of photoperiodic pathway; General processes & autonomous pathway
+AT5G47640	NF-YB2, HAP3B	NUCLEAR FACTOR Y, SUBUNIT B2 , HEME ACTIVATOR PROTEIN (YEAST) HOMOLOG 3B	Photoperiodism, light perception and signaling	Hormone pathway; Photoperiod pathway; Time-course regulation of photoperiodic pathway
+AT5G48300	ADG1, APS1	ADP GLUCOSE PYROPHOSPHORYLASE 1 , ADP-GLUCOSE PYROPHOSPHORYLASE SMALL SUBUNIT 1	Sugar	Sugar pathway
+AT5G48560	CIB2	CRYPTOCHROME-INTERACTING BASIC-HELIX-LOOP-HELIX 2	Photoperiodism, light perception and signaling	
+AT5G48890	LATE	LATE FLOWERING	Photoperiodism, light perception and signaling	Photoperiod pathway
+AT5G49020	PRMT4A	PROTEIN ARGININE METHYLTRANSFERASE 4A	General	General processes & autonomous pathway
+AT5G51230	EMF2, CYR1	EMBRYONIC FLOWER 2, CYTOKININ RESISTANT 1	General	Mains targets of ABC(E)genes; FLC regulation through protein complexes; General processes & autonomous pathway
+AT5G51810	GA20ox2	GIBBERELLIN 20-OXIDASE 2	Hormones	Hormone pathway; Gibberellin metabolism; Photoperiod pathway
+AT5G51820	PGM1	PHOSPHOGLUCOMUTASE	Sugar	Sugar pathway
+AT5G55835	MIR156H	MICRORNA156H	Aging	Overview; Hormone pathway; Aging pathway; Sugar pathway
+AT5G57360	ZTL	ZEITLUPE	Circadian Clock Photoperiodism, light perception and signaling	Circadian clock overview; Photoperiod pathway
+AT5G57380	VIN3	VERNALIZATION INSENSITIVE 3	Vernalization	FLC regulation through protein complexes; FLC regulation during a cold period
+AT5G57660	COL5	CONSTANS-LIKE 5	Photoperiodism, light perception and signaling	Photoperiod pathway
+AT5G58230	MSI1	MULTICOPY SUPRESSOR OF IRA1	General	Photoperiod pathway; Time-course regulation of photoperiodic pathway; Mains targets of ABC(E)genes; FLC regulation through protein complexes; General processes & autonomous pathway
+AT5G59560	SRR1	SENSITIVITY TO RED LIGHT REDUCED 1	Circadian Clock Photoperiodism, light perception and signaling	Circadian clock overview; Photoperiod pathway
+AT5G60100	PRR3	PSEUDO-RESPONSE REGULATOR 3	Circadian Clock	Circadian clock overview
+AT5G60120	TOE2	TARGET OF EARLY ACTIVATION TAGGED 2	Aging Photoperiodism, light perception and signaling	Temperature pathway; Aging pathway; Photoperiod pathway; Time-course regulation of photoperiodic pathway
+AT5G60410	SIZ1	ATSIZ1	General	General processes & autonomous pathway
+AT5G60910	FUL, AGL8	FRUITFULL, AGAMOUS-LIKE 8	Flower development and meristem identity Flowering time integrator	Overview; Temperature pathway; Aging pathway; Photoperiod pathway; Sugar pathway; Vernalization
+AT5G61060	HDA5	HISTONE DEACETYLASE 5	General	FLC regulation through protein complexes; General processes & autonomous pathway
+AT5G61150	VIP4	VERNALIZATION INDEPENDENCE 4	General	FLC regulation through protein complexes; General processes & autonomous pathway
+AT5G61380	TOC1	TIMING OF CAB EXPRESSION 1	Circadian Clock	Circadian clock overview
+AT5G61850	LFY	LEAFY	Flower development and meristem identity Flowering time integrator	Overview; Temperature pathway; Hormone pathway; Aging pathway; Photoperiod pathway; Sugar pathway; Mains targets of ABC(E)genes; Kinetics of ABC(E) genes expression; Specification of flower mersitems; Vernalization
+AT5G61920	FLX4, FLL4	FLX-LIKE 4, FLOWERING LOCUS C EXPRESSOR-LIKE 4	Vernalization	FLC regulation through protein complexes
+AT5G62040	BFT	BROTHER OF FT	General	General processes & autonomous pathway
+AT5G62430	CDF1	CYCLING DOF FACTOR 1	Photoperiodism, light perception and signaling	Photoperiod pathway; Time-course regulation of photoperiodic pathway
+AT5G63110	HDA6, RTS1	HISTONE DEACETYLASE 6, RNA-MEDIATED TRANSCRIPTIONAL SILENCING 1	General	FLC regulation through protein complexes; General processes & autonomous pathway
+AT5G63470	NF-YC4	NUCLEAR FACTOR Y, SUBUNIT C4	Photoperiodism, light perception and signaling	Photoperiod pathway
+AT5G63960	GIS5, EMB2780	GIGANTEA SUPPRESSOR 5, EMBRYO DEFECTIVE 2780	General	General processes & autonomous pathway
+AT5G64170	LNK1	NIGHT LIGHT-INDUCIBLE AND CLOCK-REGULATED 1	Circadian Clock	Circadian clock overview
+AT5G64610	HAM1	HISTONE ACETYLTRANSFERASE OF THE MYST FAMILY 1	General	General processes & autonomous pathway
+AT5G64960	CDKC;2	CYCLIN-DEPENDENT KINASE C;2	General	Vernalization; General processes & autonomous pathway
+AT5G65050	MAF2, AGL31	MADS AFFECTING FLOWERING 2 , AGAMOUS-LIKE 31	Ambient temperature	Temperature pathway; FLC regulation during a cold period
+AT5G65060	MAF3, AGL70	MADS AFFECTING FLOWERING 3 , AGAMOUS-LIKE 70	Vernalization	FLC regulation during a cold period
+AT5G65070	MAF4, AGL69	MADS AFFECTING FLOWERING 4 , AGAMOUS-LIKE 69	Vernalization	FLC regulation during a cold period
+AT5G65080	MAF5, AGL68	MADS AFFECTING FLOWERING 5 , AGAMOUS-LIKE 68	Vernalization	FLC regulation during a cold period
+AT5G67180	TOE3	TARGET OF EARLY ACTIVATION TAGGED 3	Aging Photoperiodism, light perception and signaling	Aging pathway; Photoperiod pathway; Time-course regulation of photoperiodic pathway; Vernalization

@@ -45,5 +45,6 @@
       ],
       "description": "50 µM ABA vs mock (0.1 % ethanol) at the same time point, co-hybridised two-colour Agilent arrays, log2 ratio; root n = 3, shoot n = 2"
     }
-  ]
+  ],
+  "go": "PLAZA 5.0 Monocots GO (primary, not propagated), biological process with evidence EXP, IDA, IPI, IMP, IGI, IEP, HTP, HDA, HMP, HGI, HEP; GO releases/2026-07-26"
 }

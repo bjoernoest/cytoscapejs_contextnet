@@ -517,6 +517,8 @@
     "trait": "flowering time",
     "evidence": "literature",
     "support": "2 papers",
+    "trait_curated": "flowering time",
+    "curated_source": "funRiceGenes",
     "localisation_source": "curated",
     "origin": "STRING network"
    }
@@ -606,6 +608,12 @@
    ],
    "annotations": {
     "name": "Phytochrome",
+    "trait_curated": "flowering time",
+    "curated_source": "FLOR-ID",
+    "florid_pathway": [
+     "Photoperiod pathway",
+     "Time-course regulation of photoperiodic pathway"
+    ],
     "localisation_source": "inherited",
     "origin": "ortholog only"
    }
@@ -678,6 +686,8 @@
     "trait": "flowering time",
     "evidence": "literature",
     "support": "2 papers",
+    "trait_curated": "flowering time",
+    "curated_source": "funRiceGenes",
     "localisation_source": "curated",
     "origin": "STRING network"
    }
@@ -717,6 +727,8 @@
     "trait": "flowering time",
     "evidence": "literature",
     "support": "18 papers",
+    "trait_curated": "flowering time",
+    "curated_source": "funRiceGenes",
     "localisation_source": "curated",
     "origin": "STRING network"
    }
@@ -785,6 +797,12 @@
    ],
    "annotations": {
     "name": "Homeodomain-like superfamily protein",
+    "trait_curated": "flowering time",
+    "curated_source": "FLOR-ID",
+    "florid_pathway": [
+     "Temperature pathway",
+     "Circadian clock overview"
+    ],
     "localisation_source": "curated",
     "origin": "ortholog only"
    }
@@ -828,6 +846,14 @@
    ],
    "annotations": {
     "name": "Flowering time control protein FCA",
+    "trait_curated": "flowering time",
+    "curated_source": "FLOR-ID",
+    "florid_pathway": [
+     "Temperature pathway",
+     "Aging pathway",
+     "Vernalization",
+     "General processes & autonomous pathway"
+    ],
     "localisation_source": "curated",
     "origin": "ortholog only"
    }
@@ -914,6 +940,19 @@
     "trait": "flowering time",
     "evidence": "GWAS",
     "support": "6 studies",
+    "trait_curated": "flowering time",
+    "curated_source": "FLOR-ID",
+    "florid_pathway": [
+     "Overview",
+     "Temperature pathway",
+     "Hormone pathway",
+     "Aging pathway",
+     "Photoperiod pathway",
+     "Sugar pathway",
+     "Mains targets of ABC(E)genes",
+     "Specification of flower mersitems",
+     "Vernalization"
+    ],
     "localisation_source": "curated",
     "origin": "STRING network"
    }
@@ -953,6 +992,13 @@
    ],
    "annotations": {
     "name": "Protein EARLY FLOWERING 3",
+    "trait_curated": "flowering time",
+    "curated_source": "FLOR-ID",
+    "florid_pathway": [
+     "Temperature pathway",
+     "Circadian clock overview",
+     "Photoperiod pathway"
+    ],
     "localisation_source": "curated",
     "origin": "STRING network"
    }
@@ -967,6 +1013,12 @@
    ],
    "annotations": {
     "name": "Phytochrome B (Protein LONG HYPOCOTYL 3)",
+    "trait_curated": "flowering time",
+    "curated_source": "FLOR-ID",
+    "florid_pathway": [
+     "Photoperiod pathway",
+     "Time-course regulation of photoperiodic pathway"
+    ],
     "localisation_source": "curated",
     "origin": "STRING network"
    }
@@ -981,6 +1033,11 @@
    ],
    "annotations": {
     "name": "Phytochrome C",
+    "trait_curated": "flowering time",
+    "curated_source": "FLOR-ID",
+    "florid_pathway": [
+     "Photoperiod pathway"
+    ],
     "localisation_source": "go",
     "origin": "STRING network"
    }
@@ -1020,6 +1077,19 @@
    ],
    "annotations": {
     "name": "Floral homeotic protein APETALA 1",
+    "trait_curated": "flowering time",
+    "curated_source": "FLOR-ID",
+    "florid_pathway": [
+     "Overview",
+     "Temperature pathway",
+     "Aging pathway",
+     "Photoperiod pathway",
+     "Sugar pathway",
+     "Mains targets of ABC(E)genes",
+     "Kinetics of ABC(E) genes expression",
+     "Specification of flower mersitems",
+     "Vernalization"
+    ],
     "localisation_source": "curated",
     "origin": "STRING network"
    }
@@ -1034,6 +1104,12 @@
    ],
    "annotations": {
     "name": "E3 ubiquitin-protein ligase COP1 (EC 2.3.2.27) (Constitutive photomorphogenesis protein 1)",
+    "trait_curated": "flowering time",
+    "curated_source": "FLOR-ID",
+    "florid_pathway": [
+     "Photoperiod pathway",
+     "Time-course regulation of photoperiodic pathway"
+    ],
     "localisation_source": "curated",
     "origin": "STRING network"
    }
@@ -1047,6 +1123,11 @@
    ],
    "annotations": {
     "name": "Light-mediated development protein DET1",
+    "trait_curated": "flowering time",
+    "curated_source": "FLOR-ID",
+    "florid_pathway": [
+     "General processes & autonomous pathway"
+    ],
     "localisation_source": "curated",
     "origin": "STRING network"
    }
@@ -1063,6 +1144,8 @@
     "trait": "flowering time",
     "evidence": "literature",
     "support": "4 papers",
+    "trait_curated": "flowering time",
+    "curated_source": "funRiceGenes",
     "localisation_source": "curated",
     "origin": "STRING network"
    }
@@ -1121,6 +1204,8 @@
     "trait": "flowering time",
     "evidence": "literature",
     "support": "10 papers",
+    "trait_curated": "flowering time",
+    "curated_source": "funRiceGenes",
     "localisation_source": "curated",
     "origin": "STRING network"
    }
@@ -1137,6 +1222,8 @@
     "trait": "flowering time",
     "evidence": "literature",
     "support": "1 papers",
+    "trait_curated": "flowering time",
+    "curated_source": "funRiceGenes",
     "localisation_source": "curated",
     "origin": "STRING network"
    }
@@ -1153,6 +1240,8 @@
     "trait": "flowering time",
     "evidence": "literature",
     "support": "1 papers",
+    "trait_curated": "flowering time",
+    "curated_source": "funRiceGenes",
     "localisation_source": "curated",
     "origin": "STRING network"
    }
@@ -1169,6 +1258,8 @@
     "trait": "flowering time",
     "evidence": "literature",
     "support": "2 papers",
+    "trait_curated": "flowering time",
+    "curated_source": "funRiceGenes",
     "localisation_source": "go",
     "origin": "STRING network"
    }
@@ -1185,6 +1276,8 @@
     "trait": "flowering time",
     "evidence": "literature",
     "support": "3 papers",
+    "trait_curated": "flowering time",
+    "curated_source": "funRiceGenes",
     "localisation_source": "go",
     "origin": "STRING network"
    }
@@ -1214,6 +1307,8 @@
     "trait": "flowering time",
     "evidence": "literature",
     "support": "5 papers",
+    "trait_curated": "flowering time",
+    "curated_source": "funRiceGenes",
     "localisation_source": "go",
     "origin": "STRING network"
    }
@@ -1271,6 +1366,8 @@
     "trait": "flowering time",
     "evidence": "literature",
     "support": "1 papers",
+    "trait_curated": "flowering time",
+    "curated_source": "funRiceGenes",
     "localisation_source": "curated",
     "origin": "STRING network"
    }
@@ -1314,6 +1411,12 @@
    ],
    "annotations": {
     "name": "Cryptochrome-1 (AtCry) (Atcry1) (Blue light photoreceptor) (Protein BLUE LIGHT UNINHIBITED 1) (Protein ELONGATED HYPOCOTYL 4) (Protein OUT OF PHASE 2)",
+    "trait_curated": "flowering time",
+    "curated_source": "FLOR-ID",
+    "florid_pathway": [
+     "Photoperiod pathway",
+     "Time-course regulation of photoperiodic pathway"
+    ],
     "localisation_source": "curated",
     "origin": "STRING network"
    }
@@ -1577,6 +1680,8 @@
     "trait": "flowering time",
     "evidence": "literature",
     "support": "3 papers",
+    "trait_curated": "flowering time",
+    "curated_source": "funRiceGenes",
     "localisation_source": "curated",
     "origin": "STRING network"
    }
@@ -1593,6 +1698,8 @@
     "trait": "flowering time",
     "evidence": "literature",
     "support": "2 papers",
+    "trait_curated": "flowering time",
+    "curated_source": "funRiceGenes",
     "localisation_source": "curated",
     "origin": "STRING network"
    }
@@ -1619,6 +1726,11 @@
    ],
    "annotations": {
     "name": "Two-component response regulator-like APRR5",
+    "trait_curated": "flowering time",
+    "curated_source": "FLOR-ID",
+    "florid_pathway": [
+     "Circadian clock overview"
+    ],
     "localisation_source": "curated",
     "origin": "STRING network"
    }
@@ -1635,6 +1747,8 @@
     "trait": "flowering time",
     "evidence": "literature",
     "support": "2 papers",
+    "trait_curated": "flowering time",
+    "curated_source": "funRiceGenes",
     "localisation_source": "curated",
     "origin": "STRING network"
    }
@@ -1691,6 +1805,8 @@
     "trait": "flowering time",
     "evidence": "literature",
     "support": "1 papers",
+    "trait_curated": "flowering time",
+    "curated_source": "funRiceGenes",
     "localisation_source": "curated",
     "origin": "STRING network"
    }
@@ -1707,6 +1823,8 @@
     "trait": "flowering time",
     "evidence": "literature",
     "support": "2 papers",
+    "trait_curated": "flowering time",
+    "curated_source": "funRiceGenes",
     "localisation_source": "curated",
     "origin": "STRING network"
    }
@@ -1746,6 +1864,15 @@
    ],
    "annotations": {
     "name": "bZIP transcription factor 27 (AtbZIP27)",
+    "trait_curated": "flowering time",
+    "curated_source": "FLOR-ID",
+    "florid_pathway": [
+     "Temperature pathway",
+     "Hormone pathway",
+     "Aging pathway",
+     "Photoperiod pathway",
+     "Sugar pathway"
+    ],
     "localisation_source": "curated",
     "origin": "ortholog only"
    }
@@ -1775,6 +1902,8 @@
     "trait": "flowering time",
     "evidence": "literature",
     "support": "16 papers",
+    "trait_curated": "flowering time",
+    "curated_source": "funRiceGenes",
     "localisation_source": "curated",
     "origin": "STRING network"
    }
@@ -1937,6 +2066,8 @@
     "trait": "flowering time",
     "evidence": "literature",
     "support": "6 papers",
+    "trait_curated": "flowering time",
+    "curated_source": "funRiceGenes",
     "localisation_source": "curated",
     "origin": "STRING network"
    }
@@ -1967,6 +2098,8 @@
     "trait": "flowering time",
     "evidence": "literature",
     "support": "14 papers",
+    "trait_curated": "flowering time",
+    "curated_source": "funRiceGenes",
     "localisation_source": "curated",
     "origin": "STRING network"
    }
@@ -1980,6 +2113,11 @@
    ],
    "annotations": {
     "name": "Two-component response regulator-like APRR7",
+    "trait_curated": "flowering time",
+    "curated_source": "FLOR-ID",
+    "florid_pathway": [
+     "Circadian clock overview"
+    ],
     "localisation_source": "curated",
     "origin": "STRING network"
    }
@@ -2007,6 +2145,12 @@
    ],
    "annotations": {
     "name": "Adagio protein 1 (Clock-associated PAS protein ZTL) (F-box only protein 2b) (FBX2b) (Flavin-binding kelch repeat F-box protein 1-like protein 2) (FKF1-like protein 2) (LOV kelch protein 1)",
+    "trait_curated": "flowering time",
+    "curated_source": "FLOR-ID",
+    "florid_pathway": [
+     "Circadian clock overview",
+     "Photoperiod pathway"
+    ],
     "localisation_source": "curated",
     "origin": "STRING network"
    }
@@ -2023,6 +2167,8 @@
     "trait": "flowering time",
     "evidence": "literature",
     "support": "2 papers",
+    "trait_curated": "flowering time",
+    "curated_source": "funRiceGenes",
     "localisation_source": "curated",
     "origin": "STRING network"
    }
@@ -2049,6 +2195,8 @@
     "trait": "flowering time",
     "evidence": "literature",
     "support": "2 papers",
+    "trait_curated": "flowering time",
+    "curated_source": "funRiceGenes",
     "localisation_source": "none",
     "origin": "STRING network"
    }
@@ -2065,6 +2213,8 @@
     "trait": "flowering time",
     "evidence": "literature",
     "support": "2 papers",
+    "trait_curated": "flowering time",
+    "curated_source": "funRiceGenes",
     "localisation_source": "curated",
     "origin": "STRING network"
    }
@@ -2079,6 +2229,14 @@
    ],
    "annotations": {
     "name": "Histone H3-lysine(4) N-trimethyltransferase ATX1 (EC 2.1.1.354) (Protein SET DOMAIN GROUP 27) (Protein-lysine N-trimethyltransferase ATX1-SoloSET) (EC 2.1.1.-) (Trithorax-homolog protein 1)",
+    "trait_curated": "flowering time",
+    "curated_source": "FLOR-ID",
+    "florid_pathway": [
+     "Time-course regulation of photoperiodic pathway",
+     "Mains targets of ABC(E)genes",
+     "FLC regulation through protein complexes",
+     "General processes & autonomous pathway"
+    ],
     "localisation_source": "curated",
     "origin": "ortholog only"
    }
@@ -2093,6 +2251,13 @@
    ],
    "annotations": {
     "name": "Adagio protein 3 (F-box only protein 2a) (FBX2a)",
+    "trait_curated": "flowering time",
+    "curated_source": "FLOR-ID",
+    "florid_pathway": [
+     "Circadian clock overview",
+     "Photoperiod pathway",
+     "Time-course regulation of photoperiodic pathway"
+    ],
     "localisation_source": "curated",
     "origin": "STRING network"
    }
@@ -2122,6 +2287,8 @@
     "trait": "flowering time",
     "evidence": "literature",
     "support": "19 papers",
+    "trait_curated": "flowering time",
+    "curated_source": "funRiceGenes",
     "localisation_source": "curated",
     "origin": "STRING network"
    }
@@ -2162,6 +2329,11 @@
    ],
    "annotations": {
     "name": "Nuclear transcription factor Y subunit C-4",
+    "trait_curated": "flowering time",
+    "curated_source": "FLOR-ID",
+    "florid_pathway": [
+     "Photoperiod pathway"
+    ],
     "localisation_source": "curated",
     "origin": "ortholog only"
    }
@@ -2211,6 +2383,17 @@
     "trait": "flowering time",
     "evidence": "GWAS",
     "support": "9 studies",
+    "trait_curated": "flowering time",
+    "curated_source": "FLOR-ID",
+    "florid_pathway": [
+     "Overview",
+     "Temperature pathway",
+     "Aging pathway",
+     "Photoperiod pathway",
+     "Mains targets of ABC(E)genes",
+     "Specification of flower mersitems",
+     "Vernalization"
+    ],
     "localisation_source": "curated",
     "origin": "STRING network"
    }
@@ -2224,6 +2407,11 @@
    ],
    "annotations": {
     "name": "Two-component response regulator-like APRR1 (ABI3-interacting protein 1) (Pseudo-response regulator 1)",
+    "trait_curated": "flowering time",
+    "curated_source": "FLOR-ID",
+    "florid_pathway": [
+     "Circadian clock overview"
+    ],
     "localisation_source": "curated",
     "origin": "STRING network"
    }
@@ -2295,6 +2483,14 @@
     "trait": "flowering time",
     "evidence": "GWAS",
     "support": "6 studies",
+    "trait_curated": "flowering time",
+    "curated_source": "FLOR-ID",
+    "florid_pathway": [
+     "Overview",
+     "Photoperiod pathway",
+     "Vernalization",
+     "FLC regulation during a cold period"
+    ],
     "localisation_source": "curated",
     "origin": "STRING network"
    }
@@ -2324,6 +2520,8 @@
     "trait": "flowering time",
     "evidence": "literature",
     "support": "5 papers",
+    "trait_curated": "flowering time",
+    "curated_source": "funRiceGenes",
     "localisation_source": "curated",
     "origin": "STRING network"
    }
@@ -2338,6 +2536,16 @@
    ],
    "annotations": {
     "name": "Protein GIGANTEA",
+    "trait_curated": "flowering time",
+    "curated_source": "FLOR-ID",
+    "florid_pathway": [
+     "Overview",
+     "Aging pathway",
+     "Circadian clock overview",
+     "Photoperiod pathway",
+     "Time-course regulation of photoperiodic pathway",
+     "Sugar pathway"
+    ],
     "localisation_source": "curated",
     "origin": "STRING network"
    }
@@ -2367,6 +2575,8 @@
     "trait": "flowering time",
     "evidence": "literature",
     "support": "6 papers",
+    "trait_curated": "flowering time",
+    "curated_source": "funRiceGenes",
     "localisation_source": "curated",
     "origin": "STRING network"
    }

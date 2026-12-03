@@ -106,9 +106,10 @@ Every event is also emitted on the Cytoscape core as `contextnet:<name>`. Intera
 ### Statistics
 
 ```ts
-net.conservationTest({ permutations: 1000, seed: 1 });
+net.conservationTest({ permutations: 10000, seed: 1, minUnits: 3 });
 // is the overlap of the species' / groups' networks larger than chance? Orthogroup pairs with a
-// within-species interaction in >= 2 units, against degree-preserving edge swaps within each unit
+// within-species interaction in >= minUnits units (default 2), against degree-preserving edge swaps within each unit.
+// Use it on an evidence layer measured independently per species (net.setEdgeLayers(['coexpression'])).
 net.enrichment({ key: 'trait', set: 'active' });          // hypergeometric test + Benjamini-Hochberg
 net.enrichment({ key: 'compartment', set: { key: 'trait', value: 'flowering time' } });
 ```

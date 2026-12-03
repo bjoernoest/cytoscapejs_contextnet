@@ -1,0 +1,230 @@
+{
+  "title": "Photorespiration in A. thaliana, rice and maize (PLAZA orthogroups, ATTED-II co-expression)",
+  "dataset": "photo_core",
+  "fetched": "2026-12-03",
+  "plaza": "PLAZA 5.0 Monocots (https://ftp.psb.ugent.be/pub/plaza/plaza_public_monocots_05), OrthoFinder orthogroups (ORTHOFAM)",
+  "seedsWithoutOrthogroup": [],
+  "droppedOrthogroups": [],
+  "stringVersion": "12.5 (protein.links.full)",
+  "ambiguousStringIds": 24,
+  "atted": "ATTED-II v13.0 union co-expression, Zenodo 10.5281/zenodo.18688599 (CC BY 4.0)",
+  "expression": [],
+  "go": "PLAZA 5.0 Monocots GO (primary, not propagated), biological process with evidence EXP, IDA, IPI, IMP, IGI, IEP, HTP, HDA, HMP, HGI, HEP; GO releases/2026-07-26",
+  "config": {
+    "maxOrthogroupMembers": 60,
+    "coexpressionMinZ": 2,
+    "stringDirectMin": 400
+  },
+  "counts": {
+    "nodes": 170,
+    "perSpecies": {
+      "Ath": 57,
+      "Osa": 56,
+      "Zma": 57
+    },
+    "edges": 963,
+    "edgesPerSpecies": {
+      "Ath": 600,
+      "Osa": 154,
+      "Zma": 209
+    },
+    "edgesPerLayer": {
+      "coexpression": {
+        "Ath": 359,
+        "Osa": 147,
+        "Zma": 92
+      },
+      "string": {
+        "Ath": 241,
+        "Osa": 7,
+        "Zma": 117
+      }
+    },
+    "orthogroups": 22,
+    "conditions": 0,
+    "withoutCompartment": 39,
+    "multiLocalised": 10,
+    "withStringId": 165,
+    "withAttedId": 151,
+    "withExperimentalGoBp": {
+      "Ath": 35,
+      "Osa": 4,
+      "Zma": 3
+    }
+  },
+  "localisationSource": {
+    "curated": 108,
+    "go": 23,
+    "none": 39
+  },
+  "deeploc": {
+    "predicted": 0,
+    "withExperimentalAndPredicted": 0,
+    "experimentalOverlapsPrediction": 0,
+    "note": "DeepLoc 2.1 web server (Accurate, ProtT5), short output; predicted labels are the compartments, their probabilities the shares"
+  },
+  "orthogroupMembers": [
+    {
+      "id": "ORTHO05M000611",
+      "label": "HPR2/HPR3",
+      "Ath": 4,
+      "Osa": 8,
+      "Zma": 6
+    },
+    {
+      "id": "ORTHO05M000848",
+      "label": "RBCS1A",
+      "Ath": 4,
+      "Osa": 5,
+      "Zma": 2
+    },
+    {
+      "id": "ORTHO05M000879",
+      "label": "BASS6",
+      "Ath": 5,
+      "Osa": 5,
+      "Zma": 3
+    },
+    {
+      "id": "ORTHO05M000894",
+      "label": "GS2",
+      "Ath": 6,
+      "Osa": 4,
+      "Zma": 6
+    },
+    {
+      "id": "ORTHO05M000976",
+      "label": "GOX1/GOX2",
+      "Ath": 5,
+      "Osa": 4,
+      "Zma": 4
+    },
+    {
+      "id": "ORTHO05M001101",
+      "label": "BOU",
+      "Ath": 3,
+      "Osa": 4,
+      "Zma": 3
+    },
+    {
+      "id": "ORTHO05M001704",
+      "label": "RCA",
+      "Ath": 2,
+      "Osa": 2,
+      "Zma": 3
+    },
+    {
+      "id": "ORTHO05M001960",
+      "label": "CAT2/CAT1/CAT3",
+      "Ath": 3,
+      "Osa": 3,
+      "Zma": 3
+    },
+    {
+      "id": "ORTHO05M002427",
+      "label": "GDCH1/GDCH2",
+      "Ath": 3,
+      "Osa": 3,
+      "Zma": 5
+    },
+    {
+      "id": "ORTHO05M002733",
+      "label": "DiT2",
+      "Ath": 2,
+      "Osa": 3,
+      "Zma": 2
+    },
+    {
+      "id": "ORTHO05M002800",
+      "label": "PGLP1",
+      "Ath": 3,
+      "Osa": 3,
+      "Zma": 2
+    },
+    {
+      "id": "ORTHO05M003696",
+      "label": "mtLPD1/mtLPD2",
+      "Ath": 2,
+      "Osa": 1,
+      "Zma": 2
+    },
+    {
+      "id": "ORTHO05M003881",
+      "label": "SHMT1/SHMT2",
+      "Ath": 3,
+      "Osa": 1,
+      "Zma": 2
+    },
+    {
+      "id": "ORTHO05M004357",
+      "label": "GLU1/GLU2",
+      "Ath": 2,
+      "Osa": 1,
+      "Zma": 1
+    },
+    {
+      "id": "ORTHO05M004904",
+      "label": "GLDP1/GLDP2",
+      "Ath": 2,
+      "Osa": 2,
+      "Zma": 1
+    },
+    {
+      "id": "ORTHO05M005315",
+      "label": "GLYK",
+      "Ath": 1,
+      "Osa": 1,
+      "Zma": 2
+    },
+    {
+      "id": "ORTHO05M005474",
+      "label": "PLGG1",
+      "Ath": 1,
+      "Osa": 1,
+      "Zma": 2
+    },
+    {
+      "id": "ORTHO05M005932",
+      "label": "SGAT",
+      "Ath": 1,
+      "Osa": 1,
+      "Zma": 3
+    },
+    {
+      "id": "ORTHO05M006441",
+      "label": "GLDT",
+      "Ath": 1,
+      "Osa": 1,
+      "Zma": 1
+    },
+    {
+      "id": "ORTHO05M006763",
+      "label": "GGAT1/GGAT2",
+      "Ath": 2,
+      "Osa": 1,
+      "Zma": 2
+    },
+    {
+      "id": "ORTHO05M007543",
+      "label": "HPR1",
+      "Ath": 1,
+      "Osa": 1,
+      "Zma": 1
+    },
+    {
+      "id": "ORTHO05M007815",
+      "label": "DiT1",
+      "Ath": 1,
+      "Osa": 1,
+      "Zma": 1
+    }
+  ],
+  "method": {
+    "geneSet": "Seeds datasets/seeds/photorespiration.tsv mapped to PLAZA 5.0 Monocots OrthoFinder orthogroups; all Ath, Osa and Zma members kept; orthogroups with more than 60 members dropped (see droppedOrthogroups). No members are added through interactions.",
+    "roles": "annotations.role is the role of the seed that brought the orthogroup in, so it comes from gene families, not from compartments or edges",
+    "coexpression": "layer \"coexpression\": ATTED-II v13 union co-expression z >= 2, computed in each species from its own expression data",
+    "string": "layer \"string\": STRING 12.5 direct experiments or database subscore >= 400 (transferred evidence ignored)",
+    "localisation": "compartments = DeepLoc 2.1 predicted labels weighted by their probability (same method in every species); annotations.loc_experimental = UniProt curated subcellular location, else GO cellular component (localisation_source), never inherited from orthologs",
+    "expression": "none"
+  }
+}

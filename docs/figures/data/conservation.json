@@ -1,0 +1,189 @@
+{
+ "permutations": 10000,
+ "rows": [
+  {
+   "layer": "coexpression",
+   "minUnits": 2,
+   "orthogroupNull": {
+    "units": [
+     "Ath",
+     "Osa",
+     "Zma"
+    ],
+    "edgesPerUnit": {
+     "Ath": 48,
+     "Osa": 40,
+     "Zma": 36
+    },
+    "observed": 34,
+    "expected": 33.9233,
+    "sd": 2.2030472328119153,
+    "z": 0.03481541333188051,
+    "pValue": 0.575042495750425,
+    "permutations": 10000
+   },
+   "geneNull": {
+    "observed": 34,
+    "expected": 51.636,
+    "sd": 2.870871644640269,
+    "z": -6.1430820262986225,
+    "pValue": 1,
+    "edges": [
+     205,
+     183,
+     284
+    ],
+    "pairsPerSpecies": {
+     "observed": [
+      48,
+      40,
+      36
+     ],
+     "randomMean": [
+      76.1,
+      51.8,
+      49.4
+     ]
+    }
+   }
+  },
+  {
+   "layer": "coexpression",
+   "minUnits": 3,
+   "orthogroupNull": {
+    "units": [
+     "Ath",
+     "Osa",
+     "Zma"
+    ],
+    "edgesPerUnit": {
+     "Ath": 48,
+     "Osa": 40,
+     "Zma": 36
+    },
+    "observed": 18,
+    "expected": 11.0654,
+    "sd": 1.8649726110589393,
+    "z": 3.7183387889340125,
+    "pValue": 0.0007999200079992001,
+    "permutations": 10000
+   },
+   "geneNull": {
+    "observed": 18,
+    "expected": 27.2766,
+    "sd": 2.526755318585484,
+    "z": -3.671348757739305,
+    "pValue": 1,
+    "edges": [
+     205,
+     183,
+     284
+    ],
+    "pairsPerSpecies": {
+     "observed": [
+      48,
+      40,
+      36
+     ],
+     "randomMean": [
+      76.1,
+      51.8,
+      49.4
+     ]
+    }
+   }
+  },
+  {
+   "layer": "string",
+   "minUnits": 2,
+   "orthogroupNull": {
+    "units": [
+     "Ath",
+     "Osa",
+     "Zma"
+    ],
+    "edgesPerUnit": {
+     "Ath": 16,
+     "Osa": 3,
+     "Zma": 7
+    },
+    "observed": 7,
+    "expected": 5.0441,
+    "sd": 1.1114653345921304,
+    "z": 1.7597489900283285,
+    "pValue": 0.0917908209179082,
+    "permutations": 10000
+   },
+   "geneNull": {
+    "observed": 7,
+    "expected": 19.9938,
+    "sd": 1.381000202751601,
+    "z": -9.408977619344478,
+    "pValue": 1,
+    "edges": [
+     323,
+     4,
+     427
+    ],
+    "pairsPerSpecies": {
+     "observed": [
+      16,
+      3,
+      7
+     ],
+     "randomMean": [
+      31.2,
+      2.8,
+      26.9
+     ]
+    }
+   }
+  },
+  {
+   "layer": "string",
+   "minUnits": 3,
+   "orthogroupNull": {
+    "units": [
+     "Ath",
+     "Osa",
+     "Zma"
+    ],
+    "edgesPerUnit": {
+     "Ath": 16,
+     "Osa": 3,
+     "Zma": 7
+    },
+    "observed": 3,
+    "expected": 1.0581,
+    "sd": 0.6490950546722721,
+    "z": 2.9917035818127817,
+    "pValue": 0.0084991500849915,
+    "permutations": 10000
+   },
+   "geneNull": {
+    "observed": 3,
+    "expected": 2.8352,
+    "sd": 0.3744875965903275,
+    "z": 0.4400679795552316,
+    "pValue": 0.8365163483651635,
+    "edges": [
+     323,
+     4,
+     427
+    ],
+    "pairsPerSpecies": {
+     "observed": [
+      16,
+      3,
+      7
+     ],
+     "randomMean": [
+      31.2,
+      2.8,
+      26.9
+     ]
+    }
+   }
+  }
+ ]
+}

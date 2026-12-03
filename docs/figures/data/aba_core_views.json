@@ -1,0 +1,463 @@
+{
+ "conditions": [
+  {
+   "condition": "ABA_Ath",
+   "species": "Ath",
+   "roles": {
+    "ABA biosynthesis": {
+     "measured": 25,
+     "up": [
+      "AAO4",
+      "AAO3",
+      "NCED3"
+     ],
+     "down": [
+      "SDR3a",
+      "SDR5",
+      "AT3G26760",
+      "SDR4"
+     ],
+     "linkers": [
+      "ABA2",
+      "AT3G26770",
+      "CCD1",
+      "ABA1"
+     ]
+    },
+    "ABA receptor": {
+     "measured": 14,
+     "up": [],
+     "down": [
+      "PYL4",
+      "PYL6",
+      "PYL5",
+      "PYL8"
+     ],
+     "linkers": [
+      "PYL9",
+      "PYL3",
+      "PYL2",
+      "PYL7",
+      "PYR1",
+      "PYL13",
+      "PYL10",
+      "PYL11",
+      "PYL12",
+      "PYL1"
+     ]
+    },
+    "ABA transporter": {
+     "measured": 6,
+     "up": [
+      "ABCG25",
+      "ABCG21",
+      "ABCG22"
+     ],
+     "down": [],
+     "linkers": [
+      "ABCG14"
+     ]
+    },
+    "NADPH oxidase": {
+     "measured": 10,
+     "up": [],
+     "down": [
+      "RBOHB",
+      "RBOHG",
+      "RBOHA"
+     ],
+     "linkers": [
+      "RBOHE",
+      "RBOHF",
+      "RBOHI",
+      "RBOHC"
+     ]
+    },
+    "PP2C phosphatase": {
+     "measured": 10,
+     "up": [
+      "AIP1",
+      "HAB1",
+      "F16P2.24",
+      "PP2CA",
+      "ABI1",
+      "AHG1",
+      "ABI2",
+      "SAG113"
+     ],
+     "down": [],
+     "linkers": [
+      "HAB2"
+     ]
+    },
+    "SnRK2 kinase": {
+     "measured": 10,
+     "up": [
+      "SRK2J",
+      "OST1",
+      "SRK2F"
+     ],
+     "down": [
+      "SRK2C",
+      "SRK2H"
+     ],
+     "linkers": [
+      "SRK2A",
+      "SRK2B",
+      "SnRK2.2",
+      "SRK2G",
+      "SnRK2.3"
+     ]
+    },
+    "anion channel": {
+     "measured": 5,
+     "up": [
+      "SLAH3"
+     ],
+     "down": [
+      "SLAH4",
+      "SLAH2"
+     ],
+     "linkers": [
+      "SLAC1",
+      "SLAH1"
+     ]
+    },
+    "bZIP transcription factor": {
+     "measured": 7,
+     "up": [
+      "ABF3"
+     ],
+     "down": [],
+     "linkers": [
+      "ABF2",
+      "ABF1",
+      "ABI5",
+      "ABF4",
+      "DPBF2",
+      "BZIP15"
+     ]
+    },
+    "potassium channel": {
+     "measured": 9,
+     "up": [
+      "AKT2",
+      "GORK"
+     ],
+     "down": [
+      "SKOR"
+     ],
+     "linkers": [
+      "KAT1"
+     ]
+    },
+    "stress-responsive": {
+     "measured": 4,
+     "up": [
+      "RD29B",
+      "RD29A",
+      "RAB18"
+     ],
+     "down": [],
+     "linkers": [
+      "AT4G25580"
+     ]
+    }
+   }
+  },
+  {
+   "condition": "ABA_Osa_root_3h",
+   "species": "Osa",
+   "roles": {
+    "ABA biosynthesis": {
+     "measured": 34,
+     "up": [
+      "NCED3",
+      "Os03g0833100",
+      "ZEP",
+      "MCSU3",
+      "NCED3",
+      "Os07g0592100",
+      "Os07g0663600",
+      "Os07g0664600",
+      "NCED5"
+     ],
+     "down": [
+      "NCED1",
+      "Os07g0282300",
+      "Os07g0663500",
+      "Os07g0663800",
+      "Os07g0664500"
+     ],
+     "linkers": [
+      "Os03g0790900",
+      "Os04g0448950",
+      "Os07g0164900",
+      "Os07g0663700",
+      "Os07g0664000",
+      "Os07g0665000"
+     ]
+    },
+    "ABA receptor": {
+     "measured": 9,
+     "up": [],
+     "down": [
+      "PYL3",
+      "Os03g0297600",
+      "PYL5",
+      "Os05g0473000"
+     ],
+     "linkers": [
+      "PYL9"
+     ]
+    },
+    "ABA transporter": {
+     "measured": 4,
+     "up": [
+      "Os11g0177400"
+     ],
+     "down": [
+      "Os06g0607700",
+      "Os08g0167000"
+     ],
+     "linkers": [
+      "Os03g0157400"
+     ]
+    },
+    "NADPH oxidase": {
+     "measured": 9,
+     "up": [
+      "Os01g0734200",
+      "Os01g0835500",
+      "Os05g0465800"
+     ],
+     "down": [],
+     "linkers": [
+      "RBOHB"
+     ]
+    },
+    "PP2C phosphatase": {
+     "measured": 9,
+     "up": [
+      "PP2C06",
+      "Os01g0656200",
+      "Os01g0846300",
+      "PP2C30",
+      "Os05g0457200",
+      "PP2C50",
+      "PP2C51",
+      "PP2C53",
+      "PP2C68"
+     ],
+     "down": [],
+     "linkers": []
+    },
+    "SnRK2 kinase": {
+     "measured": 11,
+     "up": [
+      "SAPK6",
+      "SAPK1",
+      "SAPK10"
+     ],
+     "down": [
+      "SAPK9"
+     ],
+     "linkers": [
+      "SAPK4",
+      "SAPK5",
+      "SAPK2"
+     ]
+    },
+    "anion channel": {
+     "measured": 8,
+     "up": [
+      "Os01g0385400",
+      "Os05g0584900"
+     ],
+     "down": [
+      "Os01g0226600",
+      "Os01g0247700",
+      "Os01g0623200",
+      "Os05g0219900"
+     ],
+     "linkers": []
+    },
+    "bZIP transcription factor": {
+     "measured": 5,
+     "up": [
+      "BZIP12",
+      "BZIP46",
+      "BZIP46",
+      "TRAB1"
+     ],
+     "down": [],
+     "linkers": [
+      "Os09g0456200"
+     ]
+    },
+    "potassium channel": {
+     "measured": 8,
+     "up": [
+      "Os07g0175400"
+     ],
+     "down": [
+      "AKT1",
+      "Os01g0756700",
+      "Os04g0445000"
+     ],
+     "linkers": [
+      "Os06g0250600"
+     ]
+    },
+    "stress-responsive": {
+     "measured": 0,
+     "up": [],
+     "down": [],
+     "linkers": []
+    }
+   }
+  },
+  {
+   "condition": "ABA_Osa_shoot_3h",
+   "species": "Osa",
+   "roles": {
+    "ABA biosynthesis": {
+     "measured": 34,
+     "up": [
+      "Os04g0405300",
+      "NCED3"
+     ],
+     "down": [
+      "Os07g0664500"
+     ],
+     "linkers": [
+      "NCED3",
+      "Os04g0448950",
+      "Os07g0164900",
+      "NCED5"
+     ]
+    },
+    "ABA receptor": {
+     "measured": 9,
+     "up": [],
+     "down": [
+      "Os03g0297600",
+      "Os05g0473000"
+     ],
+     "linkers": [
+      "PYL9"
+     ]
+    },
+    "ABA transporter": {
+     "measured": 4,
+     "up": [],
+     "down": [
+      "Os08g0167000"
+     ],
+     "linkers": [
+      "Os11g0177400"
+     ]
+    },
+    "NADPH oxidase": {
+     "measured": 9,
+     "up": [],
+     "down": [],
+     "linkers": [
+      "RBOHB"
+     ]
+    },
+    "PP2C phosphatase": {
+     "measured": 9,
+     "up": [
+      "PP2C06",
+      "Os01g0656200",
+      "Os01g0846300",
+      "PP2C30",
+      "PP2C50",
+      "PP2C51",
+      "PP2C68"
+     ],
+     "down": [],
+     "linkers": [
+      "Os05g0457200",
+      "PP2C53"
+     ]
+    },
+    "SnRK2 kinase": {
+     "measured": 11,
+     "up": [
+      "SAPK6",
+      "SAPK3"
+     ],
+     "down": [],
+     "linkers": [
+      "SAPK4",
+      "SAPK9"
+     ]
+    },
+    "anion channel": {
+     "measured": 8,
+     "up": [],
+     "down": [],
+     "linkers": [
+      "Os01g0385400"
+     ]
+    },
+    "bZIP transcription factor": {
+     "measured": 5,
+     "up": [
+      "BZIP46",
+      "BZIP46",
+      "TRAB1",
+      "Os09g0456200"
+     ],
+     "down": [],
+     "linkers": []
+    },
+    "potassium channel": {
+     "measured": 8,
+     "up": [],
+     "down": [
+      "Os04g0445000"
+     ],
+     "linkers": []
+    },
+    "stress-responsive": {
+     "measured": 0,
+     "up": [],
+     "down": [],
+     "linkers": []
+    }
+   }
+  }
+ ],
+ "localisation": [
+  {
+   "species": "Ath",
+   "proteins": 100,
+   "withExperimental": 95,
+   "overlap": 92,
+   "primary": 83,
+   "meanJaccard": 0.6614035087719299
+  },
+  {
+   "species": "Osa",
+   "proteins": 113,
+   "withExperimental": 69,
+   "overlap": 67,
+   "primary": 66,
+   "meanJaccard": 0.8091787439613527
+  },
+  {
+   "species": "Zma",
+   "proteins": 139,
+   "withExperimental": 52,
+   "overlap": 50,
+   "primary": 43,
+   "meanJaccard": 0.6826923076923077
+  }
+ ],
+ "disagree": [
+  "NCED3 (Ath chloroplast, Osa chloroplast, Zma cytosol)"
+ ]
+}

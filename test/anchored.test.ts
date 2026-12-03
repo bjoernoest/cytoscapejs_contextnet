@@ -314,3 +314,27 @@ describe('unannotated proteins in the anchored layout', () => {
     expect(nearest).toBeGreaterThan(2 * Math.hypot(a.x - cx.x, a.y - cx.y));
   });
 });
+
+describe('incremental layouts', () => {
+  it('start from the current positions instead of the anchors', async () => {
+    const cy = cytoscape({ headless: true, styleEnabled: true });
+    const net = cy.contextnet({ data: data(), compartmentMode: 'pie' });
+    cy.nodes('.protein').forEach((n, i) => {
+      n.position({ x: 1000 + 37 * i, y: -500 + 11 * i });
+    });
+    const before = cy.nodes('.protein').map((n) => ({ ...n.position() }));
+    // zero iterations: an incremental run must leave every node where it was
+    await net.layout({ algorithm: 'anchored', anchored: { iterations: 0, maxFraction: 0.7 }, incremental: true, fit: false });
+    expect(cy.nodes('.protein').map((n) => ({ ...n.position() }))).toEqual(before);
+    // a fresh run starts at the anchors, far from those positions
+    await net.layout({ algorithm: 'anchored', anchored: { iterations: 0, maxFraction: 0.7 }, cache: false, fit: false });
+    expect(
+      cy
+        .nodes('.protein')
+        .map((n) => n.position().x)
+        .some((x, i) => Math.abs(x - before[i].x) > 100),
+    ).toBe(true);
+    net.destroy();
+    cy.destroy();
+  });
+});

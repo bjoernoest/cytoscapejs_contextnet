@@ -1,0 +1,136 @@
+{
+ "draws": 1000,
+ "layoutDraws": 50,
+ "rows": [
+  {
+   "condition": "ABA_Ath",
+   "species": "Ath",
+   "measured": 100,
+   "passing": 40,
+   "baseline": {
+    "proteins": 100,
+    "edges": 528
+   },
+   "real": {
+    "proteins": 72,
+    "linkers": 35,
+    "edges": 424,
+    "active": 37,
+    "crossings": {
+     "mean": 18508,
+     "sd": 801.7589846005812,
+     "n": 50
+    }
+   },
+   "control": {
+    "proteins": {
+     "mean": 70.34,
+     "sd": 3.466759065527692,
+     "n": 1000
+    },
+    "linkers": {
+     "mean": 37.107,
+     "sd": 3.1043820944252465,
+     "n": 1000
+    },
+    "edges": {
+     "mean": 331.891,
+     "sd": 32.60475715580759,
+     "n": 1000
+    },
+    "crossings": {
+     "mean": 10689.6,
+     "sd": 2963.852808320237,
+     "n": 50
+    }
+   },
+   "position": {
+    "proteins": {
+     "below": 0.611,
+     "above": 0.269,
+     "p": 0.778
+    },
+    "linkers": {
+     "below": 0.202,
+     "above": 0.721,
+     "p": 0.558
+    },
+    "edges": {
+     "below": 1,
+     "above": 0,
+     "p": 0
+    },
+    "crossings": {
+     "below": 1,
+     "above": 0,
+     "p": 0
+    }
+   }
+  },
+  {
+   "condition": "ABA_Osa_root_3h",
+   "species": "Osa",
+   "measured": 97,
+   "passing": 51,
+   "baseline": {
+    "proteins": 113,
+    "edges": 187
+   },
+   "real": {
+    "proteins": 48,
+    "linkers": 14,
+    "edges": 136,
+    "active": 34,
+    "crossings": {
+     "mean": 739.52,
+     "sd": 22.406485941461188,
+     "n": 50
+    }
+   },
+   "control": {
+    "proteins": {
+     "mean": 56.819,
+     "sd": 3.650419779226026,
+     "n": 1000
+    },
+    "linkers": {
+     "mean": 20.081,
+     "sd": 2.653956006131695,
+     "n": 1000
+    },
+    "edges": {
+     "mean": 129.99,
+     "sd": 11.587846140598264,
+     "n": 1000
+    },
+    "crossings": {
+     "mean": 628.94,
+     "sd": 177.85231318743774,
+     "n": 50
+    }
+   },
+   "position": {
+    "proteins": {
+     "below": 0.01,
+     "above": 0.985,
+     "p": 0.03
+    },
+    "linkers": {
+     "below": 0.011,
+     "above": 0.981,
+     "p": 0.038
+    },
+    "edges": {
+     "below": 0.663,
+     "above": 0.304,
+     "p": 0.6739999999999999
+    },
+    "crossings": {
+     "below": 0.72,
+     "above": 0.28,
+     "p": 0.56
+    }
+   }
+  }
+ ]
+}

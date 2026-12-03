@@ -37,6 +37,7 @@ datasets:
   script:
     - npx tsx scripts/datasets/build.ts all --assemble-only
     - npx tsx scripts/datasets/build-trait.ts --assemble-only
-    - npx tsx scripts/datasets/build-aba-core.ts --assemble-only
+    - npx tsx scripts/datasets/build-core.ts aba_core --assemble-only
+    - npx tsx scripts/datasets/build-core.ts photo_core --assemble-only
     - npx tsx scripts/datasets/summary.ts --check
     - git diff --exit-code -- datasets/*.json datasets/README.md

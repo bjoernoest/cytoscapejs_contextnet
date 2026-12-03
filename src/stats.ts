@@ -102,17 +102,17 @@ export type PairList = Array<[number, number]>;
 
 const keyOf = (a: number, b: number, n: number) => (a < b ? a * n + b : b * n + a);
 
-/** Number of pairs present in at least two of the networks. */
-function sharedPairs(sets: Array<Set<number>>): number {
+/** Number of pairs present in at least `min` of the networks. */
+function sharedPairs(sets: Array<Set<number>>, min = 2): number {
   const count = new Map<number, number>();
   for (const s of sets) for (const k of s) count.set(k, (count.get(k) ?? 0) + 1);
   let shared = 0;
-  for (const c of count.values()) if (c >= 2) shared++;
+  for (const c of count.values()) if (c >= min) shared++;
   return shared;
 }
 
-/** Degree-preserving randomisation by edge swaps (a-b, c-d -> a-d, c-b). Returns the new edge keys. */
-function randomise(edges: PairList, n: number, swaps: number, rand: () => number): Set<number> {
+/** Degree-preserving randomisation by edge swaps (a-b, c-d -> a-d, c-b). Returns the new edge keys (a * n + b, a < b). */
+export function randomise(edges: PairList, n: number, swaps: number, rand: () => number): Set<number> {
   const cur = edges.map(([a, b]) => [a, b] as [number, number]);
   const present = new Set(cur.map(([a, b]) => keyOf(a, b, n)));
   for (let s = 0; s < swaps; s++) {
@@ -155,12 +155,19 @@ export function conservationTest(
   if (units.length < 2) {
     return { units, edgesPerUnit, observed: 0, expected: 0, sd: 0, z: 0, pValue: 1, permutations: 0, note };
   }
-  const observed = sharedPairs(units.map((u) => new Set(perUnit[u].map(([a, b]) => keyOf(a, b, nodes)))));
+  const minUnits = Math.max(2, Math.min(units.length, options.minUnits ?? 2));
+  const observed = sharedPairs(
+    units.map((u) => new Set(perUnit[u].map(([a, b]) => keyOf(a, b, nodes)))),
+    minUnits,
+  );
   let sum = 0;
   let sumSq = 0;
   let atLeast = 0;
   for (let r = 0; r < permutations; r++) {
-    const stat = sharedPairs(units.map((u) => randomise(perUnit[u], nodes, swapsPerEdge * perUnit[u].length, rand)));
+    const stat = sharedPairs(
+      units.map((u) => randomise(perUnit[u], nodes, swapsPerEdge * perUnit[u].length, rand)),
+      minUnits,
+    );
     sum += stat;
     sumSq += stat * stat;
     if (stat >= observed) atLeast++;

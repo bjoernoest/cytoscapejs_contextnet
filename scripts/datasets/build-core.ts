@@ -11,8 +11,9 @@
  *   expression    ABA against control in Arabidopsis (Expression Atlas E-GEOD-114379) and rice (GEO GSE39429,
  *                 ABA vs mock co-hybridised on each array, log2 ratio). Maize has no usable ABA data here.
  *
- * Phase 1 (fetch, network): npx tsx scripts/datasets/build-aba-core.ts           -> datasets/raw/aba_core/
- * Phase 2 (assemble, offline, deterministic): ... --assemble-only                  -> datasets/aba_core.json + manifest
+ * Phase 1 (fetch, network): npx tsx scripts/datasets/build-core.ts [aba_core|photo_core]  -> datasets/raw/<name>/
+ * Phase 2 (assemble, offline, deterministic): ... --assemble-only                         -> datasets/<name>.json + manifest
+ * photo_core uses the same pipeline on the photorespiration seeds (no expression data).
  */
 import { createReadStream, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createInterface } from 'node:readline';
@@ -21,9 +22,24 @@ import { gunzipSync, inflateRawSync } from 'node:zlib';
 import { COMPARTMENTS, CACHE, ROOT, UA, http, ownCompartments, readTsv, uniprotByAccession, writeTsv } from './lib';
 import type { EdgeInput, NetworkData, NodeInput, OrthogroupInput } from '../../src/types';
 
-const NAME = 'aba_core';
+/** The datasets this builder makes: same pipeline, different seeds; only aba_core has expression data. */
+const CONFIGS: Record<string, { seeds: string; title: string; expression: boolean }> = {
+  aba_core: {
+    seeds: 'aba_drought.tsv',
+    title: 'Core ABA signalling module in A. thaliana, rice and maize (PLAZA orthogroups, ATTED-II co-expression)',
+    expression: true,
+  },
+  photo_core: {
+    seeds: 'photorespiration.tsv',
+    title: 'Photorespiration in A. thaliana, rice and maize (PLAZA orthogroups, ATTED-II co-expression)',
+    expression: false,
+  },
+};
+const NAME = process.argv.slice(2).find((a) => !a.startsWith('--')) ?? 'aba_core';
+if (!CONFIGS[NAME]) throw new Error(`unknown dataset ${NAME}; choose from ${Object.keys(CONFIGS).join(', ')}`);
+const CFG = CONFIGS[NAME];
 const RAW = `${ROOT}/raw/${NAME}`;
-const SEEDS = `${ROOT}/seeds/aba_drought.tsv`;
+const SEEDS = `${ROOT}/seeds/${CFG.seeds}`;
 const MAX_MEMBERS = 60;
 /** Co-expression edge rule, the same for every species: ATTED-II union z-score >= COEX_Z. */
 const COEX_Z = 2;
@@ -135,6 +151,74 @@ class RemoteZip {
 }
 
 /* ------------------------------------------------------------------ phase 1: fetch */
+
+/** Experimental evidence codes (GO): direct experiments and high-throughput experiments. */
+const GO_EXPERIMENTAL = new Set(['EXP', 'IDA', 'IPI', 'IMP', 'IGI', 'IEP', 'HTP', 'HDA', 'HMP', 'HGI', 'HEP']);
+
+/** GO biological process with experimental evidence only, from PLAZA (primary annotations, not propagated, not
+ * transferred from orthologs), for the genes of the network. Writes raw/aba_core/go_experimental.tsv. */
+async function fetchGo(): Promise<void> {
+  const genes = new Set(readTsv(`${RAW}/orthogroups.tsv`).map((r) => r.gene));
+  const obo = readFileSync(await cached('http://purl.obolibrary.org/obo/go/go-basic.obo', `${CACHE}/go/go-basic.obo`), 'utf8');
+  const namespace = new Map<string, string>();
+  let cur = '';
+  for (const l of obo.split('\n')) {
+    if (l.startsWith('id: GO:')) cur = l.slice(4).trim();
+    else if (l.startsWith('namespace:') && cur) namespace.set(cur, l.slice(10).trim());
+  }
+  const version = obo.match(/^data-version: (.*)$/m)?.[1] ?? 'unknown';
+  const rows: Record<string, string>[] = [];
+  for (const s of SP) {
+    const file = await cached(`${PLAZA}/GO/go.${s.plaza}.csv.gz`, `${CACHE}/plaza_monocots_05/go.${s.plaza}.csv.gz`);
+    const rl = createInterface({ input: createReadStream(file).pipe(createGunzip()), crlfDelay: Infinity });
+    for await (const l of rl) {
+      if (l.startsWith('#')) continue;
+      const p = l.split('\t');
+      if (!genes.has(p[0]) || p[4] !== 'primary' || !GO_EXPERIMENTAL.has(p[3]) || p[8] !== '0') continue;
+      if (namespace.get(p[2]) !== 'biological_process') continue;
+      rows.push({ gene: p[0], go: p[2], evidence: p[3], term: p[7] });
+    }
+  }
+  rows.sort((a, b) => (a.gene + a.go + a.evidence < b.gene + b.go + b.evidence ? -1 : 1));
+  writeTsv(`${RAW}/go_experimental.tsv`, ['gene', 'go', 'evidence', 'term'], rows);
+  const src = JSON.parse(readFileSync(`${RAW}/sources.json`, 'utf8'));
+  src.go = `PLAZA 5.0 Monocots GO (primary, not propagated), biological process with evidence ${[...GO_EXPERIMENTAL].join(', ')}; GO ${version}`;
+  writeFileSync(`${RAW}/sources.json`, JSON.stringify(src, null, 2) + '\n');
+  console.log(`GO: ${rows.length} experimental biological-process annotations for ${new Set(rows.map((r) => r.gene)).size} genes`);
+}
+
+/** ABA expression for aba_core: Arabidopsis from Expression Atlas, rice from GEO (log2 ABA/mock per array). */
+async function fetchExpression(genes: Array<{ og: string; sp: string; g: string }>): Promise<void> {
+  const atlas = await cached(`https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/${ATLAS.accession}/${ATLAS.accession}-analytics.tsv`, `${CACHE}/${ATLAS.accession}-analytics.tsv`);
+  const [ah, ...ar] = readFileSync(atlas, 'utf8').split('\n').filter(Boolean);
+  const acols = ah.split('\t');
+  const keepCols = ['Gene ID', `${ATLAS.contrast}.p-value`, `${ATLAS.contrast}.log2foldchange`];
+  const aidx = keepCols.map((c) => acols.indexOf(c));
+  const athGenes = new Set(genes.filter((x) => x.sp === 'ath').map((x) => x.g.toUpperCase()));
+  writeFileSync(`${RAW}/expression_${ATLAS.accession}.tsv`, [keepCols.join('\t'), ...ar.map((r) => r.split('\t')).filter((r) => athGenes.has(r[0].toUpperCase())).map((r) => aidx.map((i) => r[i]).join('\t'))].join('\n') + '\n');
+
+  const sm = gzLines(await cached(`https://ftp.ncbi.nlm.nih.gov/geo/series/GSE39nnn/${RICE.accession}/matrix/${RICE.accession}_series_matrix.txt.gz`, `${CACHE}/geo/${RICE.accession}_series_matrix.txt.gz`));
+  const titles = sm.find((l) => l.startsWith('!Sample_title'))!.split('\t').slice(1).map((t) => t.replace(/"/g, ''));
+  const plat = await cached(`https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GPL6864&targ=self&view=data&form=text`, `${CACHE}/geo/GPL6864_table.txt`);
+  const probeGene = new Map<string, string>();
+  for (const l of readFileSync(plat, 'utf8').split('\n')) {
+    const p = l.split('\t');
+    if (p.length > 9 && /^Os\d\dg\d{7}/.test(p[8])) probeGene.set(p[0], p[8].split('|')[0]);
+  }
+  const osaGenes = new Set(genes.filter((x) => x.sp === 'osa').map((x) => x.g));
+  const cols = titles.map((t, i) => ({ t, i })).filter(({ t }) => RICE.conditions.some((c) => c.title.test(t)));
+  const begin = sm.indexOf('!series_matrix_table_begin');
+  const rows: Record<string, string>[] = [];
+  for (const l of sm.slice(begin + 2)) {
+    if (l.startsWith('!series_matrix_table_end')) break;
+    const p = l.split('\t').map((v) => v.replace(/"/g, ''));
+    const g = probeGene.get(p[0]);
+    if (!g || !osaGenes.has(g)) continue;
+    rows.push(Object.fromEntries([['probe', p[0]], ['gene', g], ...cols.map(({ t, i }) => [t, p[i + 1]])]));
+  }
+  writeTsv(`${RAW}/expression_${RICE.accession}.tsv`, ['probe', 'gene', ...cols.map((c) => c.t)], rows);
+
+}
 
 async function fetchAll(): Promise<void> {
   mkdirSync(RAW, { recursive: true });
@@ -305,36 +389,8 @@ async function fetchAll(): Promise<void> {
   const up = await uniprotByAccession(accs);
   writeFileSync(`${RAW}/uniprot.tsv`, ['Entry\tReviewed\tGene Names\tProtein names\tOrganism (ID)\tSubcellular location [CC]\tGene Ontology (cellular component)\tEnsemblPlants\tSTRING\tGene Ontology IDs', ...up].join('\n') + '\n');
 
-  // expression: Arabidopsis (Atlas), rice (GEO, log2 ABA/mock per array)
-  const atlas = await cached(`https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/${ATLAS.accession}/${ATLAS.accession}-analytics.tsv`, `${CACHE}/${ATLAS.accession}-analytics.tsv`);
-  const [ah, ...ar] = readFileSync(atlas, 'utf8').split('\n').filter(Boolean);
-  const acols = ah.split('\t');
-  const keepCols = ['Gene ID', `${ATLAS.contrast}.p-value`, `${ATLAS.contrast}.log2foldchange`];
-  const aidx = keepCols.map((c) => acols.indexOf(c));
-  const athGenes = new Set(genes.filter((x) => x.sp === 'ath').map((x) => x.g.toUpperCase()));
-  writeFileSync(`${RAW}/expression_${ATLAS.accession}.tsv`, [keepCols.join('\t'), ...ar.map((r) => r.split('\t')).filter((r) => athGenes.has(r[0].toUpperCase())).map((r) => aidx.map((i) => r[i]).join('\t'))].join('\n') + '\n');
-
-  const sm = gzLines(await cached(`https://ftp.ncbi.nlm.nih.gov/geo/series/GSE39nnn/${RICE.accession}/matrix/${RICE.accession}_series_matrix.txt.gz`, `${CACHE}/geo/${RICE.accession}_series_matrix.txt.gz`));
-  const titles = sm.find((l) => l.startsWith('!Sample_title'))!.split('\t').slice(1).map((t) => t.replace(/"/g, ''));
-  const plat = await cached(`https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GPL6864&targ=self&view=data&form=text`, `${CACHE}/geo/GPL6864_table.txt`);
-  const probeGene = new Map<string, string>();
-  for (const l of readFileSync(plat, 'utf8').split('\n')) {
-    const p = l.split('\t');
-    if (p.length > 9 && /^Os\d\dg\d{7}/.test(p[8])) probeGene.set(p[0], p[8].split('|')[0]);
-  }
-  const osaGenes = new Set(genes.filter((x) => x.sp === 'osa').map((x) => x.g));
-  const cols = titles.map((t, i) => ({ t, i })).filter(({ t }) => RICE.conditions.some((c) => c.title.test(t)));
-  const begin = sm.indexOf('!series_matrix_table_begin');
-  const rows: Record<string, string>[] = [];
-  for (const l of sm.slice(begin + 2)) {
-    if (l.startsWith('!series_matrix_table_end')) break;
-    const p = l.split('\t').map((v) => v.replace(/"/g, ''));
-    const g = probeGene.get(p[0]);
-    if (!g || !osaGenes.has(g)) continue;
-    rows.push(Object.fromEntries([['probe', p[0]], ['gene', g], ...cols.map(({ t, i }) => [t, p[i + 1]])]));
-  }
-  writeTsv(`${RAW}/expression_${RICE.accession}.tsv`, ['probe', 'gene', ...cols.map((c) => c.t)], rows);
-
+  // expression: Arabidopsis (Atlas), rice (GEO, log2 ABA/mock per array); aba_core only
+  if (CFG.expression) await fetchExpression(genes);
   const sources = {
     dataset: NAME,
     fetched: new Date().toISOString().slice(0, 10),
@@ -344,12 +400,13 @@ async function fetchAll(): Promise<void> {
     stringVersion: '12.5 (protein.links.full)',
     ambiguousStringIds: ambiguous.length,
     atted: 'ATTED-II v13.0 union co-expression, Zenodo 10.5281/zenodo.18688599 (CC BY 4.0)',
-    expression: [
+    expression: !CFG.expression ? [] : [
       { accession: ATLAS.accession, species: 'Ath', contrast: ATLAS.contrast, condition: ATLAS.condition, description: '100 µM ABA vs none, wild type (Expression Atlas differential analytics)' },
       { accession: RICE.accession, species: 'Osa', conditions: RICE.conditions.map((c) => c.condition), description: '50 µM ABA vs mock (0.1 % ethanol) at the same time point, co-hybridised two-colour Agilent arrays, log2 ratio; root n = 3, shoot n = 2' },
     ],
   };
   writeFileSync(`${RAW}/sources.json`, JSON.stringify(sources, null, 2) + '\n');
+  await fetchGo();
 }
 
 function unzipFirst(buf: Buffer): string {
@@ -465,6 +522,12 @@ function assemble(): void {
   const spOf = Object.fromEntries(SP.map((s) => [s.plaza, s.id]));
   const stringOf = new Map(readTsv(`${RAW}/string_ids.tsv`).map((r) => [r.gene, r.string_id]));
   const up = new Map(readTsv(`${RAW}/uniprot.tsv`).map((r) => [r.Entry, r]));
+  const goOf = new Map<string, string[]>();
+  if (existsSync(`${RAW}/go_experimental.tsv`))
+    for (const r of readTsv(`${RAW}/go_experimental.tsv`)) {
+      const list = goOf.get(r.gene) ?? goOf.set(r.gene, []).get(r.gene)!;
+      if (!list.includes(r.term)) list.push(r.term);
+    }
 
   // nodes
   const loc: Record<string, number> = { curated: 0, go: 0, none: 0 };
@@ -493,8 +556,12 @@ function assemble(): void {
     };
     if (seed) annotations.seed = 'yes';
     if (u) annotations.uniprot = u.Entry;
+    const go = goOf.get(r.gene);
+    if (go?.length) annotations.go_bp_exp = go;
     // compartments (pies, territories, anchors): DeepLoc 2.1 for every protein, the same method in every species
-    const compartments = pred?.comps.map((c) => ({ id: c.id, score: c.p }));
+    // without a DeepLoc prediction (not yet run for this dataset) the annotated localisation is used instead
+    const compartments = pred ? pred.comps.map((c) => ({ id: c.id, score: c.p })) : own.comps.length ? own.comps : undefined;
+    annotations.compartment_source = pred ? 'deeploc' : own.comps.length ? 'annotated' : 'none';
     return { id: r.gene, label, species: spOf[r.species], ...(compartments?.length ? { compartments } : {}), annotations };
   });
   nodes.sort((a, b) => (a.id < b.id ? -1 : 1));
@@ -530,13 +597,14 @@ function assemble(): void {
   }
   edges.sort((a, b) => (a.layer! + a.source + a.target < b.layer! + b.source + b.target ? -1 : 1));
 
-  // expression
+  // expression (aba_core only)
   const values: Record<string, Record<string, number | null>> = {};
   const pValues: Record<string, Record<string, number | null>> = {};
   const set = (g: string, c: string, v: number | null, p: number | null) => {
     (values[g] ??= {})[c] = v;
     (pValues[g] ??= {})[c] = p;
   };
+  if (CFG.expression) {
   const atlasRows = new Map(readTsv(`${RAW}/expression_${ATLAS.accession}.tsv`).map((r) => [r['Gene ID'].toUpperCase(), r]));
   for (const n of nodes.filter((x) => x.species === 'Ath')) {
     const r = atlasRows.get(n.id.toUpperCase());
@@ -561,7 +629,8 @@ function assemble(): void {
       set(n.id, c.condition, Number.isFinite(mean) ? Number(mean.toFixed(4)) : null, p === null ? null : Number(p.toPrecision(4)));
     }
   }
-  const conditions = [ATLAS.condition, ...RICE.conditions.map((c) => c.condition)];
+  }
+  const conditions = CFG.expression ? [ATLAS.condition, ...RICE.conditions.map((c) => c.condition)] : [];
 
   const used = new Set(nodes.flatMap((n) => (n.compartments as string[] | undefined) ?? []));
   const data: NetworkData = {
@@ -570,13 +639,13 @@ function assemble(): void {
     orthogroups,
     nodes,
     edges,
-    expression: { metric: 'log2fc', conditions, values, pValues },
+    ...(conditions.length ? { expression: { metric: 'log2fc' as const, conditions, values, pValues } } : {}),
   };
   writeFileSync(`${ROOT}/${NAME}.json`, JSON.stringify(data, null, 1) + '\n');
 
   const perSpecies = Object.fromEntries(SP.map((s) => [s.id, nodes.filter((n) => n.species === s.id).length]));
   const manifest = {
-    title: 'Core ABA signalling module in A. thaliana, rice and maize (PLAZA orthogroups, ATTED-II co-expression)',
+    title: CFG.title,
     ...sources,
     config: { maxOrthogroupMembers: MAX_MEMBERS, coexpressionMinZ: COEX_Z, stringDirectMin: STRING_DIRECT },
     counts: {
@@ -591,6 +660,7 @@ function assemble(): void {
       multiLocalised: nodes.filter((n) => ((n.compartments as string[] | undefined)?.length ?? 0) > 1).length,
       withStringId: nodes.filter((n) => stringOf.has(n.id)).length,
       withAttedId: readTsv(`${RAW}/atted_ids.tsv`).length,
+      withExperimentalGoBp: Object.fromEntries(SP.map((x) => [x.id, nodes.filter((n) => n.species === x.id && n.annotations?.go_bp_exp).length])),
     },
     localisationSource: loc,
     deeploc: {
@@ -601,17 +671,18 @@ function assemble(): void {
     },
     orthogroupMembers: orthogroups.map((o) => ({ id: o.id, label: o.label, ...Object.fromEntries(SP.map((s) => [s.id, o.members.filter((m) => spOfGene.get(m) === s.id).length])) })),
     method: {
-      geneSet: `Seeds datasets/seeds/aba_drought.tsv mapped to PLAZA 5.0 Monocots OrthoFinder orthogroups; all Ath, Osa and Zma members kept; orthogroups with more than ${MAX_MEMBERS} members dropped (see droppedOrthogroups). No members are added through interactions.`,
+      geneSet: `Seeds datasets/seeds/${CFG.seeds} mapped to PLAZA 5.0 Monocots OrthoFinder orthogroups; all Ath, Osa and Zma members kept; orthogroups with more than ${MAX_MEMBERS} members dropped (see droppedOrthogroups). No members are added through interactions.`,
       roles: 'annotations.role is the role of the seed that brought the orthogroup in, so it comes from gene families, not from compartments or edges',
       coexpression: `layer "coexpression": ATTED-II v13 union co-expression z >= ${COEX_Z}, computed in each species from its own expression data`,
       string: `layer "string": STRING 12.5 direct experiments or database subscore >= ${STRING_DIRECT} (transferred evidence ignored)`,
       localisation: 'compartments = DeepLoc 2.1 predicted labels weighted by their probability (same method in every species); annotations.loc_experimental = UniProt curated subcellular location, else GO cellular component (localisation_source), never inherited from orthologs',
-      expression: 'Ath: Expression Atlas log2 fold change and p-value; Osa: mean log2(ABA/mock) of the replicate arrays (probes averaged per array) with a one-sample t-test',
+      expression: CFG.expression ? 'Ath: Expression Atlas log2 fold change and p-value; Osa: mean log2(ABA/mock) of the replicate arrays (probes averaged per array) with a one-sample t-test' : 'none',
     },
   };
   writeFileSync(`${ROOT}/${NAME}.manifest.json`, JSON.stringify(manifest, null, 2) + '\n');
   console.log(`${NAME}: ${nodes.length} nodes ${JSON.stringify(perSpecies)}, ${edges.length} edges ${JSON.stringify(perLayer)}, ${orthogroups.length} orthogroups, localisation ${JSON.stringify(loc)}`);
 }
 
-if (!process.argv.includes('--assemble-only')) await fetchAll();
+if (process.argv.includes('--go-only')) await fetchGo();
+else if (!process.argv.includes('--assemble-only')) await fetchAll();
 if (!process.argv.includes('--fasta-only')) assemble();

@@ -184,11 +184,36 @@ async function fetchAll() {
 
 /* ---------- phase 2 ---------- */
 
+/** FLOR-ID (Bouché et al. 2016): 306 hand-curated Arabidopsis flowering-time genes. The site is offline; the gene
+ * list is read from its last Internet Archive snapshot and written to raw/flowering_time/florid_genes.tsv. */
+const FLORID_URL = 'http://web.archive.org/web/20250910143707/http://www.phytosystems.ulg.ac.be/florid/databases/gene_list/flowering';
+async function fetchFlorid(): Promise<void> {
+  const file = `${CACHE}/florid/flowering.html`;
+  if (!existsSync(file)) {
+    mkdirSync(`${CACHE}/florid`, { recursive: true });
+    writeFileSync(file, await text(FLORID_URL));
+  }
+  const html = readFileSync(file, 'utf8');
+  const strip = (x: string) => x.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+  const rows: Record<string, string>[] = [];
+  for (const tr of html.split(/<tr>/).slice(1)) {
+    const cells = tr.split(/<td[^>]*>/).slice(1);
+    const agi = tr.match(/details\?gene=(AT[1-5CM]G\d{5})/i)?.[1]?.toUpperCase();
+    if (!agi || cells.length < 8) continue;
+    const pathways = [...cells[7].matchAll(/<a [^>]*>([^<]+)<\/a>/g)].map((m) => m[1].replace(/&amp;/g, '&').trim());
+    rows.push({ agi, symbol: strip(cells[1]), name: strip(cells[0]), category: strip(cells[2]), pathways: pathways.join('; ') });
+  }
+  const unique = [...new Map(rows.map((r) => [r.agi, r])).values()].sort((a, b) => (a.agi < b.agi ? -1 : 1));
+  writeTsv(`${RAW}/florid_genes.tsv`, ['agi', 'symbol', 'name', 'category', 'pathways'], unique);
+  console.log(`FLOR-ID: ${unique.length} genes`);
+}
+
 function assemble() {
   const info = JSON.parse(readFileSync(`${RAW}/sources.json`, 'utf8'));
   const up = new Map(readTsv(`${RAW}/uniprot.tsv`).filter((u) => u['Organism (ID)']).map((u) => [u.Entry, u])); // obsolete (merged) accessions have no organism
   const gwas = new Map(readTsv(`${RAW}/gwas_genes.tsv`).map((r) => [r.agi, r]));
   const rice = new Map(readTsv(`${RAW}/rice_genes.tsv`).map((r) => [r.rap, r]));
+  const florid = new Map(existsSync(`${RAW}/florid_genes.tsv`) ? readTsv(`${RAW}/florid_genes.tsv`).map((r) => [r.agi, r]) : []);
   const spOf = (taxid: string) => SP.find((s) => String(s.taxid) === taxid)!;
 
   // nodes: every protein that is in a STRING file (seed network or final network) or an RBH partner
@@ -252,9 +277,13 @@ function assemble() {
     if (sp === 'Ath') {
       const g = gwas.get(agiOf(u) ?? '');
       if (g && +g.nStudies >= ANNOT_MIN_STUDIES) { annotations.trait = TRAIT; annotations.evidence = 'GWAS'; annotations.support = `${g.nStudies} studies`; }
+      // curated layer: FLOR-ID (kept apart from the GWAS key, so curated can be compared with curated)
+      const f = florid.get(agiOf(u) ?? '');
+      if (f) { annotations.trait_curated = TRAIT; annotations.curated_source = 'FLOR-ID'; if (f.pathways) annotations.florid_pathway = f.pathways.split('; '); }
     } else {
       const r = rice.get(rapOf(u) ?? '');
       if (r && +r.nPapers >= ANNOT_MIN_PAPERS) { annotations.trait = TRAIT; annotations.evidence = 'literature'; annotations.support = `${r.nPapers} papers`; }
+      if (r && +r.nPapers >= ANNOT_MIN_PAPERS) { annotations.trait_curated = TRAIT; annotations.curated_source = 'funRiceGenes'; }
     }
     annotations.localisation_source = comp.get(acc)!.src;
     annotations.origin = linked.has(acc) ? 'STRING network' : 'ortholog only';
@@ -275,6 +304,7 @@ function assemble() {
     perSpecies: Object.fromEntries(SP.map((s) => [s.id, per(s.id).length])),
     annotatedWithTrait: Object.fromEntries(SP.map((s) => [s.id, per(s.id).filter((n) => n.annotations?.trait).length])),
     notAnnotated: Object.fromEntries(SP.map((s) => [s.id, per(s.id).filter((n) => !n.annotations?.trait).length])),
+    annotatedCurated: Object.fromEntries(SP.map((s) => [s.id, per(s.id).filter((n) => n.annotations?.trait_curated).length])),
     edges: data.edges.length,
     edgesPerSpecies: Object.fromEntries(SP.map((s) => [s.id, data.edges.filter((e) => nodes.find((n) => n.id === e.source)!.species === s.id).length])),
     orthogroups: orthogroups.length,
@@ -289,10 +319,15 @@ function assemble() {
     network: `STRING functional network of the trait genes plus up to ${ADD_NODES} best-connected partners per species (score >= ${JSON.stringify(SCORE)}); ortholog partners of all nodes are added, then edges among all nodes`,
     orthology: 'blastp reciprocal best hit between the node sets and the other species proteome (e <= 1e-10); one-sided best hits with identity >= 40 % join the group of their hit',
     trait: 'annotations.trait = "flowering time" only where the source supports it; un-annotated nodes are STRING partners or orthologs of annotated ones',
+    traitCurated: 'annotations.trait_curated: FLOR-ID (306 hand-curated Arabidopsis flowering genes, Bouché et al. 2016; read from the last Internet Archive snapshot of the offline site) and funRiceGenes for rice, so both species have literature-curated evidence',
   } }, null, 2) + '\n');
   console.log(NAME, JSON.stringify(counts));
 }
 
 const flags = process.argv.slice(2);
-if (!flags.includes('--assemble-only')) await fetchAll();
+if (flags.includes('--florid-only')) await fetchFlorid();
+else if (!flags.includes('--assemble-only')) {
+  await fetchAll();
+  await fetchFlorid();
+}
 assemble();

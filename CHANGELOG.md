@@ -5,11 +5,16 @@ All notable changes to this project are documented here. The format follows [Kee
 ## [Unreleased]
 
 ### Added
+- `LayoutOptions.incremental`: start a layout from the current positions (fCoSE without randomisation, anchored from current positions); the demo uses it when the condition changes.
+- `conservationTest({ minUnits })`: count pairs shared by at least `minUnits` units (e.g. all three species).
+- `photo_core` dataset (photorespiration with the aba_core pipeline); `scripts/datasets/build-core.ts` builds both (`build-aba-core.ts` renamed). `aba_core` gains experimental GO biological process (`go_bp_exp`, PLAZA, experimental evidence codes only) and `compartment_source`.
+- `flowering_time` gains `trait_curated` (FLOR-ID for Arabidopsis, funRiceGenes for rice) next to the GWAS-based `trait`.
+- Analysis scripts: `layout-stability.ts`, `conservation.ts` (10,000 permutations), `cutoff-sensitivity.ts`, `filter-control.ts`, `aba-core-views.ts`, `flowering-example.ts`, `bench-browser.ts`.
 - `setBubbleBy(key, { avoid })`: outlines are routed around nearby non-members (Bubble Sets avoid set). Default `'auto'` (on up to 200 shown nodes). Without it, 10–17 % of nodes sat inside another group's bubble when all groups were shown (`scripts/bubble-check.ts`).
 - `metrics()` reports `territoryPurity` and `territoryStrayArea`; `territoryQuality(field, points)` is exported. `scripts/territory-quality.ts`, `scripts/lambda-sweep.ts` and `scripts/role-grouping.ts` produce the layout evaluations of the chapter.
 - `ContextOptions.unmeasured: 'keep'`: proteins without a value for the condition (e.g. other species) stay visible as *unmeasured* instead of being treated as non-responders; `ContextResult.unmeasured`, `stats.unmeasuredNodes`, `info()` state `'unmeasured'`. Demo checkbox "Keep unmeasured species" (on by default).
 - Edge layers: `EdgeInput.layer` and `EdgeInput.scores`; `net.layers`, `net.setEdgeLayers(layers)` (context, layouts, edge analysis and statistics then use only those edges), `layers` event, `withLayers`, `DEFAULT_LAYER`. The demo has an evidence-layer selector.
-- `aba_core` dataset: the core ABA module in A. thaliana, rice and maize from PLAZA 5.0 orthogroups, ATTED-II v13 co-expression and direct STRING evidence as separate layers, DeepLoc 2.1 localisation with UniProt/GO as an experimental layer, and ABA expression in Arabidopsis and rice (`scripts/datasets/build-aba-core.ts`).
+- `aba_core` dataset: the core ABA module in A. thaliana, rice and maize from PLAZA 5.0 orthogroups, ATTED-II v13 co-expression and direct STRING evidence as separate layers, DeepLoc 2.1 localisation with UniProt/GO as an experimental layer, and ABA expression in Arabidopsis and rice (`scripts/datasets/build-core.ts`).
 - `net.anchorDiagnostics()` (term-map stress, anchor purity) and `anchorPurity`, `smacof`, `stress1` exports; a console warning when the term map fits poorly.
 - `ExpressionData.pValues` and `ContextOptions.maxP` (p-value filter for contextualisation); the ABA dataset carries the Expression Atlas p-values.
 - `CATEGORY_LABELS` and `CATEGORY_NOTE` for legends.

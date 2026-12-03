@@ -1,0 +1,86 @@
+{
+ "runs": 3,
+ "browser": "159.0.8154.6",
+ "rows": [
+  {
+   "n": 100,
+   "edges": 291,
+   "territories": false,
+   "firstRenderMs": 923.2999999523163,
+   "frameMedianMs": 33.30000000000109,
+   "frameP95Ms": 150.83000000000013
+  },
+  {
+   "n": 100,
+   "edges": 291,
+   "territories": true,
+   "firstRenderMs": 1215.800000011921,
+   "frameMedianMs": 166.59999999999854,
+   "frameP95Ms": 300
+  },
+  {
+   "n": 500,
+   "edges": 1492,
+   "territories": false,
+   "firstRenderMs": 3907.300000011921,
+   "frameMedianMs": 33.30000000001746,
+   "frameP95Ms": 383.30500000000245
+  },
+  {
+   "n": 500,
+   "edges": 1492,
+   "territories": true,
+   "firstRenderMs": 3574.600000023842,
+   "frameMedianMs": 166.64999999999418,
+   "frameP95Ms": 567.5250000000103
+  },
+  {
+   "n": 1000,
+   "edges": 2990,
+   "territories": false,
+   "firstRenderMs": 7021.299999952316,
+   "frameMedianMs": 49.90000000002328,
+   "frameP95Ms": 717.5300000000107
+  },
+  {
+   "n": 1000,
+   "edges": 2990,
+   "territories": true,
+   "firstRenderMs": 8180.800000011921,
+   "frameMedianMs": 183.29999999998836,
+   "frameP95Ms": 883.2050000000105
+  },
+  {
+   "n": 2000,
+   "edges": 5989,
+   "territories": false,
+   "firstRenderMs": 15288.5,
+   "frameMedianMs": 33.300000000046566,
+   "frameP95Ms": 1416.5049999999987
+  },
+  {
+   "n": 2000,
+   "edges": 5989,
+   "territories": true,
+   "firstRenderMs": 16131,
+   "frameMedianMs": 166.69999999995343,
+   "frameP95Ms": 1516.6049999999814
+  },
+  {
+   "n": 5000,
+   "edges": 14990,
+   "territories": false,
+   "firstRenderMs": 35830.10000002384,
+   "frameMedianMs": 33.40000000002328,
+   "frameP95Ms": 3534.864999999956
+  },
+  {
+   "n": 5000,
+   "edges": 14990,
+   "territories": true,
+   "firstRenderMs": 39962.19999998808,
+   "frameMedianMs": 166.69999999995343,
+   "frameP95Ms": 3349.8999999999187
+  }
+ ]
+}

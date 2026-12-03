@@ -497,7 +497,11 @@
      "cytosol"
     ],
     "membrane_type": "Soluble",
-    "uniprot": "Q84MC7"
+    "uniprot": "Q84MC7",
+    "go_bp_exp": [
+     "abscisic acid-activated signaling pathway"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -524,7 +528,14 @@
     "sorting_signal": [
      "Peroxisomal targeting signal"
     ],
-    "uniprot": "Q7G191"
+    "uniprot": "Q7G191",
+    "go_bp_exp": [
+     "response to water deprivation",
+     "glucosinolate metabolic process",
+     "response to hydrogen peroxide",
+     "cellular response to aldehyde"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -558,7 +569,15 @@
     "sorting_signal": [
      "Nuclear localization signal"
     ],
-    "uniprot": "Q9LNW3"
+    "uniprot": "Q9LNW3",
+    "go_bp_exp": [
+     "negative regulation of abscisic acid-activated signaling pathway",
+     "positive regulation of gibberellic acid mediated signaling pathway",
+     "positive regulation of seed germination",
+     "release of seed from dormancy",
+     "negative regulation of seed dormancy process"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -585,7 +604,12 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "Q9SBI0"
+    "uniprot": "Q9SBI0",
+    "go_bp_exp": [
+     "response to heat",
+     "seed germination"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -618,7 +642,13 @@
     "sorting_signal": [
      "Nuclear export signal"
     ],
-    "uniprot": "P43291"
+    "uniprot": "P43291",
+    "go_bp_exp": [
+     "response to osmotic stress",
+     "response to salt stress",
+     "primary root development"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -651,7 +681,24 @@
      "Transmembrane domain"
     ],
     "seed": "yes",
-    "uniprot": "Q9LD83"
+    "uniprot": "Q9LD83",
+    "go_bp_exp": [
+     "anion transport",
+     "cellular ion homeostasis",
+     "response to humidity",
+     "response to light stimulus",
+     "response to abscisic acid",
+     "response to carbon dioxide",
+     "stomatal movement",
+     "response to ozone",
+     "inorganic anion transport",
+     "organic anion transport",
+     "multicellular organismal water homeostasis",
+     "stomatal closure",
+     "regulation of stomatal closure",
+     "regulation of stomatal opening"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -680,7 +727,21 @@
      "Nuclear export signal"
     ],
     "seed": "yes",
-    "uniprot": "Q9C5X8"
+    "uniprot": "Q9C5X8",
+    "go_bp_exp": [
+     "response to osmotic stress",
+     "response to heat",
+     "response to cold",
+     "response to salt stress",
+     "abscisic acid biosynthetic process",
+     "auxin-activated signaling pathway",
+     "response to glucose",
+     "stomatal movement",
+     "molybdenum incorporation into molybdenum-molybdopterin complex",
+     "defense response to bacterium",
+     "protein import into chloroplast stroma"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -704,7 +765,8 @@
      "cytosol"
     ],
     "membrane_type": "Soluble",
-    "uniprot": "F4I7L4"
+    "uniprot": "F4I7L4",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -737,7 +799,8 @@
      "Nuclear localization signal"
     ],
     "seed": "yes",
-    "uniprot": "Q9LNP9"
+    "uniprot": "Q9LNP9",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -765,7 +828,8 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "O81211"
+    "uniprot": "O81211",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -792,7 +856,13 @@
     "sorting_signal": [
      "Chloroplast transit peptide"
     ],
-    "uniprot": "Q9C6Z1"
+    "uniprot": "Q9C6Z1",
+    "go_bp_exp": [
+     "response to water deprivation",
+     "abscisic acid biosynthetic process",
+     "seed dormancy process"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -819,7 +889,18 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "Q9C6W5"
+    "uniprot": "Q9C6W5",
+    "go_bp_exp": [
+     "cytokinin-activated signaling pathway",
+     "cytokinin transport",
+     "stem vascular tissue pattern formation",
+     "cotyledon vascular tissue pattern formation",
+     "response to hydrogen peroxide",
+     "defense response to bacterium",
+     "export across plasma membrane",
+     "export from cell"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -847,7 +928,16 @@
      "Nuclear localization signal"
     ],
     "seed": "yes",
-    "uniprot": "Q9M7Q4"
+    "uniprot": "Q9M7Q4",
+    "go_bp_exp": [
+     "response to water deprivation",
+     "response to salt stress",
+     "response to abscisic acid",
+     "abscisic acid-activated signaling pathway",
+     "glucose mediated signaling pathway",
+     "positive regulation of transcription, DNA-templated"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -875,7 +965,11 @@
      "Nuclear localization signal",
      "Nuclear export signal"
     ],
-    "uniprot": "Q9M7Q5"
+    "uniprot": "Q9M7Q5",
+    "go_bp_exp": [
+     "positive regulation of transcription, DNA-templated"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -900,7 +994,16 @@
     ],
     "membrane_type": "Soluble",
     "seed": "yes",
-    "uniprot": "Q9C826"
+    "uniprot": "Q9C826",
+    "go_bp_exp": [
+     "proline biosynthetic process",
+     "response to heat",
+     "response to water deprivation",
+     "abscisic acid biosynthetic process",
+     "response to fructose",
+     "regulation of abscisic acid biosynthetic process"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -935,7 +1038,13 @@
      "Nuclear localization signal",
      "Nuclear export signal"
     ],
-    "uniprot": "Q9C958"
+    "uniprot": "Q9C958",
+    "go_bp_exp": [
+     "response to osmotic stress",
+     "response to salt stress",
+     "lateral root development"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -972,7 +1081,8 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "A8MRV9"
+    "uniprot": "A8MRV9",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -1004,7 +1114,15 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "Q5E930"
+    "uniprot": "Q5E930",
+    "go_bp_exp": [
+     "chloride transport",
+     "cellular ion homeostasis",
+     "response to water deprivation",
+     "response to salt stress",
+     "positive regulation of anion channel activity"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -1032,7 +1150,21 @@
      "Transmembrane domain"
     ],
     "seed": "yes",
-    "uniprot": "O48538"
+    "uniprot": "O48538",
+    "go_bp_exp": [
+     "respiratory burst involved in defense response",
+     "defense response",
+     "osmosensory signaling pathway",
+     "response to ethylene",
+     "regulation of stomatal movement",
+     "carbohydrate homeostasis",
+     "negative regulation of programmed cell death",
+     "hydrogen peroxide biosynthetic process",
+     "defense response to fungus",
+     "defense response by callose deposition",
+     "reactive oxygen species metabolic process"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -1060,7 +1192,19 @@
      "Transmembrane domain"
     ],
     "seed": "yes",
-    "uniprot": "Q84TH5"
+    "uniprot": "Q84TH5",
+    "go_bp_exp": [
+     "response to heat",
+     "response to cold",
+     "response to abscisic acid",
+     "abscisic acid-activated signaling pathway",
+     "intercellular transport",
+     "negative regulation of post-embryonic development",
+     "transmembrane transport",
+     "abscisic acid transport",
+     "export from cell"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -1094,7 +1238,8 @@
      "Nuclear export signal"
     ],
     "seed": "yes",
-    "uniprot": "Q9CAJ0"
+    "uniprot": "Q9CAJ0",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -1120,7 +1265,11 @@
      "cytosol"
     ],
     "membrane_type": "Soluble",
-    "uniprot": "Q9SSM7"
+    "uniprot": "Q9SSM7",
+    "go_bp_exp": [
+     "abscisic acid-activated signaling pathway"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -1153,7 +1302,12 @@
     "sorting_signal": [
      "Nuclear export signal"
     ],
-    "uniprot": "Q9M9E9"
+    "uniprot": "Q9M9E9",
+    "go_bp_exp": [
+     "response to osmotic stress",
+     "response to karrikin"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -1180,7 +1334,11 @@
     "sorting_signal": [
      "Chloroplast transit peptide"
     ],
-    "uniprot": "Q9M9F5"
+    "uniprot": "Q9M9F5",
+    "go_bp_exp": [
+     "seed dormancy process"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -1213,7 +1371,11 @@
      "Nuclear localization signal",
      "Nuclear export signal"
     ],
-    "uniprot": "O64812"
+    "uniprot": "O64812",
+    "go_bp_exp": [
+     "response to osmotic stress"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -1240,7 +1402,11 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "Q8GXE6"
+    "uniprot": "Q8GXE6",
+    "go_bp_exp": [
+     "pollen tube growth"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -1267,7 +1433,11 @@
     ],
     "membrane_type": "Soluble",
     "seed": "yes",
-    "uniprot": "O80992"
+    "uniprot": "O80992",
+    "go_bp_exp": [
+     "abscisic acid-activated signaling pathway"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -1294,7 +1464,16 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "O22397"
+    "uniprot": "O22397",
+    "go_bp_exp": [
+     "potassium ion transport",
+     "response to water deprivation",
+     "response to salt stress",
+     "root hair elongation",
+     "regulation of stomatal closure",
+     "potassium ion import across plasma membrane"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -1319,7 +1498,11 @@
     ],
     "membrane_type": "Soluble",
     "seed": "yes",
-    "uniprot": "Q7G9P4"
+    "uniprot": "Q7G9P4",
+    "go_bp_exp": [
+     "abscisic acid biosynthetic process"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -1346,7 +1529,8 @@
     "sorting_signal": [
      "Nuclear localization signal"
     ],
-    "uniprot": "Q9ZW21"
+    "uniprot": "Q9ZW21",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -1374,7 +1558,20 @@
      "Nuclear localization signal"
     ],
     "seed": "yes",
-    "uniprot": "Q9SJN0"
+    "uniprot": "Q9SJN0",
+    "go_bp_exp": [
+     "regulation of transcription, DNA-templated",
+     "response to water deprivation",
+     "response to salt stress",
+     "response to abscisic acid",
+     "response to gibberellin",
+     "seed germination",
+     "negative regulation of seed germination",
+     "response to chitin",
+     "positive regulation of transcription, DNA-templated",
+     "seed development"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -1404,7 +1601,11 @@
      "Peroxisomal targeting signal"
     ],
     "seed": "yes",
-    "uniprot": "O80920"
+    "uniprot": "O80920",
+    "go_bp_exp": [
+     "abscisic acid-activated signaling pathway"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -1439,7 +1640,11 @@
      "Chloroplast transit peptide"
     ],
     "seed": "yes",
-    "uniprot": "Q8S8E3"
+    "uniprot": "Q8S8E3",
+    "go_bp_exp": [
+     "jasmonic acid mediated signaling pathway"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -1471,7 +1676,8 @@
     "sorting_signal": [
      "Peroxisomal targeting signal"
     ],
-    "uniprot": "O80714"
+    "uniprot": "O80714",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -1500,7 +1706,12 @@
      "nucleus"
     ],
     "membrane_type": "Soluble",
-    "uniprot": "O80713"
+    "uniprot": "O80713",
+    "go_bp_exp": [
+     "abscisic acid biosynthetic process",
+     "defense response to bacterium"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -1529,7 +1740,8 @@
      "nucleus"
     ],
     "membrane_type": "Soluble",
-    "uniprot": "F4J300"
+    "uniprot": "F4J300",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -1556,7 +1768,8 @@
     "sorting_signal": [
      "Peroxisomal targeting signal"
     ],
-    "uniprot": "O80711"
+    "uniprot": "O80711",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -1584,7 +1797,14 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "Q9M8S6"
+    "uniprot": "Q9M8S6",
+    "go_bp_exp": [
+     "potassium ion transport",
+     "response to abscisic acid",
+     "potassium ion homeostasis",
+     "potassium ion transmembrane transport"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -1613,7 +1833,18 @@
      "Nuclear localization signal"
     ],
     "seed": "yes",
-    "uniprot": "P49598"
+    "uniprot": "P49598",
+    "go_bp_exp": [
+     "response to cold",
+     "response to water deprivation",
+     "response to abscisic acid",
+     "abscisic acid-activated signaling pathway",
+     "negative regulation of abscisic acid-activated signaling pathway",
+     "regulation of stomatal movement",
+     "negative regulation of anion channel activity",
+     "defense response to virus"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -1641,7 +1872,16 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "Q9LK50"
+    "uniprot": "Q9LK50",
+    "go_bp_exp": [
+     "pollen development",
+     "pollen maturation",
+     "pollen exine formation",
+     "polyketide metabolic process",
+     "transmembrane transport",
+     "sporopollenin biosynthetic process"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -1669,7 +1909,13 @@
      "Chloroplast transit peptide"
     ],
     "seed": "yes",
-    "uniprot": "Q9LRR7"
+    "uniprot": "Q9LRR7",
+    "go_bp_exp": [
+     "response to osmotic stress",
+     "response to water deprivation",
+     "hyperosmotic salinity response"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -1697,7 +1943,18 @@
      "Nuclear localization signal"
     ],
     "seed": "yes",
-    "uniprot": "Q9M7Q2"
+    "uniprot": "Q9M7Q2",
+    "go_bp_exp": [
+     "response to water deprivation",
+     "response to salt stress",
+     "response to abscisic acid",
+     "abscisic acid-activated signaling pathway",
+     "glucosinolate metabolic process",
+     "positive regulation of transcription, DNA-templated",
+     "positive regulation of leaf senescence",
+     "positive regulation of chlorophyll catabolic process"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -1724,7 +1981,12 @@
     "sorting_signal": [
      "Chloroplast transit peptide"
     ],
-    "uniprot": "Q9LRM7"
+    "uniprot": "Q9LRM7",
+    "go_bp_exp": [
+     "response to red or far red light",
+     "response to red light"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -1756,7 +2018,8 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "Q7XA72"
+    "uniprot": "Q7XA72",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -1783,7 +2046,8 @@
     "sorting_signal": [
      "Mitochondrial transit peptide"
     ],
-    "uniprot": "Q9LW35"
+    "uniprot": "Q9LW35",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -1807,7 +2071,8 @@
     "sorting_signal": [
      "Mitochondrial transit peptide"
     ],
-    "uniprot": "Q9LW34"
+    "uniprot": "Q9LW34",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -1831,7 +2096,8 @@
      "cytosol"
     ],
     "membrane_type": "Soluble",
-    "uniprot": "F4J2Z7"
+    "uniprot": "F4J2Z7",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -1860,7 +2126,8 @@
      "nucleus"
     ],
     "membrane_type": "Soluble",
-    "uniprot": "F4J300"
+    "uniprot": "F4J300",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -1886,7 +2153,8 @@
      "nucleus"
     ],
     "membrane_type": "Soluble",
-    "uniprot": "Q9M1K9"
+    "uniprot": "Q9M1K9",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -1913,7 +2181,8 @@
     "sorting_signal": [
      "Peroxisomal targeting signal"
     ],
-    "uniprot": "Q7G192"
+    "uniprot": "Q7G192",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -1941,7 +2210,11 @@
      "Nuclear localization signal",
      "Nuclear export signal"
     ],
-    "uniprot": "Q8RYD6"
+    "uniprot": "Q8RYD6",
+    "go_bp_exp": [
+     "positive regulation of transcription, DNA-templated"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -1969,7 +2242,8 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "Q9LZU9"
+    "uniprot": "Q9LZU9",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -2003,7 +2277,17 @@
      "Nuclear export signal"
     ],
     "seed": "yes",
-    "uniprot": "Q39192"
+    "uniprot": "Q39192",
+    "go_bp_exp": [
+     "response to osmotic stress",
+     "response to water deprivation",
+     "response to salt stress",
+     "response to abscisic acid",
+     "response to gibberellin",
+     "positive regulation of abscisic acid-activated signaling pathway",
+     "regulation of seed germination"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -2035,7 +2319,8 @@
     "sorting_signal": [
      "Peroxisomal targeting signal"
     ],
-    "uniprot": "Q9SCU0"
+    "uniprot": "Q9SCU0",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -2067,7 +2352,14 @@
     "sorting_signal": [
      "Peroxisomal targeting signal"
     ],
-    "uniprot": "O65572"
+    "uniprot": "O65572",
+    "go_bp_exp": [
+     "response to water deprivation",
+     "carotenoid catabolic process",
+     "carotene catabolic process",
+     "xanthophyll catabolic process"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -2098,7 +2390,8 @@
      "nucleus"
     ],
     "membrane_type": "Soluble",
-    "uniprot": "Q1ECF1"
+    "uniprot": "Q1ECF1",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -2122,7 +2415,8 @@
     "sorting_signal": [
      "Mitochondrial transit peptide"
     ],
-    "uniprot": "F4JI53"
+    "uniprot": "F4JI53",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -2149,7 +2443,11 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "Q9SUT8"
+    "uniprot": "Q9SUT8",
+    "go_bp_exp": [
+     "response to osmotic stress"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -2179,7 +2477,13 @@
      "Peroxisomal targeting signal"
     ],
     "seed": "yes",
-    "uniprot": "O49686"
+    "uniprot": "O49686",
+    "go_bp_exp": [
+     "abscisic acid-activated signaling pathway",
+     "regulation of protein serine/threonine phosphatase activity",
+     "positive regulation of response to water deprivation"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -2208,7 +2512,13 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "Q38849"
+    "uniprot": "Q38849",
+    "go_bp_exp": [
+     "circadian rhythm",
+     "response to high light intensity",
+     "stomatal movement"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -2235,7 +2545,8 @@
     "sorting_signal": [
      "Chloroplast transit peptide"
     ],
-    "uniprot": "O49505"
+    "uniprot": "O49505",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -2264,7 +2575,8 @@
     "sorting_signal": [
      "Nuclear localization signal"
     ],
-    "uniprot": "Q9SN51"
+    "uniprot": "Q9SN51",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -2291,7 +2603,11 @@
     "sorting_signal": [
      "Chloroplast transit peptide"
     ],
-    "uniprot": "O49675"
+    "uniprot": "O49675",
+    "go_bp_exp": [
+     "beta-carotene catabolic process"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -2318,7 +2634,12 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "Q38898"
+    "uniprot": "Q38898",
+    "go_bp_exp": [
+     "response to abscisic acid",
+     "regulation of membrane potential"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -2346,7 +2667,8 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "Q9SW17"
+    "uniprot": "Q9SW17",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -2370,7 +2692,8 @@
     "sorting_signal": [
      "Nuclear localization signal"
     ],
-    "uniprot": "Q8RY15"
+    "uniprot": "Q8RY15",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -2405,7 +2728,17 @@
      "Nuclear localization signal"
     ],
     "seed": "yes",
-    "uniprot": "P49597"
+    "uniprot": "P49597",
+    "go_bp_exp": [
+     "protein dephosphorylation",
+     "response to heat",
+     "response to cold",
+     "response to abscisic acid",
+     "regulation of abscisic acid-activated signaling pathway",
+     "negative regulation of abscisic acid-activated signaling pathway",
+     "regulation of stomatal movement"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -2432,7 +2765,14 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "Q9SZR9"
+    "uniprot": "Q9SZR9",
+    "go_bp_exp": [
+     "pollen wall assembly",
+     "stem vascular tissue pattern formation",
+     "cotyledon vascular tissue pattern formation",
+     "glycoside transport"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -2466,7 +2806,11 @@
     "sorting_signal": [
      "Peroxisomal targeting signal"
     ],
-    "uniprot": "Q8H1R0"
+    "uniprot": "Q8H1R0",
+    "go_bp_exp": [
+     "regulation of protein serine/threonine phosphatase activity"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -2498,7 +2842,8 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "Q9ASQ7"
+    "uniprot": "Q9ASQ7",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -2525,7 +2870,8 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "Q8LPL8"
+    "uniprot": "Q8LPL8",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -2554,7 +2900,12 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "P92960"
+    "uniprot": "P92960",
+    "go_bp_exp": [
+     "response to nematode",
+     "potassium ion transmembrane transport"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -2587,7 +2938,29 @@
      "Nuclear export signal"
     ],
     "seed": "yes",
-    "uniprot": "Q940H6"
+    "uniprot": "Q940H6",
+    "go_bp_exp": [
+     "sucrose metabolic process",
+     "unsaturated fatty acid biosynthetic process",
+     "response to osmotic stress",
+     "response to water deprivation",
+     "response to salt stress",
+     "response to abscisic acid",
+     "positive regulation of abscisic acid-activated signaling pathway",
+     "stomatal movement",
+     "regulation of stomatal movement",
+     "regulation of anion channel activity",
+     "triglyceride biosynthetic process",
+     "defense response to bacterium",
+     "protein autophosphorylation",
+     "leaf development",
+     "cellular response to carbon dioxide",
+     "cellular response to absence of light",
+     "regulation of stomatal closure",
+     "regulation of stomatal opening",
+     "regulation of reactive oxygen species metabolic process"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -2616,7 +2989,15 @@
      "Nuclear export signal"
     ],
     "seed": "yes",
-    "uniprot": "Q9M7Q3"
+    "uniprot": "Q9M7Q3",
+    "go_bp_exp": [
+     "response to water deprivation",
+     "response to salt stress",
+     "response to abscisic acid",
+     "abscisic acid-activated signaling pathway",
+     "positive regulation of transcription, DNA-templated"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -2649,7 +3030,12 @@
     "sorting_signal": [
      "Nuclear export signal"
     ],
-    "uniprot": "Q9SMQ4"
+    "uniprot": "Q9SMQ4",
+    "go_bp_exp": [
+     "response to osmotic stress",
+     "response to salt stress"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -2676,7 +3062,11 @@
     ],
     "membrane_type": "Soluble",
     "seed": "yes",
-    "uniprot": "Q9FLB1"
+    "uniprot": "Q9FLB1",
+    "go_bp_exp": [
+     "abscisic acid-activated signaling pathway"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -2704,7 +3094,12 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "Q93YS4"
+    "uniprot": "Q93YS4",
+    "go_bp_exp": [
+     "response to water deprivation",
+     "transpiration"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -2733,7 +3128,8 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "O81209"
+    "uniprot": "O81209",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -2765,7 +3161,12 @@
     "sorting_signal": [
      "Nuclear export signal"
     ],
-    "uniprot": "P43292"
+    "uniprot": "P43292",
+    "go_bp_exp": [
+     "response to osmotic stress",
+     "response to salt stress"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -2789,7 +3190,11 @@
     "sorting_signal": [
      "Peroxisomal targeting signal"
     ],
-    "uniprot": "O23349"
+    "uniprot": "O23349",
+    "go_bp_exp": [
+     "auxin biosynthetic process"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -2821,7 +3226,14 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "Q9FLV9"
+    "uniprot": "Q9FLV9",
+    "go_bp_exp": [
+     "chloride transport",
+     "cellular ion homeostasis",
+     "response to water deprivation",
+     "response to salt stress"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -2849,7 +3261,16 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "Q94A76"
+    "uniprot": "Q94A76",
+    "go_bp_exp": [
+     "ion transport",
+     "response to cold",
+     "response to water deprivation",
+     "response to abscisic acid",
+     "response to jasmonic acid",
+     "ion transmembrane transport"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -2877,7 +3298,8 @@
      "Nuclear localization signal",
      "Nuclear export signal"
     ],
-    "uniprot": "Q9FMM7"
+    "uniprot": "Q9FMM7",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -2911,7 +3333,8 @@
     "sorting_signal": [
      "Peroxisomal targeting signal"
     ],
-    "uniprot": "Q9FJ50"
+    "uniprot": "Q9FJ50",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -2937,7 +3360,8 @@
      "cytosol"
     ],
     "membrane_type": "Soluble",
-    "uniprot": "Q9FJ49"
+    "uniprot": "Q9FJ49",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -2966,7 +3390,11 @@
      "Transmembrane domain"
     ],
     "seed": "yes",
-    "uniprot": "Q39128"
+    "uniprot": "Q39128",
+    "go_bp_exp": [
+     "potassium ion transport"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -2998,7 +3426,13 @@
     ],
     "membrane_type": "Soluble",
     "seed": "yes",
-    "uniprot": "Q8VZS8"
+    "uniprot": "Q8VZS8",
+    "go_bp_exp": [
+     "defense response",
+     "abscisic acid-activated signaling pathway",
+     "regulation of protein serine/threonine phosphatase activity"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -3028,7 +3462,19 @@
      "Transmembrane domain"
     ],
     "seed": "yes",
-    "uniprot": "Q9FIJ0"
+    "uniprot": "Q9FIJ0",
+    "go_bp_exp": [
+     "defense response",
+     "osmosensory signaling pathway",
+     "response to heat",
+     "response to wounding",
+     "carbohydrate homeostasis",
+     "negative regulation of programmed cell death",
+     "defense response to fungus",
+     "cellular response to hypoxia",
+     "reactive oxygen species metabolic process"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -3056,7 +3502,13 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "O81210"
+    "uniprot": "O81210",
+    "go_bp_exp": [
+     "aerobic respiration",
+     "root epidermal cell differentiation",
+     "response to ATP"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -3083,7 +3535,11 @@
     "sorting_signal": [
      "Nuclear localization signal"
     ],
-    "uniprot": "Q9FLI3"
+    "uniprot": "Q9FLI3",
+    "go_bp_exp": [
+     "response to abscisic acid"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -3111,7 +3567,16 @@
      "Nuclear localization signal"
     ],
     "seed": "yes",
-    "uniprot": "Q04980"
+    "uniprot": "Q04980",
+    "go_bp_exp": [
+     "response to cold",
+     "response to water deprivation",
+     "response to salt stress",
+     "response to abscisic acid",
+     "abscisic acid-activated signaling pathway",
+     "leaf senescence"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -3138,7 +3603,25 @@
     "sorting_signal": [
      "Nuclear localization signal"
     ],
-    "uniprot": "Q06738"
+    "uniprot": "Q06738",
+    "go_bp_exp": [
+     "response to reactive oxygen species",
+     "response to osmotic stress",
+     "circadian rhythm",
+     "response to desiccation",
+     "response to cold",
+     "response to water deprivation",
+     "response to symbiotic bacterium",
+     "response to wounding",
+     "response to salt stress",
+     "response to abscisic acid",
+     "leaf senescence",
+     "response to mannitol",
+     "hyperosmotic salinity response",
+     "response to salt",
+     "regulation of root development"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -3168,7 +3651,13 @@
      "Peroxisomal targeting signal"
     ],
     "seed": "yes",
-    "uniprot": "Q9FGM1"
+    "uniprot": "Q9FGM1",
+    "go_bp_exp": [
+     "response to abscisic acid",
+     "abscisic acid-activated signaling pathway",
+     "positive regulation of abscisic acid-activated signaling pathway"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -3201,7 +3690,18 @@
      "Nuclear localization signal"
     ],
     "seed": "yes",
-    "uniprot": "O04719"
+    "uniprot": "O04719",
+    "go_bp_exp": [
+     "negative regulation of protein kinase activity",
+     "response to osmotic stress",
+     "response to heat",
+     "response to water deprivation",
+     "response to abscisic acid",
+     "negative regulation of abscisic acid-activated signaling pathway",
+     "photoinhibition",
+     "regulation of stomatal opening"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -3233,7 +3733,16 @@
     "sorting_signal": [
      "Nuclear localization signal"
     ],
-    "uniprot": "Q9FIF5"
+    "uniprot": "Q9FIF5",
+    "go_bp_exp": [
+     "response to water deprivation",
+     "chloroplast organization",
+     "response to abscisic acid",
+     "negative regulation of abscisic acid-activated signaling pathway",
+     "stomatal movement",
+     "leaf senescence"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -3261,7 +3770,8 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "Q9FJD6"
+    "uniprot": "Q9FJD6",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -3294,7 +3804,12 @@
     "sorting_signal": [
      "Nuclear export signal"
     ],
-    "uniprot": "Q9FFP9"
+    "uniprot": "Q9FFP9",
+    "go_bp_exp": [
+     "response to osmotic stress",
+     "response to salt stress"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -3328,7 +3843,14 @@
      "Nuclear localization signal"
     ],
     "seed": "yes",
-    "uniprot": "O23657"
+    "uniprot": "O23657",
+    "go_bp_exp": [
+     "response to water deprivation",
+     "cold acclimation",
+     "response to abscisic acid",
+     "response to 1-aminocyclopropane-1-carboxylic acid"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -3363,7 +3885,17 @@
      "Nuclear export signal"
     ],
     "seed": "yes",
-    "uniprot": "Q39193"
+    "uniprot": "Q39193",
+    "go_bp_exp": [
+     "response to osmotic stress",
+     "response to water deprivation",
+     "response to salt stress",
+     "response to abscisic acid",
+     "response to gibberellin",
+     "positive regulation of abscisic acid-activated signaling pathway",
+     "regulation of seed germination"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -3391,7 +3923,15 @@
      "Chloroplast transit peptide"
     ],
     "seed": "yes",
-    "uniprot": "Q9FGC7"
+    "uniprot": "Q9FGC7",
+    "go_bp_exp": [
+     "response to osmotic stress",
+     "response to heat",
+     "response to water deprivation",
+     "response to red light",
+     "xanthophyll biosynthetic process"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -3418,7 +3958,8 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "Q5QNI1"
+    "uniprot": "Q5QNI1",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -3450,7 +3991,8 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "Q5NAK4"
+    "uniprot": "Q5NAK4",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -3477,7 +4019,8 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "A0A0P0V174"
+    "uniprot": "A0A0P0V174",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -3504,7 +4047,8 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "Q5ZAJ0"
+    "uniprot": "Q5ZAJ0",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -3533,7 +4077,8 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "Q8L4G8"
+    "uniprot": "Q8L4G8",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -3566,7 +4111,8 @@
     "sorting_signal": [
      "Nuclear localization signal"
     ],
-    "uniprot": "Q0JLP9"
+    "uniprot": "Q0JLP9",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -3598,7 +4144,8 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "B9EY47"
+    "uniprot": "B9EY47",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -3625,7 +4172,8 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "Q0JKV1"
+    "uniprot": "Q0JKV1",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -3649,7 +4197,8 @@
     "sorting_signal": [
      "Nuclear localization signal"
     ],
-    "uniprot": "Q5SN75"
+    "uniprot": "Q5SN75",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -3676,7 +4225,8 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "A2ZX97"
+    "uniprot": "A2ZX97",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -3700,7 +4250,8 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "A0A0P0V7V7"
+    "uniprot": "A0A0P0V7V7",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -3727,7 +4278,8 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "Q5JM04"
+    "uniprot": "Q5JM04",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -3757,7 +4309,8 @@
      "cytosol"
     ],
     "membrane_type": "Soluble",
-    "uniprot": "A0A0P0V9X6"
+    "uniprot": "A0A0P0V9X6",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -3781,7 +4334,8 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "Q8S1T0"
+    "uniprot": "Q8S1T0",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -3808,7 +4362,8 @@
     "sorting_signal": [
      "Nuclear localization signal"
     ],
-    "uniprot": "Q5N9N2"
+    "uniprot": "Q5N9N2",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -3835,7 +4390,19 @@
     "sorting_signal": [
      "Nuclear localization signal"
     ],
-    "uniprot": "Q0JHF1"
+    "uniprot": "Q0JHF1",
+    "go_bp_exp": [
+     "regulation of transcription, DNA-templated",
+     "response to cold",
+     "response to water deprivation",
+     "response to salt stress",
+     "response to abscisic acid",
+     "abscisic acid-activated signaling pathway",
+     "seed germination",
+     "pollen maturation",
+     "seedling development"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -3869,7 +4436,8 @@
      "Nuclear localization signal",
      "Nuclear export signal"
     ],
-    "uniprot": "Q5N942"
+    "uniprot": "Q5N942",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -3897,7 +4465,8 @@
     "sorting_signal": [
      "Nuclear localization signal"
     ],
-    "uniprot": "A0A0P0VGV8"
+    "uniprot": "A0A0P0VGV8",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -3924,7 +4493,8 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "Q6K3T2"
+    "uniprot": "Q6K3T2",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -3949,7 +4519,8 @@
      "cytosol"
     ],
     "membrane_type": "Soluble",
-    "uniprot": "Q6EN43"
+    "uniprot": "Q6EN43",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -3974,7 +4545,15 @@
      "cytosol"
     ],
     "membrane_type": "Soluble",
-    "uniprot": "Q6EN42"
+    "uniprot": "Q6EN42",
+    "go_bp_exp": [
+     "response to cold",
+     "response to water deprivation",
+     "abscisic acid-activated signaling pathway",
+     "seed germination",
+     "negative regulation of protein serine/threonine phosphatase activity"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -4004,7 +4583,11 @@
      "Nuclear localization signal",
      "Nuclear export signal"
     ],
-    "uniprot": "Q6ZI44"
+    "uniprot": "Q6ZI44",
+    "go_bp_exp": [
+     "protein phosphorylation"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -4031,7 +4614,8 @@
     "sorting_signal": [
      "Chloroplast transit peptide"
     ],
-    "uniprot": "Q6YVJ0"
+    "uniprot": "Q6YVJ0",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -4059,7 +4643,13 @@
      "Nuclear localization signal",
      "Nuclear export signal"
     ],
-    "uniprot": "Q69TW5"
+    "uniprot": "Q69TW5",
+    "go_bp_exp": [
+     "response to water deprivation",
+     "response to salt stress",
+     "abscisic acid-activated signaling pathway"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -4091,7 +4681,8 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "Q10RJ4"
+    "uniprot": "Q10RJ4",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -4118,7 +4709,13 @@
     "sorting_signal": [
      "Nuclear localization signal"
     ],
-    "uniprot": "Q84JI0"
+    "uniprot": "Q84JI0",
+    "go_bp_exp": [
+     "abscisic acid-activated signaling pathway",
+     "seed germination",
+     "seedling development"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -4143,7 +4740,8 @@
      "cytosol"
     ],
     "membrane_type": "Soluble",
-    "uniprot": "Q10MS2"
+    "uniprot": "Q10MS2",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -4167,7 +4765,8 @@
     "sorting_signal": [
      "Peroxisomal targeting signal"
     ],
-    "uniprot": "Q10MQ8"
+    "uniprot": "Q10MQ8",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -4200,7 +4799,8 @@
     "sorting_signal": [
      "Nuclear export signal"
     ],
-    "uniprot": "Q75LR7"
+    "uniprot": "Q75LR7",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -4233,7 +4833,11 @@
     "sorting_signal": [
      "Nuclear export signal"
     ],
-    "uniprot": "Q75H77"
+    "uniprot": "Q75H77",
+    "go_bp_exp": [
+     "abscisic acid-activated signaling pathway"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -4260,7 +4864,8 @@
     "sorting_signal": [
      "Chloroplast transit peptide"
     ],
-    "uniprot": "Q5MBR5"
+    "uniprot": "Q5MBR5",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -4293,7 +4898,11 @@
     "sorting_signal": [
      "Nuclear export signal"
     ],
-    "uniprot": "Q7Y0B9"
+    "uniprot": "Q7Y0B9",
+    "go_bp_exp": [
+     "abscisic acid-activated signaling pathway"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -4317,7 +4926,8 @@
     "sorting_signal": [
      "Peroxisomal targeting signal"
     ],
-    "uniprot": "Q852M2"
+    "uniprot": "Q852M2",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -4341,7 +4951,8 @@
     "sorting_signal": [
      "Peroxisomal targeting signal"
     ],
-    "uniprot": "Q852M1"
+    "uniprot": "Q852M1",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -4368,7 +4979,8 @@
     "sorting_signal": [
      "Peroxisomal targeting signal"
     ],
-    "uniprot": "Q7XZH5"
+    "uniprot": "Q7XZH5",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -4392,7 +5004,8 @@
     "sorting_signal": [
      "Peroxisomal targeting signal"
     ],
-    "uniprot": "Q0DM18"
+    "uniprot": "Q0DM18",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -4419,7 +5032,8 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "Q7XT08"
+    "uniprot": "Q7XT08",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -4443,7 +5057,8 @@
      "cytosol"
     ],
     "membrane_type": "Soluble",
-    "uniprot": "Q7XRP0"
+    "uniprot": "Q7XRP0",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -4464,7 +5079,8 @@
      "nucleus"
     ],
     "membrane_type": "Soluble",
-    "uniprot": "A0A0P0W7M7"
+    "uniprot": "A0A0P0W7M7",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -4493,7 +5109,8 @@
     "sorting_signal": [
      "Nuclear localization signal"
     ],
-    "uniprot": "Q7XP01"
+    "uniprot": "Q7XP01",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -4517,7 +5134,8 @@
     "sorting_signal": [
      "Peroxisomal targeting signal"
     ],
-    "uniprot": "A0A0P0W7F3"
+    "uniprot": "A0A0P0W7F3",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -4541,7 +5159,8 @@
     "sorting_signal": [
      "Peroxisomal targeting signal"
     ],
-    "uniprot": "Q7FAE1"
+    "uniprot": "Q7FAE1",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -4565,7 +5184,8 @@
     "sorting_signal": [
      "Peroxisomal targeting signal"
     ],
-    "uniprot": "Q7XL00"
+    "uniprot": "Q7XL00",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -4599,7 +5219,11 @@
      "Nuclear localization signal",
      "Nuclear export signal"
     ],
-    "uniprot": "Q7XQP4"
+    "uniprot": "Q7XQP4",
+    "go_bp_exp": [
+     "defense response to bacterium"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -4623,7 +5247,8 @@
      "plasma_membrane"
     ],
     "membrane_type": "Transmembrane",
-    "uniprot": "Q7XUW4"
+    "uniprot": "Q7XUW4",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -4650,7 +5275,14 @@
     "sorting_signal": [
      "Chloroplast transit peptide"
     ],
-    "uniprot": "Q0JCU7"
+    "uniprot": "Q0JCU7",
+    "go_bp_exp": [
+     "response to water deprivation",
+     "abscisic acid biosynthetic process",
+     "xanthophyll biosynthetic process",
+     "multicellular organismal water homeostasis"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -4674,7 +5306,8 @@
     "sorting_signal": [
      "Chloroplast transit peptide"
     ],
-    "uniprot": "A0A0P0WAS5"
+    "uniprot": "A0A0P0WAS5",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -4706,7 +5339,8 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "Q7XTX7"
+    "uniprot": "Q7XTX7",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -4739,7 +5373,8 @@
     "sorting_signal": [
      "Nuclear export signal"
     ],
-    "uniprot": "Q7XKA8"
+    "uniprot": "Q7XKA8",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -4764,7 +5399,17 @@
      "cytosol"
     ],
     "membrane_type": "Soluble",
-    "uniprot": "Q6I5C3"
+    "uniprot": "Q6I5C3",
+    "go_bp_exp": [
+     "response to osmotic stress",
+     "response to water deprivation",
+     "response to salt stress",
+     "abscisic acid-activated signaling pathway",
+     "seed germination",
+     "seedling development",
+     "negative regulation of protein serine/threonine phosphatase activity"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -4796,7 +5441,8 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "Q75G55"
+    "uniprot": "Q75G55",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -4829,7 +5475,8 @@
      "Signal peptide",
      "Transmembrane domain"
     ],
-    "uniprot": "Q5W6C1"
+    "uniprot": "Q5W6C1",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -4857,7 +5504,8 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "Q75HP9"
+    "uniprot": "Q75HP9",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -4885,7 +5533,8 @@
      "Nuclear localization signal",
      "Nuclear export signal"
     ],
-    "uniprot": "A0A0P0WMT0"
+    "uniprot": "A0A0P0WMT0",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -4912,7 +5561,8 @@
     "sorting_signal": [
      "Nuclear localization signal"
     ],
-    "uniprot": "Q65XG6"
+    "uniprot": "Q65XG6",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -4939,7 +5589,8 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "Q0DHH6"
+    "uniprot": "Q0DHH6",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -4964,7 +5615,8 @@
      "cytosol"
     ],
     "membrane_type": "Soluble",
-    "uniprot": "A0A0N7KKY4"
+    "uniprot": "A0A0N7KKY4",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -4988,7 +5640,8 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "Q65XC8"
+    "uniprot": "Q65XC8",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -5017,7 +5670,11 @@
     "sorting_signal": [
      "Nuclear localization signal"
     ],
-    "uniprot": "Q6L5H6"
+    "uniprot": "Q6L5H6",
+    "go_bp_exp": [
+     "abscisic acid-activated signaling pathway"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -5044,7 +5701,12 @@
     "sorting_signal": [
      "Nuclear localization signal"
     ],
-    "uniprot": "Q65XK7"
+    "uniprot": "Q65XK7",
+    "go_bp_exp": [
+     "negative regulation of abscisic acid-activated signaling pathway",
+     "positive regulation of seed germination"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -5065,7 +5727,8 @@
      "cytosol"
     ],
     "membrane_type": "Peripheral|Soluble",
-    "uniprot": "A0A0N7KLB6"
+    "uniprot": "A0A0N7KLB6",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -5093,7 +5756,13 @@
     "sorting_signal": [
      "Nuclear localization signal"
     ],
-    "uniprot": "Q6L4R7"
+    "uniprot": "Q6L4R7",
+    "go_bp_exp": [
+     "response to water deprivation",
+     "negative regulation of abscisic acid-activated signaling pathway",
+     "root development"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -5120,7 +5789,14 @@
     "sorting_signal": [
      "Nuclear localization signal"
     ],
-    "uniprot": "Q69TW5"
+    "uniprot": "Q69TW5",
+    "go_bp_exp": [
+     "regulation of transcription, DNA-templated",
+     "response to water deprivation",
+     "response to salt stress",
+     "positive regulation of abscisic acid-activated signaling pathway"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -5147,7 +5823,8 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "Q653P0"
+    "uniprot": "Q653P0",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -5174,7 +5851,8 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "Q652U9"
+    "uniprot": "Q652U9",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -5199,7 +5877,8 @@
      "cytosol"
     ],
     "membrane_type": "Soluble",
-    "uniprot": "A0A0P0WXG6"
+    "uniprot": "A0A0P0WXG6",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -5224,7 +5903,8 @@
      "cytosol"
     ],
     "membrane_type": "Soluble",
-    "uniprot": "Q652Y8"
+    "uniprot": "Q652Y8",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -5249,7 +5929,8 @@
      "cytosol"
     ],
     "membrane_type": "Soluble",
-    "uniprot": "Q5Z7A8"
+    "uniprot": "Q5Z7A8",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -5277,7 +5958,15 @@
     "sorting_signal": [
      "Peroxisomal targeting signal"
     ],
-    "uniprot": "Q5Z8S0"
+    "uniprot": "Q5Z8S0",
+    "go_bp_exp": [
+     "response to cold",
+     "response to water deprivation",
+     "abscisic acid-activated signaling pathway",
+     "seed germination",
+     "negative regulation of protein serine/threonine phosphatase activity"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -5301,7 +5990,8 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "Q69Q33"
+    "uniprot": "Q69Q33",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -5325,7 +6015,8 @@
     "sorting_signal": [
      "Nuclear export signal"
     ],
-    "uniprot": "Q655R6"
+    "uniprot": "Q655R6",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -5352,7 +6043,8 @@
     "sorting_signal": [
      "Chloroplast transit peptide"
     ],
-    "uniprot": "Q5MBR5"
+    "uniprot": "Q5MBR5",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -5373,7 +6065,8 @@
      "cytosol"
     ],
     "membrane_type": "Soluble",
-    "uniprot": "B7F856"
+    "uniprot": "B7F856",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -5397,7 +6090,8 @@
      "plasma_membrane"
     ],
     "membrane_type": "Transmembrane",
-    "uniprot": "Q8H569"
+    "uniprot": "Q8H569",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -5429,7 +6123,8 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "Q6ZLB6"
+    "uniprot": "Q6ZLB6",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -5450,7 +6145,8 @@
      "cytosol"
     ],
     "membrane_type": "Soluble",
-    "uniprot": "Q6Z351"
+    "uniprot": "Q6Z351",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -5474,7 +6170,8 @@
     "sorting_signal": [
      "Nuclear localization signal"
     ],
-    "uniprot": "Q69R21"
+    "uniprot": "Q69R21",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -5495,7 +6192,8 @@
      "cytosol"
     ],
     "membrane_type": "Soluble",
-    "uniprot": "A0A0P0X5J2"
+    "uniprot": "A0A0P0X5J2",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -5519,7 +6217,8 @@
     "sorting_signal": [
      "Mitochondrial transit peptide"
     ],
-    "uniprot": "A0A0P0X8K6"
+    "uniprot": "A0A0P0X8K6",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -5552,7 +6251,14 @@
     "sorting_signal": [
      "Nuclear export signal"
     ],
-    "uniprot": "Q0D4J7"
+    "uniprot": "Q0D4J7",
+    "go_bp_exp": [
+     "protein phosphorylation",
+     "abscisic acid-activated signaling pathway",
+     "seed germination",
+     "seedling development"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -5576,7 +6282,8 @@
     "sorting_signal": [
      "Mitochondrial transit peptide"
     ],
-    "uniprot": "A0A0P0X9T1"
+    "uniprot": "A0A0P0X9T1",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -5597,7 +6304,8 @@
      "chloroplast"
     ],
     "membrane_type": "Soluble",
-    "uniprot": "Q0D3V8"
+    "uniprot": "Q0D3V8",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -5621,7 +6329,8 @@
     "sorting_signal": [
      "Mitochondrial transit peptide"
     ],
-    "uniprot": "A0A0P0XA86"
+    "uniprot": "A0A0P0XA86",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -5645,7 +6354,8 @@
     "sorting_signal": [
      "Peroxisomal targeting signal"
     ],
-    "uniprot": "A0A0P0X9S9"
+    "uniprot": "A0A0P0X9S9",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -5666,7 +6376,8 @@
      "cytosol"
     ],
     "membrane_type": "Soluble",
-    "uniprot": "A0A0P0X9T5"
+    "uniprot": "A0A0P0X9T5",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -5687,7 +6398,8 @@
      "chloroplast"
     ],
     "membrane_type": "Soluble",
-    "uniprot": "A0A0P0XA14"
+    "uniprot": "A0A0P0XA14",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -5716,7 +6428,8 @@
     "sorting_signal": [
      "Peroxisomal targeting signal"
     ],
-    "uniprot": "A0A0P0X9U1"
+    "uniprot": "A0A0P0X9U1",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -5737,7 +6450,8 @@
      "mitochondrion"
     ],
     "membrane_type": "Soluble",
-    "uniprot": "Q0D3V2"
+    "uniprot": "Q0D3V2",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -5761,7 +6475,8 @@
     "sorting_signal": [
      "Peroxisomal targeting signal"
     ],
-    "uniprot": "Q0D3V0"
+    "uniprot": "Q0D3V0",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -5785,7 +6500,8 @@
     "sorting_signal": [
      "Mitochondrial transit peptide"
     ],
-    "uniprot": "Q0D3U9"
+    "uniprot": "Q0D3U9",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -5809,7 +6525,8 @@
     "sorting_signal": [
      "Mitochondrial transit peptide"
     ],
-    "uniprot": "Q0D3U8"
+    "uniprot": "Q0D3U8",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -5830,7 +6547,8 @@
      "chloroplast"
     ],
     "membrane_type": "Soluble",
-    "uniprot": "A0A0P0XAP6"
+    "uniprot": "A0A0P0XAP6",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -5854,7 +6572,8 @@
     "sorting_signal": [
      "Mitochondrial transit peptide"
     ],
-    "uniprot": "Q0D3U7"
+    "uniprot": "Q0D3U7",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -5883,7 +6602,8 @@
     "sorting_signal": [
      "Peroxisomal targeting signal"
     ],
-    "uniprot": "Q84NR4"
+    "uniprot": "Q84NR4",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -5907,7 +6627,8 @@
      "plasma_membrane"
     ],
     "membrane_type": "Transmembrane",
-    "uniprot": "Q6YYM2"
+    "uniprot": "Q6YYM2",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -5934,7 +6655,8 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "A0A0P0XGC6"
+    "uniprot": "A0A0P0XGC6",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -5961,7 +6683,12 @@
     "sorting_signal": [
      "Nuclear localization signal"
     ],
-    "uniprot": "Q6ZDF3"
+    "uniprot": "Q6ZDF3",
+    "go_bp_exp": [
+     "regulation of transcription, DNA-templated",
+     "abscisic acid-activated signaling pathway"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -5989,7 +6716,8 @@
     "sorting_signal": [
      "Nuclear localization signal"
     ],
-    "uniprot": "Q0J2L7"
+    "uniprot": "Q0J2L7",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -6016,7 +6744,8 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "Q5ZAJ0"
+    "uniprot": "Q5ZAJ0",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -6043,7 +6772,8 @@
     "sorting_signal": [
      "Nuclear localization signal"
     ],
-    "uniprot": "Q67TQ5"
+    "uniprot": "Q67TQ5",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -6067,7 +6797,8 @@
     "sorting_signal": [
      "Peroxisomal targeting signal"
     ],
-    "uniprot": "Q7XH05"
+    "uniprot": "Q7XH05",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -6100,7 +6831,8 @@
     "sorting_signal": [
      "Nuclear export signal"
     ],
-    "uniprot": "P0C5D6"
+    "uniprot": "P0C5D6",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -6125,7 +6857,12 @@
      "cytosol"
     ],
     "membrane_type": "Soluble",
-    "uniprot": "Q6EN42"
+    "uniprot": "Q6EN42",
+    "go_bp_exp": [
+     "abscisic acid-activated signaling pathway",
+     "negative regulation of protein serine/threonine phosphatase activity"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -6152,7 +6889,8 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "A0A0P0XZV4"
+    "uniprot": "A0A0P0XZV4",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -6173,7 +6911,8 @@
      "extracellular"
     ],
     "membrane_type": "Soluble",
-    "uniprot": "A0A0P0Y2J6"
+    "uniprot": "A0A0P0Y2J6",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -6197,7 +6936,8 @@
     "sorting_signal": [
      "Mitochondrial transit peptide"
     ],
-    "uniprot": "Q2R3G3"
+    "uniprot": "Q2R3G3",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -6221,7 +6961,8 @@
     "sorting_signal": [
      "Peroxisomal targeting signal"
     ],
-    "uniprot": "A0A0P0Y2Z2"
+    "uniprot": "A0A0P0Y2Z2",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -6245,7 +6986,8 @@
     "sorting_signal": [
      "Mitochondrial transit peptide"
     ],
-    "uniprot": "A0A0P0Y8Z9"
+    "uniprot": "A0A0P0Y8Z9",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -6272,7 +7014,8 @@
     "sorting_signal": [
      "Chloroplast transit peptide"
     ],
-    "uniprot": "Q5MBR6"
+    "uniprot": "Q5MBR6",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -6299,7 +7042,8 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "Q2QP56"
+    "uniprot": "Q2QP56",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -6332,7 +7076,8 @@
     "sorting_signal": [
      "Nuclear export signal"
     ],
-    "uniprot": "Q75V57"
+    "uniprot": "Q75V57",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -6359,7 +7104,8 @@
     "sorting_signal": [
      "Chloroplast transit peptide"
     ],
-    "uniprot": "Q5MBR3"
+    "uniprot": "Q5MBR3",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -6383,7 +7129,8 @@
      "er"
     ],
     "membrane_type": "Peripheral|Soluble",
-    "uniprot": "A0A0P0YD24"
+    "uniprot": "A0A0P0YD24",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -6407,7 +7154,8 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "A0A1D6JP08"
+    "uniprot": "A0A1D6JP08",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -6431,7 +7179,8 @@
     "sorting_signal": [
      "Nuclear localization signal"
     ],
-    "uniprot": "A0A1D6JR34"
+    "uniprot": "A0A1D6JR34",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -6464,7 +7213,8 @@
      "Nuclear localization signal",
      "Nuclear export signal"
     ],
-    "uniprot": "A0A075T3H0"
+    "uniprot": "A0A075T3H0",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -6489,7 +7239,8 @@
      "cytosol"
     ],
     "membrane_type": "Soluble",
-    "uniprot": "A0A075T3F1"
+    "uniprot": "A0A075T3F1",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -6513,7 +7264,8 @@
     "sorting_signal": [
      "Peroxisomal targeting signal"
     ],
-    "uniprot": "A0A1D6JZQ9"
+    "uniprot": "A0A1D6JZQ9",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -6537,7 +7289,8 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "A0A1D6K878"
+    "uniprot": "A0A1D6K878",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -6566,7 +7319,8 @@
     "sorting_signal": [
      "Nuclear export signal"
     ],
-    "uniprot": "B4FIV4"
+    "uniprot": "B4FIV4",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -6594,7 +7348,8 @@
     "sorting_signal": [
      "Peroxisomal targeting signal"
     ],
-    "uniprot": "C4J0W6"
+    "uniprot": "C4J0W6",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -6615,7 +7370,8 @@
      "cytosol"
     ],
     "membrane_type": "Peripheral|Soluble",
-    "uniprot": "A0A1D6KGE1"
+    "uniprot": "A0A1D6KGE1",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -6639,7 +7395,8 @@
     "sorting_signal": [
      "Nuclear localization signal"
     ],
-    "uniprot": "A0A1D6KLA0"
+    "uniprot": "A0A1D6KLA0",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -6666,7 +7423,8 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "A0A1D6KNE5"
+    "uniprot": "A0A1D6KNE5",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -6698,7 +7456,8 @@
     "sorting_signal": [
      "Nuclear export signal"
     ],
-    "uniprot": "B4FQ40"
+    "uniprot": "B4FQ40",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -6719,7 +7478,8 @@
      "cytosol"
     ],
     "membrane_type": "Soluble",
-    "uniprot": "A0A1D6Q1S6"
+    "uniprot": "A0A1D6Q1S6",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -6748,7 +7508,11 @@
     "sorting_signal": [
      "Nuclear export signal"
     ],
-    "uniprot": "A0A1D6L5V1"
+    "uniprot": "A0A1D6L5V1",
+    "go_bp_exp": [
+     "regulation of response to water deprivation"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -6772,7 +7536,8 @@
     "sorting_signal": [
      "Peroxisomal targeting signal"
     ],
-    "uniprot": "A0A1D6L715"
+    "uniprot": "A0A1D6L715",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -6793,7 +7558,11 @@
      "cytosol"
     ],
     "membrane_type": "Soluble",
-    "uniprot": "A0A1D6L725"
+    "uniprot": "A0A1D6L725",
+    "go_bp_exp": [
+     "auxin biosynthetic process"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -6814,7 +7583,8 @@
      "cytosol"
     ],
     "membrane_type": "Soluble",
-    "uniprot": "A0A1D6L755"
+    "uniprot": "A0A1D6L755",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -6838,7 +7608,8 @@
     "sorting_signal": [
      "Peroxisomal targeting signal"
     ],
-    "uniprot": "A0A1D6LAE4"
+    "uniprot": "A0A1D6LAE4",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -6867,7 +7638,8 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "A0A1D6E265"
+    "uniprot": "A0A1D6E265",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -6895,7 +7667,8 @@
     "membrane_type": "Soluble",
     "sorting_signal": [
      "Nuclear localization signal"
-    ]
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -6919,7 +7692,8 @@
     "sorting_signal": [
      "Chloroplast transit peptide"
     ],
-    "uniprot": "A0A1D6E9L1"
+    "uniprot": "A0A1D6E9L1",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -6942,7 +7716,8 @@
     "membrane_type": "Soluble",
     "sorting_signal": [
      "Chloroplast transit peptide"
-    ]
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -6966,7 +7741,8 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "A0A1D6E9S9"
+    "uniprot": "A0A1D6E9S9",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -7000,7 +7776,8 @@
      "Nuclear localization signal",
      "Nuclear export signal"
     ],
-    "uniprot": "C0PEJ4"
+    "uniprot": "C0PEJ4",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -7024,7 +7801,8 @@
     "sorting_signal": [
      "Peroxisomal targeting signal"
     ],
-    "uniprot": "A0A1D6EBW2"
+    "uniprot": "A0A1D6EBW2",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -7048,7 +7826,8 @@
     "sorting_signal": [
      "Peroxisomal targeting signal"
     ],
-    "uniprot": "A0A1D6ED43"
+    "uniprot": "A0A1D6ED43",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -7072,7 +7851,8 @@
     "sorting_signal": [
      "Nuclear localization signal"
     ],
-    "uniprot": "A0A1D6EEY0"
+    "uniprot": "A0A1D6EEY0",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -7104,7 +7884,8 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "A0A1D6EHD5"
+    "uniprot": "A0A1D6EHD5",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -7136,7 +7917,8 @@
     "sorting_signal": [
      "Nuclear localization signal"
     ],
-    "uniprot": "A0A060D932"
+    "uniprot": "A0A060D932",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -7160,7 +7942,8 @@
     "sorting_signal": [
      "Nuclear localization signal"
     ],
-    "uniprot": "A0A1D6ERF7"
+    "uniprot": "A0A1D6ERF7",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -7183,7 +7966,8 @@
     "membrane_type": "Soluble",
     "sorting_signal": [
      "Nuclear export signal"
-    ]
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -7203,7 +7987,8 @@
     "loc_predicted": [
      "cytosol"
     ],
-    "membrane_type": "Soluble"
+    "membrane_type": "Soluble",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -7228,7 +8013,8 @@
      "Signal peptide",
      "Transmembrane domain"
     ],
-    "uniprot": "A0A1D6F6D4"
+    "uniprot": "A0A1D6F6D4",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -7249,7 +8035,8 @@
      "cytosol"
     ],
     "membrane_type": "Soluble",
-    "uniprot": "A0A1D6F6D4"
+    "uniprot": "A0A1D6F6D4",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -7270,7 +8057,8 @@
      "cytosol"
     ],
     "membrane_type": "Soluble",
-    "uniprot": "A0A1D6F844"
+    "uniprot": "A0A1D6F844",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -7297,7 +8085,8 @@
     "sorting_signal": [
      "Chloroplast transit peptide"
     ],
-    "uniprot": "A0A1D6F9F2"
+    "uniprot": "A0A1D6F9F2",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -7325,7 +8114,8 @@
      "Signal peptide",
      "Transmembrane domain"
     ],
-    "uniprot": "A0A1D6MEP6"
+    "uniprot": "A0A1D6MEP6",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -7357,7 +8147,8 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "A0A1D6MF67"
+    "uniprot": "A0A1D6MF67",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -7381,7 +8172,8 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "A0A1D6MG59"
+    "uniprot": "A0A1D6MG59",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -7405,7 +8197,8 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "A0A1D6MT19"
+    "uniprot": "A0A1D6MT19",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -7429,7 +8222,8 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "A0A1D6MTM7"
+    "uniprot": "A0A1D6MTM7",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -7461,7 +8255,8 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "A0A1D6MXJ7"
+    "uniprot": "A0A1D6MXJ7",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -7482,7 +8277,8 @@
      "cytosol"
     ],
     "membrane_type": "Soluble",
-    "uniprot": "A0A1D6JVT5"
+    "uniprot": "A0A1D6JVT5",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -7512,7 +8308,8 @@
      "Nuclear localization signal",
      "Nuclear export signal"
     ],
-    "uniprot": "A0A1D6N213"
+    "uniprot": "A0A1D6N213",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -7542,7 +8339,8 @@
      "Nuclear localization signal",
      "Nuclear export signal"
     ],
-    "uniprot": "A0A1D6N660"
+    "uniprot": "A0A1D6N660",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -7569,7 +8367,8 @@
     "sorting_signal": [
      "Nuclear localization signal"
     ],
-    "uniprot": "A0A1D6N6P8"
+    "uniprot": "A0A1D6N6P8",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -7601,7 +8400,8 @@
     "sorting_signal": [
      "Nuclear localization signal"
     ],
-    "uniprot": "A0A1D6N7C4"
+    "uniprot": "A0A1D6N7C4",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -7625,7 +8425,8 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "A0A1D6N7P2"
+    "uniprot": "A0A1D6N7P2",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -7650,7 +8451,8 @@
      "cytosol"
     ],
     "membrane_type": "Soluble",
-    "uniprot": "C0HDT7"
+    "uniprot": "C0HDT7",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -7677,7 +8479,8 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "A0A1D6ND49"
+    "uniprot": "A0A1D6ND49",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -7706,7 +8509,8 @@
     "sorting_signal": [
      "Nuclear localization signal"
     ],
-    "uniprot": "A0A075T8J6"
+    "uniprot": "A0A075T8J6",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -7730,7 +8534,8 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "A0A1D6NHI0"
+    "uniprot": "A0A1D6NHI0",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -7762,7 +8567,8 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "A0A1D6NIB8"
+    "uniprot": "A0A1D6NIB8",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -7791,7 +8597,8 @@
     "sorting_signal": [
      "Nuclear export signal"
     ],
-    "uniprot": "A0A1D6NKP3"
+    "uniprot": "A0A1D6NKP3",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -7812,7 +8619,8 @@
      "mitochondrion"
     ],
     "membrane_type": "Soluble",
-    "uniprot": "K7U066"
+    "uniprot": "K7U066",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -7836,7 +8644,8 @@
     "sorting_signal": [
      "Nuclear localization signal"
     ],
-    "uniprot": "A0A1D6PZD5"
+    "uniprot": "A0A1D6PZD5",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -7866,7 +8675,8 @@
      "Nuclear localization signal",
      "Nuclear export signal"
     ],
-    "uniprot": "B4FKL1"
+    "uniprot": "B4FKL1",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -7893,7 +8703,8 @@
     "sorting_signal": [
      "Chloroplast transit peptide"
     ],
-    "uniprot": "K7U7K6"
+    "uniprot": "K7U7K6",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -7917,7 +8728,8 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "A0A1D6F6A5"
+    "uniprot": "A0A1D6F6A5",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -7949,7 +8761,8 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "B6SWU8"
+    "uniprot": "B6SWU8",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -7974,7 +8787,8 @@
      "cytosol"
     ],
     "membrane_type": "Soluble",
-    "uniprot": "B4FD84"
+    "uniprot": "B4FD84",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -7998,7 +8812,8 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "A0A1D6QPH6"
+    "uniprot": "A0A1D6QPH6",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -8021,7 +8836,8 @@
     "membrane_type": "Soluble",
     "sorting_signal": [
      "Peroxisomal targeting signal"
-    ]
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -8048,7 +8864,8 @@
     "sorting_signal": [
      "Peroxisomal targeting signal"
     ],
-    "uniprot": "A0A1D6GEX5"
+    "uniprot": "A0A1D6GEX5",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -8075,7 +8892,8 @@
     "sorting_signal": [
      "Peroxisomal targeting signal"
     ],
-    "uniprot": "O23888"
+    "uniprot": "O23888",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -8104,7 +8922,8 @@
     "sorting_signal": [
      "Nuclear export signal"
     ],
-    "uniprot": "A0A1D6GGG2"
+    "uniprot": "A0A1D6GGG2",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -8131,7 +8950,8 @@
     "sorting_signal": [
      "Chloroplast transit peptide"
     ],
-    "uniprot": "A0A1D6GLI1"
+    "uniprot": "A0A1D6GLI1",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -8163,7 +8983,8 @@
     "sorting_signal": [
      "Nuclear export signal"
     ],
-    "uniprot": "B4FAU6"
+    "uniprot": "B4FAU6",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -8188,7 +9009,8 @@
      "cytosol"
     ],
     "membrane_type": "Soluble",
-    "uniprot": "B4FVL9"
+    "uniprot": "B4FVL9",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -8212,7 +9034,8 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "A0A1D6H5P9"
+    "uniprot": "A0A1D6H5P9",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -8237,7 +9060,8 @@
      "cytosol"
     ],
     "membrane_type": "Soluble",
-    "uniprot": "C0PK92"
+    "uniprot": "C0PK92",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -8267,7 +9091,8 @@
      "Nuclear localization signal",
      "Nuclear export signal"
     ],
-    "uniprot": "C0PKQ6"
+    "uniprot": "C0PKQ6",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -8294,7 +9119,8 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "A0A1D6HBJ8"
+    "uniprot": "A0A1D6HBJ8",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -8321,7 +9147,8 @@
     "sorting_signal": [
      "Chloroplast transit peptide"
     ],
-    "uniprot": "A0A1D6HHH7"
+    "uniprot": "A0A1D6HHH7",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -8349,7 +9176,8 @@
      "Nuclear localization signal",
      "Nuclear export signal"
     ],
-    "uniprot": "A0A1D6HL81"
+    "uniprot": "A0A1D6HL81",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -8370,7 +9198,8 @@
      "cytosol"
     ],
     "membrane_type": "Peripheral|Soluble",
-    "uniprot": "A0A1D6LI49"
+    "uniprot": "A0A1D6LI49",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -8394,7 +9223,8 @@
     "sorting_signal": [
      "Peroxisomal targeting signal"
     ],
-    "uniprot": "A0A1D6LQ27"
+    "uniprot": "A0A1D6LQ27",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -8421,7 +9251,8 @@
     "sorting_signal": [
      "Nuclear localization signal"
     ],
-    "uniprot": "A0A1D6LVA4"
+    "uniprot": "A0A1D6LVA4",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -8445,7 +9276,8 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "A0A1D6LW77"
+    "uniprot": "A0A1D6LW77",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -8470,7 +9302,8 @@
      "cytosol"
     ],
     "membrane_type": "Soluble",
-    "uniprot": "B4FSI0"
+    "uniprot": "B4FSI0",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -8502,7 +9335,8 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "A0A096QUT4"
+    "uniprot": "A0A096QUT4",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -8526,7 +9360,8 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "A0A1D6FPS6"
+    "uniprot": "A0A1D6FPS6",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -8555,7 +9390,8 @@
     "sorting_signal": [
      "Nuclear export signal"
     ],
-    "uniprot": "B4FLM2"
+    "uniprot": "B4FLM2",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -8580,7 +9416,8 @@
      "cytosol"
     ],
     "membrane_type": "Soluble",
-    "uniprot": "B4FIS0"
+    "uniprot": "B4FIS0",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -8604,7 +9441,8 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "A0A1D6MAD7"
+    "uniprot": "A0A1D6MAD7",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -8630,7 +9468,8 @@
      "cytosol"
     ],
     "membrane_type": "Soluble",
-    "uniprot": "A0A075T8K1"
+    "uniprot": "A0A075T8K1",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -8659,7 +9498,8 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "A0A1D6FL82"
+    "uniprot": "A0A1D6FL82",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -8691,7 +9531,8 @@
     "sorting_signal": [
      "Nuclear export signal"
     ],
-    "uniprot": "A0A1D6ME32"
+    "uniprot": "A0A1D6ME32",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -8718,7 +9559,8 @@
     "sorting_signal": [
      "Chloroplast transit peptide"
     ],
-    "uniprot": "B6SV18"
+    "uniprot": "B6SV18",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -8742,7 +9584,8 @@
     "sorting_signal": [
      "Peroxisomal targeting signal"
     ],
-    "uniprot": "A0A1D6HSW8"
+    "uniprot": "A0A1D6HSW8",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -8766,7 +9609,8 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "A0A1D6HTC3"
+    "uniprot": "A0A1D6HTC3",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -8787,7 +9631,8 @@
      "cytosol"
     ],
     "membrane_type": "Soluble",
-    "uniprot": "A0A1D6HTC5"
+    "uniprot": "A0A1D6HTC5",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -8811,7 +9656,8 @@
     "sorting_signal": [
      "Peroxisomal targeting signal"
     ],
-    "uniprot": "A0A1D6GFT6"
+    "uniprot": "A0A1D6GFT6",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -8843,7 +9689,8 @@
     "sorting_signal": [
      "Nuclear localization signal"
     ],
-    "uniprot": "A0A096T5F5"
+    "uniprot": "A0A096T5F5",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -8867,7 +9714,8 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "A0A1D6I559"
+    "uniprot": "A0A1D6I559",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -8892,7 +9740,8 @@
      "Nuclear localization signal",
      "Nuclear export signal"
     ],
-    "uniprot": "A0A1D6I5T6"
+    "uniprot": "A0A1D6I5T6",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -8913,7 +9762,8 @@
      "cytosol"
     ],
     "membrane_type": "Soluble",
-    "uniprot": "A0A1D6N120"
+    "uniprot": "A0A1D6N120",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -8937,7 +9787,8 @@
     "sorting_signal": [
      "Mitochondrial transit peptide"
     ],
-    "uniprot": "A0A1D6III9"
+    "uniprot": "A0A1D6III9",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -8966,7 +9817,8 @@
     "sorting_signal": [
      "Nuclear export signal"
     ],
-    "uniprot": "A0A1D6IJY6"
+    "uniprot": "A0A1D6IJY6",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -8990,7 +9842,8 @@
     "sorting_signal": [
      "Mitochondrial transit peptide"
     ],
-    "uniprot": "A0A1D6INN1"
+    "uniprot": "A0A1D6INN1",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -9014,7 +9867,8 @@
     "sorting_signal": [
      "Nuclear export signal"
     ],
-    "uniprot": "A0A1D6IPX2"
+    "uniprot": "A0A1D6IPX2",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -9041,7 +9895,8 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "K7V0F9"
+    "uniprot": "K7V0F9",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -9068,7 +9923,8 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "K7UWK1"
+    "uniprot": "K7UWK1",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -9092,7 +9948,8 @@
     "sorting_signal": [
      "Nuclear localization signal"
     ],
-    "uniprot": "C0HHW8"
+    "uniprot": "C0HHW8",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -9115,7 +9972,8 @@
     "membrane_type": "Transmembrane",
     "sorting_signal": [
      "Transmembrane domain"
-    ]
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -9144,7 +10002,8 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "K7UXS7"
+    "uniprot": "K7UXS7",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -9177,7 +10036,8 @@
      "Nuclear localization signal",
      "Nuclear export signal"
     ],
-    "uniprot": "B4FVU1"
+    "uniprot": "B4FVU1",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -9197,7 +10057,8 @@
     "loc_predicted": [
      "cytosol"
     ],
-    "membrane_type": "Transmembrane"
+    "membrane_type": "Transmembrane",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -9229,7 +10090,8 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "K7V042"
+    "uniprot": "K7V042",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -9250,7 +10112,8 @@
      "cytosol"
     ],
     "membrane_type": "Soluble",
-    "uniprot": "A0A1D6E1R6"
+    "uniprot": "A0A1D6E1R6",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -9279,7 +10142,8 @@
     "sorting_signal": [
      "Nuclear export signal"
     ],
-    "uniprot": "K7V6D0"
+    "uniprot": "K7V6D0",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -9312,7 +10176,8 @@
      "Nuclear localization signal",
      "Nuclear export signal"
     ],
-    "uniprot": "A0A1D6FXR7"
+    "uniprot": "A0A1D6FXR7",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -9344,7 +10209,8 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "A0A1D6FZR1"
+    "uniprot": "A0A1D6FZR1",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -9368,7 +10234,8 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "K7V3Z4"
+    "uniprot": "K7V3Z4",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -9397,7 +10264,8 @@
     "sorting_signal": [
      "Nuclear localization signal"
     ],
-    "uniprot": "K7VZZ4"
+    "uniprot": "K7VZZ4",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -9424,7 +10292,8 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "A0A1D6G3C8"
+    "uniprot": "A0A1D6G3C8",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -9447,7 +10316,8 @@
     "membrane_type": "Transmembrane",
     "sorting_signal": [
      "Transmembrane domain"
-    ]
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -9476,7 +10346,8 @@
     "sorting_signal": [
      "Nuclear export signal"
     ],
-    "uniprot": "A0A1D6G7V4"
+    "uniprot": "A0A1D6G7V4",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -9503,7 +10374,8 @@
     "sorting_signal": [
      "Nuclear localization signal"
     ],
-    "uniprot": "B6UI01"
+    "uniprot": "B6UI01",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -9535,7 +10407,8 @@
     "sorting_signal": [
      "Nuclear localization signal"
     ],
-    "uniprot": "K7VB80"
+    "uniprot": "K7VB80",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -9563,7 +10436,8 @@
     "sorting_signal": [
      "Chloroplast transit peptide"
     ],
-    "uniprot": "K7VNS9"
+    "uniprot": "K7VNS9",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -9587,7 +10461,8 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "A0A1D6GBD0"
+    "uniprot": "A0A1D6GBD0",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -9614,7 +10489,8 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "K7VQ87"
+    "uniprot": "K7VQ87",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -9641,7 +10517,8 @@
     "sorting_signal": [
      "Nuclear localization signal"
     ],
-    "uniprot": "A0A1D6NSD5"
+    "uniprot": "A0A1D6NSD5",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -9665,7 +10542,8 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "A0A1D6P382"
+    "uniprot": "A0A1D6P382",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -9689,7 +10567,8 @@
     "sorting_signal": [
      "Nuclear export signal"
     ],
-    "uniprot": "A0A1D6P5T2"
+    "uniprot": "A0A1D6P5T2",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -9717,7 +10596,8 @@
     "sorting_signal": [
      "Peroxisomal targeting signal"
     ],
-    "uniprot": "K7WBY4"
+    "uniprot": "K7WBY4",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -9746,7 +10626,8 @@
     "sorting_signal": [
      "Nuclear export signal"
     ],
-    "uniprot": "A0A1D6P7W3"
+    "uniprot": "A0A1D6P7W3",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -9771,7 +10652,8 @@
      "cytosol",
      "nucleus"
     ],
-    "membrane_type": "Soluble"
+    "membrane_type": "Soluble",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -9795,7 +10677,8 @@
     "sorting_signal": [
      "Peroxisomal targeting signal"
     ],
-    "uniprot": "K7W0B3"
+    "uniprot": "K7W0B3",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -9820,7 +10703,8 @@
      "cytosol"
     ],
     "membrane_type": "Soluble",
-    "uniprot": "B6SZQ1"
+    "uniprot": "B6SZQ1",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -9843,7 +10727,8 @@
     "membrane_type": "Soluble",
     "sorting_signal": [
      "Nuclear localization signal"
-    ]
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -9872,7 +10757,8 @@
      "cytosol"
     ],
     "membrane_type": "Peripheral|Soluble",
-    "uniprot": "B4FBA4"
+    "uniprot": "B4FBA4",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -9896,7 +10782,8 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "A0A1D6IWH8"
+    "uniprot": "A0A1D6IWH8",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -9928,7 +10815,8 @@
     "sorting_signal": [
      "Transmembrane domain"
     ],
-    "uniprot": "A0A1D6IZL2"
+    "uniprot": "A0A1D6IZL2",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -9957,7 +10845,8 @@
     "sorting_signal": [
      "Nuclear localization signal"
     ],
-    "uniprot": "K7U2B2"
+    "uniprot": "K7U2B2",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -9981,7 +10870,8 @@
     "sorting_signal": [
      "Nuclear export signal"
     ],
-    "uniprot": "A0A1D6J7P5"
+    "uniprot": "A0A1D6J7P5",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -10001,7 +10891,8 @@
     "loc_predicted": [
      "cytosol"
     ],
-    "membrane_type": "Soluble"
+    "membrane_type": "Soluble",
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -10031,7 +10922,8 @@
      "Nuclear localization signal",
      "Nuclear export signal"
     ],
-    "uniprot": "B4FGF6"
+    "uniprot": "B4FGF6",
+    "compartment_source": "deeploc"
    }
   }
  ],
