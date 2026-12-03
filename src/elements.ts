@@ -291,7 +291,7 @@ export function buildElements(net: NormalizedNetwork, mode: CompartmentMode, vie
   for (const e of net.edges) {
     const a = net.nodeIndex.get(e.source)!;
     const b = net.nodeIndex.get(e.target)!;
-    const data = { index: e.index, weight: e.weight, sourceProtein: a.id, targetProtein: b.id };
+    const data = { index: e.index, weight: e.weight, layer: e.layer, sourceProtein: a.id, targetProtein: b.id };
     if (mode !== 'clones') {
       elements.push({
         group: 'edges',

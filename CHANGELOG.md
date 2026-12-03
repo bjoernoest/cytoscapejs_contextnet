@@ -5,6 +5,8 @@ All notable changes to this project are documented here. The format follows [Kee
 ## [Unreleased]
 
 ### Added
+- Edge layers: `EdgeInput.layer` and `EdgeInput.scores`; `net.layers`, `net.setEdgeLayers(layers)` (context, layouts, edge analysis and statistics then use only those edges), `layers` event, `withLayers`, `DEFAULT_LAYER`. The demo has an evidence-layer selector.
+- `aba_core` dataset: the core ABA module in A. thaliana, rice and maize from PLAZA 5.0 orthogroups, ATTED-II v13 co-expression and direct STRING evidence as separate layers, DeepLoc 2.1 localisation with UniProt/GO as an experimental layer, and ABA expression in Arabidopsis and rice (`scripts/datasets/build-aba-core.ts`).
 - `net.anchorDiagnostics()` (term-map stress, anchor purity) and `anchorPurity`, `smacof`, `stress1` exports; a console warning when the term map fits poorly.
 - `ExpressionData.pValues` and `ContextOptions.maxP` (p-value filter for contextualisation); the ABA dataset carries the Expression Atlas p-values.
 - `CATEGORY_LABELS` and `CATEGORY_NOTE` for legends.

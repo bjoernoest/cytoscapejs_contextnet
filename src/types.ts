@@ -64,6 +64,13 @@ export interface EdgeInput {
   weight?: number;
   /** Provenance of the interaction (method, database, PMID, ...). Shown in tooltips and `info()`; merged for duplicate pairs. */
   evidence?: string | string[];
+  /**
+   * Evidence layer, e.g. 'coexpression' or 'string'. Layers are kept apart: the same pair in two layers is two
+   * interactions, and `setEdgeLayers` chooses which layers are shown and analysed. Default 'default'.
+   */
+  layer?: string;
+  /** Extra numeric scores (e.g. per-channel subscores), shown in `info()`. */
+  scores?: Record<string, number>;
 }
 
 export interface ExpressionData {
@@ -135,6 +142,8 @@ export interface NormalizedEdge {
   weight: number;
   /** Distinct evidence strings (empty when none were given). */
   evidence: string[];
+  layer: string;
+  scores: Record<string, number>;
 }
 
 /** Unit of edge analysis: a user-defined species group, or a single ungrouped species. */
@@ -162,6 +171,8 @@ export interface NormalizedNetwork {
   nodes: NormalizedNode[];
   nodeIndex: Map<string, NormalizedNode>;
   edges: NormalizedEdge[];
+  /** Edge layers present in the data, in order of first appearance. */
+  layers: string[];
   expression?: Required<ExpressionData>;
   warnings: string[];
 }
@@ -382,6 +393,8 @@ export interface ContextNetEventMap {
   /** Bubble or background-hint settings changed. */
   overlay: { bubbleBy: string | null; hints: { style: 'bubbles' | 'territories'; by: string } | null };
   edgeview: { style: 'split' | 'merged'; filter: EdgeFilter | null };
+  /** The shown edge layers changed (`null` = all layers). */
+  layers: { layers: string[] | null; interactions: number };
   /** The selection changed (`source` says why). */
   select: { proteins: string[]; nodeIds: string[]; source: 'api' | 'click' | 'search' | 'keyboard' };
   expand: { orthogroup: string; members: string[]; auto: boolean };
@@ -415,7 +428,14 @@ export interface EdgeInfo {
   source: string;
   target: string;
   /** Underlying protein-level interactions. */
-  interactions: Array<{ source: string; target: string; weight: number; evidence: string[] }>;
+  interactions: Array<{
+    source: string;
+    target: string;
+    weight: number;
+    evidence: string[];
+    layer: string;
+    scores: Record<string, number>;
+  }>;
   species: string | null;
   category?: string;
   conservation?: number | null;

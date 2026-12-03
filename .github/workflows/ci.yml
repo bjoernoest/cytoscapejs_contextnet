@@ -48,5 +48,6 @@ jobs:
       - run: npm ci
       - run: npx tsx scripts/datasets/build.ts all --assemble-only
       - run: npx tsx scripts/datasets/build-trait.ts --assemble-only
+      - run: npx tsx scripts/datasets/build-aba-core.ts --assemble-only
       - run: npx tsx scripts/datasets/summary.ts --check
       - run: git diff --exit-code -- datasets/*.json datasets/README.md

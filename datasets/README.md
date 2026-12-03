@@ -6,6 +6,7 @@ built from public sources instead of the synthetic demo generator.
 - `photorespiration.json`: the glycolate pathway across chloroplast, peroxisome, mitochondrion and cytosol.
 - `aba_drought.json`: ABA perception, signalling, biosynthesis and transport, with expression for six conditions.
 - `flowering_time.json`: two organisms (Ath, Osa) with a **trait overlay** (flowering time), for finding connected proteins that lack the annotation.
+- `aba_core.json`: the core ABA module (PYR/PYL – clade A PP2C – SnRK2 – ABF, biosynthesis, transport, channels) in Ath, Osa and Zma, built so that the cross-species comparison is not circular (see below).
 
 The tables below are generated from the JSON (`npx tsx scripts/datasets/summary.ts`); `--check` fails when they, or a manifest, disagree with the data.
 
@@ -13,14 +14,20 @@ The tables below are generated from the JSON (`npx tsx scripts/datasets/summary.
 
 | File | Species | Proteins | Edges (within species) | Orthogroups | Localisation curated / GO / inherited / none | STRING cut-off | Expression |
 |---|---|---|---|---|---|---|---|
+| `aba_core.json` | Ath / Osa / Zma | 352 (100 / 113 / 139) | 1426 (528 / 187 / 711) | 17 | 122 / 94 / 0 / 136 | see below | 3 conditions |
 | `photorespiration.json` | Ath / Osa / Zma | 78 (32 / 23 / 23) | 118 (80 / 28 / 10) | 23 | 59 / 12 / 7 / 0 | 0.95 / 0.7 / 0.3 | none |
 | `aba_drought.json` | Ath / Osa / Zma | 84 (36 / 22 / 26) | 85 (61 / 23 / 1) | 24 | 48 / 25 / 11 / 0 | 0.95 / 0.7 / 0.3 | 6 conditions |
 | `flowering_time.json` | Ath / Osa | 141 (66 / 75) | 287 (112 / 175) | 47 | 93 / 28 / 10 / 10 | see below | none |
+
+For `aba_core` the localisation columns describe the experimental layer (`loc_experimental`); its compartments come from DeepLoc 2.1 for every protein. Its edges are two layers (`coexpression`, `string`); see the section below.
 
 Contextualisation with the case-study rule (|log2FC| ≥ 1, p ≤ 0.05, linkers kept, isolated proteins hidden):
 
 | Dataset | Condition | Active | Linkers | Visible proteins | Visible edges | Species shown |
 |---|---|---|---|---|---|---|
+| `aba_core` | ABA_Ath | 37 | 35 | 72 | 424 | Ath |
+| `aba_core` | ABA_Osa_root_3h | 34 | 14 | 48 | 136 | Osa |
+| `aba_core` | ABA_Osa_shoot_3h | 13 | 12 | 25 | 94 | Osa |
 | `aba_drought` | ABA_100uM | 14 | 8 | 22 | 49 | Ath |
 | `aba_drought` | mannitol_300mM | 16 | 7 | 23 | 49 | Ath |
 | `aba_drought` | drought_6h | 0 | 0 | 0 | 0 | – |
@@ -74,3 +81,14 @@ It is meant for the collapsed orthogroup view (pie = species) with `setBubbleBy(
 - **Orthogroups**: reciprocal best hits plus one-sided best hits with identity ≥ 40 % (47 orthogroups, all with both species).
 - **What it shows**: 16 orthogroups are annotated only in rice, 10 only in Arabidopsis and 1 in both. For example Arabidopsis PHYA, PHYB and ELF3 are not GWAS-annotated although their rice orthologs are literature-annotated flowering genes (29 unannotated proteins have an annotated ortholog, 62 have an annotated STRING neighbour).
 - **Limits**: the two annotations come from different kinds of evidence (association statistics against curated papers), so differences in coverage are not differences in biology. Compartments come from UniProt (curated location, else GO cellular component, else inherited from an orthogroup partner; 10 proteins have none) and are shown in `pie` mode. No expression is included.
+
+## Core ABA module with independent evidence layers (`aba_core.json`)
+
+Built by `scripts/datasets/build-aba-core.ts` (`--assemble-only` offline from `raw/aba_core/`). Each layer comes from a different kind of evidence, so that "recorded in all species" is not true by construction:
+
+- **Gene set from sequence only.** The 36 Arabidopsis seeds (`seeds/aba_drought.tsv`) are mapped to their PLAZA 5.0 Monocots OrthoFinder orthogroups, and every Arabidopsis, rice and maize member is kept, paralogs included. No protein is added through an interaction. Orthogroups with more than 60 members are dropped (AP2/ERF with DREB2A, CPK6, CYP707A and ABCG40; listed in the manifest), so ABA catabolism and the ABCG40 importer are not part of this module.
+- **`role`** is the role of the seed that brought the orthogroup in (receptor, PP2C, SnRK2, bZIP, biosynthesis, ...). It comes from gene families, not from compartments or edges, so it can serve as an independent label for checking the layout.
+- **Edge layer `coexpression`**: ATTED-II v13 union co-expression (z ≥ 2), computed in each species from its own expression data (Zenodo 10.5281/zenodo.18688599, CC BY 4.0). Only the per-gene files of the gene set are downloaded, by HTTP range requests into the archives. This is the layer for the edge analysis and the conservation test.
+- **Edge layer `string`**: STRING 12.5 direct (not transferred) experimental or database subscore ≥ 400, as context. STRING is not used for the comparison: inside this gene set, rice and maize have almost no directly measured STRING co-expression (0 and 1 pairs); nearly all of their STRING evidence is transferred from other species.
+- **Compartments**: UniProt curated subcellular location, else GO cellular component; never inherited from an ortholog (`localisation_source`). Proteins without either are unassigned.
+- **Expression**: ABA in Arabidopsis (`ABA_Ath`, E-GEOD-114379, 100 µM ABA vs none) and rice (`ABA_Osa_root_3h`, `ABA_Osa_shoot_3h`, GEO GSE39429: 50 µM ABA and mock co-hybridised on each two-colour array, log2 ratio; root n = 3, shoot n = 2, one-sample t-test). No usable maize ABA data: the GSE132167 count matrix covers too few of these genes by reference ID.

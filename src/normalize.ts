@@ -13,6 +13,19 @@ import type {
 } from './types';
 
 export const UNASSIGNED_ID = '__unassigned__';
+/** Layer of edges that do not name one. */
+export const DEFAULT_LAYER = 'default';
+
+/**
+ * The same network with only the edges of the given layers (re-indexed). Nodes, orthogroups and expression are
+ * shared with the input; `null` returns the input unchanged.
+ */
+export function withLayers(net: NormalizedNetwork, layers: readonly string[] | null): NormalizedNetwork {
+  if (!layers) return net;
+  const keep = new Set(layers);
+  const edges = net.edges.filter((e) => keep.has(e.layer)).map((e, index) => ({ ...e, index }));
+  return { ...net, edges };
+}
 
 export { DEFAULT_PALETTE } from './colors';
 
@@ -147,6 +160,8 @@ export function normalizeNetwork(data: NetworkData): NormalizedNetwork {
   const edges: NormalizedEdge[] = [];
   const edgeByPair = new Map<string, NormalizedEdge>(); // undirected: A-B and B-A are one interaction
   let duplicates = 0;
+  const layers: string[] = [];
+  const layerSet = new Set<string>();
   data.edges.forEach((e, i) => {
     if (!e || !nodeIndex.has(e.source) || !nodeIndex.has(e.target)) {
       warnings.push(`Edge #${i} references an unknown node ("${e?.source}" -> "${e?.target}"); ignored.`);
@@ -161,21 +176,37 @@ export function normalizeNetwork(data: NetworkData): NormalizedNetwork {
       warnings.push(`Edge #${i}: non-finite weight, using 1.`);
       w = 1;
     }
-    const key = e.source < e.target ? `${e.source}\u0000${e.target}` : `${e.target}\u0000${e.source}`;
+    const layer = typeof e.layer === 'string' && e.layer !== '' ? e.layer : DEFAULT_LAYER;
+    const key = (e.source < e.target ? `${e.source}\u0000${e.target}` : `${e.target}\u0000${e.source}`) + `\u0000${layer}`;
     const ev = e.evidence === undefined ? [] : (Array.isArray(e.evidence) ? e.evidence : [e.evidence]).map(String).filter(Boolean);
+    const scores: Record<string, number> = {};
+    for (const [k, v] of Object.entries(e.scores ?? {})) if (typeof v === 'number' && Number.isFinite(v)) scores[k] = v;
     const seen = edgeByPair.get(key);
     if (seen) {
       seen.weight = Math.max(seen.weight, w); // keep the strongest evidence
       for (const x of ev) if (!seen.evidence.includes(x)) seen.evidence.push(x);
+      for (const [k, v] of Object.entries(scores)) seen.scores[k] = Math.max(seen.scores[k] ?? -Infinity, v);
       duplicates++;
       return;
     }
-    const edge: NormalizedEdge = { index: edges.length, source: e.source, target: e.target, weight: w, evidence: [...new Set(ev)] };
+    const edge: NormalizedEdge = {
+      index: edges.length,
+      source: e.source,
+      target: e.target,
+      weight: w,
+      evidence: [...new Set(ev)],
+      layer,
+      scores: { ...scores },
+    };
+    if (!layerSet.has(layer)) {
+      layerSet.add(layer);
+      layers.push(layer);
+    }
     edgeByPair.set(key, edge);
     edges.push(edge);
   });
   if (duplicates) {
-    warnings.push(`${duplicates} duplicate interaction(s) (same pair, either direction) merged; the highest weight is kept.`);
+    warnings.push(`${duplicates} duplicate interaction(s) (same pair and layer, either direction) merged; the highest weight is kept.`);
   }
 
   /* analysis units */
@@ -297,6 +328,7 @@ export function normalizeNetwork(data: NetworkData): NormalizedNetwork {
     nodes,
     nodeIndex,
     edges,
+    layers,
     expression,
     warnings,
   };

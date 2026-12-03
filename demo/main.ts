@@ -176,6 +176,24 @@ $('edgeStyle').addEventListener('change', () => {
   void relayout();
 });
 $('edgeFilter').addEventListener('change', applyEdges);
+
+// Evidence layers (e.g. aba_core: 'coexpression' and 'string'): shown and analysed one at a time or together.
+const edgeLayer = $<HTMLSelectElement>('edgeLayer');
+if (net.layers.length > 1) {
+  net.layers.forEach((l) => edgeLayer.add(new Option(l, l)));
+  $('edgeLayerLabel').hidden = false;
+}
+edgeLayer.addEventListener('change', () => {
+  net.setEdgeLayers(edgeLayer.value ? [edgeLayer.value] : null);
+  renderLegend();
+  renderStats();
+  void relayout();
+});
+// Filters that name units this dataset does not have (e.g. 'monocots' without species groups) are disabled.
+for (const opt of [...$<HTMLSelectElement>('edgeFilter').options]) {
+  const needs = { 'Ath-only': ['Ath', 'monocots'], 'monocots-only': ['Ath', 'monocots'], shared: ['Ath', 'monocots'] }[opt.value];
+  if (needs && !needs.every((u) => net.units.some((x) => x.id === u))) opt.disabled = true;
+}
 $('thr').addEventListener('input', () => {
   $('thrVal').textContent = Number($<HTMLInputElement>('thr').value).toFixed(1);
 });

@@ -4,7 +4,7 @@ import type { Core, StylesheetJson } from 'cytoscape';
 
 export { ContextNet } from './contextnet';
 export { computeContext, ContextError } from './context';
-export { normalizeNetwork, NetworkDataError, UNASSIGNED_ID } from './normalize';
+export { normalizeNetwork, NetworkDataError, UNASSIGNED_ID, DEFAULT_LAYER, withLayers } from './normalize';
 export { countCrossings, segmentsCross } from './metrics';
 export type { HairballMetrics, Segment, Point } from './metrics';
 export { buildFeatureSpace, anchorPurity, smacof, stress1, runAnchored, runAnchoredAsync, anchoredSteps } from './anchored';

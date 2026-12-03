@@ -25,7 +25,7 @@ import {
   summarise,
 } from './edges';
 import { countCrossings, type HairballMetrics, type Segment } from './metrics';
-import { normalizeNetwork } from './normalize';
+import { normalizeNetwork, withLayers } from './normalize';
 import { defaultStylesheet } from './style';
 import { attachKeyboard } from './a11y';
 import { buildSvg, svgToPng, type ExportOptions, type LegendSection, type SceneOverlays } from './export';
@@ -112,6 +112,10 @@ export function stableKey(value: unknown): string {
  */
 export class ContextNet {
   private net!: NormalizedNetwork;
+  /** All edges; `net` holds only the shown layers. */
+  private fullNet!: NormalizedNetwork;
+  private shownLayers: string[] | null = null;
+  private ctxOptions: ContextOptions | null = null;
   private mode: CompartmentMode;
   private ctx: ContextResult | null = null;
   private proteinNodes = new Map<string, string[]>();
@@ -240,8 +244,11 @@ export class ContextNet {
   /** Replace the data. Keeps the current compartment mode, clears context and layout cache. */
   setData(data: NetworkData): void {
     this.assertAlive();
-    this.net = normalizeNetwork(data);
+    this.fullNet = normalizeNetwork(data);
+    this.shownLayers = null;
+    this.net = this.fullNet;
     this.ctx = null;
+    this.ctxOptions = null;
     this.expanded.clear();
     this.autoExpanded.clear();
     this.memberPos.clear();
@@ -287,6 +294,36 @@ export class ContextNet {
     this.emit('edgeview', { style: this.edgeView.style ?? 'split', filter: this.edgeView.filter ?? null });
   }
 
+  /** Edge layers in the data (see `EdgeInput.layer`). */
+  get layers(): readonly string[] {
+    return this.fullNet.layers;
+  }
+
+  /** The layers currently shown, or `null` for all. */
+  get shownEdgeLayers(): readonly string[] | null {
+    return this.shownLayers;
+  }
+
+  /**
+   * Show and analyse only the edges of the given layers (`null` = all). Context, layouts, `edgeAnalysis`,
+   * `conservationTest`, `describe` and the statistics all see only these edges, so evidence of different kinds
+   * (for example co-expression and curated databases) can be compared separately.
+   */
+  setEdgeLayers(layers: string[] | null): void {
+    this.assertAlive();
+    if (layers) {
+      const unknown = layers.filter((l) => !this.fullNet.layers.includes(l));
+      if (unknown.length) throw new Error(`Unknown edge layer(s) ${unknown.join(', ')}. Available: ${this.fullNet.layers.join(', ')}`);
+    }
+    const next = layers && layers.length < this.fullNet.layers.length ? [...layers] : null;
+    if (stableKey(next) === stableKey(this.shownLayers)) return;
+    this.shownLayers = next;
+    this.net = withLayers(this.fullNet, next);
+    this.ctx = this.ctxOptions ? computeContext(this.net, this.ctxOptions) : null;
+    this.rebuild();
+    this.emit('layers', { layers: next, interactions: this.net.edges.length });
+  }
+
   /** Analysis units: user-defined species groups plus ungrouped species. */
   get units() {
     return this.net.units;
@@ -327,6 +364,7 @@ export class ContextNet {
   contextualize(options: ContextOptions): ContextResult {
     this.assertAlive();
     this.ctx = computeContext(this.net, options);
+    this.ctxOptions = options;
     this.applyContext();
     this.emit('context', { context: this.ctx });
     return this.ctx;
@@ -501,6 +539,7 @@ export class ContextNet {
   clearContext(): void {
     this.assertAlive();
     this.ctx = null;
+    this.ctxOptions = null;
     this.applyContext();
     this.emit('context', { context: null });
   }
@@ -533,6 +572,7 @@ export class ContextNet {
       scope,
       contextKey(this.ctx?.options ?? null),
       stableKey(this.edgeView), // edge filters change which elements a 'visible' layout sees
+      this.shownLayers ? this.shownLayers.join(',') : '*', // so do edge layers
       [...this.expanded].sort().join(','), // expanded orthogroups add nodes
       anchored ? `anchored${stableKey(options.anchored ?? {})}` : `fcose${stableKey(options.fcose ?? {})}`,
     ].join('#');
@@ -1125,9 +1165,17 @@ export class ContextNet {
     const indices: number[] = ogEdge ? (e.data('indices') as number[]) : [e.data('index') as number];
     const interactions = indices.map((i) => {
       const ne = this.net.edges[i];
-      return { source: ne.source, target: ne.target, weight: ne.weight, evidence: [...ne.evidence] };
+      return {
+        source: ne.source,
+        target: ne.target,
+        weight: ne.weight,
+        evidence: [...ne.evidence],
+        layer: ne.layer,
+        scores: { ...ne.scores },
+      };
     });
     const evidence = [...new Set(interactions.flatMap((x) => x.evidence))];
+    const layers = [...new Set(interactions.map((x) => x.layer))];
     const species = (e.data('species') as string | undefined) || null;
     const name = (id: string) =>
       ogEdge ? ((e.cy().getElementById(id).data('label') as string | undefined) ?? id) : this.labelOfProtein(id);
@@ -1153,6 +1201,11 @@ export class ContextNet {
                 ? `${CATEGORY_LABELS.untestable} (fewer than two comparable units)`
                 : CATEGORY_LABELS.cross,
       );
+    }
+    if (this.fullNet.layers.length > 1) parts.push(`layer ${layers.join(', ')}`);
+    if (!ogEdge) {
+      const sc = Object.entries(interactions[0].scores);
+      if (sc.length) parts.push(sc.map(([k, v]) => `${k} ${Number.isInteger(v) ? v : v.toFixed(2)}`).join(', '));
     }
     parts.push(
       evidence.length ? `evidence: ${evidence.slice(0, 4).join(', ')}${evidence.length > 4 ? ', ...' : ''}` : 'no evidence recorded',

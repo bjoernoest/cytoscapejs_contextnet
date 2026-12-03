@@ -1,0 +1,49 @@
+{
+  "dataset": "aba_core",
+  "fetched": "2026-12-03",
+  "plaza": "PLAZA 5.0 Monocots (https://ftp.psb.ugent.be/pub/plaza/plaza_public_monocots_05), OrthoFinder orthogroups (ORTHOFAM)",
+  "seedsWithoutOrthogroup": [],
+  "droppedOrthogroups": [
+    {
+      "orthogroup": "ORTHO05M000073",
+      "seeds": "CPK6",
+      "members": 100
+    },
+    {
+      "orthogroup": "ORTHO05M000004",
+      "seeds": "DREB2A",
+      "members": 383
+    },
+    {
+      "orthogroup": "ORTHO05M000034",
+      "seeds": "CYP707A1/CYP707A3",
+      "members": 94
+    },
+    {
+      "orthogroup": "ORTHO05M000059",
+      "seeds": "ABCG40",
+      "members": 81
+    }
+  ],
+  "stringVersion": "12.5 (protein.links.full)",
+  "ambiguousStringIds": 36,
+  "atted": "ATTED-II v13.0 union co-expression, Zenodo 10.5281/zenodo.18688599 (CC BY 4.0)",
+  "expression": [
+    {
+      "accession": "E-GEOD-114379",
+      "species": "Ath",
+      "contrast": "g6_g2",
+      "condition": "ABA_Ath",
+      "description": "100 µM ABA vs none, wild type (Expression Atlas differential analytics)"
+    },
+    {
+      "accession": "GSE39429",
+      "species": "Osa",
+      "conditions": [
+        "ABA_Osa_root_3h",
+        "ABA_Osa_shoot_3h"
+      ],
+      "description": "50 µM ABA vs mock (0.1 % ethanol) at the same time point, co-hybridised two-colour Agilent arrays, log2 ratio; root n = 3, shoot n = 2"
+    }
+  ]
+}

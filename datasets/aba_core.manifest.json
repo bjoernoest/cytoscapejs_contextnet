@@ -1,0 +1,227 @@
+{
+  "title": "Core ABA signalling module in A. thaliana, rice and maize (PLAZA orthogroups, ATTED-II co-expression)",
+  "dataset": "aba_core",
+  "fetched": "2026-12-03",
+  "plaza": "PLAZA 5.0 Monocots (https://ftp.psb.ugent.be/pub/plaza/plaza_public_monocots_05), OrthoFinder orthogroups (ORTHOFAM)",
+  "seedsWithoutOrthogroup": [],
+  "droppedOrthogroups": [
+    {
+      "orthogroup": "ORTHO05M000073",
+      "seeds": "CPK6",
+      "members": 100
+    },
+    {
+      "orthogroup": "ORTHO05M000004",
+      "seeds": "DREB2A",
+      "members": 383
+    },
+    {
+      "orthogroup": "ORTHO05M000034",
+      "seeds": "CYP707A1/CYP707A3",
+      "members": 94
+    },
+    {
+      "orthogroup": "ORTHO05M000059",
+      "seeds": "ABCG40",
+      "members": 81
+    }
+  ],
+  "stringVersion": "12.5 (protein.links.full)",
+  "ambiguousStringIds": 36,
+  "atted": "ATTED-II v13.0 union co-expression, Zenodo 10.5281/zenodo.18688599 (CC BY 4.0)",
+  "expression": [
+    {
+      "accession": "E-GEOD-114379",
+      "species": "Ath",
+      "contrast": "g6_g2",
+      "condition": "ABA_Ath",
+      "description": "100 µM ABA vs none, wild type (Expression Atlas differential analytics)"
+    },
+    {
+      "accession": "GSE39429",
+      "species": "Osa",
+      "conditions": [
+        "ABA_Osa_root_3h",
+        "ABA_Osa_shoot_3h"
+      ],
+      "description": "50 µM ABA vs mock (0.1 % ethanol) at the same time point, co-hybridised two-colour Agilent arrays, log2 ratio; root n = 3, shoot n = 2"
+    }
+  ],
+  "config": {
+    "maxOrthogroupMembers": 60,
+    "coexpressionMinZ": 2,
+    "stringDirectMin": 400
+  },
+  "counts": {
+    "nodes": 352,
+    "perSpecies": {
+      "Ath": 100,
+      "Osa": 113,
+      "Zma": 139
+    },
+    "edges": 1426,
+    "edgesPerSpecies": {
+      "Ath": 528,
+      "Osa": 187,
+      "Zma": 711
+    },
+    "edgesPerLayer": {
+      "coexpression": {
+        "Ath": 205,
+        "Osa": 183,
+        "Zma": 284
+      },
+      "string": {
+        "Ath": 323,
+        "Osa": 4,
+        "Zma": 427
+      }
+    },
+    "orthogroups": 17,
+    "conditions": 3,
+    "withoutCompartment": 0,
+    "multiLocalised": 103,
+    "withStringId": 341,
+    "withAttedId": 280
+  },
+  "localisationSource": {
+    "curated": 122,
+    "go": 94,
+    "none": 136
+  },
+  "deeploc": {
+    "predicted": 352,
+    "withExperimentalAndPredicted": 216,
+    "experimentalOverlapsPrediction": 209,
+    "note": "DeepLoc 2.1 web server (Accurate, ProtT5), short output; predicted labels are the compartments, their probabilities the shares"
+  },
+  "orthogroupMembers": [
+    {
+      "id": "ORTHO05M000143",
+      "label": "ABA2",
+      "Ath": 12,
+      "Osa": 23,
+      "Zma": 10
+    },
+    {
+      "id": "ORTHO05M000283",
+      "label": "RBOHF/RBOHD",
+      "Ath": 10,
+      "Osa": 9,
+      "Zma": 16
+    },
+    {
+      "id": "ORTHO05M000284",
+      "label": "KAT1",
+      "Ath": 9,
+      "Osa": 11,
+      "Zma": 16
+    },
+    {
+      "id": "ORTHO05M000292",
+      "label": "ABI1/ABI2/HAB1…",
+      "Ath": 10,
+      "Osa": 11,
+      "Zma": 16
+    },
+    {
+      "id": "ORTHO05M000334",
+      "label": "SnRK2.2/SnRK2.3/OST1",
+      "Ath": 10,
+      "Osa": 11,
+      "Zma": 17
+    },
+    {
+      "id": "ORTHO05M000447",
+      "label": "SLAC1",
+      "Ath": 5,
+      "Osa": 9,
+      "Zma": 11
+    },
+    {
+      "id": "ORTHO05M000569",
+      "label": "NCED3",
+      "Ath": 7,
+      "Osa": 7,
+      "Zma": 12
+    },
+    {
+      "id": "ORTHO05M000677",
+      "label": "ABCG25",
+      "Ath": 6,
+      "Osa": 5,
+      "Zma": 5
+    },
+    {
+      "id": "ORTHO05M000766",
+      "label": "PYR1/PYL1/PYL2…",
+      "Ath": 10,
+      "Osa": 6,
+      "Zma": 8
+    },
+    {
+      "id": "ORTHO05M000817",
+      "label": "AAO3",
+      "Ath": 4,
+      "Osa": 7,
+      "Zma": 9
+    },
+    {
+      "id": "ORTHO05M001365",
+      "label": "ABF2/ABF3/ABF4",
+      "Ath": 6,
+      "Osa": 4,
+      "Zma": 7
+    },
+    {
+      "id": "ORTHO05M002165",
+      "label": "PYL8",
+      "Ath": 4,
+      "Osa": 6,
+      "Zma": 4
+    },
+    {
+      "id": "ORTHO05M004363",
+      "label": "ABA1",
+      "Ath": 1,
+      "Osa": 2,
+      "Zma": 4
+    },
+    {
+      "id": "ORTHO05M004722",
+      "label": "ABI5",
+      "Ath": 1,
+      "Osa": 1,
+      "Zma": 2
+    },
+    {
+      "id": "ORTHO05M005980",
+      "label": "ABA3",
+      "Ath": 1,
+      "Osa": 1,
+      "Zma": 2
+    },
+    {
+      "id": "ORTHO05M012267",
+      "label": "RD29B",
+      "Ath": 3,
+      "Osa": 0,
+      "Zma": 0
+    },
+    {
+      "id": "ORTHO05M067558",
+      "label": "RAB18",
+      "Ath": 1,
+      "Osa": 0,
+      "Zma": 0
+    }
+  ],
+  "method": {
+    "geneSet": "Seeds datasets/seeds/aba_drought.tsv mapped to PLAZA 5.0 Monocots OrthoFinder orthogroups; all Ath, Osa and Zma members kept; orthogroups with more than 60 members dropped (see droppedOrthogroups). No members are added through interactions.",
+    "roles": "annotations.role is the role of the seed that brought the orthogroup in, so it comes from gene families, not from compartments or edges",
+    "coexpression": "layer \"coexpression\": ATTED-II v13 union co-expression z >= 2, computed in each species from its own expression data",
+    "string": "layer \"string\": STRING 12.5 direct experiments or database subscore >= 400 (transferred evidence ignored)",
+    "localisation": "compartments = DeepLoc 2.1 predicted labels weighted by their probability (same method in every species); annotations.loc_experimental = UniProt curated subcellular location, else GO cellular component (localisation_source), never inherited from orthologs",
+    "expression": "Ath: Expression Atlas log2 fold change and p-value; Osa: mean log2(ABA/mock) of the replicate arrays (probes averaged per array) with a one-sample t-test"
+  }
+}

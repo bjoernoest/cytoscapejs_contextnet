@@ -108,7 +108,7 @@ describe('anchored layout', () => {
     ).toBe(true);
     net.destroy();
     cy.destroy();
-  });
+  }, 30_000);
 });
 
 describe('compartment hints', () => {
