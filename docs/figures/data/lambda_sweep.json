@@ -1,0 +1,3524 @@
+{
+ "seeds": 20,
+ "lambdas": [
+  0,
+  0.1,
+  0.2,
+  0.3,
+  0.45,
+  0.6,
+  0.8
+ ],
+ "points": [
+  {
+   "dataset": "photorespiration",
+   "layout": "fcose",
+   "lambda": null,
+   "crossings": {
+    "mean": 414.5,
+    "sd": 16.188039769501042,
+    "n": 20
+   },
+   "cohesion": {
+    "mean": 0.3213611186462509,
+    "sd": 0.006034313894001095,
+    "n": 20
+   },
+   "raw": [
+    {
+     "seed": 1,
+     "crossings": 410,
+     "cohesion": 0.3224444402055299
+    },
+    {
+     "seed": 2,
+     "crossings": 417,
+     "cohesion": 0.3104044425794625
+    },
+    {
+     "seed": 3,
+     "crossings": 399,
+     "cohesion": 0.32304180840252295
+    },
+    {
+     "seed": 4,
+     "crossings": 414,
+     "cohesion": 0.32312671038286445
+    },
+    {
+     "seed": 5,
+     "crossings": 410,
+     "cohesion": 0.32145702152766475
+    },
+    {
+     "seed": 6,
+     "crossings": 449,
+     "cohesion": 0.31714095864982134
+    },
+    {
+     "seed": 7,
+     "crossings": 408,
+     "cohesion": 0.3140093539700408
+    },
+    {
+     "seed": 8,
+     "crossings": 409,
+     "cohesion": 0.3237482712591622
+    },
+    {
+     "seed": 9,
+     "crossings": 411,
+     "cohesion": 0.3222526700451412
+    },
+    {
+     "seed": 10,
+     "crossings": 395,
+     "cohesion": 0.32519859482809255
+    },
+    {
+     "seed": 11,
+     "crossings": 416,
+     "cohesion": 0.32251591690613485
+    },
+    {
+     "seed": 12,
+     "crossings": 416,
+     "cohesion": 0.32259053431192
+    },
+    {
+     "seed": 13,
+     "crossings": 418,
+     "cohesion": 0.32442910852257434
+    },
+    {
+     "seed": 14,
+     "crossings": 395,
+     "cohesion": 0.32525212363218464
+    },
+    {
+     "seed": 15,
+     "crossings": 407,
+     "cohesion": 0.3212057269191752
+    },
+    {
+     "seed": 16,
+     "crossings": 431,
+     "cohesion": 0.3037047243426783
+    },
+    {
+     "seed": 17,
+     "crossings": 403,
+     "cohesion": 0.32425465017744803
+    },
+    {
+     "seed": 18,
+     "crossings": 421,
+     "cohesion": 0.32562931505215087
+    },
+    {
+     "seed": 19,
+     "crossings": 402,
+     "cohesion": 0.3233641722010317
+    },
+    {
+     "seed": 20,
+     "crossings": 459,
+     "cohesion": 0.3314518290094179
+    }
+   ]
+  },
+  {
+   "dataset": "photorespiration",
+   "layout": "fixed",
+   "lambda": 0,
+   "crossings": {
+    "mean": 160.8,
+    "sd": 8.865070427481697,
+    "n": 20
+   },
+   "cohesion": {
+    "mean": 0.7485688763772061,
+    "sd": 0.022371058276547156,
+    "n": 20
+   },
+   "raw": [
+    {
+     "seed": 1,
+     "crossings": 154,
+     "cohesion": 0.7691782320105346
+    },
+    {
+     "seed": 2,
+     "crossings": 165,
+     "cohesion": 0.7512349722722723
+    },
+    {
+     "seed": 3,
+     "crossings": 156,
+     "cohesion": 0.72635020492472
+    },
+    {
+     "seed": 4,
+     "crossings": 157,
+     "cohesion": 0.730577987881505
+    },
+    {
+     "seed": 5,
+     "crossings": 161,
+     "cohesion": 0.7607837398299235
+    },
+    {
+     "seed": 6,
+     "crossings": 155,
+     "cohesion": 0.8045520517177832
+    },
+    {
+     "seed": 7,
+     "crossings": 149,
+     "cohesion": 0.7274511540915114
+    },
+    {
+     "seed": 8,
+     "crossings": 148,
+     "cohesion": 0.7345641177682989
+    },
+    {
+     "seed": 9,
+     "crossings": 159,
+     "cohesion": 0.7660391395105144
+    },
+    {
+     "seed": 10,
+     "crossings": 172,
+     "cohesion": 0.7406843614504325
+    },
+    {
+     "seed": 11,
+     "crossings": 156,
+     "cohesion": 0.7290129206477053
+    },
+    {
+     "seed": 12,
+     "crossings": 170,
+     "cohesion": 0.7514654532633039
+    },
+    {
+     "seed": 13,
+     "crossings": 153,
+     "cohesion": 0.7179382082567882
+    },
+    {
+     "seed": 14,
+     "crossings": 185,
+     "cohesion": 0.7648215172888302
+    },
+    {
+     "seed": 15,
+     "crossings": 171,
+     "cohesion": 0.734398280294783
+    },
+    {
+     "seed": 16,
+     "crossings": 158,
+     "cohesion": 0.7767253486797485
+    },
+    {
+     "seed": 17,
+     "crossings": 158,
+     "cohesion": 0.725765370173902
+    },
+    {
+     "seed": 18,
+     "crossings": 161,
+     "cohesion": 0.736820934524635
+    },
+    {
+     "seed": 19,
+     "crossings": 168,
+     "cohesion": 0.7475919675733677
+    },
+    {
+     "seed": 20,
+     "crossings": 160,
+     "cohesion": 0.7754215653835638
+    }
+   ]
+  },
+  {
+   "dataset": "photorespiration",
+   "layout": "fixed",
+   "lambda": 0.1,
+   "crossings": {
+    "mean": 182.8,
+    "sd": 29.33580531848769,
+    "n": 20
+   },
+   "cohesion": {
+    "mean": 0.6271765358743009,
+    "sd": 0.010491785466591472,
+    "n": 20
+   },
+   "raw": [
+    {
+     "seed": 1,
+     "crossings": 176,
+     "cohesion": 0.6428071481711212
+    },
+    {
+     "seed": 2,
+     "crossings": 191,
+     "cohesion": 0.6281594932747891
+    },
+    {
+     "seed": 3,
+     "crossings": 171,
+     "cohesion": 0.6278998459594981
+    },
+    {
+     "seed": 4,
+     "crossings": 170,
+     "cohesion": 0.6157183065406995
+    },
+    {
+     "seed": 5,
+     "crossings": 190,
+     "cohesion": 0.627164798471973
+    },
+    {
+     "seed": 6,
+     "crossings": 167,
+     "cohesion": 0.6528531444058318
+    },
+    {
+     "seed": 7,
+     "crossings": 170,
+     "cohesion": 0.6165901333235755
+    },
+    {
+     "seed": 8,
+     "crossings": 163,
+     "cohesion": 0.6339490198327135
+    },
+    {
+     "seed": 9,
+     "crossings": 202,
+     "cohesion": 0.6318225526530357
+    },
+    {
+     "seed": 10,
+     "crossings": 181,
+     "cohesion": 0.611604504037649
+    },
+    {
+     "seed": 11,
+     "crossings": 176,
+     "cohesion": 0.6290301753370142
+    },
+    {
+     "seed": 12,
+     "crossings": 173,
+     "cohesion": 0.6124984751619199
+    },
+    {
+     "seed": 13,
+     "crossings": 167,
+     "cohesion": 0.6124196875665723
+    },
+    {
+     "seed": 14,
+     "crossings": 178,
+     "cohesion": 0.6357539383718924
+    },
+    {
+     "seed": 15,
+     "crossings": 173,
+     "cohesion": 0.6305312499038532
+    },
+    {
+     "seed": 16,
+     "crossings": 301,
+     "cohesion": 0.6258538475075305
+    },
+    {
+     "seed": 17,
+     "crossings": 171,
+     "cohesion": 0.6268161873154531
+    },
+    {
+     "seed": 18,
+     "crossings": 178,
+     "cohesion": 0.6275671610003528
+    },
+    {
+     "seed": 19,
+     "crossings": 175,
+     "cohesion": 0.6198440598841044
+    },
+    {
+     "seed": 20,
+     "crossings": 183,
+     "cohesion": 0.6346469887664373
+    }
+   ]
+  },
+  {
+   "dataset": "photorespiration",
+   "layout": "fixed",
+   "lambda": 0.2,
+   "crossings": {
+    "mean": 219.1,
+    "sd": 50.81742345215654,
+    "n": 20
+   },
+   "cohesion": {
+    "mean": 0.585357336488525,
+    "sd": 0.00865949990961253,
+    "n": 20
+   },
+   "raw": [
+    {
+     "seed": 1,
+     "crossings": 346,
+     "cohesion": 0.5746995214257887
+    },
+    {
+     "seed": 2,
+     "crossings": 205,
+     "cohesion": 0.577625322397916
+    },
+    {
+     "seed": 3,
+     "crossings": 180,
+     "cohesion": 0.5954968166820559
+    },
+    {
+     "seed": 4,
+     "crossings": 185,
+     "cohesion": 0.5865218356843405
+    },
+    {
+     "seed": 5,
+     "crossings": 297,
+     "cohesion": 0.5828611308678097
+    },
+    {
+     "seed": 6,
+     "crossings": 281,
+     "cohesion": 0.5826964499136916
+    },
+    {
+     "seed": 7,
+     "crossings": 197,
+     "cohesion": 0.5769909529227827
+    },
+    {
+     "seed": 8,
+     "crossings": 188,
+     "cohesion": 0.5947224220841532
+    },
+    {
+     "seed": 9,
+     "crossings": 272,
+     "cohesion": 0.5794825201717702
+    },
+    {
+     "seed": 10,
+     "crossings": 185,
+     "cohesion": 0.5802391767096186
+    },
+    {
+     "seed": 11,
+     "crossings": 190,
+     "cohesion": 0.58359513917941
+    },
+    {
+     "seed": 12,
+     "crossings": 191,
+     "cohesion": 0.5781218913946489
+    },
+    {
+     "seed": 13,
+     "crossings": 188,
+     "cohesion": 0.579674446292723
+    },
+    {
+     "seed": 14,
+     "crossings": 310,
+     "cohesion": 0.5743960717864346
+    },
+    {
+     "seed": 15,
+     "crossings": 191,
+     "cohesion": 0.5937661295716867
+    },
+    {
+     "seed": 16,
+     "crossings": 204,
+     "cohesion": 0.6049960865957765
+    },
+    {
+     "seed": 17,
+     "crossings": 194,
+     "cohesion": 0.5801297353776682
+    },
+    {
+     "seed": 18,
+     "crossings": 201,
+     "cohesion": 0.5910042301449128
+    },
+    {
+     "seed": 19,
+     "crossings": 193,
+     "cohesion": 0.5937272650459563
+    },
+    {
+     "seed": 20,
+     "crossings": 184,
+     "cohesion": 0.5963995855213581
+    }
+   ]
+  },
+  {
+   "dataset": "photorespiration",
+   "layout": "fixed",
+   "lambda": 0.3,
+   "crossings": {
+    "mean": 254.1,
+    "sd": 62.79951391028772,
+    "n": 20
+   },
+   "cohesion": {
+    "mean": 0.5565331787931808,
+    "sd": 0.007414682218316792,
+    "n": 20
+   },
+   "raw": [
+    {
+     "seed": 1,
+     "crossings": 352,
+     "cohesion": 0.5437173752623745
+    },
+    {
+     "seed": 2,
+     "crossings": 216,
+     "cohesion": 0.5555711854080033
+    },
+    {
+     "seed": 3,
+     "crossings": 203,
+     "cohesion": 0.5668188327662095
+    },
+    {
+     "seed": 4,
+     "crossings": 196,
+     "cohesion": 0.5571837274827235
+    },
+    {
+     "seed": 5,
+     "crossings": 365,
+     "cohesion": 0.551903331008743
+    },
+    {
+     "seed": 6,
+     "crossings": 348,
+     "cohesion": 0.5446940775152457
+    },
+    {
+     "seed": 7,
+     "crossings": 198,
+     "cohesion": 0.5645718017150787
+    },
+    {
+     "seed": 8,
+     "crossings": 204,
+     "cohesion": 0.5636872772016048
+    },
+    {
+     "seed": 9,
+     "crossings": 346,
+     "cohesion": 0.5446221075717923
+    },
+    {
+     "seed": 10,
+     "crossings": 208,
+     "cohesion": 0.5558342099057629
+    },
+    {
+     "seed": 11,
+     "crossings": 258,
+     "cohesion": 0.5562900897304314
+    },
+    {
+     "seed": 12,
+     "crossings": 232,
+     "cohesion": 0.5495220146327886
+    },
+    {
+     "seed": 13,
+     "crossings": 209,
+     "cohesion": 0.555872776411827
+    },
+    {
+     "seed": 14,
+     "crossings": 307,
+     "cohesion": 0.5552077334893842
+    },
+    {
+     "seed": 15,
+     "crossings": 244,
+     "cohesion": 0.5617495176774933
+    },
+    {
+     "seed": 16,
+     "crossings": 344,
+     "cohesion": 0.5530032853904463
+    },
+    {
+     "seed": 17,
+     "crossings": 209,
+     "cohesion": 0.5601357932886597
+    },
+    {
+     "seed": 18,
+     "crossings": 221,
+     "cohesion": 0.5646471488365592
+    },
+    {
+     "seed": 19,
+     "crossings": 221,
+     "cohesion": 0.5555841473877766
+    },
+    {
+     "seed": 20,
+     "crossings": 201,
+     "cohesion": 0.5700471431807097
+    }
+   ]
+  },
+  {
+   "dataset": "photorespiration",
+   "layout": "fixed",
+   "lambda": 0.45,
+   "crossings": {
+    "mean": 334.35,
+    "sd": 59.4857568091547,
+    "n": 20
+   },
+   "cohesion": {
+    "mean": 0.5219467416290272,
+    "sd": 0.004728888846467443,
+    "n": 20
+   },
+   "raw": [
+    {
+     "seed": 1,
+     "crossings": 382,
+     "cohesion": 0.5173075137810481
+    },
+    {
+     "seed": 2,
+     "crossings": 448,
+     "cohesion": 0.5171459819477718
+    },
+    {
+     "seed": 3,
+     "crossings": 300,
+     "cohesion": 0.5206778351257177
+    },
+    {
+     "seed": 4,
+     "crossings": 244,
+     "cohesion": 0.5262498889546753
+    },
+    {
+     "seed": 5,
+     "crossings": 314,
+     "cohesion": 0.5250244861638895
+    },
+    {
+     "seed": 6,
+     "crossings": 400,
+     "cohesion": 0.5155661449674152
+    },
+    {
+     "seed": 7,
+     "crossings": 262,
+     "cohesion": 0.5202386184976371
+    },
+    {
+     "seed": 8,
+     "crossings": 308,
+     "cohesion": 0.5310925846443777
+    },
+    {
+     "seed": 9,
+     "crossings": 426,
+     "cohesion": 0.5168811250994924
+    },
+    {
+     "seed": 10,
+     "crossings": 309,
+     "cohesion": 0.5217710655941091
+    },
+    {
+     "seed": 11,
+     "crossings": 275,
+     "cohesion": 0.5230271993724844
+    },
+    {
+     "seed": 12,
+     "crossings": 299,
+     "cohesion": 0.5173135524945828
+    },
+    {
+     "seed": 13,
+     "crossings": 300,
+     "cohesion": 0.5292751666105032
+    },
+    {
+     "seed": 14,
+     "crossings": 376,
+     "cohesion": 0.515947647810788
+    },
+    {
+     "seed": 15,
+     "crossings": 433,
+     "cohesion": 0.5192454692028491
+    },
+    {
+     "seed": 16,
+     "crossings": 376,
+     "cohesion": 0.5190504436670198
+    },
+    {
+     "seed": 17,
+     "crossings": 284,
+     "cohesion": 0.5229757728480676
+    },
+    {
+     "seed": 18,
+     "crossings": 329,
+     "cohesion": 0.5261542612647585
+    },
+    {
+     "seed": 19,
+     "crossings": 321,
+     "cohesion": 0.5269667572181839
+    },
+    {
+     "seed": 20,
+     "crossings": 301,
+     "cohesion": 0.5270233173151734
+    }
+   ]
+  },
+  {
+   "dataset": "photorespiration",
+   "layout": "fixed",
+   "lambda": 0.6,
+   "crossings": {
+    "mean": 415.7,
+    "sd": 47.263093423939154,
+    "n": 20
+   },
+   "cohesion": {
+    "mean": 0.4961375336713651,
+    "sd": 0.0043978847613365055,
+    "n": 20
+   },
+   "raw": [
+    {
+     "seed": 1,
+     "crossings": 468,
+     "cohesion": 0.4923449065626622
+    },
+    {
+     "seed": 2,
+     "crossings": 457,
+     "cohesion": 0.49465233858071816
+    },
+    {
+     "seed": 3,
+     "crossings": 371,
+     "cohesion": 0.5013824955087264
+    },
+    {
+     "seed": 4,
+     "crossings": 353,
+     "cohesion": 0.49529082604434105
+    },
+    {
+     "seed": 5,
+     "crossings": 456,
+     "cohesion": 0.4961789003286497
+    },
+    {
+     "seed": 6,
+     "crossings": 455,
+     "cohesion": 0.4952937289297925
+    },
+    {
+     "seed": 7,
+     "crossings": 434,
+     "cohesion": 0.49829182614674805
+    },
+    {
+     "seed": 8,
+     "crossings": 416,
+     "cohesion": 0.5039751604415287
+    },
+    {
+     "seed": 9,
+     "crossings": 396,
+     "cohesion": 0.4956823945727348
+    },
+    {
+     "seed": 10,
+     "crossings": 344,
+     "cohesion": 0.49451660390361274
+    },
+    {
+     "seed": 11,
+     "crossings": 393,
+     "cohesion": 0.4947723024858859
+    },
+    {
+     "seed": 12,
+     "crossings": 362,
+     "cohesion": 0.4917026248023423
+    },
+    {
+     "seed": 13,
+     "crossings": 471,
+     "cohesion": 0.49620327096226413
+    },
+    {
+     "seed": 14,
+     "crossings": 460,
+     "cohesion": 0.49725878592885253
+    },
+    {
+     "seed": 15,
+     "crossings": 455,
+     "cohesion": 0.49973562463895776
+    },
+    {
+     "seed": 16,
+     "crossings": 499,
+     "cohesion": 0.4838560480117029
+    },
+    {
+     "seed": 17,
+     "crossings": 363,
+     "cohesion": 0.4951147151671884
+    },
+    {
+     "seed": 18,
+     "crossings": 367,
+     "cohesion": 0.5025738116350363
+    },
+    {
+     "seed": 19,
+     "crossings": 409,
+     "cohesion": 0.49359721591148437
+    },
+    {
+     "seed": 20,
+     "crossings": 385,
+     "cohesion": 0.5003270928640733
+    }
+   ]
+  },
+  {
+   "dataset": "photorespiration",
+   "layout": "fixed",
+   "lambda": 0.8,
+   "crossings": {
+    "mean": 498.35,
+    "sd": 26.854922120632992,
+    "n": 20
+   },
+   "cohesion": {
+    "mean": 0.46912625399400376,
+    "sd": 0.004200513502148641,
+    "n": 20
+   },
+   "raw": [
+    {
+     "seed": 1,
+     "crossings": 515,
+     "cohesion": 0.4708073635714291
+    },
+    {
+     "seed": 2,
+     "crossings": 479,
+     "cohesion": 0.47101347695578144
+    },
+    {
+     "seed": 3,
+     "crossings": 505,
+     "cohesion": 0.4720564691878131
+    },
+    {
+     "seed": 4,
+     "crossings": 509,
+     "cohesion": 0.46936948874659806
+    },
+    {
+     "seed": 5,
+     "crossings": 457,
+     "cohesion": 0.47277817230020514
+    },
+    {
+     "seed": 6,
+     "crossings": 486,
+     "cohesion": 0.47027821914025086
+    },
+    {
+     "seed": 7,
+     "crossings": 502,
+     "cohesion": 0.4640173664023314
+    },
+    {
+     "seed": 8,
+     "crossings": 499,
+     "cohesion": 0.47313298602499
+    },
+    {
+     "seed": 9,
+     "crossings": 491,
+     "cohesion": 0.4699113027156293
+    },
+    {
+     "seed": 10,
+     "crossings": 481,
+     "cohesion": 0.4646843380071464
+    },
+    {
+     "seed": 11,
+     "crossings": 526,
+     "cohesion": 0.46903031097593006
+    },
+    {
+     "seed": 12,
+     "crossings": 521,
+     "cohesion": 0.46260488860517973
+    },
+    {
+     "seed": 13,
+     "crossings": 492,
+     "cohesion": 0.47171217290799067
+    },
+    {
+     "seed": 14,
+     "crossings": 454,
+     "cohesion": 0.47441329991277176
+    },
+    {
+     "seed": 15,
+     "crossings": 454,
+     "cohesion": 0.47291992505841823
+    },
+    {
+     "seed": 16,
+     "crossings": 535,
+     "cohesion": 0.46299431075805664
+    },
+    {
+     "seed": 17,
+     "crossings": 549,
+     "cohesion": 0.46282433153171826
+    },
+    {
+     "seed": 18,
+     "crossings": 481,
+     "cohesion": 0.47258882091090315
+    },
+    {
+     "seed": 19,
+     "crossings": 498,
+     "cohesion": 0.4730821985238249
+    },
+    {
+     "seed": 20,
+     "crossings": 533,
+     "cohesion": 0.46230563764310606
+    }
+   ]
+  },
+  {
+   "dataset": "photorespiration",
+   "layout": "emergent",
+   "lambda": 0,
+   "crossings": {
+    "mean": 160.8,
+    "sd": 8.865070427481697,
+    "n": 20
+   },
+   "cohesion": {
+    "mean": 0.7485688763772061,
+    "sd": 0.022371058276547156,
+    "n": 20
+   },
+   "raw": [
+    {
+     "seed": 1,
+     "crossings": 154,
+     "cohesion": 0.7691782320105346
+    },
+    {
+     "seed": 2,
+     "crossings": 165,
+     "cohesion": 0.7512349722722723
+    },
+    {
+     "seed": 3,
+     "crossings": 156,
+     "cohesion": 0.72635020492472
+    },
+    {
+     "seed": 4,
+     "crossings": 157,
+     "cohesion": 0.730577987881505
+    },
+    {
+     "seed": 5,
+     "crossings": 161,
+     "cohesion": 0.7607837398299235
+    },
+    {
+     "seed": 6,
+     "crossings": 155,
+     "cohesion": 0.8045520517177832
+    },
+    {
+     "seed": 7,
+     "crossings": 149,
+     "cohesion": 0.7274511540915114
+    },
+    {
+     "seed": 8,
+     "crossings": 148,
+     "cohesion": 0.7345641177682989
+    },
+    {
+     "seed": 9,
+     "crossings": 159,
+     "cohesion": 0.7660391395105144
+    },
+    {
+     "seed": 10,
+     "crossings": 172,
+     "cohesion": 0.7406843614504325
+    },
+    {
+     "seed": 11,
+     "crossings": 156,
+     "cohesion": 0.7290129206477053
+    },
+    {
+     "seed": 12,
+     "crossings": 170,
+     "cohesion": 0.7514654532633039
+    },
+    {
+     "seed": 13,
+     "crossings": 153,
+     "cohesion": 0.7179382082567882
+    },
+    {
+     "seed": 14,
+     "crossings": 185,
+     "cohesion": 0.7648215172888302
+    },
+    {
+     "seed": 15,
+     "crossings": 171,
+     "cohesion": 0.734398280294783
+    },
+    {
+     "seed": 16,
+     "crossings": 158,
+     "cohesion": 0.7767253486797485
+    },
+    {
+     "seed": 17,
+     "crossings": 158,
+     "cohesion": 0.725765370173902
+    },
+    {
+     "seed": 18,
+     "crossings": 161,
+     "cohesion": 0.736820934524635
+    },
+    {
+     "seed": 19,
+     "crossings": 168,
+     "cohesion": 0.7475919675733677
+    },
+    {
+     "seed": 20,
+     "crossings": 160,
+     "cohesion": 0.7754215653835638
+    }
+   ]
+  },
+  {
+   "dataset": "photorespiration",
+   "layout": "emergent",
+   "lambda": 0.1,
+   "crossings": {
+    "mean": 177.15,
+    "sd": 26.75281588720591,
+    "n": 20
+   },
+   "cohesion": {
+    "mean": 0.6095863128041505,
+    "sd": 0.015457768401690391,
+    "n": 20
+   },
+   "raw": [
+    {
+     "seed": 1,
+     "crossings": 166,
+     "cohesion": 0.6346862390565802
+    },
+    {
+     "seed": 2,
+     "crossings": 176,
+     "cohesion": 0.6113365099114769
+    },
+    {
+     "seed": 3,
+     "crossings": 168,
+     "cohesion": 0.59111998801534
+    },
+    {
+     "seed": 4,
+     "crossings": 164,
+     "cohesion": 0.5937254612658384
+    },
+    {
+     "seed": 5,
+     "crossings": 171,
+     "cohesion": 0.6318045725897798
+    },
+    {
+     "seed": 6,
+     "crossings": 157,
+     "cohesion": 0.6421894813906937
+    },
+    {
+     "seed": 7,
+     "crossings": 174,
+     "cohesion": 0.5990139471995056
+    },
+    {
+     "seed": 8,
+     "crossings": 170,
+     "cohesion": 0.6105193558024611
+    },
+    {
+     "seed": 9,
+     "crossings": 213,
+     "cohesion": 0.6125370547872587
+    },
+    {
+     "seed": 10,
+     "crossings": 176,
+     "cohesion": 0.5984803718215969
+    },
+    {
+     "seed": 11,
+     "crossings": 164,
+     "cohesion": 0.6006287966142506
+    },
+    {
+     "seed": 12,
+     "crossings": 171,
+     "cohesion": 0.605344578987372
+    },
+    {
+     "seed": 13,
+     "crossings": 161,
+     "cohesion": 0.5960575579196471
+    },
+    {
+     "seed": 14,
+     "crossings": 169,
+     "cohesion": 0.6033609193607246
+    },
+    {
+     "seed": 15,
+     "crossings": 181,
+     "cohesion": 0.6350333837879667
+    },
+    {
+     "seed": 16,
+     "crossings": 175,
+     "cohesion": 0.6166850329217684
+    },
+    {
+     "seed": 17,
+     "crossings": 156,
+     "cohesion": 0.5992029185427503
+    },
+    {
+     "seed": 18,
+     "crossings": 192,
+     "cohesion": 0.6160316252215442
+    },
+    {
+     "seed": 19,
+     "crossings": 162,
+     "cohesion": 0.6007270232762785
+    },
+    {
+     "seed": 20,
+     "crossings": 277,
+     "cohesion": 0.5932414376101788
+    }
+   ]
+  },
+  {
+   "dataset": "photorespiration",
+   "layout": "emergent",
+   "lambda": 0.2,
+   "crossings": {
+    "mean": 190.2,
+    "sd": 17.98420359502662,
+    "n": 20
+   },
+   "cohesion": {
+    "mean": 0.5653400212758732,
+    "sd": 0.008705566444309719,
+    "n": 20
+   },
+   "raw": [
+    {
+     "seed": 1,
+     "crossings": 205,
+     "cohesion": 0.5684117000129449
+    },
+    {
+     "seed": 2,
+     "crossings": 185,
+     "cohesion": 0.5608897655789088
+    },
+    {
+     "seed": 3,
+     "crossings": 200,
+     "cohesion": 0.556931398774247
+    },
+    {
+     "seed": 4,
+     "crossings": 176,
+     "cohesion": 0.5610622155223958
+    },
+    {
+     "seed": 5,
+     "crossings": 202,
+     "cohesion": 0.5868802800210168
+    },
+    {
+     "seed": 6,
+     "crossings": 231,
+     "cohesion": 0.5559076312857101
+    },
+    {
+     "seed": 7,
+     "crossings": 175,
+     "cohesion": 0.55274307454568
+    },
+    {
+     "seed": 8,
+     "crossings": 178,
+     "cohesion": 0.5725677743181378
+    },
+    {
+     "seed": 9,
+     "crossings": 217,
+     "cohesion": 0.5671854160287586
+    },
+    {
+     "seed": 10,
+     "crossings": 194,
+     "cohesion": 0.5578353395589247
+    },
+    {
+     "seed": 11,
+     "crossings": 177,
+     "cohesion": 0.5598179328353798
+    },
+    {
+     "seed": 12,
+     "crossings": 179,
+     "cohesion": 0.5607588326526483
+    },
+    {
+     "seed": 13,
+     "crossings": 179,
+     "cohesion": 0.5603504061275515
+    },
+    {
+     "seed": 14,
+     "crossings": 185,
+     "cohesion": 0.568104254966555
+    },
+    {
+     "seed": 15,
+     "crossings": 177,
+     "cohesion": 0.5761899560378492
+    },
+    {
+     "seed": 16,
+     "crossings": 229,
+     "cohesion": 0.5781613300567021
+    },
+    {
+     "seed": 17,
+     "crossings": 183,
+     "cohesion": 0.557583940029734
+    },
+    {
+     "seed": 18,
+     "crossings": 176,
+     "cohesion": 0.5724103238927991
+    },
+    {
+     "seed": 19,
+     "crossings": 177,
+     "cohesion": 0.5695964875289343
+    },
+    {
+     "seed": 20,
+     "crossings": 179,
+     "cohesion": 0.5634123657425897
+    }
+   ]
+  },
+  {
+   "dataset": "photorespiration",
+   "layout": "emergent",
+   "lambda": 0.3,
+   "crossings": {
+    "mean": 211.3,
+    "sd": 26.934814098603237,
+    "n": 20
+   },
+   "cohesion": {
+    "mean": 0.5328728153466563,
+    "sd": 0.007920220998262714,
+    "n": 20
+   },
+   "raw": [
+    {
+     "seed": 1,
+     "crossings": 268,
+     "cohesion": 0.5322352792167719
+    },
+    {
+     "seed": 2,
+     "crossings": 226,
+     "cohesion": 0.5303730055111909
+    },
+    {
+     "seed": 3,
+     "crossings": 212,
+     "cohesion": 0.5353857056403846
+    },
+    {
+     "seed": 4,
+     "crossings": 189,
+     "cohesion": 0.5239943803367079
+    },
+    {
+     "seed": 5,
+     "crossings": 222,
+     "cohesion": 0.542037094093106
+    },
+    {
+     "seed": 6,
+     "crossings": 252,
+     "cohesion": 0.5321389509134732
+    },
+    {
+     "seed": 7,
+     "crossings": 204,
+     "cohesion": 0.5233911112895043
+    },
+    {
+     "seed": 8,
+     "crossings": 197,
+     "cohesion": 0.5343545163119048
+    },
+    {
+     "seed": 9,
+     "crossings": 264,
+     "cohesion": 0.5335224054344582
+    },
+    {
+     "seed": 10,
+     "crossings": 191,
+     "cohesion": 0.5272406770224737
+    },
+    {
+     "seed": 11,
+     "crossings": 235,
+     "cohesion": 0.5251364683427145
+    },
+    {
+     "seed": 12,
+     "crossings": 215,
+     "cohesion": 0.5284169534112122
+    },
+    {
+     "seed": 13,
+     "crossings": 195,
+     "cohesion": 0.5230746295101142
+    },
+    {
+     "seed": 14,
+     "crossings": 195,
+     "cohesion": 0.5379188749761681
+    },
+    {
+     "seed": 15,
+     "crossings": 205,
+     "cohesion": 0.5448232624484617
+    },
+    {
+     "seed": 16,
+     "crossings": 222,
+     "cohesion": 0.5234038203808846
+    },
+    {
+     "seed": 17,
+     "crossings": 190,
+     "cohesion": 0.5316584200095601
+    },
+    {
+     "seed": 18,
+     "crossings": 179,
+     "cohesion": 0.5529855840990717
+    },
+    {
+     "seed": 19,
+     "crossings": 193,
+     "cohesion": 0.536040364933823
+    },
+    {
+     "seed": 20,
+     "crossings": 172,
+     "cohesion": 0.5393248030511405
+    }
+   ]
+  },
+  {
+   "dataset": "photorespiration",
+   "layout": "emergent",
+   "lambda": 0.45,
+   "crossings": {
+    "mean": 250.1,
+    "sd": 42.1911689437743,
+    "n": 20
+   },
+   "cohesion": {
+    "mean": 0.49266440899437136,
+    "sd": 0.0037454373308420485,
+    "n": 20
+   },
+   "raw": [
+    {
+     "seed": 1,
+     "crossings": 227,
+     "cohesion": 0.48952379185916123
+    },
+    {
+     "seed": 2,
+     "crossings": 316,
+     "cohesion": 0.48994273145471895
+    },
+    {
+     "seed": 3,
+     "crossings": 232,
+     "cohesion": 0.4896764400457015
+    },
+    {
+     "seed": 4,
+     "crossings": 225,
+     "cohesion": 0.49307141283780714
+    },
+    {
+     "seed": 5,
+     "crossings": 257,
+     "cohesion": 0.5000575345025461
+    },
+    {
+     "seed": 6,
+     "crossings": 317,
+     "cohesion": 0.49693965787133576
+    },
+    {
+     "seed": 7,
+     "crossings": 224,
+     "cohesion": 0.4946246898506669
+    },
+    {
+     "seed": 8,
+     "crossings": 242,
+     "cohesion": 0.48968755676331815
+    },
+    {
+     "seed": 9,
+     "crossings": 267,
+     "cohesion": 0.4987864040149759
+    },
+    {
+     "seed": 10,
+     "crossings": 219,
+     "cohesion": 0.4905059555108328
+    },
+    {
+     "seed": 11,
+     "crossings": 233,
+     "cohesion": 0.48785221616491664
+    },
+    {
+     "seed": 12,
+     "crossings": 248,
+     "cohesion": 0.4961370259086024
+    },
+    {
+     "seed": 13,
+     "crossings": 229,
+     "cohesion": 0.4892512101787059
+    },
+    {
+     "seed": 14,
+     "crossings": 384,
+     "cohesion": 0.4926739481947245
+    },
+    {
+     "seed": 15,
+     "crossings": 224,
+     "cohesion": 0.4958005876882835
+    },
+    {
+     "seed": 16,
+     "crossings": 236,
+     "cohesion": 0.48843812841450346
+    },
+    {
+     "seed": 17,
+     "crossings": 228,
+     "cohesion": 0.4906008919717075
+    },
+    {
+     "seed": 18,
+     "crossings": 247,
+     "cohesion": 0.4955413536688065
+    },
+    {
+     "seed": 19,
+     "crossings": 224,
+     "cohesion": 0.4885788392511491
+    },
+    {
+     "seed": 20,
+     "crossings": 223,
+     "cohesion": 0.49559780373496287
+    }
+   ]
+  },
+  {
+   "dataset": "photorespiration",
+   "layout": "emergent",
+   "lambda": 0.6,
+   "crossings": {
+    "mean": 320.55,
+    "sd": 44.51785567257491,
+    "n": 20
+   },
+   "cohesion": {
+    "mean": 0.4650719766628565,
+    "sd": 0.005196419568699484,
+    "n": 20
+   },
+   "raw": [
+    {
+     "seed": 1,
+     "crossings": 369,
+     "cohesion": 0.4677133474277499
+    },
+    {
+     "seed": 2,
+     "crossings": 349,
+     "cohesion": 0.46496056683687903
+    },
+    {
+     "seed": 3,
+     "crossings": 308,
+     "cohesion": 0.4602935613636483
+    },
+    {
+     "seed": 4,
+     "crossings": 259,
+     "cohesion": 0.46476343224858796
+    },
+    {
+     "seed": 5,
+     "crossings": 334,
+     "cohesion": 0.46037784309028706
+    },
+    {
+     "seed": 6,
+     "crossings": 288,
+     "cohesion": 0.46265964424885553
+    },
+    {
+     "seed": 7,
+     "crossings": 307,
+     "cohesion": 0.46189165874729093
+    },
+    {
+     "seed": 8,
+     "crossings": 313,
+     "cohesion": 0.4763772525085109
+    },
+    {
+     "seed": 9,
+     "crossings": 349,
+     "cohesion": 0.47105446776374077
+    },
+    {
+     "seed": 10,
+     "crossings": 258,
+     "cohesion": 0.4654370637547973
+    },
+    {
+     "seed": 11,
+     "crossings": 265,
+     "cohesion": 0.46441889509029677
+    },
+    {
+     "seed": 12,
+     "crossings": 326,
+     "cohesion": 0.45856574893477065
+    },
+    {
+     "seed": 13,
+     "crossings": 279,
+     "cohesion": 0.4630073131675548
+    },
+    {
+     "seed": 14,
+     "crossings": 397,
+     "cohesion": 0.47361953928442224
+    },
+    {
+     "seed": 15,
+     "crossings": 377,
+     "cohesion": 0.47344578061747694
+    },
+    {
+     "seed": 16,
+     "crossings": 400,
+     "cohesion": 0.46911398749728134
+    },
+    {
+     "seed": 17,
+     "crossings": 270,
+     "cohesion": 0.46263065493326344
+    },
+    {
+     "seed": 18,
+     "crossings": 331,
+     "cohesion": 0.4598093332506511
+    },
+    {
+     "seed": 19,
+     "crossings": 343,
+     "cohesion": 0.4596187358812007
+    },
+    {
+     "seed": 20,
+     "crossings": 289,
+     "cohesion": 0.46168070660986366
+    }
+   ]
+  },
+  {
+   "dataset": "photorespiration",
+   "layout": "emergent",
+   "lambda": 0.8,
+   "crossings": {
+    "mean": 389.55,
+    "sd": 40.77082935526072,
+    "n": 20
+   },
+   "cohesion": {
+    "mean": 0.4322707964251868,
+    "sd": 0.004051992050663273,
+    "n": 20
+   },
+   "raw": [
+    {
+     "seed": 1,
+     "crossings": 416,
+     "cohesion": 0.4316926354829935
+    },
+    {
+     "seed": 2,
+     "crossings": 453,
+     "cohesion": 0.4313512060218793
+    },
+    {
+     "seed": 3,
+     "crossings": 362,
+     "cohesion": 0.4314115383926009
+    },
+    {
+     "seed": 4,
+     "crossings": 309,
+     "cohesion": 0.43452731788793725
+    },
+    {
+     "seed": 5,
+     "crossings": 444,
+     "cohesion": 0.431219804931586
+    },
+    {
+     "seed": 6,
+     "crossings": 422,
+     "cohesion": 0.43070761862435947
+    },
+    {
+     "seed": 7,
+     "crossings": 355,
+     "cohesion": 0.429748814749365
+    },
+    {
+     "seed": 8,
+     "crossings": 364,
+     "cohesion": 0.4295425036939736
+    },
+    {
+     "seed": 9,
+     "crossings": 364,
+     "cohesion": 0.44309192050962365
+    },
+    {
+     "seed": 10,
+     "crossings": 368,
+     "cohesion": 0.429776179488006
+    },
+    {
+     "seed": 11,
+     "crossings": 367,
+     "cohesion": 0.4304710147265341
+    },
+    {
+     "seed": 12,
+     "crossings": 375,
+     "cohesion": 0.4305132440292302
+    },
+    {
+     "seed": 13,
+     "crossings": 367,
+     "cohesion": 0.42967939954635787
+    },
+    {
+     "seed": 14,
+     "crossings": 449,
+     "cohesion": 0.43112635566109686
+    },
+    {
+     "seed": 15,
+     "crossings": 385,
+     "cohesion": 0.4439856215580381
+    },
+    {
+     "seed": 16,
+     "crossings": 426,
+     "cohesion": 0.42985426386953823
+    },
+    {
+     "seed": 17,
+     "crossings": 368,
+     "cohesion": 0.43074871405775145
+    },
+    {
+     "seed": 18,
+     "crossings": 371,
+     "cohesion": 0.4336600588682095
+    },
+    {
+     "seed": 19,
+     "crossings": 461,
+     "cohesion": 0.43137765463244904
+    },
+    {
+     "seed": 20,
+     "crossings": 365,
+     "cohesion": 0.4309300617722055
+    }
+   ]
+  },
+  {
+   "dataset": "aba_core",
+   "layout": "fcose",
+   "lambda": null,
+   "crossings": {
+    "mean": 155240.95,
+    "sd": 19178.6158368747,
+    "n": 20
+   },
+   "cohesion": {
+    "mean": 0.36768983538362815,
+    "sd": 0.03285252977423993,
+    "n": 20
+   },
+   "raw": [
+    {
+     "seed": 1,
+     "crossings": 154225,
+     "cohesion": 0.3683607731723002
+    },
+    {
+     "seed": 2,
+     "crossings": 185323,
+     "cohesion": 0.44360162341046533
+    },
+    {
+     "seed": 3,
+     "crossings": 127454,
+     "cohesion": 0.35177396786986315
+    },
+    {
+     "seed": 4,
+     "crossings": 167920,
+     "cohesion": 0.38290081549826194
+    },
+    {
+     "seed": 5,
+     "crossings": 126771,
+     "cohesion": 0.3901804849824774
+    },
+    {
+     "seed": 6,
+     "crossings": 178772,
+     "cohesion": 0.3915455595775047
+    },
+    {
+     "seed": 7,
+     "crossings": 157898,
+     "cohesion": 0.39686676183118375
+    },
+    {
+     "seed": 8,
+     "crossings": 164233,
+     "cohesion": 0.3669260779819364
+    },
+    {
+     "seed": 9,
+     "crossings": 148669,
+     "cohesion": 0.36451420500321774
+    },
+    {
+     "seed": 10,
+     "crossings": 152897,
+     "cohesion": 0.3023963311546799
+    },
+    {
+     "seed": 11,
+     "crossings": 115185,
+     "cohesion": 0.30057152011537264
+    },
+    {
+     "seed": 12,
+     "crossings": 172810,
+     "cohesion": 0.4029942516341435
+    },
+    {
+     "seed": 13,
+     "crossings": 168945,
+     "cohesion": 0.3772209887387407
+    },
+    {
+     "seed": 14,
+     "crossings": 172441,
+     "cohesion": 0.33143324878282965
+    },
+    {
+     "seed": 15,
+     "crossings": 165467,
+     "cohesion": 0.3665301015082937
+    },
+    {
+     "seed": 16,
+     "crossings": 166950,
+     "cohesion": 0.36421488027544907
+    },
+    {
+     "seed": 17,
+     "crossings": 140888,
+     "cohesion": 0.35007879687304555
+    },
+    {
+     "seed": 18,
+     "crossings": 138487,
+     "cohesion": 0.3639077549027892
+    },
+    {
+     "seed": 19,
+     "crossings": 134523,
+     "cohesion": 0.3856406407104128
+    },
+    {
+     "seed": 20,
+     "crossings": 164961,
+     "cohesion": 0.3521379236495952
+    }
+   ]
+  },
+  {
+   "dataset": "aba_core",
+   "layout": "fixed",
+   "lambda": 0,
+   "crossings": {
+    "mean": 40370.65,
+    "sd": 637.2523481817528,
+    "n": 20
+   },
+   "cohesion": {
+    "mean": 0.8312019961919663,
+    "sd": 0.011666189516050161,
+    "n": 20
+   },
+   "raw": [
+    {
+     "seed": 1,
+     "crossings": 41471,
+     "cohesion": 0.8292854087041218
+    },
+    {
+     "seed": 2,
+     "crossings": 39329,
+     "cohesion": 0.8358373823314241
+    },
+    {
+     "seed": 3,
+     "crossings": 39654,
+     "cohesion": 0.803945929343769
+    },
+    {
+     "seed": 4,
+     "crossings": 39790,
+     "cohesion": 0.830413410526636
+    },
+    {
+     "seed": 5,
+     "crossings": 40669,
+     "cohesion": 0.8416900279940266
+    },
+    {
+     "seed": 6,
+     "crossings": 39820,
+     "cohesion": 0.8465109903944134
+    },
+    {
+     "seed": 7,
+     "crossings": 40122,
+     "cohesion": 0.8405948759866683
+    },
+    {
+     "seed": 8,
+     "crossings": 40004,
+     "cohesion": 0.8396712404022489
+    },
+    {
+     "seed": 9,
+     "crossings": 39911,
+     "cohesion": 0.8243213743434207
+    },
+    {
+     "seed": 10,
+     "crossings": 40004,
+     "cohesion": 0.824405560539574
+    },
+    {
+     "seed": 11,
+     "crossings": 40569,
+     "cohesion": 0.830388768165389
+    },
+    {
+     "seed": 12,
+     "crossings": 40313,
+     "cohesion": 0.8327911008731561
+    },
+    {
+     "seed": 13,
+     "crossings": 40314,
+     "cohesion": 0.8197488053844243
+    },
+    {
+     "seed": 14,
+     "crossings": 40073,
+     "cohesion": 0.8183338627283576
+    },
+    {
+     "seed": 15,
+     "crossings": 41146,
+     "cohesion": 0.8176026438088736
+    },
+    {
+     "seed": 16,
+     "crossings": 41774,
+     "cohesion": 0.8215993664980258
+    },
+    {
+     "seed": 17,
+     "crossings": 40150,
+     "cohesion": 0.831524728992504
+    },
+    {
+     "seed": 18,
+     "crossings": 40923,
+     "cohesion": 0.8392536820073709
+    },
+    {
+     "seed": 19,
+     "crossings": 41121,
+     "cohesion": 0.845948104643673
+    },
+    {
+     "seed": 20,
+     "crossings": 40256,
+     "cohesion": 0.8501726601712518
+    }
+   ]
+  },
+  {
+   "dataset": "aba_core",
+   "layout": "fixed",
+   "lambda": 0.1,
+   "crossings": {
+    "mean": 42871.65,
+    "sd": 764.3570586825864,
+    "n": 20
+   },
+   "cohesion": {
+    "mean": 0.6495977607231828,
+    "sd": 0.005554648121626584,
+    "n": 20
+   },
+   "raw": [
+    {
+     "seed": 1,
+     "crossings": 43622,
+     "cohesion": 0.6459968862585409
+    },
+    {
+     "seed": 2,
+     "crossings": 43712,
+     "cohesion": 0.6530612821102081
+    },
+    {
+     "seed": 3,
+     "crossings": 42495,
+     "cohesion": 0.6501200328403274
+    },
+    {
+     "seed": 4,
+     "crossings": 42663,
+     "cohesion": 0.6503164752482652
+    },
+    {
+     "seed": 5,
+     "crossings": 43217,
+     "cohesion": 0.6424926375429876
+    },
+    {
+     "seed": 6,
+     "crossings": 42152,
+     "cohesion": 0.6447312834244427
+    },
+    {
+     "seed": 7,
+     "crossings": 42399,
+     "cohesion": 0.6490066073871571
+    },
+    {
+     "seed": 8,
+     "crossings": 43293,
+     "cohesion": 0.655814587234719
+    },
+    {
+     "seed": 9,
+     "crossings": 44037,
+     "cohesion": 0.6470814210262019
+    },
+    {
+     "seed": 10,
+     "crossings": 41576,
+     "cohesion": 0.6529103643476868
+    },
+    {
+     "seed": 11,
+     "crossings": 42245,
+     "cohesion": 0.6522533528404181
+    },
+    {
+     "seed": 12,
+     "crossings": 43454,
+     "cohesion": 0.6582457791243169
+    },
+    {
+     "seed": 13,
+     "crossings": 42111,
+     "cohesion": 0.645462231812693
+    },
+    {
+     "seed": 14,
+     "crossings": 42101,
+     "cohesion": 0.6498172148494887
+    },
+    {
+     "seed": 15,
+     "crossings": 44627,
+     "cohesion": 0.6329323858362359
+    },
+    {
+     "seed": 16,
+     "crossings": 42921,
+     "cohesion": 0.6548198021145302
+    },
+    {
+     "seed": 17,
+     "crossings": 43118,
+     "cohesion": 0.6521368013666472
+    },
+    {
+     "seed": 18,
+     "crossings": 42390,
+     "cohesion": 0.6517811269511675
+    },
+    {
+     "seed": 19,
+     "crossings": 42960,
+     "cohesion": 0.6495309293972401
+    },
+    {
+     "seed": 20,
+     "crossings": 42340,
+     "cohesion": 0.6534440127503832
+    }
+   ]
+  },
+  {
+   "dataset": "aba_core",
+   "layout": "fixed",
+   "lambda": 0.2,
+   "crossings": {
+    "mean": 44280.2,
+    "sd": 513.0260688974986,
+    "n": 20
+   },
+   "cohesion": {
+    "mean": 0.5855831614479723,
+    "sd": 0.0032805473794740043,
+    "n": 20
+   },
+   "raw": [
+    {
+     "seed": 1,
+     "crossings": 44697,
+     "cohesion": 0.5853160535759315
+    },
+    {
+     "seed": 2,
+     "crossings": 44986,
+     "cohesion": 0.5865025471651808
+    },
+    {
+     "seed": 3,
+     "crossings": 44159,
+     "cohesion": 0.5892670086787608
+    },
+    {
+     "seed": 4,
+     "crossings": 43311,
+     "cohesion": 0.588415051913915
+    },
+    {
+     "seed": 5,
+     "crossings": 44265,
+     "cohesion": 0.5847782497990638
+    },
+    {
+     "seed": 6,
+     "crossings": 44778,
+     "cohesion": 0.5788513640490816
+    },
+    {
+     "seed": 7,
+     "crossings": 44199,
+     "cohesion": 0.5855768649410943
+    },
+    {
+     "seed": 8,
+     "crossings": 44659,
+     "cohesion": 0.5892552776841734
+    },
+    {
+     "seed": 9,
+     "crossings": 44875,
+     "cohesion": 0.5892760114928274
+    },
+    {
+     "seed": 10,
+     "crossings": 43884,
+     "cohesion": 0.5848306712282758
+    },
+    {
+     "seed": 11,
+     "crossings": 44636,
+     "cohesion": 0.585860711608106
+    },
+    {
+     "seed": 12,
+     "crossings": 44992,
+     "cohesion": 0.5883143324380008
+    },
+    {
+     "seed": 13,
+     "crossings": 43847,
+     "cohesion": 0.5859246810040952
+    },
+    {
+     "seed": 14,
+     "crossings": 43594,
+     "cohesion": 0.5820079798096895
+    },
+    {
+     "seed": 15,
+     "crossings": 44829,
+     "cohesion": 0.5781562988214454
+    },
+    {
+     "seed": 16,
+     "crossings": 44207,
+     "cohesion": 0.589634556707598
+    },
+    {
+     "seed": 17,
+     "crossings": 44043,
+     "cohesion": 0.5856001061154835
+    },
+    {
+     "seed": 18,
+     "crossings": 43434,
+     "cohesion": 0.58727875558007
+    },
+    {
+     "seed": 19,
+     "crossings": 43975,
+     "cohesion": 0.5848183446576476
+    },
+    {
+     "seed": 20,
+     "crossings": 44234,
+     "cohesion": 0.5819983616890024
+    }
+   ]
+  },
+  {
+   "dataset": "aba_core",
+   "layout": "fixed",
+   "lambda": 0.3,
+   "crossings": {
+    "mean": 44942.75,
+    "sd": 561.2161489029638,
+    "n": 20
+   },
+   "cohesion": {
+    "mean": 0.5466801096977763,
+    "sd": 0.002954511350585451,
+    "n": 20
+   },
+   "raw": [
+    {
+     "seed": 1,
+     "crossings": 45615,
+     "cohesion": 0.5441864389717971
+    },
+    {
+     "seed": 2,
+     "crossings": 43824,
+     "cohesion": 0.5506098692614696
+    },
+    {
+     "seed": 3,
+     "crossings": 44764,
+     "cohesion": 0.5446505486101098
+    },
+    {
+     "seed": 4,
+     "crossings": 44510,
+     "cohesion": 0.5491583579127923
+    },
+    {
+     "seed": 5,
+     "crossings": 46042,
+     "cohesion": 0.5423953128279669
+    },
+    {
+     "seed": 6,
+     "crossings": 44629,
+     "cohesion": 0.5416817831341887
+    },
+    {
+     "seed": 7,
+     "crossings": 44345,
+     "cohesion": 0.5471255296958962
+    },
+    {
+     "seed": 8,
+     "crossings": 44291,
+     "cohesion": 0.5516915730332587
+    },
+    {
+     "seed": 9,
+     "crossings": 45723,
+     "cohesion": 0.5505554263171529
+    },
+    {
+     "seed": 10,
+     "crossings": 44520,
+     "cohesion": 0.5467317767252554
+    },
+    {
+     "seed": 11,
+     "crossings": 45130,
+     "cohesion": 0.5471869414090595
+    },
+    {
+     "seed": 12,
+     "crossings": 45219,
+     "cohesion": 0.5466471823096407
+    },
+    {
+     "seed": 13,
+     "crossings": 45032,
+     "cohesion": 0.5478398013269754
+    },
+    {
+     "seed": 14,
+     "crossings": 44436,
+     "cohesion": 0.5424459458094216
+    },
+    {
+     "seed": 15,
+     "crossings": 45400,
+     "cohesion": 0.5436252506563335
+    },
+    {
+     "seed": 16,
+     "crossings": 45634,
+     "cohesion": 0.5467978920526156
+    },
+    {
+     "seed": 17,
+     "crossings": 44682,
+     "cohesion": 0.5474145766062661
+    },
+    {
+     "seed": 18,
+     "crossings": 44976,
+     "cohesion": 0.546863695261638
+    },
+    {
+     "seed": 19,
+     "crossings": 45171,
+     "cohesion": 0.5509412388991493
+    },
+    {
+     "seed": 20,
+     "crossings": 44912,
+     "cohesion": 0.5450530531345351
+    }
+   ]
+  },
+  {
+   "dataset": "aba_core",
+   "layout": "fixed",
+   "lambda": 0.45,
+   "crossings": {
+    "mean": 45924.7,
+    "sd": 1152.4972473993844,
+    "n": 20
+   },
+   "cohesion": {
+    "mean": 0.5068286895165912,
+    "sd": 0.0021621928000188323,
+    "n": 20
+   },
+   "raw": [
+    {
+     "seed": 1,
+     "crossings": 44545,
+     "cohesion": 0.5088522375186648
+    },
+    {
+     "seed": 2,
+     "crossings": 44341,
+     "cohesion": 0.5118647264964142
+    },
+    {
+     "seed": 3,
+     "crossings": 45882,
+     "cohesion": 0.5047936784769727
+    },
+    {
+     "seed": 4,
+     "crossings": 46546,
+     "cohesion": 0.5070745988653966
+    },
+    {
+     "seed": 5,
+     "crossings": 45923,
+     "cohesion": 0.507049885082911
+    },
+    {
+     "seed": 6,
+     "crossings": 45359,
+     "cohesion": 0.5052305530644334
+    },
+    {
+     "seed": 7,
+     "crossings": 45015,
+     "cohesion": 0.5074237112105292
+    },
+    {
+     "seed": 8,
+     "crossings": 48448,
+     "cohesion": 0.5033599268657246
+    },
+    {
+     "seed": 9,
+     "crossings": 47330,
+     "cohesion": 0.5078246729361318
+    },
+    {
+     "seed": 10,
+     "crossings": 46673,
+     "cohesion": 0.5053823625505806
+    },
+    {
+     "seed": 11,
+     "crossings": 45753,
+     "cohesion": 0.5078588179791881
+    },
+    {
+     "seed": 12,
+     "crossings": 47173,
+     "cohesion": 0.5065390973982952
+    },
+    {
+     "seed": 13,
+     "crossings": 46216,
+     "cohesion": 0.5063161990363785
+    },
+    {
+     "seed": 14,
+     "crossings": 46824,
+     "cohesion": 0.5026179915531868
+    },
+    {
+     "seed": 15,
+     "crossings": 45985,
+     "cohesion": 0.5048878369952174
+    },
+    {
+     "seed": 16,
+     "crossings": 46374,
+     "cohesion": 0.5079675835408937
+    },
+    {
+     "seed": 17,
+     "crossings": 46416,
+     "cohesion": 0.5067416518990742
+    },
+    {
+     "seed": 18,
+     "crossings": 44057,
+     "cohesion": 0.5098304731165396
+    },
+    {
+     "seed": 19,
+     "crossings": 43946,
+     "cohesion": 0.5087096839473374
+    },
+    {
+     "seed": 20,
+     "crossings": 45688,
+     "cohesion": 0.506248101797956
+    }
+   ]
+  },
+  {
+   "dataset": "aba_core",
+   "layout": "fixed",
+   "lambda": 0.6,
+   "crossings": {
+    "mean": 46718.4,
+    "sd": 764.4403112563361,
+    "n": 20
+   },
+   "cohesion": {
+    "mean": 0.4770596367423316,
+    "sd": 0.002260051469881528,
+    "n": 20
+   },
+   "raw": [
+    {
+     "seed": 1,
+     "crossings": 46145,
+     "cohesion": 0.47890220140030093
+    },
+    {
+     "seed": 2,
+     "crossings": 46577,
+     "cohesion": 0.4787666611131558
+    },
+    {
+     "seed": 3,
+     "crossings": 46920,
+     "cohesion": 0.4748365994876111
+    },
+    {
+     "seed": 4,
+     "crossings": 46067,
+     "cohesion": 0.476464685688454
+    },
+    {
+     "seed": 5,
+     "crossings": 46998,
+     "cohesion": 0.47707551748380883
+    },
+    {
+     "seed": 6,
+     "crossings": 46951,
+     "cohesion": 0.47463070262707563
+    },
+    {
+     "seed": 7,
+     "crossings": 46299,
+     "cohesion": 0.4780288436051241
+    },
+    {
+     "seed": 8,
+     "crossings": 47483,
+     "cohesion": 0.4781588265177376
+    },
+    {
+     "seed": 9,
+     "crossings": 46838,
+     "cohesion": 0.4788562501852912
+    },
+    {
+     "seed": 10,
+     "crossings": 46082,
+     "cohesion": 0.4790505616816235
+    },
+    {
+     "seed": 11,
+     "crossings": 46887,
+     "cohesion": 0.47976114194384883
+    },
+    {
+     "seed": 12,
+     "crossings": 47537,
+     "cohesion": 0.47110571451511357
+    },
+    {
+     "seed": 13,
+     "crossings": 46943,
+     "cohesion": 0.47533073051456337
+    },
+    {
+     "seed": 14,
+     "crossings": 46077,
+     "cohesion": 0.4762021959583614
+    },
+    {
+     "seed": 15,
+     "crossings": 46705,
+     "cohesion": 0.4766269380994106
+    },
+    {
+     "seed": 16,
+     "crossings": 45785,
+     "cohesion": 0.47913099733322956
+    },
+    {
+     "seed": 17,
+     "crossings": 49123,
+     "cohesion": 0.4742419316522265
+    },
+    {
+     "seed": 18,
+     "crossings": 46254,
+     "cohesion": 0.4798148226948719
+    },
+    {
+     "seed": 19,
+     "crossings": 45768,
+     "cohesion": 0.478467712517501
+    },
+    {
+     "seed": 20,
+     "crossings": 46929,
+     "cohesion": 0.4757396998273241
+    }
+   ]
+  },
+  {
+   "dataset": "aba_core",
+   "layout": "fixed",
+   "lambda": 0.8,
+   "crossings": {
+    "mean": 49269.15,
+    "sd": 1003.5158339295741,
+    "n": 20
+   },
+   "cohesion": {
+    "mean": 0.4450744250140376,
+    "sd": 0.001708635988912015,
+    "n": 20
+   },
+   "raw": [
+    {
+     "seed": 1,
+     "crossings": 48740,
+     "cohesion": 0.44629246317941
+    },
+    {
+     "seed": 2,
+     "crossings": 49353,
+     "cohesion": 0.44862509102553044
+    },
+    {
+     "seed": 3,
+     "crossings": 47781,
+     "cohesion": 0.4459330718988897
+    },
+    {
+     "seed": 4,
+     "crossings": 48760,
+     "cohesion": 0.4461481478716379
+    },
+    {
+     "seed": 5,
+     "crossings": 49341,
+     "cohesion": 0.44492769536438537
+    },
+    {
+     "seed": 6,
+     "crossings": 48279,
+     "cohesion": 0.44481976954937447
+    },
+    {
+     "seed": 7,
+     "crossings": 48679,
+     "cohesion": 0.4470130900452153
+    },
+    {
+     "seed": 8,
+     "crossings": 50898,
+     "cohesion": 0.4439550248986283
+    },
+    {
+     "seed": 9,
+     "crossings": 48996,
+     "cohesion": 0.4456517170642887
+    },
+    {
+     "seed": 10,
+     "crossings": 49862,
+     "cohesion": 0.4465258082816781
+    },
+    {
+     "seed": 11,
+     "crossings": 48220,
+     "cohesion": 0.44708689461092815
+    },
+    {
+     "seed": 12,
+     "crossings": 48851,
+     "cohesion": 0.4433531174789007
+    },
+    {
+     "seed": 13,
+     "crossings": 50191,
+     "cohesion": 0.44344358435258974
+    },
+    {
+     "seed": 14,
+     "crossings": 49222,
+     "cohesion": 0.44322528690149066
+    },
+    {
+     "seed": 15,
+     "crossings": 50067,
+     "cohesion": 0.44184235595686977
+    },
+    {
+     "seed": 16,
+     "crossings": 48996,
+     "cohesion": 0.445204688143574
+    },
+    {
+     "seed": 17,
+     "crossings": 52128,
+     "cohesion": 0.4422412738906528
+    },
+    {
+     "seed": 18,
+     "crossings": 48667,
+     "cohesion": 0.4455560290298082
+    },
+    {
+     "seed": 19,
+     "crossings": 48643,
+     "cohesion": 0.4447542206391591
+    },
+    {
+     "seed": 20,
+     "crossings": 49709,
+     "cohesion": 0.4448891700977396
+    }
+   ]
+  },
+  {
+   "dataset": "aba_core",
+   "layout": "emergent",
+   "lambda": 0,
+   "crossings": {
+    "mean": 40370.65,
+    "sd": 637.2523481817528,
+    "n": 20
+   },
+   "cohesion": {
+    "mean": 0.8312019961919663,
+    "sd": 0.011666189516050161,
+    "n": 20
+   },
+   "raw": [
+    {
+     "seed": 1,
+     "crossings": 41471,
+     "cohesion": 0.8292854087041218
+    },
+    {
+     "seed": 2,
+     "crossings": 39329,
+     "cohesion": 0.8358373823314241
+    },
+    {
+     "seed": 3,
+     "crossings": 39654,
+     "cohesion": 0.803945929343769
+    },
+    {
+     "seed": 4,
+     "crossings": 39790,
+     "cohesion": 0.830413410526636
+    },
+    {
+     "seed": 5,
+     "crossings": 40669,
+     "cohesion": 0.8416900279940266
+    },
+    {
+     "seed": 6,
+     "crossings": 39820,
+     "cohesion": 0.8465109903944134
+    },
+    {
+     "seed": 7,
+     "crossings": 40122,
+     "cohesion": 0.8405948759866683
+    },
+    {
+     "seed": 8,
+     "crossings": 40004,
+     "cohesion": 0.8396712404022489
+    },
+    {
+     "seed": 9,
+     "crossings": 39911,
+     "cohesion": 0.8243213743434207
+    },
+    {
+     "seed": 10,
+     "crossings": 40004,
+     "cohesion": 0.824405560539574
+    },
+    {
+     "seed": 11,
+     "crossings": 40569,
+     "cohesion": 0.830388768165389
+    },
+    {
+     "seed": 12,
+     "crossings": 40313,
+     "cohesion": 0.8327911008731561
+    },
+    {
+     "seed": 13,
+     "crossings": 40314,
+     "cohesion": 0.8197488053844243
+    },
+    {
+     "seed": 14,
+     "crossings": 40073,
+     "cohesion": 0.8183338627283576
+    },
+    {
+     "seed": 15,
+     "crossings": 41146,
+     "cohesion": 0.8176026438088736
+    },
+    {
+     "seed": 16,
+     "crossings": 41774,
+     "cohesion": 0.8215993664980258
+    },
+    {
+     "seed": 17,
+     "crossings": 40150,
+     "cohesion": 0.831524728992504
+    },
+    {
+     "seed": 18,
+     "crossings": 40923,
+     "cohesion": 0.8392536820073709
+    },
+    {
+     "seed": 19,
+     "crossings": 41121,
+     "cohesion": 0.845948104643673
+    },
+    {
+     "seed": 20,
+     "crossings": 40256,
+     "cohesion": 0.8501726601712518
+    }
+   ]
+  },
+  {
+   "dataset": "aba_core",
+   "layout": "emergent",
+   "lambda": 0.1,
+   "crossings": {
+    "mean": 42527.15,
+    "sd": 852.4821513797533,
+    "n": 20
+   },
+   "cohesion": {
+    "mean": 0.6752836540639813,
+    "sd": 0.00846436378687365,
+    "n": 20
+   },
+   "raw": [
+    {
+     "seed": 1,
+     "crossings": 43125,
+     "cohesion": 0.6788421284585316
+    },
+    {
+     "seed": 2,
+     "crossings": 43029,
+     "cohesion": 0.6770069333310915
+    },
+    {
+     "seed": 3,
+     "crossings": 43244,
+     "cohesion": 0.6814904082960518
+    },
+    {
+     "seed": 4,
+     "crossings": 41954,
+     "cohesion": 0.6730253231857718
+    },
+    {
+     "seed": 5,
+     "crossings": 43124,
+     "cohesion": 0.6708885464978874
+    },
+    {
+     "seed": 6,
+     "crossings": 42403,
+     "cohesion": 0.6665254281996741
+    },
+    {
+     "seed": 7,
+     "crossings": 42591,
+     "cohesion": 0.6836080197991422
+    },
+    {
+     "seed": 8,
+     "crossings": 41779,
+     "cohesion": 0.6873819216826204
+    },
+    {
+     "seed": 9,
+     "crossings": 43203,
+     "cohesion": 0.6786401614360742
+    },
+    {
+     "seed": 10,
+     "crossings": 41295,
+     "cohesion": 0.6791130370052103
+    },
+    {
+     "seed": 11,
+     "crossings": 41491,
+     "cohesion": 0.6721036104218079
+    },
+    {
+     "seed": 12,
+     "crossings": 43492,
+     "cohesion": 0.6805880283525344
+    },
+    {
+     "seed": 13,
+     "crossings": 42825,
+     "cohesion": 0.6611365784594833
+    },
+    {
+     "seed": 14,
+     "crossings": 41124,
+     "cohesion": 0.6706303436226349
+    },
+    {
+     "seed": 15,
+     "crossings": 44317,
+     "cohesion": 0.6552072773631845
+    },
+    {
+     "seed": 16,
+     "crossings": 43124,
+     "cohesion": 0.6897695727734147
+    },
+    {
+     "seed": 17,
+     "crossings": 41506,
+     "cohesion": 0.6735209086999916
+    },
+    {
+     "seed": 18,
+     "crossings": 41763,
+     "cohesion": 0.6828017590414007
+    },
+    {
+     "seed": 19,
+     "crossings": 42887,
+     "cohesion": 0.6699527443333406
+    },
+    {
+     "seed": 20,
+     "crossings": 42267,
+     "cohesion": 0.6734403503197781
+    }
+   ]
+  },
+  {
+   "dataset": "aba_core",
+   "layout": "emergent",
+   "lambda": 0.2,
+   "crossings": {
+    "mean": 43282.85,
+    "sd": 695.3654302443769,
+    "n": 20
+   },
+   "cohesion": {
+    "mean": 0.6309958809967023,
+    "sd": 0.005956510143047501,
+    "n": 20
+   },
+   "raw": [
+    {
+     "seed": 1,
+     "crossings": 43823,
+     "cohesion": 0.6294720879525476
+    },
+    {
+     "seed": 2,
+     "crossings": 43106,
+     "cohesion": 0.6357301692751843
+    },
+    {
+     "seed": 3,
+     "crossings": 42939,
+     "cohesion": 0.6338107393865225
+    },
+    {
+     "seed": 4,
+     "crossings": 42118,
+     "cohesion": 0.6293067409180595
+    },
+    {
+     "seed": 5,
+     "crossings": 43383,
+     "cohesion": 0.628706651121592
+    },
+    {
+     "seed": 6,
+     "crossings": 42707,
+     "cohesion": 0.6246519774190704
+    },
+    {
+     "seed": 7,
+     "crossings": 44130,
+     "cohesion": 0.6322618206714496
+    },
+    {
+     "seed": 8,
+     "crossings": 44424,
+     "cohesion": 0.6380712655951438
+    },
+    {
+     "seed": 9,
+     "crossings": 44314,
+     "cohesion": 0.633898458952362
+    },
+    {
+     "seed": 10,
+     "crossings": 43165,
+     "cohesion": 0.6312353819421077
+    },
+    {
+     "seed": 11,
+     "crossings": 43398,
+     "cohesion": 0.628687270218765
+    },
+    {
+     "seed": 12,
+     "crossings": 43219,
+     "cohesion": 0.6436803381719345
+    },
+    {
+     "seed": 13,
+     "crossings": 42817,
+     "cohesion": 0.6275242291713549
+    },
+    {
+     "seed": 14,
+     "crossings": 42275,
+     "cohesion": 0.6232624515824371
+    },
+    {
+     "seed": 15,
+     "crossings": 44224,
+     "cohesion": 0.616378461245186
+    },
+    {
+     "seed": 16,
+     "crossings": 42668,
+     "cohesion": 0.6325084048249375
+    },
+    {
+     "seed": 17,
+     "crossings": 42431,
+     "cohesion": 0.6327009581253434
+    },
+    {
+     "seed": 18,
+     "crossings": 43085,
+     "cohesion": 0.6393832660909498
+    },
+    {
+     "seed": 19,
+     "crossings": 44101,
+     "cohesion": 0.6295320250925744
+    },
+    {
+     "seed": 20,
+     "crossings": 43330,
+     "cohesion": 0.6291149221765245
+    }
+   ]
+  },
+  {
+   "dataset": "aba_core",
+   "layout": "emergent",
+   "lambda": 0.3,
+   "crossings": {
+    "mean": 44370.05,
+    "sd": 1012.601156740194,
+    "n": 20
+   },
+   "cohesion": {
+    "mean": 0.6032497504566451,
+    "sd": 0.0049839603724021984,
+    "n": 20
+   },
+   "raw": [
+    {
+     "seed": 1,
+     "crossings": 46624,
+     "cohesion": 0.5982272859072848
+    },
+    {
+     "seed": 2,
+     "crossings": 45452,
+     "cohesion": 0.6030136658892185
+    },
+    {
+     "seed": 3,
+     "crossings": 44692,
+     "cohesion": 0.6136082724750591
+    },
+    {
+     "seed": 4,
+     "crossings": 43242,
+     "cohesion": 0.6039625618141115
+    },
+    {
+     "seed": 5,
+     "crossings": 45112,
+     "cohesion": 0.5986303014587846
+    },
+    {
+     "seed": 6,
+     "crossings": 44195,
+     "cohesion": 0.597283076795278
+    },
+    {
+     "seed": 7,
+     "crossings": 44723,
+     "cohesion": 0.6037870605240335
+    },
+    {
+     "seed": 8,
+     "crossings": 44318,
+     "cohesion": 0.6112559040072452
+    },
+    {
+     "seed": 9,
+     "crossings": 42417,
+     "cohesion": 0.608355216403486
+    },
+    {
+     "seed": 10,
+     "crossings": 45817,
+     "cohesion": 0.6034228325317519
+    },
+    {
+     "seed": 11,
+     "crossings": 43728,
+     "cohesion": 0.604648066309703
+    },
+    {
+     "seed": 12,
+     "crossings": 44459,
+     "cohesion": 0.6017669889545686
+    },
+    {
+     "seed": 13,
+     "crossings": 44138,
+     "cohesion": 0.6050311951875794
+    },
+    {
+     "seed": 14,
+     "crossings": 43106,
+     "cohesion": 0.5962542957081637
+    },
+    {
+     "seed": 15,
+     "crossings": 45020,
+     "cohesion": 0.5943288458360607
+    },
+    {
+     "seed": 16,
+     "crossings": 43852,
+     "cohesion": 0.6086019516233052
+    },
+    {
+     "seed": 17,
+     "crossings": 43507,
+     "cohesion": 0.6026719623250922
+    },
+    {
+     "seed": 18,
+     "crossings": 43483,
+     "cohesion": 0.6073014390307874
+    },
+    {
+     "seed": 19,
+     "crossings": 45325,
+     "cohesion": 0.6000949205659307
+    },
+    {
+     "seed": 20,
+     "crossings": 44191,
+     "cohesion": 0.6027491657854579
+    }
+   ]
+  },
+  {
+   "dataset": "aba_core",
+   "layout": "emergent",
+   "lambda": 0.45,
+   "crossings": {
+    "mean": 44697.5,
+    "sd": 1046.91182456836,
+    "n": 20
+   },
+   "cohesion": {
+    "mean": 0.5780188701886801,
+    "sd": 0.003966296890796493,
+    "n": 20
+   },
+   "raw": [
+    {
+     "seed": 1,
+     "crossings": 45058,
+     "cohesion": 0.5754758979929571
+    },
+    {
+     "seed": 2,
+     "crossings": 46402,
+     "cohesion": 0.5789046831057924
+    },
+    {
+     "seed": 3,
+     "crossings": 46597,
+     "cohesion": 0.5734435069418832
+    },
+    {
+     "seed": 4,
+     "crossings": 44589,
+     "cohesion": 0.5772817779649578
+    },
+    {
+     "seed": 5,
+     "crossings": 45532,
+     "cohesion": 0.5761024800082359
+    },
+    {
+     "seed": 6,
+     "crossings": 44700,
+     "cohesion": 0.5728462120326104
+    },
+    {
+     "seed": 7,
+     "crossings": 45738,
+     "cohesion": 0.5786064953829091
+    },
+    {
+     "seed": 8,
+     "crossings": 45077,
+     "cohesion": 0.5724155788065469
+    },
+    {
+     "seed": 9,
+     "crossings": 45321,
+     "cohesion": 0.5833314770361182
+    },
+    {
+     "seed": 10,
+     "crossings": 45393,
+     "cohesion": 0.5821951714863212
+    },
+    {
+     "seed": 11,
+     "crossings": 44024,
+     "cohesion": 0.5835406635824343
+    },
+    {
+     "seed": 12,
+     "crossings": 44688,
+     "cohesion": 0.5790881466995133
+    },
+    {
+     "seed": 13,
+     "crossings": 45389,
+     "cohesion": 0.5767270519863733
+    },
+    {
+     "seed": 14,
+     "crossings": 44248,
+     "cohesion": 0.5755151130440652
+    },
+    {
+     "seed": 15,
+     "crossings": 44689,
+     "cohesion": 0.5695979945942531
+    },
+    {
+     "seed": 16,
+     "crossings": 43828,
+     "cohesion": 0.5818144278504599
+    },
+    {
+     "seed": 17,
+     "crossings": 43369,
+     "cohesion": 0.5803972884701409
+    },
+    {
+     "seed": 18,
+     "crossings": 43318,
+     "cohesion": 0.5827151697174385
+    },
+    {
+     "seed": 19,
+     "crossings": 42898,
+     "cohesion": 0.5805846945194649
+    },
+    {
+     "seed": 20,
+     "crossings": 43092,
+     "cohesion": 0.5797935725511252
+    }
+   ]
+  },
+  {
+   "dataset": "aba_core",
+   "layout": "emergent",
+   "lambda": 0.6,
+   "crossings": {
+    "mean": 45495.1,
+    "sd": 833.7830653113554,
+    "n": 20
+   },
+   "cohesion": {
+    "mean": 0.5598551154495977,
+    "sd": 0.005192076989562266,
+    "n": 20
+   },
+   "raw": [
+    {
+     "seed": 1,
+     "crossings": 45788,
+     "cohesion": 0.5549368985497888
+    },
+    {
+     "seed": 2,
+     "crossings": 45699,
+     "cohesion": 0.566097825377206
+    },
+    {
+     "seed": 3,
+     "crossings": 45865,
+     "cohesion": 0.5554871950788377
+    },
+    {
+     "seed": 4,
+     "crossings": 44691,
+     "cohesion": 0.5587441908934235
+    },
+    {
+     "seed": 5,
+     "crossings": 45171,
+     "cohesion": 0.5616929768055843
+    },
+    {
+     "seed": 6,
+     "crossings": 46879,
+     "cohesion": 0.5538886675292418
+    },
+    {
+     "seed": 7,
+     "crossings": 46231,
+     "cohesion": 0.5583594077581722
+    },
+    {
+     "seed": 8,
+     "crossings": 45485,
+     "cohesion": 0.5603121814060855
+    },
+    {
+     "seed": 9,
+     "crossings": 46329,
+     "cohesion": 0.5652854004625567
+    },
+    {
+     "seed": 10,
+     "crossings": 45214,
+     "cohesion": 0.5645673678279833
+    },
+    {
+     "seed": 11,
+     "crossings": 46472,
+     "cohesion": 0.5659489191346802
+    },
+    {
+     "seed": 12,
+     "crossings": 45613,
+     "cohesion": 0.5557096734238991
+    },
+    {
+     "seed": 13,
+     "crossings": 45412,
+     "cohesion": 0.561075943042754
+    },
+    {
+     "seed": 14,
+     "crossings": 45587,
+     "cohesion": 0.5529254525721256
+    },
+    {
+     "seed": 15,
+     "crossings": 46821,
+     "cohesion": 0.5544033561010974
+    },
+    {
+     "seed": 16,
+     "crossings": 44196,
+     "cohesion": 0.5662014929776696
+    },
+    {
+     "seed": 17,
+     "crossings": 45157,
+     "cohesion": 0.5505861630936774
+    },
+    {
+     "seed": 18,
+     "crossings": 43895,
+     "cohesion": 0.5675407023416912
+    },
+    {
+     "seed": 19,
+     "crossings": 44156,
+     "cohesion": 0.5639292246239228
+    },
+    {
+     "seed": 20,
+     "crossings": 45241,
+     "cohesion": 0.5594092699915545
+    }
+   ]
+  },
+  {
+   "dataset": "aba_core",
+   "layout": "emergent",
+   "lambda": 0.8,
+   "crossings": {
+    "mean": 46255.4,
+    "sd": 789.560464002466,
+    "n": 20
+   },
+   "cohesion": {
+    "mean": 0.5394202984448888,
+    "sd": 0.0027127299259659837,
+    "n": 20
+   },
+   "raw": [
+    {
+     "seed": 1,
+     "crossings": 46620,
+     "cohesion": 0.5387366802885313
+    },
+    {
+     "seed": 2,
+     "crossings": 46531,
+     "cohesion": 0.5441401189662906
+    },
+    {
+     "seed": 3,
+     "crossings": 46116,
+     "cohesion": 0.5434290113330491
+    },
+    {
+     "seed": 4,
+     "crossings": 46571,
+     "cohesion": 0.5370224901993904
+    },
+    {
+     "seed": 5,
+     "crossings": 46056,
+     "cohesion": 0.538654796908432
+    },
+    {
+     "seed": 6,
+     "crossings": 46283,
+     "cohesion": 0.5399180360792257
+    },
+    {
+     "seed": 7,
+     "crossings": 46287,
+     "cohesion": 0.5400918020337292
+    },
+    {
+     "seed": 8,
+     "crossings": 44955,
+     "cohesion": 0.5343363444373661
+    },
+    {
+     "seed": 9,
+     "crossings": 47308,
+     "cohesion": 0.5408210589277638
+    },
+    {
+     "seed": 10,
+     "crossings": 45947,
+     "cohesion": 0.5376893995193712
+    },
+    {
+     "seed": 11,
+     "crossings": 46435,
+     "cohesion": 0.5446460529908289
+    },
+    {
+     "seed": 12,
+     "crossings": 45773,
+     "cohesion": 0.5393786708709372
+    },
+    {
+     "seed": 13,
+     "crossings": 47018,
+     "cohesion": 0.538659737143761
+    },
+    {
+     "seed": 14,
+     "crossings": 47067,
+     "cohesion": 0.5355351592447399
+    },
+    {
+     "seed": 15,
+     "crossings": 47110,
+     "cohesion": 0.537133612321466
+    },
+    {
+     "seed": 16,
+     "crossings": 46405,
+     "cohesion": 0.5408511010407484
+    },
+    {
+     "seed": 17,
+     "crossings": 44389,
+     "cohesion": 0.5363331600969173
+    },
+    {
+     "seed": 18,
+     "crossings": 45681,
+     "cohesion": 0.5403166950491275
+    },
+    {
+     "seed": 19,
+     "crossings": 45158,
+     "cohesion": 0.5409972107105476
+    },
+    {
+     "seed": 20,
+     "crossings": 47398,
+     "cohesion": 0.5397148307355503
+    }
+   ]
+  }
+ ]
+}
