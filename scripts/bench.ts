@@ -59,7 +59,7 @@ for (const n of SIZES) {
   const row: Record<string, Timing | number | string> = { n, edges: data.edges.length };
   const multi = data.nodes.filter((x) => (x.compartments?.length ?? 0) > 1).length;
   shape.push(
-    `${n}: ${data.edges.length} edges (${((2 * data.edges.length) / n).toFixed(1)} per protein), ${((100 * multi) / n).toFixed(0)} % multi-localised`,
+    `${n}: ${data.edges.length} edges (mean degree ${((2 * data.edges.length) / n).toFixed(1)}), ${((100 * multi) / n).toFixed(0)} % multi-localised`,
   );
   for (const mode of ['pie', 'clones', 'orthogroup-nodes'] as const) {
     row[`build ${mode}`] = await time(() => fresh(mode).net.destroy());
