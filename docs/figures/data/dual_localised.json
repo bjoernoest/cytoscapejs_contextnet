@@ -1,0 +1,65 @@
+{
+ "seeds": 10,
+ "dual": 9,
+ "skipped": [
+  "AT1G80380",
+  "Os07g0597500",
+  "Zm00001eb391290"
+ ],
+ "rows": [
+  {
+   "id": "Zm00001eb228570",
+   "label": "Zm00001eb228570",
+   "compartments": [
+    "peroxisome",
+    "cytosol"
+   ],
+   "median": 1.270952278586757
+  },
+  {
+   "id": "Os06g0727200",
+   "label": "CATB",
+   "compartments": [
+    "peroxisome",
+    "cytosol"
+   ],
+   "median": 1.6026064540050393
+  },
+  {
+   "id": "AT4G35090",
+   "label": "CAT2",
+   "compartments": [
+    "peroxisome",
+    "cytosol"
+   ],
+   "median": 1.6388192330000932
+  },
+  {
+   "id": "AT1G20620",
+   "label": "CAT3",
+   "compartments": [
+    "peroxisome",
+    "cytosol"
+   ],
+   "median": 1.8177994099830048
+  },
+  {
+   "id": "Os02g0115700",
+   "label": "CATA",
+   "compartments": [
+    "peroxisome",
+    "cytosol"
+   ],
+   "median": 2.7226992641432375
+  },
+  {
+   "id": "AT1G20630",
+   "label": "CAT1",
+   "compartments": [
+    "peroxisome",
+    "cytosol"
+   ],
+   "median": 2.851278642926019
+  }
+ ]
+}

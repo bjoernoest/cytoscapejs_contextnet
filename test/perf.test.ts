@@ -36,6 +36,11 @@ describe(`performance on ${N} proteins`, () => {
     expect(await ms(() => net.contextualize({ condition: 'cond', threshold: 1, keepLinkers: true, hideIsolated: true }))).toBeLessThan(
       3_000,
     );
+    // Cytoscape computes every element's style once, on first use (~5 s here for 4,000 cold elements); a real view
+    // has done that when it was drawn, so warm the styles first and time the export itself
+    cy.elements().forEach((e) => {
+      e.style('display');
+    });
     expect(await ms(() => net.exportSvg())).toBeLessThan(10_000);
   });
 

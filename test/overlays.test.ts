@@ -190,3 +190,46 @@ it('draws bubbles for data without species (minSpecies only filters when above 1
   anyCy.container = () => null;
   cy.destroy();
 });
+
+it('orthogroup edges show their species (split) and category (merged) colours', () => {
+  const cy = cytoscape({ headless: true, styleEnabled: true });
+  const net = cy.contextnet({
+    data: {
+      species: [
+        { id: 'Ath', color: '#2b8a3e' },
+        { id: 'Osa', color: '#e8590c' },
+      ],
+      orthogroups: [
+        { id: 'A', members: ['a1', 'o1'] },
+        { id: 'B', members: ['a2', 'o2'] },
+      ],
+      nodes: [
+        { id: 'a1', species: 'Ath' },
+        { id: 'a2', species: 'Ath' },
+        { id: 'o1', species: 'Osa' },
+        { id: 'o2', species: 'Osa' },
+      ],
+      edges: [
+        { source: 'a1', target: 'a2' },
+        { source: 'o1', target: 'o2' },
+      ],
+    },
+    compartmentMode: 'orthogroup-nodes',
+  });
+  const grey = cytoscape({
+    headless: true,
+    styleEnabled: true,
+    elements: [{ data: { id: 'x' } }],
+    style: [{ selector: 'node', style: { 'background-color': '#9aa0a6' } }],
+  })
+    .getElementById('x')
+    .style('background-color');
+  const line = () => cy.edges('.ogedge').map((e) => e.style('line-color'));
+  expect(line().every((c) => c !== grey)).toBe(true);
+  net.setEdgeView({ style: 'merged' });
+  const e = cy.edges('.ogedge')[0];
+  expect(e.style('line-color')).not.toBe(grey);
+  expect(e.data('category')).toBe('conserved');
+  net.destroy();
+  cy.destroy();
+});

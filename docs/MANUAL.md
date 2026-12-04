@@ -4,7 +4,7 @@ Version 0.1.0 · MIT licence
 
 A Cytoscape.js extension for protein interaction networks that are too dense to read. It handles proteins with several subcellular localisations, filters the network to what is active in a condition, compares interactions across species, and lays nodes out by functional annotation. The package only presents the data. Orthology, localisation prediction, expression statistics and clustering are computed elsewhere and passed in as one JSON document.
 
-For design notes see [SPEC.md](../SPEC.md). For a feature overview, see [FEATURES.md](./FEATURES.md).
+For design notes see [SPEC.md](../SPEC.md).
 
 ---
 

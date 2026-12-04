@@ -122,11 +122,5 @@ net.destroy();
 
 - Pure logic (`normalize`, `elements`, `context`, `colors`) unit-tested without a DOM.
 - Cytoscape integration tested headless.
-- Demo app with synthetic plant data for visual validation and thesis figures.
-
-## Thesis framing (suggested)
-
-1. Problem: polyploid plant genomes → paralog-rich, multi-localised, dense networks.
-2. Method: upstream predictions (localisation, networks) → one JSON → this package.
-3. Evaluation: hairball metrics (visible edges, edge crossings, nodes per compartment) before/after contextualisation on a case study; usability walk-through.
-4. Release: npm package, MIT, demo page; optional Application Note.
+- Demo app with synthetic plant data and the case-study networks for visual validation.
+- Evaluation scripts in `scripts/` write their results to `docs/figures/data/`.

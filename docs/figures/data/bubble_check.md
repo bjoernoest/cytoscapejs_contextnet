@@ -4,15 +4,15 @@
 
 | Dataset | Overlay | Layout | Avoid | Groups | Enclosed | Bubbles with intruders | Foreign coverage | Max groups (≤ 5 %) | Draw time (ms) |
 |---|---|---|---|---|---|---|---|---|---|
-| aba_core | role | fCoSE | no | 10 | 1.5 % | 9.7 | 13.0 % | 2.0 | 2870 |
-| aba_core | role | fCoSE | yes | 10 | 0.3 % | 3.0 | 2.6 % | 9.3 | 7273 |
-| aba_core | role | anchored λ=0.3 | no | 10 | 1.9 % | 10.0 | 15.1 % | 3.3 | 1309 |
-| aba_core | role | anchored λ=0.3 | yes | 10 | 0.4 % | 2.3 | 3.5 % | 7.3 | 8130 |
-| aba_drought | process | fCoSE | no | 6 | 2.4 % | 4.0 | 9.5 % | 2.7 | 394 |
-| aba_drought | process | fCoSE | yes | 6 | 0.3 % | 0.7 | 1.6 % | 6.0 | 879 |
-| aba_drought | process | anchored λ=0.3 | no | 6 | 2.7 % | 4.3 | 11.1 % | 1.0 | 263 |
-| aba_drought | process | anchored λ=0.3 | yes | 6 | 0.8 % | 1.0 | 4.0 % | 6.0 | 831 |
-| photorespiration | role | fCoSE | no | 19 | 1.2 % | 10.7 | 20.1 % | 1.3 | 311 |
-| photorespiration | role | fCoSE | yes | 19 | 0.0 % | 0.0 | 0.0 % | 19.0 | 1155 |
-| photorespiration | role | anchored λ=0.3 | no | 19 | 0.7 % | 6.3 | 13.2 % | 4.3 | 174 |
-| photorespiration | role | anchored λ=0.3 | yes | 19 | 0.0 % | 0.0 | 0.0 % | 19.0 | 1058 |
+| aba_core | role | fCoSE | no | 10 | 1.5 % | 9.3 | 12.9 % | 1.7 | 2011 |
+| aba_core | role | fCoSE | yes | 10 | 0.2 % | 2.3 | 1.5 % | 10.0 | 3883 |
+| aba_core | role | anchored λ=0.3 | no | 10 | 1.9 % | 10.0 | 15.1 % | 3.3 | 652 |
+| aba_core | role | anchored λ=0.3 | yes | 10 | 0.4 % | 2.3 | 3.5 % | 7.3 | 4008 |
+| aba_core | go_bp_exp | fCoSE | no | 51 | 0.8 % | 37.7 | 21.8 % | 2.0 | 2109 |
+| aba_core | go_bp_exp | fCoSE | yes | 51 | 0.1 % | 6.3 | 1.5 % | 51.0 | 6376 |
+| aba_core | go_bp_exp | anchored λ=0.3 | no | 51 | 0.9 % | 39.3 | 22.7 % | 1.7 | 1034 |
+| aba_core | go_bp_exp | anchored λ=0.3 | yes | 51 | 0.0 % | 5.0 | 1.2 % | 51.0 | 6246 |
+| photo_core | role | fCoSE | no | 20 | 1.7 % | 17.7 | 25.7 % | 3.7 | 1023 |
+| photo_core | role | fCoSE | yes | 20 | 0.1 % | 3.0 | 2.7 % | 15.3 | 2190 |
+| photo_core | role | anchored λ=0.3 | no | 20 | 2.8 % | 19.7 | 36.7 % | 1.7 | 377 |
+| photo_core | role | anchored λ=0.3 | yes | 20 | 0.1 % | 1.3 | 1.0 % | 20.0 | 2384 |

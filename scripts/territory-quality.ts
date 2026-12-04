@@ -3,7 +3,7 @@
  * territory purity (share of nodes whose own cell belongs to one of their compartments) and stray area (share of
  * territory more than two bandwidths from any member of its compartment), mean ± SD over seeded layouts.
  *
- * Run: npx tsx scripts/territory-quality.ts [seeds=10] [datasets=photorespiration,aba_core]
+ * Run: npx tsx scripts/territory-quality.ts [seeds=10] [datasets=photo_core,aba_core]
  * Writes docs/figures/data/territory_quality.{md,json}.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -18,7 +18,7 @@ cytoscape.use(fcose);
 cytoscape.use(contextnet);
 
 const SEEDS = Number(process.argv[2] ?? 10);
-const DATASETS = (process.argv[3] ?? 'photorespiration,aba_core').split(',');
+const DATASETS = (process.argv[3] ?? 'photo_core,aba_core').split(',');
 
 const settings: Array<[CompartmentMode, string, LayoutOptions]> = [
   ['pie', 'fCoSE', {}],

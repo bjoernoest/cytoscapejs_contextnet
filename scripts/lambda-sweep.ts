@@ -6,7 +6,7 @@
  * edge crossings and the compartment cohesion (mean same-primary-compartment distance / mean other distance;
  * lower = tighter). Reports mean ± SD per point.
  *
- * Run: npx tsx scripts/lambda-sweep.ts [seeds=20] [datasets=photorespiration,aba_core]
+ * Run: npx tsx scripts/lambda-sweep.ts [seeds=20] [datasets=photo_core,aba_core]
  * Writes docs/figures/data/lambda_sweep.{json,md}; docs/figures/render.py draws the figure.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -20,7 +20,7 @@ cytoscape.use(fcose);
 cytoscape.use(contextnet);
 
 const SEEDS = Number(process.argv[2] ?? 20);
-const DATASETS = (process.argv[3] ?? 'photorespiration,aba_core').split(',');
+const DATASETS = (process.argv[3] ?? 'photo_core,aba_core').split(',');
 const LAMBDAS = [0, 0.1, 0.2, 0.3, 0.45, 0.6, 0.8];
 
 interface Point {

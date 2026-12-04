@@ -4,13 +4,13 @@
 
 | Dataset | Mode | Layout | Purity | Stray area |
 |---|---|---|---|---|
-| photorespiration | pie | fCoSE | 0.978 ± 0.009 | 0.188 ± 0.017 |
-| photorespiration | clones | fCoSE | 1.000 ± 0.000 | 0.136 ± 0.004 |
-| photorespiration | bubbles | fCoSE | 0.967 ± 0.016 | 0.071 ± 0.004 |
-| photorespiration | pie | anchored λ=0 | 0.876 ± 0.012 | 0.052 ± 0.002 |
-| photorespiration | pie | anchored λ=0.3 | 0.936 ± 0.017 | 0.061 ± 0.005 |
-| photorespiration | pie | anchored λ=0.6 | 0.962 ± 0.015 | 0.067 ± 0.003 |
-| photorespiration | clones | anchored λ=0.3 | 0.960 ± 0.014 | 0.065 ± 0.003 |
+| photo_core | pie | fCoSE | 0.948 ± 0.012 | 0.121 ± 0.002 |
+| photo_core | clones | fCoSE | 0.950 ± 0.006 | 0.128 ± 0.006 |
+| photo_core | bubbles | fCoSE | 0.901 ± 0.017 | 0.062 ± 0.003 |
+| photo_core | pie | anchored λ=0 | 0.770 ± 0.028 | 0.037 ± 0.002 |
+| photo_core | pie | anchored λ=0.3 | 0.847 ± 0.026 | 0.053 ± 0.003 |
+| photo_core | pie | anchored λ=0.6 | 0.893 ± 0.022 | 0.059 ± 0.003 |
+| photo_core | clones | anchored λ=0.3 | 0.848 ± 0.012 | 0.060 ± 0.003 |
 | aba_core | pie | fCoSE | 0.976 ± 0.006 | 0.118 ± 0.011 |
 | aba_core | clones | fCoSE | 0.989 ± 0.003 | 0.107 ± 0.007 |
 | aba_core | bubbles | fCoSE | 0.928 ± 0.011 | 0.067 ± 0.002 |

@@ -1,9 +1,19 @@
 cff-version: 1.2.0
 message: "If you use ContextNet, please cite it as below."
-title: "ContextNet: multi-compartment, condition-aware network views for Cytoscape.js"
-version: 0.1.0
+title: "ContextNet: condition-, localisation- and species-aware views of plant interaction networks in Cytoscape.js"
+version: 0.2.0
+date-released: 2026-12-04
 license: MIT
 type: software
-# TODO: replace with the real authors, repository URL and DOI before release
 authors:
-  - name: "ContextNet contributors"
+  - family-names: "Oest Hansen"
+    given-names: "Bjoern"
+    affiliation: "Max Planck Institute of Molecular Plant Physiology, Potsdam, Germany"
+repository-code: "https://gitlab.com/bjoernoest/cytoscapejs_contextnet"
+url: "https://bjoernoest.gitlab.io/cytoscapejs_contextnet/"
+keywords:
+  - Cytoscape.js
+  - network visualisation
+  - subcellular localisation
+  - orthogroups
+  - co-expression

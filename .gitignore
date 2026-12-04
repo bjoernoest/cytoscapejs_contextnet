@@ -16,3 +16,13 @@ docs/figures/data/shots/
 
 test-results/
 playwright-report/
+
+# Manuscript and figures: kept locally only, not part of the repository
+docs/chapter.md
+docs/paper_draft.tex
+docs/references.bib
+docs/OUTLINE.md
+docs/FEATURES.md
+docs/figures/*.png
+docs/figures/*.svg
+docs/figures/data/shots/

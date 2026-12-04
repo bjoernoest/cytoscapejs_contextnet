@@ -41,3 +41,16 @@ datasets:
     - npx tsx scripts/datasets/build-core.ts photo_core --assemble-only
     - npx tsx scripts/datasets/summary.ts --check
     - git diff --exit-code -- datasets/*.json datasets/README.md
+
+pages:
+  # the demo with the case-study networks at https://bjoernoest.gitlab.io/cytoscapejs_contextnet/
+  # (open ?data=aba_core, ?data=photo_core or ?data=flowering_time); GitLab Pages serves the "public" artifact
+  extends: .node
+  image: node:22
+  script:
+    - npm run build:demo
+    - rm -rf public && mv demo-dist public
+  artifacts:
+    paths: [public]
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH

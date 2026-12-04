@@ -11,1757 +11,1757 @@
  ],
  "points": [
   {
-   "dataset": "photorespiration",
+   "dataset": "photo_core",
    "layout": "fcose",
    "lambda": null,
    "crossings": {
-    "mean": 414.5,
-    "sd": 16.188039769501042,
+    "mean": 46470,
+    "sd": 2323.3452742022428,
     "n": 20
    },
    "cohesion": {
-    "mean": 0.3213611186462509,
-    "sd": 0.006034313894001095,
+    "mean": 0.43011570226474305,
+    "sd": 0.01993085628661024,
     "n": 20
    },
    "raw": [
     {
      "seed": 1,
-     "crossings": 410,
-     "cohesion": 0.3224444402055299
+     "crossings": 44897,
+     "cohesion": 0.4445634158671866
     },
     {
      "seed": 2,
-     "crossings": 417,
-     "cohesion": 0.3104044425794625
+     "crossings": 50264,
+     "cohesion": 0.42529327226025804
     },
     {
      "seed": 3,
-     "crossings": 399,
-     "cohesion": 0.32304180840252295
+     "crossings": 45932,
+     "cohesion": 0.44165148867434373
     },
     {
      "seed": 4,
-     "crossings": 414,
-     "cohesion": 0.32312671038286445
+     "crossings": 44676,
+     "cohesion": 0.41355493861999276
     },
     {
      "seed": 5,
-     "crossings": 410,
-     "cohesion": 0.32145702152766475
+     "crossings": 43747,
+     "cohesion": 0.4189263061283353
     },
     {
      "seed": 6,
-     "crossings": 449,
-     "cohesion": 0.31714095864982134
+     "crossings": 49651,
+     "cohesion": 0.4969715135139122
     },
     {
      "seed": 7,
-     "crossings": 408,
-     "cohesion": 0.3140093539700408
+     "crossings": 44322,
+     "cohesion": 0.4186402516383495
     },
     {
      "seed": 8,
-     "crossings": 409,
-     "cohesion": 0.3237482712591622
+     "crossings": 46548,
+     "cohesion": 0.4127735942027299
     },
     {
      "seed": 9,
-     "crossings": 411,
-     "cohesion": 0.3222526700451412
+     "crossings": 45923,
+     "cohesion": 0.4131131995154025
     },
     {
      "seed": 10,
-     "crossings": 395,
-     "cohesion": 0.32519859482809255
+     "crossings": 50694,
+     "cohesion": 0.42464173122041615
     },
     {
      "seed": 11,
-     "crossings": 416,
-     "cohesion": 0.32251591690613485
+     "crossings": 46070,
+     "cohesion": 0.44069405892714597
     },
     {
      "seed": 12,
-     "crossings": 416,
-     "cohesion": 0.32259053431192
+     "crossings": 45175,
+     "cohesion": 0.41556129779670814
     },
     {
      "seed": 13,
-     "crossings": 418,
-     "cohesion": 0.32442910852257434
+     "crossings": 44122,
+     "cohesion": 0.41980081142003717
     },
     {
      "seed": 14,
-     "crossings": 395,
-     "cohesion": 0.32525212363218464
+     "crossings": 45732,
+     "cohesion": 0.44058364875335854
     },
     {
      "seed": 15,
-     "crossings": 407,
-     "cohesion": 0.3212057269191752
+     "crossings": 45095,
+     "cohesion": 0.4163150820224881
     },
     {
      "seed": 16,
-     "crossings": 431,
-     "cohesion": 0.3037047243426783
+     "crossings": 45721,
+     "cohesion": 0.4417933514465956
     },
     {
      "seed": 17,
-     "crossings": 403,
-     "cohesion": 0.32425465017744803
+     "crossings": 46682,
+     "cohesion": 0.44328235755715456
     },
     {
      "seed": 18,
-     "crossings": 421,
-     "cohesion": 0.32562931505215087
+     "crossings": 46420,
+     "cohesion": 0.4417379008395335
     },
     {
      "seed": 19,
-     "crossings": 402,
-     "cohesion": 0.3233641722010317
+     "crossings": 45700,
+     "cohesion": 0.4162731826765145
     },
     {
      "seed": 20,
-     "crossings": 459,
-     "cohesion": 0.3314518290094179
+     "crossings": 52029,
+     "cohesion": 0.4161426422143983
     }
    ]
   },
   {
-   "dataset": "photorespiration",
+   "dataset": "photo_core",
    "layout": "fixed",
    "lambda": 0,
    "crossings": {
-    "mean": 160.8,
-    "sd": 8.865070427481697,
+    "mean": 16992.8,
+    "sd": 747.9446644322236,
     "n": 20
    },
    "cohesion": {
-    "mean": 0.7485688763772061,
-    "sd": 0.022371058276547156,
+    "mean": 0.87754218003153,
+    "sd": 0.01625291500804899,
     "n": 20
    },
    "raw": [
     {
      "seed": 1,
-     "crossings": 154,
-     "cohesion": 0.7691782320105346
+     "crossings": 17760,
+     "cohesion": 0.895911422510471
     },
     {
      "seed": 2,
-     "crossings": 165,
-     "cohesion": 0.7512349722722723
+     "crossings": 17042,
+     "cohesion": 0.8634354232709638
     },
     {
      "seed": 3,
-     "crossings": 156,
-     "cohesion": 0.72635020492472
+     "crossings": 16714,
+     "cohesion": 0.8507988724567082
     },
     {
      "seed": 4,
-     "crossings": 157,
-     "cohesion": 0.730577987881505
+     "crossings": 15944,
+     "cohesion": 0.9037051334452728
     },
     {
      "seed": 5,
-     "crossings": 161,
-     "cohesion": 0.7607837398299235
+     "crossings": 16425,
+     "cohesion": 0.8888779668087247
     },
     {
      "seed": 6,
-     "crossings": 155,
-     "cohesion": 0.8045520517177832
+     "crossings": 16992,
+     "cohesion": 0.9058344187218175
     },
     {
      "seed": 7,
-     "crossings": 149,
-     "cohesion": 0.7274511540915114
+     "crossings": 16514,
+     "cohesion": 0.8759656351500961
     },
     {
      "seed": 8,
-     "crossings": 148,
-     "cohesion": 0.7345641177682989
+     "crossings": 16430,
+     "cohesion": 0.8816674348637129
     },
     {
      "seed": 9,
-     "crossings": 159,
-     "cohesion": 0.7660391395105144
+     "crossings": 17345,
+     "cohesion": 0.8725599049684306
     },
     {
      "seed": 10,
-     "crossings": 172,
-     "cohesion": 0.7406843614504325
+     "crossings": 16532,
+     "cohesion": 0.8426594539045519
     },
     {
      "seed": 11,
-     "crossings": 156,
-     "cohesion": 0.7290129206477053
+     "crossings": 18110,
+     "cohesion": 0.8841702919187157
     },
     {
      "seed": 12,
-     "crossings": 170,
-     "cohesion": 0.7514654532633039
+     "crossings": 19040,
+     "cohesion": 0.8836958308736333
     },
     {
      "seed": 13,
-     "crossings": 153,
-     "cohesion": 0.7179382082567882
+     "crossings": 16599,
+     "cohesion": 0.8772187099569493
     },
     {
      "seed": 14,
-     "crossings": 185,
-     "cohesion": 0.7648215172888302
+     "crossings": 17922,
+     "cohesion": 0.8712929592956502
     },
     {
      "seed": 15,
-     "crossings": 171,
-     "cohesion": 0.734398280294783
+     "crossings": 16777,
+     "cohesion": 0.8813999704221271
     },
     {
      "seed": 16,
-     "crossings": 158,
-     "cohesion": 0.7767253486797485
+     "crossings": 17500,
+     "cohesion": 0.8649504789976162
     },
     {
      "seed": 17,
-     "crossings": 158,
-     "cohesion": 0.725765370173902
+     "crossings": 16462,
+     "cohesion": 0.8698949598155102
     },
     {
      "seed": 18,
-     "crossings": 161,
-     "cohesion": 0.736820934524635
+     "crossings": 16350,
+     "cohesion": 0.8648677879041449
     },
     {
      "seed": 19,
-     "crossings": 168,
-     "cohesion": 0.7475919675733677
+     "crossings": 16584,
+     "cohesion": 0.8750768124778223
     },
     {
      "seed": 20,
-     "crossings": 160,
-     "cohesion": 0.7754215653835638
+     "crossings": 16814,
+     "cohesion": 0.8968601328676796
     }
    ]
   },
   {
-   "dataset": "photorespiration",
+   "dataset": "photo_core",
    "layout": "fixed",
    "lambda": 0.1,
    "crossings": {
-    "mean": 182.8,
-    "sd": 29.33580531848769,
+    "mean": 18003.2,
+    "sd": 1010.3191574943039,
     "n": 20
    },
    "cohesion": {
-    "mean": 0.6271765358743009,
-    "sd": 0.010491785466591472,
+    "mean": 0.7906705212449339,
+    "sd": 0.013058354698035849,
     "n": 20
    },
    "raw": [
     {
      "seed": 1,
-     "crossings": 176,
-     "cohesion": 0.6428071481711212
+     "crossings": 19161,
+     "cohesion": 0.7864096911953341
     },
     {
      "seed": 2,
-     "crossings": 191,
-     "cohesion": 0.6281594932747891
+     "crossings": 17275,
+     "cohesion": 0.7789213495177716
     },
     {
      "seed": 3,
-     "crossings": 171,
-     "cohesion": 0.6278998459594981
+     "crossings": 17800,
+     "cohesion": 0.7876822726670873
     },
     {
      "seed": 4,
-     "crossings": 170,
-     "cohesion": 0.6157183065406995
+     "crossings": 18549,
+     "cohesion": 0.8020661778661173
     },
     {
      "seed": 5,
-     "crossings": 190,
-     "cohesion": 0.627164798471973
+     "crossings": 17157,
+     "cohesion": 0.8018410980153394
     },
     {
      "seed": 6,
-     "crossings": 167,
-     "cohesion": 0.6528531444058318
+     "crossings": 18978,
+     "cohesion": 0.8272803148463973
     },
     {
      "seed": 7,
-     "crossings": 170,
-     "cohesion": 0.6165901333235755
+     "crossings": 17245,
+     "cohesion": 0.7801161652243122
     },
     {
      "seed": 8,
-     "crossings": 163,
-     "cohesion": 0.6339490198327135
+     "crossings": 16767,
+     "cohesion": 0.8050077422516552
     },
     {
      "seed": 9,
-     "crossings": 202,
-     "cohesion": 0.6318225526530357
+     "crossings": 18673,
+     "cohesion": 0.7765872527628206
     },
     {
      "seed": 10,
-     "crossings": 181,
-     "cohesion": 0.611604504037649
+     "crossings": 16888,
+     "cohesion": 0.7808891883853382
     },
     {
      "seed": 11,
-     "crossings": 176,
-     "cohesion": 0.6290301753370142
+     "crossings": 18819,
+     "cohesion": 0.7777630483608776
     },
     {
      "seed": 12,
-     "crossings": 173,
-     "cohesion": 0.6124984751619199
+     "crossings": 16902,
+     "cohesion": 0.811675167952072
     },
     {
      "seed": 13,
-     "crossings": 167,
-     "cohesion": 0.6124196875665723
+     "crossings": 19612,
+     "cohesion": 0.7862708504387128
     },
     {
      "seed": 14,
-     "crossings": 178,
-     "cohesion": 0.6357539383718924
+     "crossings": 17391,
+     "cohesion": 0.7814809037239031
     },
     {
      "seed": 15,
-     "crossings": 173,
-     "cohesion": 0.6305312499038532
+     "crossings": 17151,
+     "cohesion": 0.7884821417938762
     },
     {
      "seed": 16,
-     "crossings": 301,
-     "cohesion": 0.6258538475075305
+     "crossings": 17624,
+     "cohesion": 0.7915345041025819
     },
     {
      "seed": 17,
-     "crossings": 171,
-     "cohesion": 0.6268161873154531
+     "crossings": 17567,
+     "cohesion": 0.7864444515915887
     },
     {
      "seed": 18,
-     "crossings": 178,
-     "cohesion": 0.6275671610003528
+     "crossings": 19733,
+     "cohesion": 0.7807741735416341
     },
     {
      "seed": 19,
-     "crossings": 175,
-     "cohesion": 0.6198440598841044
+     "crossings": 17260,
+     "cohesion": 0.786873595854592
     },
     {
      "seed": 20,
-     "crossings": 183,
-     "cohesion": 0.6346469887664373
+     "crossings": 19512,
+     "cohesion": 0.795310334806663
     }
    ]
   },
   {
-   "dataset": "photorespiration",
+   "dataset": "photo_core",
    "layout": "fixed",
    "lambda": 0.2,
    "crossings": {
-    "mean": 219.1,
-    "sd": 50.81742345215654,
+    "mean": 19112.1,
+    "sd": 1376.3944852212132,
     "n": 20
    },
    "cohesion": {
-    "mean": 0.585357336488525,
-    "sd": 0.00865949990961253,
+    "mean": 0.7367502962162841,
+    "sd": 0.007839598336723597,
     "n": 20
    },
    "raw": [
     {
      "seed": 1,
-     "crossings": 346,
-     "cohesion": 0.5746995214257887
+     "crossings": 19944,
+     "cohesion": 0.7427646823059706
     },
     {
      "seed": 2,
-     "crossings": 205,
-     "cohesion": 0.577625322397916
+     "crossings": 18813,
+     "cohesion": 0.7304350872659086
     },
     {
      "seed": 3,
-     "crossings": 180,
-     "cohesion": 0.5954968166820559
+     "crossings": 18884,
+     "cohesion": 0.7337052485615305
     },
     {
      "seed": 4,
-     "crossings": 185,
-     "cohesion": 0.5865218356843405
+     "crossings": 19743,
+     "cohesion": 0.7384731272987489
     },
     {
      "seed": 5,
-     "crossings": 297,
-     "cohesion": 0.5828611308678097
+     "crossings": 17690,
+     "cohesion": 0.7541270990507121
     },
     {
      "seed": 6,
-     "crossings": 281,
-     "cohesion": 0.5826964499136916
+     "crossings": 19976,
+     "cohesion": 0.7542502487068525
     },
     {
      "seed": 7,
-     "crossings": 197,
-     "cohesion": 0.5769909529227827
+     "crossings": 17976,
+     "cohesion": 0.7270469932814824
     },
     {
      "seed": 8,
-     "crossings": 188,
-     "cohesion": 0.5947224220841532
+     "crossings": 18198,
+     "cohesion": 0.7298259115044251
     },
     {
      "seed": 9,
-     "crossings": 272,
-     "cohesion": 0.5794825201717702
+     "crossings": 19345,
+     "cohesion": 0.7294887246105762
     },
     {
      "seed": 10,
-     "crossings": 185,
-     "cohesion": 0.5802391767096186
+     "crossings": 17694,
+     "cohesion": 0.7306700162195295
     },
     {
      "seed": 11,
-     "crossings": 190,
-     "cohesion": 0.58359513917941
+     "crossings": 20157,
+     "cohesion": 0.7327899287991649
     },
     {
      "seed": 12,
-     "crossings": 191,
-     "cohesion": 0.5781218913946489
+     "crossings": 17901,
+     "cohesion": 0.7263218614023889
     },
     {
      "seed": 13,
-     "crossings": 188,
-     "cohesion": 0.579674446292723
+     "crossings": 20275,
+     "cohesion": 0.7386975048310082
     },
     {
      "seed": 14,
-     "crossings": 310,
-     "cohesion": 0.5743960717864346
+     "crossings": 20287,
+     "cohesion": 0.7374276880799719
     },
     {
      "seed": 15,
-     "crossings": 191,
-     "cohesion": 0.5937661295716867
+     "crossings": 18771,
+     "cohesion": 0.7387257322315416
     },
     {
      "seed": 16,
-     "crossings": 204,
-     "cohesion": 0.6049960865957765
+     "crossings": 17132,
+     "cohesion": 0.7383622885184757
     },
     {
      "seed": 17,
-     "crossings": 194,
-     "cohesion": 0.5801297353776682
+     "crossings": 18571,
+     "cohesion": 0.7422951461108328
     },
     {
      "seed": 18,
-     "crossings": 201,
-     "cohesion": 0.5910042301449128
+     "crossings": 21385,
+     "cohesion": 0.730821869425824
     },
     {
      "seed": 19,
-     "crossings": 193,
-     "cohesion": 0.5937272650459563
+     "crossings": 17280,
+     "cohesion": 0.7428833667065438
     },
     {
      "seed": 20,
-     "crossings": 184,
-     "cohesion": 0.5963995855213581
+     "crossings": 22220,
+     "cohesion": 0.735893399414197
     }
    ]
   },
   {
-   "dataset": "photorespiration",
+   "dataset": "photo_core",
    "layout": "fixed",
    "lambda": 0.3,
    "crossings": {
-    "mean": 254.1,
-    "sd": 62.79951391028772,
+    "mean": 20057.7,
+    "sd": 1828.7274004791304,
     "n": 20
    },
    "cohesion": {
-    "mean": 0.5565331787931808,
-    "sd": 0.007414682218316792,
+    "mean": 0.6974755599940756,
+    "sd": 0.010314667026725552,
     "n": 20
    },
    "raw": [
     {
      "seed": 1,
-     "crossings": 352,
-     "cohesion": 0.5437173752623745
+     "crossings": 21771,
+     "cohesion": 0.7020132090614649
     },
     {
      "seed": 2,
-     "crossings": 216,
-     "cohesion": 0.5555711854080033
+     "crossings": 20616,
+     "cohesion": 0.6878178819733592
     },
     {
      "seed": 3,
-     "crossings": 203,
-     "cohesion": 0.5668188327662095
+     "crossings": 18988,
+     "cohesion": 0.6935911830073609
     },
     {
      "seed": 4,
-     "crossings": 196,
-     "cohesion": 0.5571837274827235
+     "crossings": 24645,
+     "cohesion": 0.677667723109687
     },
     {
      "seed": 5,
-     "crossings": 365,
-     "cohesion": 0.551903331008743
+     "crossings": 17888,
+     "cohesion": 0.7080783304373286
     },
     {
      "seed": 6,
-     "crossings": 348,
-     "cohesion": 0.5446940775152457
+     "crossings": 18955,
+     "cohesion": 0.7170801395560927
     },
     {
      "seed": 7,
-     "crossings": 198,
-     "cohesion": 0.5645718017150787
+     "crossings": 19491,
+     "cohesion": 0.6904848527369148
     },
     {
      "seed": 8,
-     "crossings": 204,
-     "cohesion": 0.5636872772016048
+     "crossings": 19365,
+     "cohesion": 0.6986260102677265
     },
     {
      "seed": 9,
-     "crossings": 346,
-     "cohesion": 0.5446221075717923
+     "crossings": 20108,
+     "cohesion": 0.6986476460027098
     },
     {
      "seed": 10,
-     "crossings": 208,
-     "cohesion": 0.5558342099057629
+     "crossings": 18337,
+     "cohesion": 0.693583275054371
     },
     {
      "seed": 11,
-     "crossings": 258,
-     "cohesion": 0.5562900897304314
+     "crossings": 21863,
+     "cohesion": 0.6858543747321115
     },
     {
      "seed": 12,
-     "crossings": 232,
-     "cohesion": 0.5495220146327886
+     "crossings": 19545,
+     "cohesion": 0.6901153709892509
     },
     {
      "seed": 13,
-     "crossings": 209,
-     "cohesion": 0.555872776411827
+     "crossings": 22815,
+     "cohesion": 0.682622205681438
     },
     {
      "seed": 14,
-     "crossings": 307,
-     "cohesion": 0.5552077334893842
+     "crossings": 20285,
+     "cohesion": 0.6983274021720135
     },
     {
      "seed": 15,
-     "crossings": 244,
-     "cohesion": 0.5617495176774933
+     "crossings": 19359,
+     "cohesion": 0.7022400613387484
     },
     {
      "seed": 16,
-     "crossings": 344,
-     "cohesion": 0.5530032853904463
+     "crossings": 17718,
+     "cohesion": 0.7101519101947704
     },
     {
      "seed": 17,
-     "crossings": 209,
-     "cohesion": 0.5601357932886597
+     "crossings": 18876,
+     "cohesion": 0.7124292737502226
     },
     {
      "seed": 18,
-     "crossings": 221,
-     "cohesion": 0.5646471488365592
+     "crossings": 22460,
+     "cohesion": 0.694117605858589
     },
     {
      "seed": 19,
-     "crossings": 221,
-     "cohesion": 0.5555841473877766
+     "crossings": 18030,
+     "cohesion": 0.6982306653566497
     },
     {
      "seed": 20,
-     "crossings": 201,
-     "cohesion": 0.5700471431807097
+     "crossings": 20039,
+     "cohesion": 0.7078320786007034
     }
    ]
   },
   {
-   "dataset": "photorespiration",
+   "dataset": "photo_core",
    "layout": "fixed",
    "lambda": 0.45,
    "crossings": {
-    "mean": 334.35,
-    "sd": 59.4857568091547,
+    "mean": 21922.45,
+    "sd": 1657.962302758546,
     "n": 20
    },
    "cohesion": {
-    "mean": 0.5219467416290272,
-    "sd": 0.004728888846467443,
+    "mean": 0.6537627614177913,
+    "sd": 0.006700243430782102,
     "n": 20
    },
    "raw": [
     {
      "seed": 1,
-     "crossings": 382,
-     "cohesion": 0.5173075137810481
+     "crossings": 24185,
+     "cohesion": 0.6575416436014297
     },
     {
      "seed": 2,
-     "crossings": 448,
-     "cohesion": 0.5171459819477718
+     "crossings": 21253,
+     "cohesion": 0.6459552880864613
     },
     {
      "seed": 3,
-     "crossings": 300,
-     "cohesion": 0.5206778351257177
+     "crossings": 22331,
+     "cohesion": 0.6551220250896096
     },
     {
      "seed": 4,
-     "crossings": 244,
-     "cohesion": 0.5262498889546753
+     "crossings": 21559,
+     "cohesion": 0.6595965725120154
     },
     {
      "seed": 5,
-     "crossings": 314,
-     "cohesion": 0.5250244861638895
+     "crossings": 24418,
+     "cohesion": 0.6557960788552151
     },
     {
      "seed": 6,
-     "crossings": 400,
-     "cohesion": 0.5155661449674152
+     "crossings": 20928,
+     "cohesion": 0.6646663345466864
     },
     {
      "seed": 7,
-     "crossings": 262,
-     "cohesion": 0.5202386184976371
+     "crossings": 21478,
+     "cohesion": 0.6450263520836238
     },
     {
      "seed": 8,
-     "crossings": 308,
-     "cohesion": 0.5310925846443777
+     "crossings": 22084,
+     "cohesion": 0.6532758385938026
     },
     {
      "seed": 9,
-     "crossings": 426,
-     "cohesion": 0.5168811250994924
+     "crossings": 23425,
+     "cohesion": 0.6459462820319201
     },
     {
      "seed": 10,
-     "crossings": 309,
-     "cohesion": 0.5217710655941091
+     "crossings": 18957,
+     "cohesion": 0.6656060073410415
     },
     {
      "seed": 11,
-     "crossings": 275,
-     "cohesion": 0.5230271993724844
+     "crossings": 22861,
+     "cohesion": 0.6414989778578134
     },
     {
      "seed": 12,
-     "crossings": 299,
-     "cohesion": 0.5173135524945828
+     "crossings": 21918,
+     "cohesion": 0.6518021877066426
     },
     {
      "seed": 13,
-     "crossings": 300,
-     "cohesion": 0.5292751666105032
+     "crossings": 22645,
+     "cohesion": 0.6449078404811106
     },
     {
      "seed": 14,
-     "crossings": 376,
-     "cohesion": 0.515947647810788
+     "crossings": 24147,
+     "cohesion": 0.6499083507117552
     },
     {
      "seed": 15,
-     "crossings": 433,
-     "cohesion": 0.5192454692028491
+     "crossings": 21642,
+     "cohesion": 0.6559116499253628
     },
     {
      "seed": 16,
-     "crossings": 376,
-     "cohesion": 0.5190504436670198
+     "crossings": 19245,
+     "cohesion": 0.6581752344726393
     },
     {
      "seed": 17,
-     "crossings": 284,
-     "cohesion": 0.5229757728480676
+     "crossings": 23691,
+     "cohesion": 0.6525499560154159
     },
     {
      "seed": 18,
-     "crossings": 329,
-     "cohesion": 0.5261542612647585
+     "crossings": 21525,
+     "cohesion": 0.6529621912306348
     },
     {
      "seed": 19,
-     "crossings": 321,
-     "cohesion": 0.5269667572181839
+     "crossings": 18632,
+     "cohesion": 0.6586984958960292
     },
     {
      "seed": 20,
-     "crossings": 301,
-     "cohesion": 0.5270233173151734
+     "crossings": 21525,
+     "cohesion": 0.6603079213166169
     }
    ]
   },
   {
-   "dataset": "photorespiration",
+   "dataset": "photo_core",
    "layout": "fixed",
    "lambda": 0.6,
    "crossings": {
-    "mean": 415.7,
-    "sd": 47.263093423939154,
+    "mean": 23205.1,
+    "sd": 1133.1750410612697,
     "n": 20
    },
    "cohesion": {
-    "mean": 0.4961375336713651,
-    "sd": 0.0043978847613365055,
+    "mean": 0.6175800309101724,
+    "sd": 0.006277425386112095,
     "n": 20
    },
    "raw": [
     {
      "seed": 1,
-     "crossings": 468,
-     "cohesion": 0.4923449065626622
+     "crossings": 23823,
+     "cohesion": 0.6185475573731188
     },
     {
      "seed": 2,
-     "crossings": 457,
-     "cohesion": 0.49465233858071816
+     "crossings": 22272,
+     "cohesion": 0.6103892071273475
     },
     {
      "seed": 3,
-     "crossings": 371,
-     "cohesion": 0.5013824955087264
+     "crossings": 22950,
+     "cohesion": 0.6227370260385142
     },
     {
      "seed": 4,
-     "crossings": 353,
-     "cohesion": 0.49529082604434105
+     "crossings": 26728,
+     "cohesion": 0.597151587152184
     },
     {
      "seed": 5,
-     "crossings": 456,
-     "cohesion": 0.4961789003286497
+     "crossings": 22898,
+     "cohesion": 0.6218802968250001
     },
     {
      "seed": 6,
-     "crossings": 455,
-     "cohesion": 0.4952937289297925
+     "crossings": 23577,
+     "cohesion": 0.6275763640344804
     },
     {
      "seed": 7,
-     "crossings": 434,
-     "cohesion": 0.49829182614674805
+     "crossings": 22951,
+     "cohesion": 0.6165658372470899
     },
     {
      "seed": 8,
-     "crossings": 416,
-     "cohesion": 0.5039751604415287
+     "crossings": 23522,
+     "cohesion": 0.6166324826734082
     },
     {
      "seed": 9,
-     "crossings": 396,
-     "cohesion": 0.4956823945727348
+     "crossings": 25002,
+     "cohesion": 0.6131677699653655
     },
     {
      "seed": 10,
-     "crossings": 344,
-     "cohesion": 0.49451660390361274
+     "crossings": 21501,
+     "cohesion": 0.6218425790923834
     },
     {
      "seed": 11,
-     "crossings": 393,
-     "cohesion": 0.4947723024858859
+     "crossings": 23858,
+     "cohesion": 0.6132736295564795
     },
     {
      "seed": 12,
-     "crossings": 362,
-     "cohesion": 0.4917026248023423
+     "crossings": 22364,
+     "cohesion": 0.6189403109485371
     },
     {
      "seed": 13,
-     "crossings": 471,
-     "cohesion": 0.49620327096226413
+     "crossings": 22966,
+     "cohesion": 0.6181979171030316
     },
     {
      "seed": 14,
-     "crossings": 460,
-     "cohesion": 0.49725878592885253
+     "crossings": 22570,
+     "cohesion": 0.6200791211105317
     },
     {
      "seed": 15,
-     "crossings": 455,
-     "cohesion": 0.49973562463895776
+     "crossings": 22551,
+     "cohesion": 0.6152561268086439
     },
     {
      "seed": 16,
-     "crossings": 499,
-     "cohesion": 0.4838560480117029
+     "crossings": 22612,
+     "cohesion": 0.6223054805269707
     },
     {
      "seed": 17,
-     "crossings": 363,
-     "cohesion": 0.4951147151671884
+     "crossings": 24075,
+     "cohesion": 0.6185935226031314
     },
     {
      "seed": 18,
-     "crossings": 367,
-     "cohesion": 0.5025738116350363
+     "crossings": 22560,
+     "cohesion": 0.6169890262190759
     },
     {
      "seed": 19,
-     "crossings": 409,
-     "cohesion": 0.49359721591148437
+     "crossings": 22661,
+     "cohesion": 0.6177286308751337
     },
     {
      "seed": 20,
-     "crossings": 385,
-     "cohesion": 0.5003270928640733
+     "crossings": 22661,
+     "cohesion": 0.6237461449230228
     }
    ]
   },
   {
-   "dataset": "photorespiration",
+   "dataset": "photo_core",
    "layout": "fixed",
    "lambda": 0.8,
    "crossings": {
-    "mean": 498.35,
-    "sd": 26.854922120632992,
+    "mean": 24705.7,
+    "sd": 1388.2173764257982,
     "n": 20
    },
    "cohesion": {
-    "mean": 0.46912625399400376,
-    "sd": 0.004200513502148641,
+    "mean": 0.5809105666615527,
+    "sd": 0.008038060651327514,
     "n": 20
    },
    "raw": [
     {
      "seed": 1,
-     "crossings": 515,
-     "cohesion": 0.4708073635714291
+     "crossings": 23675,
+     "cohesion": 0.5865580888620028
     },
     {
      "seed": 2,
-     "crossings": 479,
-     "cohesion": 0.47101347695578144
+     "crossings": 25450,
+     "cohesion": 0.573946098457668
     },
     {
      "seed": 3,
-     "crossings": 505,
-     "cohesion": 0.4720564691878131
+     "crossings": 23639,
+     "cohesion": 0.5884863786152253
     },
     {
      "seed": 4,
-     "crossings": 509,
-     "cohesion": 0.46936948874659806
+     "crossings": 24001,
+     "cohesion": 0.5832181069023126
     },
     {
      "seed": 5,
-     "crossings": 457,
-     "cohesion": 0.47277817230020514
+     "crossings": 25055,
+     "cohesion": 0.5825368798144488
     },
     {
      "seed": 6,
-     "crossings": 486,
-     "cohesion": 0.47027821914025086
+     "crossings": 27462,
+     "cohesion": 0.5773669615897653
     },
     {
      "seed": 7,
-     "crossings": 502,
-     "cohesion": 0.4640173664023314
+     "crossings": 26698,
+     "cohesion": 0.5648452436745188
     },
     {
      "seed": 8,
-     "crossings": 499,
-     "cohesion": 0.47313298602499
+     "crossings": 23712,
+     "cohesion": 0.5858609411506589
     },
     {
      "seed": 9,
-     "crossings": 491,
-     "cohesion": 0.4699113027156293
+     "crossings": 25642,
+     "cohesion": 0.5792535960816272
     },
     {
      "seed": 10,
-     "crossings": 481,
-     "cohesion": 0.4646843380071464
+     "crossings": 24006,
+     "cohesion": 0.5814435385165584
     },
     {
      "seed": 11,
-     "crossings": 526,
-     "cohesion": 0.46903031097593006
+     "crossings": 22815,
+     "cohesion": 0.5832977502762217
     },
     {
      "seed": 12,
-     "crossings": 521,
-     "cohesion": 0.46260488860517973
+     "crossings": 26184,
+     "cohesion": 0.565688209354306
     },
     {
      "seed": 13,
-     "crossings": 492,
-     "cohesion": 0.47171217290799067
+     "crossings": 24190,
+     "cohesion": 0.5857810153094091
     },
     {
      "seed": 14,
-     "crossings": 454,
-     "cohesion": 0.47441329991277176
+     "crossings": 24022,
+     "cohesion": 0.5851602937701786
     },
     {
      "seed": 15,
-     "crossings": 454,
-     "cohesion": 0.47291992505841823
+     "crossings": 25422,
+     "cohesion": 0.5787590034814241
     },
     {
      "seed": 16,
-     "crossings": 535,
-     "cohesion": 0.46299431075805664
+     "crossings": 22802,
+     "cohesion": 0.5961955748797962
     },
     {
      "seed": 17,
-     "crossings": 549,
-     "cohesion": 0.46282433153171826
+     "crossings": 25289,
+     "cohesion": 0.5844603062849049
     },
     {
      "seed": 18,
-     "crossings": 481,
-     "cohesion": 0.47258882091090315
+     "crossings": 23876,
+     "cohesion": 0.5802158506483313
     },
     {
      "seed": 19,
-     "crossings": 498,
-     "cohesion": 0.4730821985238249
+     "crossings": 23167,
+     "cohesion": 0.5883104834263329
     },
     {
      "seed": 20,
-     "crossings": 533,
-     "cohesion": 0.46230563764310606
+     "crossings": 27007,
+     "cohesion": 0.5668270121353616
     }
    ]
   },
   {
-   "dataset": "photorespiration",
+   "dataset": "photo_core",
    "layout": "emergent",
    "lambda": 0,
    "crossings": {
-    "mean": 160.8,
-    "sd": 8.865070427481697,
+    "mean": 16992.8,
+    "sd": 747.9446644322236,
     "n": 20
    },
    "cohesion": {
-    "mean": 0.7485688763772061,
-    "sd": 0.022371058276547156,
+    "mean": 0.87754218003153,
+    "sd": 0.01625291500804899,
     "n": 20
    },
    "raw": [
     {
      "seed": 1,
-     "crossings": 154,
-     "cohesion": 0.7691782320105346
+     "crossings": 17760,
+     "cohesion": 0.895911422510471
     },
     {
      "seed": 2,
-     "crossings": 165,
-     "cohesion": 0.7512349722722723
+     "crossings": 17042,
+     "cohesion": 0.8634354232709638
     },
     {
      "seed": 3,
-     "crossings": 156,
-     "cohesion": 0.72635020492472
+     "crossings": 16714,
+     "cohesion": 0.8507988724567082
     },
     {
      "seed": 4,
-     "crossings": 157,
-     "cohesion": 0.730577987881505
+     "crossings": 15944,
+     "cohesion": 0.9037051334452728
     },
     {
      "seed": 5,
-     "crossings": 161,
-     "cohesion": 0.7607837398299235
+     "crossings": 16425,
+     "cohesion": 0.8888779668087247
     },
     {
      "seed": 6,
-     "crossings": 155,
-     "cohesion": 0.8045520517177832
+     "crossings": 16992,
+     "cohesion": 0.9058344187218175
     },
     {
      "seed": 7,
-     "crossings": 149,
-     "cohesion": 0.7274511540915114
+     "crossings": 16514,
+     "cohesion": 0.8759656351500961
     },
     {
      "seed": 8,
-     "crossings": 148,
-     "cohesion": 0.7345641177682989
+     "crossings": 16430,
+     "cohesion": 0.8816674348637129
     },
     {
      "seed": 9,
-     "crossings": 159,
-     "cohesion": 0.7660391395105144
+     "crossings": 17345,
+     "cohesion": 0.8725599049684306
     },
     {
      "seed": 10,
-     "crossings": 172,
-     "cohesion": 0.7406843614504325
+     "crossings": 16532,
+     "cohesion": 0.8426594539045519
     },
     {
      "seed": 11,
-     "crossings": 156,
-     "cohesion": 0.7290129206477053
+     "crossings": 18110,
+     "cohesion": 0.8841702919187157
     },
     {
      "seed": 12,
-     "crossings": 170,
-     "cohesion": 0.7514654532633039
+     "crossings": 19040,
+     "cohesion": 0.8836958308736333
     },
     {
      "seed": 13,
-     "crossings": 153,
-     "cohesion": 0.7179382082567882
+     "crossings": 16599,
+     "cohesion": 0.8772187099569493
     },
     {
      "seed": 14,
-     "crossings": 185,
-     "cohesion": 0.7648215172888302
+     "crossings": 17922,
+     "cohesion": 0.8712929592956502
     },
     {
      "seed": 15,
-     "crossings": 171,
-     "cohesion": 0.734398280294783
+     "crossings": 16777,
+     "cohesion": 0.8813999704221271
     },
     {
      "seed": 16,
-     "crossings": 158,
-     "cohesion": 0.7767253486797485
+     "crossings": 17500,
+     "cohesion": 0.8649504789976162
     },
     {
      "seed": 17,
-     "crossings": 158,
-     "cohesion": 0.725765370173902
+     "crossings": 16462,
+     "cohesion": 0.8698949598155102
     },
     {
      "seed": 18,
-     "crossings": 161,
-     "cohesion": 0.736820934524635
+     "crossings": 16350,
+     "cohesion": 0.8648677879041449
     },
     {
      "seed": 19,
-     "crossings": 168,
-     "cohesion": 0.7475919675733677
+     "crossings": 16584,
+     "cohesion": 0.8750768124778223
     },
     {
      "seed": 20,
-     "crossings": 160,
-     "cohesion": 0.7754215653835638
+     "crossings": 16814,
+     "cohesion": 0.8968601328676796
     }
    ]
   },
   {
-   "dataset": "photorespiration",
+   "dataset": "photo_core",
    "layout": "emergent",
    "lambda": 0.1,
    "crossings": {
-    "mean": 177.15,
-    "sd": 26.75281588720591,
+    "mean": 17740.25,
+    "sd": 705.7791420610424,
     "n": 20
    },
    "cohesion": {
-    "mean": 0.6095863128041505,
-    "sd": 0.015457768401690391,
+    "mean": 0.7946885849668301,
+    "sd": 0.015403063573640607,
     "n": 20
    },
    "raw": [
     {
      "seed": 1,
-     "crossings": 166,
-     "cohesion": 0.6346862390565802
+     "crossings": 18371,
+     "cohesion": 0.791646162202481
     },
     {
      "seed": 2,
-     "crossings": 176,
-     "cohesion": 0.6113365099114769
+     "crossings": 17776,
+     "cohesion": 0.7832351362008633
     },
     {
      "seed": 3,
-     "crossings": 168,
-     "cohesion": 0.59111998801534
+     "crossings": 17861,
+     "cohesion": 0.7809987982125205
     },
     {
      "seed": 4,
-     "crossings": 164,
-     "cohesion": 0.5937254612658384
+     "crossings": 18992,
+     "cohesion": 0.8129248993289238
     },
     {
      "seed": 5,
-     "crossings": 171,
-     "cohesion": 0.6318045725897798
+     "crossings": 17637,
+     "cohesion": 0.8176283087626518
     },
     {
      "seed": 6,
-     "crossings": 157,
-     "cohesion": 0.6421894813906937
+     "crossings": 18292,
+     "cohesion": 0.8255006421166818
     },
     {
      "seed": 7,
-     "crossings": 174,
-     "cohesion": 0.5990139471995056
+     "crossings": 16786,
+     "cohesion": 0.7893494346378209
     },
     {
      "seed": 8,
-     "crossings": 170,
-     "cohesion": 0.6105193558024611
+     "crossings": 17132,
+     "cohesion": 0.8136738813928098
     },
     {
      "seed": 9,
-     "crossings": 213,
-     "cohesion": 0.6125370547872587
+     "crossings": 18803,
+     "cohesion": 0.7829416728008145
     },
     {
      "seed": 10,
-     "crossings": 176,
-     "cohesion": 0.5984803718215969
+     "crossings": 17141,
+     "cohesion": 0.7824761141546007
     },
     {
      "seed": 11,
-     "crossings": 164,
-     "cohesion": 0.6006287966142506
+     "crossings": 18691,
+     "cohesion": 0.7766850569657897
     },
     {
      "seed": 12,
-     "crossings": 171,
-     "cohesion": 0.605344578987372
+     "crossings": 16784,
+     "cohesion": 0.8136789410408682
     },
     {
      "seed": 13,
-     "crossings": 161,
-     "cohesion": 0.5960575579196471
+     "crossings": 18560,
+     "cohesion": 0.7823815094348426
     },
     {
      "seed": 14,
-     "crossings": 169,
-     "cohesion": 0.6033609193607246
+     "crossings": 17528,
+     "cohesion": 0.7907254132856902
     },
     {
      "seed": 15,
-     "crossings": 181,
-     "cohesion": 0.6350333837879667
+     "crossings": 17273,
+     "cohesion": 0.7841027153625103
     },
     {
      "seed": 16,
-     "crossings": 175,
-     "cohesion": 0.6166850329217684
+     "crossings": 17260,
+     "cohesion": 0.7872787488366988
     },
     {
      "seed": 17,
-     "crossings": 156,
-     "cohesion": 0.5992029185427503
+     "crossings": 17781,
+     "cohesion": 0.77809895232125
     },
     {
      "seed": 18,
-     "crossings": 192,
-     "cohesion": 0.6160316252215442
+     "crossings": 16720,
+     "cohesion": 0.7942670330899115
     },
     {
      "seed": 19,
-     "crossings": 162,
-     "cohesion": 0.6007270232762785
+     "crossings": 17278,
+     "cohesion": 0.7916809078646287
     },
     {
      "seed": 20,
-     "crossings": 277,
-     "cohesion": 0.5932414376101788
+     "crossings": 18139,
+     "cohesion": 0.8144973713242466
     }
    ]
   },
   {
-   "dataset": "photorespiration",
+   "dataset": "photo_core",
    "layout": "emergent",
    "lambda": 0.2,
    "crossings": {
-    "mean": 190.2,
-    "sd": 17.98420359502662,
+    "mean": 18610.35,
+    "sd": 1476.5600590205388,
     "n": 20
    },
    "cohesion": {
-    "mean": 0.5653400212758732,
-    "sd": 0.008705566444309719,
+    "mean": 0.746860136546425,
+    "sd": 0.014399787474129443,
     "n": 20
    },
    "raw": [
     {
      "seed": 1,
-     "crossings": 205,
-     "cohesion": 0.5684117000129449
+     "crossings": 19627,
+     "cohesion": 0.736603505843853
     },
     {
      "seed": 2,
-     "crossings": 185,
-     "cohesion": 0.5608897655789088
+     "crossings": 18164,
+     "cohesion": 0.7319208281225235
     },
     {
      "seed": 3,
-     "crossings": 200,
-     "cohesion": 0.556931398774247
+     "crossings": 17591,
+     "cohesion": 0.7494391600036497
     },
     {
      "seed": 4,
-     "crossings": 176,
-     "cohesion": 0.5610622155223958
+     "crossings": 18390,
+     "cohesion": 0.763568781772753
     },
     {
      "seed": 5,
-     "crossings": 202,
-     "cohesion": 0.5868802800210168
+     "crossings": 17506,
+     "cohesion": 0.7545026732394239
     },
     {
      "seed": 6,
-     "crossings": 231,
-     "cohesion": 0.5559076312857101
+     "crossings": 18882,
+     "cohesion": 0.7662094737567101
     },
     {
      "seed": 7,
-     "crossings": 175,
-     "cohesion": 0.55274307454568
+     "crossings": 21699,
+     "cohesion": 0.7250367418799475
     },
     {
      "seed": 8,
-     "crossings": 178,
-     "cohesion": 0.5725677743181378
+     "crossings": 17350,
+     "cohesion": 0.7654405117237069
     },
     {
      "seed": 9,
-     "crossings": 217,
-     "cohesion": 0.5671854160287586
+     "crossings": 18977,
+     "cohesion": 0.7458807495269806
     },
     {
      "seed": 10,
-     "crossings": 194,
-     "cohesion": 0.5578353395589247
+     "crossings": 17161,
+     "cohesion": 0.7464986175508616
     },
     {
      "seed": 11,
-     "crossings": 177,
-     "cohesion": 0.5598179328353798
+     "crossings": 21450,
+     "cohesion": 0.7273188149786208
     },
     {
      "seed": 12,
-     "crossings": 179,
-     "cohesion": 0.5607588326526483
+     "crossings": 16728,
+     "cohesion": 0.7785320633910418
     },
     {
      "seed": 13,
-     "crossings": 179,
-     "cohesion": 0.5603504061275515
+     "crossings": 21240,
+     "cohesion": 0.733223629528807
     },
     {
      "seed": 14,
-     "crossings": 185,
-     "cohesion": 0.568104254966555
+     "crossings": 18305,
+     "cohesion": 0.7448502385299293
     },
     {
      "seed": 15,
-     "crossings": 177,
-     "cohesion": 0.5761899560378492
+     "crossings": 17842,
+     "cohesion": 0.7438466181198661
     },
     {
      "seed": 16,
-     "crossings": 229,
-     "cohesion": 0.5781613300567021
+     "crossings": 17175,
+     "cohesion": 0.744953954841052
     },
     {
      "seed": 17,
-     "crossings": 183,
-     "cohesion": 0.557583940029734
+     "crossings": 18603,
+     "cohesion": 0.7410480555742004
     },
     {
      "seed": 18,
-     "crossings": 176,
-     "cohesion": 0.5724103238927991
+     "crossings": 19852,
+     "cohesion": 0.748176044856753
     },
     {
      "seed": 19,
-     "crossings": 177,
-     "cohesion": 0.5695964875289343
+     "crossings": 17369,
+     "cohesion": 0.7302342027815598
     },
     {
      "seed": 20,
-     "crossings": 179,
-     "cohesion": 0.5634123657425897
+     "crossings": 18296,
+     "cohesion": 0.7599180649062616
     }
    ]
   },
   {
-   "dataset": "photorespiration",
+   "dataset": "photo_core",
    "layout": "emergent",
    "lambda": 0.3,
    "crossings": {
-    "mean": 211.3,
-    "sd": 26.934814098603237,
+    "mean": 19096.95,
+    "sd": 1231.2064461973446,
     "n": 20
    },
    "cohesion": {
-    "mean": 0.5328728153466563,
-    "sd": 0.007920220998262714,
+    "mean": 0.7131836352595844,
+    "sd": 0.011583535553920991,
     "n": 20
    },
    "raw": [
     {
      "seed": 1,
-     "crossings": 268,
-     "cohesion": 0.5322352792167719
+     "crossings": 20435,
+     "cohesion": 0.7062229135333006
     },
     {
      "seed": 2,
-     "crossings": 226,
-     "cohesion": 0.5303730055111909
+     "crossings": 18163,
+     "cohesion": 0.708414230783508
     },
     {
      "seed": 3,
-     "crossings": 212,
-     "cohesion": 0.5353857056403846
+     "crossings": 20666,
+     "cohesion": 0.709014581275662
     },
     {
      "seed": 4,
-     "crossings": 189,
-     "cohesion": 0.5239943803367079
+     "crossings": 19222,
+     "cohesion": 0.720632133864243
     },
     {
      "seed": 5,
-     "crossings": 222,
-     "cohesion": 0.542037094093106
+     "crossings": 17842,
+     "cohesion": 0.7253051092983254
     },
     {
      "seed": 6,
-     "crossings": 252,
-     "cohesion": 0.5321389509134732
+     "crossings": 18535,
+     "cohesion": 0.7322912817579743
     },
     {
      "seed": 7,
-     "crossings": 204,
-     "cohesion": 0.5233911112895043
+     "crossings": 18320,
+     "cohesion": 0.7243295315264944
     },
     {
      "seed": 8,
-     "crossings": 197,
-     "cohesion": 0.5343545163119048
+     "crossings": 18933,
+     "cohesion": 0.712764896867945
     },
     {
      "seed": 9,
-     "crossings": 264,
-     "cohesion": 0.5335224054344582
+     "crossings": 18039,
+     "cohesion": 0.7302088459438828
     },
     {
      "seed": 10,
-     "crossings": 191,
-     "cohesion": 0.5272406770224737
+     "crossings": 17686,
+     "cohesion": 0.7143271597640165
     },
     {
      "seed": 11,
-     "crossings": 235,
-     "cohesion": 0.5251364683427145
+     "crossings": 18979,
+     "cohesion": 0.6900970162846628
     },
     {
      "seed": 12,
-     "crossings": 215,
-     "cohesion": 0.5284169534112122
+     "crossings": 20855,
+     "cohesion": 0.7247008287581479
     },
     {
      "seed": 13,
-     "crossings": 195,
-     "cohesion": 0.5230746295101142
+     "crossings": 21512,
+     "cohesion": 0.6898922093451005
     },
     {
      "seed": 14,
-     "crossings": 195,
-     "cohesion": 0.5379188749761681
+     "crossings": 20294,
+     "cohesion": 0.708316931187694
     },
     {
      "seed": 15,
-     "crossings": 205,
-     "cohesion": 0.5448232624484617
+     "crossings": 18363,
+     "cohesion": 0.708908564058417
     },
     {
      "seed": 16,
-     "crossings": 222,
-     "cohesion": 0.5234038203808846
+     "crossings": 17703,
+     "cohesion": 0.7178108469982531
     },
     {
      "seed": 17,
-     "crossings": 190,
-     "cohesion": 0.5316584200095601
+     "crossings": 17904,
+     "cohesion": 0.7175145358316822
     },
     {
      "seed": 18,
-     "crossings": 179,
-     "cohesion": 0.5529855840990717
+     "crossings": 20660,
+     "cohesion": 0.7067565679057534
     },
     {
      "seed": 19,
-     "crossings": 193,
-     "cohesion": 0.536040364933823
+     "crossings": 18125,
+     "cohesion": 0.7012225513367781
     },
     {
      "seed": 20,
-     "crossings": 172,
-     "cohesion": 0.5393248030511405
+     "crossings": 19703,
+     "cohesion": 0.714941968869847
     }
    ]
   },
   {
-   "dataset": "photorespiration",
+   "dataset": "photo_core",
    "layout": "emergent",
    "lambda": 0.45,
    "crossings": {
-    "mean": 250.1,
-    "sd": 42.1911689437743,
+    "mean": 20275.55,
+    "sd": 1380.7369304297729,
     "n": 20
    },
    "cohesion": {
-    "mean": 0.49266440899437136,
-    "sd": 0.0037454373308420485,
+    "mean": 0.6690074768597294,
+    "sd": 0.015691460394826877,
     "n": 20
    },
    "raw": [
     {
      "seed": 1,
-     "crossings": 227,
-     "cohesion": 0.48952379185916123
+     "crossings": 22337,
+     "cohesion": 0.6721952937594594
     },
     {
      "seed": 2,
-     "crossings": 316,
-     "cohesion": 0.48994273145471895
+     "crossings": 18723,
+     "cohesion": 0.6781938405683255
     },
     {
      "seed": 3,
-     "crossings": 232,
-     "cohesion": 0.4896764400457015
+     "crossings": 20840,
+     "cohesion": 0.6709997966157968
     },
     {
      "seed": 4,
-     "crossings": 225,
-     "cohesion": 0.49307141283780714
+     "crossings": 18957,
+     "cohesion": 0.6856627873213859
     },
     {
      "seed": 5,
-     "crossings": 257,
-     "cohesion": 0.5000575345025461
+     "crossings": 22396,
+     "cohesion": 0.668462192052991
     },
     {
      "seed": 6,
-     "crossings": 317,
-     "cohesion": 0.49693965787133576
+     "crossings": 19396,
+     "cohesion": 0.7016439492939011
     },
     {
      "seed": 7,
-     "crossings": 224,
-     "cohesion": 0.4946246898506669
+     "crossings": 21549,
+     "cohesion": 0.6455304816427413
     },
     {
      "seed": 8,
-     "crossings": 242,
-     "cohesion": 0.48968755676331815
+     "crossings": 18849,
+     "cohesion": 0.664233006595116
     },
     {
      "seed": 9,
-     "crossings": 267,
-     "cohesion": 0.4987864040149759
+     "crossings": 18564,
+     "cohesion": 0.6862612610871914
     },
     {
      "seed": 10,
-     "crossings": 219,
-     "cohesion": 0.4905059555108328
+     "crossings": 18518,
+     "cohesion": 0.6767605412261292
     },
     {
      "seed": 11,
-     "crossings": 233,
-     "cohesion": 0.48785221616491664
+     "crossings": 20312,
+     "cohesion": 0.6430603169570042
     },
     {
      "seed": 12,
-     "crossings": 248,
-     "cohesion": 0.4961370259086024
+     "crossings": 18571,
+     "cohesion": 0.6901466436690111
     },
     {
      "seed": 13,
-     "crossings": 229,
-     "cohesion": 0.4892512101787059
+     "crossings": 22553,
+     "cohesion": 0.6511500681952117
     },
     {
      "seed": 14,
-     "crossings": 384,
-     "cohesion": 0.4926739481947245
+     "crossings": 21130,
+     "cohesion": 0.6677281667431134
     },
     {
      "seed": 15,
-     "crossings": 224,
-     "cohesion": 0.4958005876882835
+     "crossings": 20846,
+     "cohesion": 0.6544605385552236
     },
     {
      "seed": 16,
-     "crossings": 236,
-     "cohesion": 0.48843812841450346
+     "crossings": 19091,
+     "cohesion": 0.6821549640639804
     },
     {
      "seed": 17,
-     "crossings": 228,
-     "cohesion": 0.4906008919717075
+     "crossings": 20777,
+     "cohesion": 0.6665672202815442
     },
     {
      "seed": 18,
-     "crossings": 247,
-     "cohesion": 0.4955413536688065
+     "crossings": 21395,
+     "cohesion": 0.664264717952767
     },
     {
      "seed": 19,
-     "crossings": 224,
-     "cohesion": 0.4885788392511491
+     "crossings": 19858,
+     "cohesion": 0.649101509212121
     },
     {
      "seed": 20,
-     "crossings": 223,
-     "cohesion": 0.49559780373496287
+     "crossings": 20849,
+     "cohesion": 0.6615722414015714
     }
    ]
   },
   {
-   "dataset": "photorespiration",
+   "dataset": "photo_core",
    "layout": "emergent",
    "lambda": 0.6,
    "crossings": {
-    "mean": 320.55,
-    "sd": 44.51785567257491,
+    "mean": 21256.4,
+    "sd": 1324.8207187548455,
     "n": 20
    },
    "cohesion": {
-    "mean": 0.4650719766628565,
-    "sd": 0.005196419568699484,
+    "mean": 0.6366013588878654,
+    "sd": 0.012678553527375753,
     "n": 20
    },
    "raw": [
     {
      "seed": 1,
-     "crossings": 369,
-     "cohesion": 0.4677133474277499
+     "crossings": 22418,
+     "cohesion": 0.6367271374718174
     },
     {
      "seed": 2,
-     "crossings": 349,
-     "cohesion": 0.46496056683687903
+     "crossings": 19346,
+     "cohesion": 0.6475975362439024
     },
     {
      "seed": 3,
-     "crossings": 308,
-     "cohesion": 0.4602935613636483
+     "crossings": 21910,
+     "cohesion": 0.6374450941954248
     },
     {
      "seed": 4,
-     "crossings": 259,
-     "cohesion": 0.46476343224858796
+     "crossings": 21582,
+     "cohesion": 0.6460646750927411
     },
     {
      "seed": 5,
-     "crossings": 334,
-     "cohesion": 0.46037784309028706
+     "crossings": 19469,
+     "cohesion": 0.6516674028514102
     },
     {
      "seed": 6,
-     "crossings": 288,
-     "cohesion": 0.46265964424885553
+     "crossings": 19945,
+     "cohesion": 0.6503478249246393
     },
     {
      "seed": 7,
-     "crossings": 307,
-     "cohesion": 0.46189165874729093
+     "crossings": 20001,
+     "cohesion": 0.641274388075001
     },
     {
      "seed": 8,
-     "crossings": 313,
-     "cohesion": 0.4763772525085109
+     "crossings": 19812,
+     "cohesion": 0.6351603490686049
     },
     {
      "seed": 9,
-     "crossings": 349,
-     "cohesion": 0.47105446776374077
+     "crossings": 22616,
+     "cohesion": 0.6406874694829986
     },
     {
      "seed": 10,
-     "crossings": 258,
-     "cohesion": 0.4654370637547973
+     "crossings": 20342,
+     "cohesion": 0.6426378984143072
     },
     {
      "seed": 11,
-     "crossings": 265,
-     "cohesion": 0.46441889509029677
+     "crossings": 20845,
+     "cohesion": 0.6130665874273494
     },
     {
      "seed": 12,
-     "crossings": 326,
-     "cohesion": 0.45856574893477065
+     "crossings": 20454,
+     "cohesion": 0.651020584358322
     },
     {
      "seed": 13,
-     "crossings": 279,
-     "cohesion": 0.4630073131675548
+     "crossings": 22771,
+     "cohesion": 0.6133035061681882
     },
     {
      "seed": 14,
-     "crossings": 397,
-     "cohesion": 0.47361953928442224
+     "crossings": 21237,
+     "cohesion": 0.6444177401025454
     },
     {
      "seed": 15,
-     "crossings": 377,
-     "cohesion": 0.47344578061747694
+     "crossings": 21539,
+     "cohesion": 0.619722110092023
     },
     {
      "seed": 16,
-     "crossings": 400,
-     "cohesion": 0.46911398749728134
+     "crossings": 19658,
+     "cohesion": 0.6488860783436079
     },
     {
      "seed": 17,
-     "crossings": 270,
-     "cohesion": 0.46263065493326344
+     "crossings": 23740,
+     "cohesion": 0.6256852479157538
     },
     {
      "seed": 18,
-     "crossings": 331,
-     "cohesion": 0.4598093332506511
+     "crossings": 22354,
+     "cohesion": 0.6387819704660732
     },
     {
      "seed": 19,
-     "crossings": 343,
-     "cohesion": 0.4596187358812007
+     "crossings": 22299,
+     "cohesion": 0.6168714181762124
     },
     {
      "seed": 20,
-     "crossings": 289,
-     "cohesion": 0.46168070660986366
+     "crossings": 22790,
+     "cohesion": 0.6306621588863848
     }
    ]
   },
   {
-   "dataset": "photorespiration",
+   "dataset": "photo_core",
    "layout": "emergent",
    "lambda": 0.8,
    "crossings": {
-    "mean": 389.55,
-    "sd": 40.77082935526072,
+    "mean": 23071,
+    "sd": 999.9506303602667,
     "n": 20
    },
    "cohesion": {
-    "mean": 0.4322707964251868,
-    "sd": 0.004051992050663273,
+    "mean": 0.5943883242620854,
+    "sd": 0.014793977717198767,
     "n": 20
    },
    "raw": [
     {
      "seed": 1,
-     "crossings": 416,
-     "cohesion": 0.4316926354829935
+     "crossings": 22819,
+     "cohesion": 0.5975695788581231
     },
     {
      "seed": 2,
-     "crossings": 453,
-     "cohesion": 0.4313512060218793
+     "crossings": 22400,
+     "cohesion": 0.6008201596275718
     },
     {
      "seed": 3,
-     "crossings": 362,
-     "cohesion": 0.4314115383926009
+     "crossings": 24526,
+     "cohesion": 0.5830107212311672
     },
     {
      "seed": 4,
-     "crossings": 309,
-     "cohesion": 0.43452731788793725
+     "crossings": 21741,
+     "cohesion": 0.6314574475029041
     },
     {
      "seed": 5,
-     "crossings": 444,
-     "cohesion": 0.431219804931586
+     "crossings": 21850,
+     "cohesion": 0.610273344689085
     },
     {
      "seed": 6,
-     "crossings": 422,
-     "cohesion": 0.43070761862435947
+     "crossings": 21534,
+     "cohesion": 0.619282329751952
     },
     {
      "seed": 7,
-     "crossings": 355,
-     "cohesion": 0.429748814749365
+     "crossings": 23714,
+     "cohesion": 0.576116634079574
     },
     {
      "seed": 8,
-     "crossings": 364,
-     "cohesion": 0.4295425036939736
+     "crossings": 22396,
+     "cohesion": 0.5953618937654361
     },
     {
      "seed": 9,
-     "crossings": 364,
-     "cohesion": 0.44309192050962365
+     "crossings": 22664,
+     "cohesion": 0.5993663099687988
     },
     {
      "seed": 10,
-     "crossings": 368,
-     "cohesion": 0.429776179488006
+     "crossings": 22570,
+     "cohesion": 0.60237813936696
     },
     {
      "seed": 11,
-     "crossings": 367,
-     "cohesion": 0.4304710147265341
+     "crossings": 23289,
+     "cohesion": 0.5786503096474018
     },
     {
      "seed": 12,
-     "crossings": 375,
-     "cohesion": 0.4305132440292302
+     "crossings": 23062,
+     "cohesion": 0.5784689214358493
     },
     {
      "seed": 13,
-     "crossings": 367,
-     "cohesion": 0.42967939954635787
+     "crossings": 24258,
+     "cohesion": 0.575732878037067
     },
     {
      "seed": 14,
-     "crossings": 449,
-     "cohesion": 0.43112635566109686
+     "crossings": 25199,
+     "cohesion": 0.5819172717813279
     },
     {
      "seed": 15,
-     "crossings": 385,
-     "cohesion": 0.4439856215580381
+     "crossings": 22265,
+     "cohesion": 0.5901958954906728
     },
     {
      "seed": 16,
-     "crossings": 426,
-     "cohesion": 0.42985426386953823
+     "crossings": 23420,
+     "cohesion": 0.6001552790423018
     },
     {
      "seed": 17,
-     "crossings": 368,
-     "cohesion": 0.43074871405775145
+     "crossings": 23838,
+     "cohesion": 0.5945235503859847
     },
     {
      "seed": 18,
-     "crossings": 371,
-     "cohesion": 0.4336600588682095
+     "crossings": 22635,
+     "cohesion": 0.6015767387322521
     },
     {
      "seed": 19,
-     "crossings": 461,
-     "cohesion": 0.43137765463244904
+     "crossings": 22807,
+     "cohesion": 0.5899840912758487
     },
     {
      "seed": 20,
-     "crossings": 365,
-     "cohesion": 0.4309300617722055
+     "crossings": 24433,
+     "cohesion": 0.5809249905714302
     }
    ]
   },

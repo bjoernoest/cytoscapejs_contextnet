@@ -25,7 +25,6 @@ const JOBS: Array<{ dataset: string; condition: string; unmeasured?: 'keep' }> =
   { dataset: 'aba_core', condition: 'ABA_Ath' },
   { dataset: 'aba_core', condition: 'ABA_Ath', unmeasured: 'keep' },
   { dataset: 'aba_core', condition: 'ABA_Osa_root_3h', unmeasured: 'keep' },
-  { dataset: 'aba_drought', condition: 'ABA_100uM' },
 ];
 const LAYOUTS: Array<[string, LayoutOptions]> = [
   ['fCoSE', {}],

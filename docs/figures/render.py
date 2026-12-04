@@ -1,4 +1,5 @@
-"""Renders the paper figures from data/*.json (produced by scripts/figures-data.ts from the real-data case studies).
+"""Draws network figures of the earlier case studies from data/*.json (produced by scripts/figures-data.ts), and
+the architecture schematic.
 
 Network panels are a faithful re-drawing of Cytoscape node positions and pie data, not browser
 screenshots. Overlay regions (trait bubbles, compartment hints) are approximated with smoothed

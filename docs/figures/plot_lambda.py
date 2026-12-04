@@ -1,6 +1,6 @@
 """Figure: the λ trade-off (revision plan 3.1). Reads data/lambda_sweep.json (scripts/lambda-sweep.ts).
 
-Run from docs/figures: python3 plot_lambda.py  ->  fig9_lambda_sweep.{png,svg}
+Run from docs/figures: python3 plot_lambda.py  ->  fig5_lambda_sweep.{png,svg}
 One panel per dataset: mean edge crossings (x) against mean compartment cohesion (y, lower = tighter grouping),
 with ±1 SD error bars over the seeded replicates; fixed and emergent term centres as two lines, fCoSE as the
 reference point. λ is written next to selected points.
@@ -17,7 +17,7 @@ plt.rcParams.update({"font.size": 9, "font.family": "DejaVu Sans", "axes.spines.
 INK, MUTED, GRID = "#2b2b2b", "#6b6b6b", "#e4e4e4"
 SERIES = {"fixed": ("#2a78d6", "fixed centres"), "emergent": ("#eb6834", "emergent centres")}  # categorical slots 1, 2
 LABEL_LAMBDAS = {0.3}  # λ = 0 is labelled once (both series start there); λ = 0.8 is the line end
-TITLES = {"photorespiration": "Photorespiration (78 proteins)", "aba_core": "Core ABA module (352 proteins)"}
+TITLES = {"photo_core": "Photorespiration (photo_core, 170 proteins)", "aba_core": "Core ABA module (aba_core, 352 proteins)"}
 
 data = json.load(open("data/lambda_sweep.json"))
 datasets = list(dict.fromkeys(p["dataset"] for p in data["points"]))
@@ -82,6 +82,6 @@ for ax in axes[0]:
 fig.text(0.01, -0.02, f"Mean ± SD of {data['seeds']} layouts with different seeds per point; λ from {min(data['lambdas'])} to {max(data['lambdas'])}.",
          fontsize=7, color=MUTED)
 fig.tight_layout()
-fig.savefig("fig9_lambda_sweep.png", dpi=200, bbox_inches="tight")
-fig.savefig("fig9_lambda_sweep.svg", bbox_inches="tight")
-print("wrote fig9_lambda_sweep.{png,svg}")
+fig.savefig("fig5_lambda_sweep.png", dpi=200, bbox_inches="tight")
+fig.savefig("fig5_lambda_sweep.svg", bbox_inches="tight")
+print("wrote fig5_lambda_sweep.{png,svg}")

@@ -126,13 +126,6 @@ export function defaultStylesheet(): StylesheetJson {
     // members changed in both directions (border colour shows the strongest change)
     { selector: 'node.ogroup[?exprMixed]', style: { 'border-style': 'double', 'border-width': 7 } },
     {
-      selector: 'edge.ogedge',
-      style: { 'line-color': 'data(color)', width: 'data(width)', opacity: 0.85, 'curve-style': 'bezier' },
-    },
-    // merged edge view: dashed = lineage-specific / untestable, dotted = only cross-species
-    { selector: 'edge.ogmerged[category = "specific"]', style: { 'line-style': 'dashed' } },
-    { selector: 'edge.ogmerged[category = "untestable"]', style: { 'line-style': 'dotted' } },
-    {
       selector: 'node.hub',
       style: { width: 1, height: 1, opacity: 0, events: 'no', label: '' },
     },
@@ -149,6 +142,15 @@ export function defaultStylesheet(): StylesheetJson {
       selector: 'edge.interaction.cross',
       style: { 'line-color': '#7a7f85', 'line-style': 'solid', width: 1.6 },
     },
+    // after the generic interaction rules: orthogroup edges also carry the 'interaction' class, and their species
+    // or category colour must win over the grey of plain interactions
+    {
+      selector: 'edge.ogedge',
+      style: { 'line-color': 'data(color)', width: 'data(width)', opacity: 0.85, 'curve-style': 'bezier' },
+    },
+    // merged edge view: dashed = lineage-specific / untestable, dotted = only cross-species
+    { selector: 'edge.ogmerged[category = "specific"]', style: { 'line-style': 'dashed' } },
+    { selector: 'edge.ogmerged[category = "untestable"]', style: { 'line-style': 'dotted' } },
     {
       selector: 'edge.identity',
       style: {

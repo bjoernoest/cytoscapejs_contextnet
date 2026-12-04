@@ -20,8 +20,8 @@ const LIMIT = 0.05;
 const anchored = { algorithm: 'anchored', anchored: { centres: 'fixed', strength: 0.3 } };
 const JOBS: Array<{ dataset: string; key: string; mode: string }> = [
   { dataset: 'aba_core', key: 'role', mode: 'pie' },
-  { dataset: 'aba_drought', key: 'process', mode: 'pie' },
-  { dataset: 'photorespiration', key: 'role', mode: 'pie' },
+  { dataset: 'aba_core', key: 'go_bp_exp', mode: 'pie' },
+  { dataset: 'photo_core', key: 'role', mode: 'pie' },
 ];
 const LAYOUTS: Array<[string, object]> = [
   ['fCoSE', {}],

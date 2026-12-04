@@ -23,6 +23,15 @@ const cy = cytoscape({
 const datasetLoaders = import.meta.glob('../datasets/*.json', { import: 'default' }) as Record<string, () => Promise<NetworkData>>;
 const wanted = new URLSearchParams(location.search).get('data');
 const loader = wanted ? datasetLoaders[`../datasets/${wanted}.json`] : undefined;
+// dataset picker: reloads the page with ?data=<name> (the networks are bundled and loaded on demand)
+const datasetSelect = document.getElementById('dataset') as HTMLSelectElement;
+datasetSelect.value = loader ? (wanted ?? '') : '';
+datasetSelect.addEventListener('change', () => {
+  const url = new URL(location.href);
+  if (datasetSelect.value) url.searchParams.set('data', datasetSelect.value);
+  else url.searchParams.delete('data');
+  location.href = url.toString();
+});
 if (wanted && !loader) console.warn(`[demo] unknown dataset "${wanted}"; available: ${Object.keys(datasetLoaders).join(', ')}`);
 const net = cy.contextnet({ data: loader ? await loader() : makeDemoData(), compartmentMode: loader ? 'orthogroup-nodes' : 'pie' });
 

@@ -59,7 +59,7 @@ Both respect contextualisation: hidden nodes and empty boxes drop out of the box
 
 ### Export
 
-`net.exportPng({ scale: 2 })` (a `Blob`) and `net.exportSvg()` (a string) render the visible network with the active overlays (territories, bubbles, pies, legend), framed on the network whatever the pan and zoom. The demo has Export PNG / SVG buttons. Figures 2, 6, 7 and 8 of the chapter are made this way (`scripts/capture-figures.ts`).
+`net.exportPng({ scale: 2 })` (a `Blob`) and `net.exportSvg()` (a string) render the visible network with the active overlays (territories, bubbles, pies, legend), framed on the network whatever the pan and zoom. The demo has Export PNG / SVG buttons. `scripts/capture-figures.ts` captures views of the case studies this way in headless Chromium.
 
 ### Annotation-driven layout (`algorithm: 'anchored'`)
 
@@ -126,7 +126,7 @@ Both respect the active expression context. Proteins without a value of the test
 
 ## Scripts
 
-`npm test` · `npm run test:browser` (Playwright smoke test of the demo) · `npm run lint` · `npm run format:check` · `npm run typecheck` · `npm run build` · `npm run check` (all of these) · `npm run dev` (demo) · `npm run build:demo` · `npx tsx scripts/bench.ts` (scaling benchmark, writes `docs/figures/data/bench.md`) · `npm run figures:capture` (browser figures 2, 6, 7, 8; needs `npx playwright install chromium`)
+`npm test` · `npm run test:browser` (Playwright smoke test of the demo) · `npm run lint` · `npm run format:check` · `npm run typecheck` · `npm run build` · `npm run check` (all of these) · `npm run dev` (demo) · `npm run build:demo` · `npx tsx scripts/bench.ts` (scaling benchmark, writes `docs/figures/data/bench.md`) · `npm run figures:capture` then `python3 compose.py` in `docs/figures` (the network figures, captured in Chromium; needs `npx playwright install chromium`)
 
 ## Evaluating hairball reduction
 
@@ -138,9 +138,13 @@ Both respect the active expression context. Proteins without a value of the test
 
 MIT licensed.
 
+## Demo and citation
+
+Live demo with the case-study networks: https://bjoernoest.gitlab.io/cytoscapejs_contextnet/ (pick a network under "Data").
+
+If you use ContextNet, please cite it as given in [`CITATION.cff`](CITATION.cff): Oest Hansen B. *ContextNet: condition-, localisation- and species-aware views of plant interaction networks in Cytoscape.js*, version 0.2.0. https://gitlab.com/bjoernoest/cytoscapejs_contextnet
+
 ## Documentation
 
 - [User manual](docs/MANUAL.md): installation, input format, every option and the API.
-- [Features and benefits](docs/FEATURES.md): what each feature solves and how it helps analysis (written as a thesis-chapter template).
-- [Paper draft](docs/chapter.md): the features written up as a paper (abstract, methods, results, discussion), with figures in `docs/figures/`.
 - [SPEC.md](SPEC.md): design specification.

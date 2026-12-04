@@ -1,8 +1,15 @@
 {
   "name": "cytoscape-contextnet",
-  "version": "0.1.0",
-  "description": "Cytoscape.js extension: multi-compartment rendering and expression-driven sub-network contextualisation for biological networks.",
+  "version": "0.2.0",
+  "description": "Cytoscape.js extension: condition-, localisation- and species-aware views of biological interaction networks.",
   "license": "MIT",
+  "author": "Bjoern Oest Hansen (Max Planck Institute of Molecular Plant Physiology)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/bjoernoest/cytoscapejs_contextnet.git"
+  },
+  "homepage": "https://bjoernoest.gitlab.io/cytoscapejs_contextnet/",
+  "bugs": "https://gitlab.com/bjoernoest/cytoscapejs_contextnet/-/issues",
   "type": "module",
   "main": "./dist/cytoscape-contextnet.umd.cjs",
   "module": "./dist/cytoscape-contextnet.js",

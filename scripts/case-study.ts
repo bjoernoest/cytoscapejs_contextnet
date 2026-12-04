@@ -1,5 +1,5 @@
 /**
- * Thesis case study: hairball metrics before / after contextualisation on the
+ * Case study: hairball metrics before / after contextualisation on the
  * synthetic demo network. Run: `npm run case-study [-- --csv] [-- --runs=N] [-- --seed=S]`.
  *
  * fcose is randomised: crossings are mean ± SD over several runs, from a fixed seed (reproducible).

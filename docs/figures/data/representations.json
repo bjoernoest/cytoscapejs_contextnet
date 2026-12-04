@@ -1,0 +1,38 @@
+{
+ "seeds": 10,
+ "rows": [
+  {
+   "mode": "pie",
+   "nodes": 170,
+   "edges": 963,
+   "crossings": {
+    "mean": 47307.4,
+    "sd": 2266.9471493128767,
+    "n": 10
+   },
+   "maxComp": 56
+  },
+  {
+   "mode": "clones",
+   "nodes": 179,
+   "edges": 964,
+   "crossings": {
+    "mean": 44909.9,
+    "sd": 1776.4013216487865,
+    "n": 10
+   },
+   "maxComp": 56
+  },
+  {
+   "mode": "bubbles",
+   "nodes": 170,
+   "edges": 963,
+   "crossings": {
+    "mean": 28401.6,
+    "sd": 1035.5195368080272,
+    "n": 10
+   },
+   "maxComp": 56
+  }
+ ]
+}
