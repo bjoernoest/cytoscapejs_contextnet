@@ -4,6 +4,9 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Added
+- `dash-contextnet` 0.2.0 (`python/dash_contextnet/`): a Plotly Dash component for PyPI with ContextNet 0.2.0, Cytoscape.js, cytoscape-fcose and cytoscape-bubblesets in one bundle, licence notices included. `examples/dash` uses it instead of copying bundles into `assets/`.
+
 ## [0.2.0] - 2026-12-04
 
 ### Added

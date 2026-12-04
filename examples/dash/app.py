@@ -1,73 +1,38 @@
-"""ContextNet inside Plotly Dash, without a custom Dash component.
-
-The built browser bundle is served from ``assets/`` and driven by a clientside
-callback (``assets/90-contextnet-dash.js``). Python supplies the network data and
-reads metrics and the selection back through ``dcc.Store``.
-
-Run ``npm install && npm run build`` in the repository root first, then::
+"""ContextNet in Plotly Dash with the ``dash-contextnet`` component.
 
     pip install -r requirements.txt
     python app.py
+
+The component ships its own JavaScript (Cytoscape.js, the layout and bubble plugins and ContextNet), so there is
+nothing to build or copy. The networks are the case-study datasets in ``datasets/`` of this repository.
 """
 
 import json
 import os
-import shutil
 from pathlib import Path
 
 import dash_mantine_components as dmc
-from dash import Dash, Input, Output, dcc, html
+from dash import Dash, Input, Output, State, callback, ctx, dcc, no_update
 
-HERE = Path(__file__).resolve().parent
-ROOT = HERE.parent.parent
-ASSETS = HERE / "assets"
+from dash_contextnet import ContextNet
 
-# Dash loads assets/*.js in alphabetical order, so the numeric prefixes fix the
-# load order: Cytoscape first, then the layout and bubble plugins, then ContextNet.
-# Every plugin registers itself when it finds window.cytoscape.
-VENDOR = {
-    "00-cytoscape.min.js": "node_modules/cytoscape/dist/cytoscape.min.js",
-    "10-layout-base.js": "node_modules/layout-base/layout-base.js",
-    "11-cose-base.js": "node_modules/cose-base/cose-base.js",
-    "12-cytoscape-fcose.js": "node_modules/cytoscape-fcose/cytoscape-fcose.js",
-    "20-bubblesets.min.js": "node_modules/bubblesets-js/build/index.umd.min.js",
-    "21-cytoscape-layers.min.js": "node_modules/cytoscape-layers/build/index.umd.min.js",
-    "22-cytoscape-bubblesets.min.js": "node_modules/cytoscape-bubblesets/build/index.umd.min.js",
-    # Renamed: Dash only serves .js files, the build emits .umd.cjs.
-    "30-cytoscape-contextnet.js": "dist/cytoscape-contextnet.umd.cjs",
-}
-
-
-def sync_assets() -> None:
-    """Copy the browser bundles into assets/ (they are not committed)."""
-    for name, source in VENDOR.items():
-        src = ROOT / source
-        if not src.exists():
-            raise SystemExit(f"Missing {source}. Run `npm install && npm run build` in {ROOT} first.")
-        dst = ASSETS / name
-        if not dst.exists() or dst.stat().st_mtime < src.stat().st_mtime:
-            shutil.copyfile(src, dst)
-
+ROOT = Path(__file__).resolve().parent.parent.parent
 
 DATASETS = {
     "aba_drought": "ABA and drought signalling (with expression)",
+    "aba_core": "Core ABA module, 3 species (expression, 2 evidence layers)",
+    "photo_core": "Photorespiration core, 3 species (2 evidence layers)",
     "photorespiration": "Photorespiration",
     "flowering_time": "Flowering time",
 }
 MODES = ["pie", "clones", "bubbles", "orthogroups", "orthogroup-nodes"]
 HINTS = ["territories", "bubbles"]
+SIDEBAR_WIDTH = 300
 
 
 def load_dataset(name: str) -> dict:
     with open(ROOT / "datasets" / f"{name}.json", encoding="utf-8") as handle:
         return json.load(handle)
-
-
-sync_assets()
-app = Dash(__name__)
-app.title = "ContextNet in Dash"
-
-SIDEBAR_WIDTH = 280
 
 
 def select(component_id: str, label: str, **props) -> dmc.Select:
@@ -86,6 +51,7 @@ controls = dmc.Stack(
             allowDeselect=False,
         ),
         select("mode", "Compartment mode", data=MODES, value="pie", allowDeselect=False),
+        dmc.MultiSelect(id="layers", label="Evidence layers", data=[], value=[], placeholder="all", size="sm"),
         dmc.Divider(label="Expression context", labelPosition="left"),
         select("condition", "Condition", data=[], placeholder="all proteins", clearable=True),
         dmc.Stack(
@@ -103,17 +69,32 @@ controls = dmc.Stack(
                 ),
             ],
         ),
+        select("max-p", "Maximum p-value", data=["0.05", "0.01", "0.001"], placeholder="no filter", clearable=True),
         dmc.Switch(id="linkers", label="Keep linkers", checked=True),
+        dmc.Switch(id="unmeasured", label="Keep unmeasured species", checked=True),
+        dmc.Switch(id="incremental", label="Incremental layout", checked=True),
         dmc.Divider(label="Overlays", labelPosition="left"),
         select("hints", "Background hints", data=HINTS, value="territories", placeholder="none", clearable=True),
-        select("hints-by", "Hints by", data=[], value="compartment", allowDeselect=False),
+        select("hints-by", "Hints by", data=["compartment"], value="compartment", allowDeselect=False),
         select("bubble-by", "Bubbles by", data=[], placeholder="none", clearable=True),
         dmc.Divider(),
-        dmc.Text(id="metrics-text", size="sm"),
+        dmc.Switch(id="compute-metrics", label="Edge crossings (slow on large networks)", checked=True),
+        dmc.Text(id="info-text", size="sm"),
         dmc.Text(id="selection-text", size="sm", c="dimmed"),
+        dmc.Text(id="error-text", size="sm", c="red"),
+        dmc.Group(
+            gap="xs",
+            children=[
+                dmc.Button("PNG", id="export-png", size="xs", variant="light"),
+                dmc.Button("SVG", id="export-svg", size="xs", variant="light"),
+            ],
+        ),
+        dcc.Download(id="download"),
     ],
 )
 
+app = Dash(__name__)
+app.title = "ContextNet in Dash"
 app.layout = dmc.MantineProvider(
     dmc.Flex(
         h="100vh",
@@ -126,79 +107,136 @@ app.layout = dmc.MantineProvider(
                 withBorder=True,
                 style={"overflowY": "auto", "flexShrink": 0},
             ),
-            # The ContextNet container: any element with a size works.
-            html.Div(id="cy", style={"flex": 1, "minWidth": 0}),
-            dcc.Store(id="net-data"),   # Python -> browser: the network (see SPEC.md)
-            dcc.Store(id="metrics"),    # browser -> Python: net.metrics()
-            dcc.Store(id="selection"),  # browser -> Python: net.getSelection()
+            ContextNet(id="net", style={"flex": 1, "minWidth": 0, "height": "100%"}),
         ],
     )
 )
 
 
-def overlay_keys(data: dict) -> list:
-    """Keys the overlays accept: 'compartment' plus the annotation keys (`net.overlayKeys` in the browser)."""
-    keys = sorted({key for node in data["nodes"] for key in node.get("annotations", {})})
-    return (["compartment"] if data.get("compartments") else []) + keys
-
-
-@app.callback(
-    Output("net-data", "data"),
-    Output("condition", "data"),
+@callback(
+    Output("net", "data"),
     Output("condition", "value"),
-    Output("hints-by", "data"),
-    Output("hints-by", "value"),
-    Output("bubble-by", "data"),
     Output("bubble-by", "value"),
+    Output("hints-by", "value"),
+    Output("layers", "value"),
     Input("dataset", "value"),
 )
 def send_dataset(name):
-    data = load_dataset(name)
-    keys = overlay_keys(data)
-    conditions = data.get("expression", {}).get("conditions", [])
-    # The name lets the browser tell a new dataset from a re-sent one.
-    return {"name": name, "network": data}, conditions, None, keys, keys[0] if keys else None, keys, None
+    # Reset the controls that depend on the dataset in the same update, so the component never sees an old key.
+    return load_dataset(name), None, None, "compartment", []
 
 
-# Browser side: build or update the network, return its metrics.
-app.clientside_callback(
-    """
-    function (data, mode, condition, threshold, linkers, hints, hintsBy, bubbleBy) {
-        return window.contextnetDash.update('cy', {
-            data, mode, condition, threshold, hints, hintsBy, bubbleBy,
-            keepLinkers: !!linkers,
-            selectionStore: 'selection',
-        });
-    }
-    """,
-    Output("metrics", "data"),
-    Input("net-data", "data"),
-    Input("mode", "value"),
+@callback(
+    Output("condition", "data"),
+    Output("hints-by", "data"),
+    Output("bubble-by", "data"),
+    Output("layers", "data"),
+    Input("net", "network_info"),
+)
+def offer_choices(info):
+    """The component reports what the network offers (conditions, overlay keys, layers)."""
+    if not info:
+        return no_update, no_update, no_update, no_update
+    keys = info["overlayKeys"] or ["compartment"]
+    return info["conditions"], keys, keys, info["layers"]
+
+
+@callback(Output("net", "compartment_mode"), Input("mode", "value"))
+def set_mode(mode):
+    return mode
+
+
+@callback(Output("net", "edge_layers"), Input("layers", "value"))
+def set_layers(layers):
+    return layers or None
+
+
+@callback(
+    Output("net", "context"),
     Input("condition", "value"),
     Input("threshold", "value"),
+    Input("max-p", "value"),
     Input("linkers", "checked"),
-    Input("hints", "value"),
-    Input("hints-by", "value"),
-    Input("bubble-by", "value"),
+    Input("unmeasured", "checked"),
 )
+def set_context(condition, threshold, max_p, linkers, unmeasured):
+    if not condition:
+        return None
+    context = {
+        "condition": condition,
+        "threshold": threshold,
+        "keepLinkers": bool(linkers),
+        "unmeasured": "keep" if unmeasured else "inactive",
+    }
+    if max_p:
+        context["maxP"] = float(max_p)
+    return context
 
 
-@app.callback(Output("metrics-text", "children"), Input("metrics", "data"))
-def show_metrics(metrics):
-    if not metrics:
+@callback(Output("net", "layout"), Input("incremental", "checked"))
+def set_layout(incremental):
+    return {"incremental": bool(incremental)}
+
+
+@callback(Output("net", "hints"), Input("hints", "value"), Input("hints-by", "value"))
+def set_hints(style, by):
+    return {"style": style, "by": by or "compartment"} if style else None
+
+
+@callback(Output("net", "bubble_by"), Input("bubble-by", "value"))
+def set_bubbles(key):
+    return key
+
+
+@callback(Output("net", "compute_metrics"), Input("compute-metrics", "checked"))
+def set_metrics(on):
+    return bool(on)
+
+
+@callback(
+    Output("info-text", "children"),
+    Input("net", "network_info"),
+    Input("net", "metrics"),
+    State("net", "compute_metrics"),
+)
+def show_info(info, metrics, metrics_on):
+    if not info:
         return "Loading…"
-    if metrics.get("error"):
-        return dmc.Text(metrics["error"], c="red", span=True)
-    return (
-        f"{metrics['visibleNodes']} nodes, {metrics['visibleEdges']} edges, "
-        f"{metrics['edgeCrossings']} edge crossings"
-    )
+    text = f"{info['visible']['nodes']} nodes, {info['visible']['edges']} edges shown"
+    if info.get("context"):
+        stats = info["context"]
+        text += f"; {stats['activeNodes']} active, {stats['linkerNodes']} linkers"
+    if metrics_on and metrics:
+        text += f"; {metrics['edgeCrossings']} edge crossings"
+    return text
 
 
-@app.callback(Output("selection-text", "children"), Input("selection", "data"))
+@callback(Output("selection-text", "children"), Input("net", "selection"))
 def show_selection(selection):
     proteins = (selection or {}).get("proteins", [])
     return f"Selected: {', '.join(proteins)}" if proteins else "Click a node to select it."
+
+
+@callback(Output("error-text", "children"), Input("net", "error"))
+def show_error(error):
+    return error or ""
+
+
+@callback(
+    Output("net", "export_request"),
+    Input("export-png", "n_clicks"),
+    Input("export-svg", "n_clicks"),
+    prevent_initial_call=True,
+)
+def request_export(_png, _svg):
+    fmt = "svg" if ctx.triggered_id == "export-svg" else "png"
+    return {"format": fmt, "filename": f"contextnet.{fmt}", "options": {"scale": 2}}
+
+
+@callback(Output("download", "data"), Input("net", "export_result"), prevent_initial_call=True)
+def download(result):
+    # export_result has the keys dcc.Download expects (content, filename, base64, type).
+    return result
 
 
 if __name__ == "__main__":

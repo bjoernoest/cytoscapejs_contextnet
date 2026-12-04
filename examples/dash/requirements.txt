@@ -1,2 +1,4 @@
 dash>=3
-dash-mantine-components>=2
+# DMC 3 needs React 19, which Dash 4.5 offers only as an experimental option.
+dash-mantine-components>=2,<3
+dash-contextnet>=0.2.0

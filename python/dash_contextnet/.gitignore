@@ -1,0 +1,10 @@
+node_modules/
+# Built by `npm run build` (webpack); shipped in the wheel and sdist, not committed.
+dash_contextnet/dash_contextnet.min.js
+dash_contextnet/dash_contextnet.min.js.map
+dash_contextnet/package-info.json
+dist/
+build/
+*.egg-info/
+__pycache__/
+.pytest_cache/

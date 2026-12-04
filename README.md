@@ -122,7 +122,7 @@ Both respect the active expression context. Proteins without a value of the test
 
 ### Plotly Dash
 
-[examples/dash](./examples/dash) is a Dash app that loads the browser bundle from `assets/` and drives it with a clientside callback; metrics and the selection flow back to Python.
+`pip install dash-contextnet` gives a Dash component, `dash_contextnet.ContextNet`, with ContextNet and all its JavaScript dependencies bundled. Its props follow this API (`data`, `compartment_mode`, `context`, `layout`, `edge_layers`, `edge_view`, `bubble_by`, `hints`), and it reports `selection`, `network_info`, `metrics`, `last_event` and exports back to Python. See [python/dash_contextnet](./python/dash_contextnet) and the full app in [examples/dash](./examples/dash).
 
 ## Scripts
 
