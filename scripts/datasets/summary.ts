@@ -73,6 +73,12 @@ export function manifestProblems(name: string): string[] {
     cmp(`proteins (${s})`, c.perSpecies[s] ?? 0, m.perSpecies[s] ?? 0);
     if (m.edgesPerSpecies) cmp(`edges (${s})`, c.edgesPerSpecies[s] ?? 0, m.edgesPerSpecies[s] ?? 0);
   }
+  // every compartment a node uses must be declared (with label and colour), or the package invents one
+  const declared = new Set((data.compartments ?? []).map((c) => c.id));
+  const undeclared = new Set(
+    data.nodes.flatMap((n) => (n.compartments ?? []).map((c) => (typeof c === 'string' ? c : c.id))).filter((id) => !declared.has(id)),
+  );
+  if (undeclared.size) out.push(`${name}: compartments used by nodes but not declared: ${[...undeclared].join(', ')}`);
   const ms = manifest.localisationSource ?? (manifest.counts as unknown as { localisationSource?: Record<string, number> }).localisationSource;
   if (ms) for (const k of ['curated', 'go', 'inherited', 'none']) cmp(`localisation ${k}`, c.localisation[k] ?? 0, ms[k] ?? 0);
   return out;

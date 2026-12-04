@@ -632,7 +632,10 @@ function assemble(): void {
   }
   const conditions = CFG.expression ? [ATLAS.condition, ...RICE.conditions.map((c) => c.condition)] : [];
 
-  const used = new Set(nodes.flatMap((n) => (n.compartments as string[] | undefined) ?? []));
+  // compartments are DeepLoc { id, score } objects or annotated id strings; list the ones in use with labels and colours
+  const used = new Set(
+    nodes.flatMap((n) => (n.compartments ?? []).map((c) => (typeof c === 'string' ? c : c.id))),
+  );
   const data: NetworkData = {
     compartments: ALL_COMPARTMENTS.filter((c) => used.has(c.id)),
     species: SP.map(({ id, label, color }) => ({ id, label, color })),

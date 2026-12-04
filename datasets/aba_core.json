@@ -1,5 +1,51 @@
 {
- "compartments": [],
+ "compartments": [
+  {
+   "id": "nucleus",
+   "label": "Nucleus",
+   "color": "#4e79a7"
+  },
+  {
+   "id": "cytosol",
+   "label": "Cytosol",
+   "color": "#f28e2b"
+  },
+  {
+   "id": "chloroplast",
+   "label": "Chloroplast",
+   "color": "#59a14f"
+  },
+  {
+   "id": "mitochondrion",
+   "label": "Mitochondrion",
+   "color": "#e15759"
+  },
+  {
+   "id": "peroxisome",
+   "label": "Peroxisome",
+   "color": "#b07aa1"
+  },
+  {
+   "id": "plasma_membrane",
+   "label": "Plasma membrane",
+   "color": "#edc948"
+  },
+  {
+   "id": "er",
+   "label": "ER",
+   "color": "#76b7b2"
+  },
+  {
+   "id": "extracellular",
+   "label": "Extracellular",
+   "color": "#9c755f"
+  },
+  {
+   "id": "vacuole",
+   "label": "Vacuole",
+   "color": "#ff9da7"
+  }
+ ],
  "species": [
   {
    "id": "Ath",

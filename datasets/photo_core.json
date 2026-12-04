@@ -29,6 +29,16 @@
    "id": "plasma_membrane",
    "label": "Plasma membrane",
    "color": "#edc948"
+  },
+  {
+   "id": "er",
+   "label": "ER",
+   "color": "#76b7b2"
+  },
+  {
+   "id": "extracellular",
+   "label": "Extracellular",
+   "color": "#9c755f"
   }
  ],
  "species": [
@@ -358,7 +368,10 @@
    "label": "GLDT",
    "species": "Ath",
    "compartments": [
-    "mitochondrion"
+    {
+     "id": "mitochondrion",
+     "score": 0.9307
+    }
    ],
    "annotations": {
     "role": "glycine decarboxylase T protein",
@@ -367,12 +380,19 @@
     "loc_experimental": [
      "mitochondrion"
     ],
+    "loc_predicted": [
+     "mitochondrion"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Mitochondrial transit peptide"
+    ],
     "seed": "yes",
     "uniprot": "O65396",
     "go_bp_exp": [
      "response to cadmium ion"
     ],
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -380,7 +400,10 @@
    "label": "HPR3",
    "species": "Ath",
    "compartments": [
-    "chloroplast"
+    {
+     "id": "cytosol",
+     "score": 0.6264
+    }
    ],
    "annotations": {
     "role": "hydroxypyruvate reductase",
@@ -389,12 +412,16 @@
     "loc_experimental": [
      "chloroplast"
     ],
+    "loc_predicted": [
+     "cytosol"
+    ],
+    "membrane_type": "Soluble",
     "seed": "yes",
     "uniprot": "Q9LE33",
     "go_bp_exp": [
      "photorespiration"
     ],
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -402,7 +429,14 @@
    "label": "CAT3",
    "species": "Ath",
    "compartments": [
-    "peroxisome"
+    {
+     "id": "peroxisome",
+     "score": 0.9919
+    },
+    {
+     "id": "cytosol",
+     "score": 0.5154
+    }
    ],
    "annotations": {
     "role": "catalase",
@@ -410,6 +444,14 @@
     "localisation_source": "curated",
     "loc_experimental": [
      "peroxisome"
+    ],
+    "loc_predicted": [
+     "peroxisome",
+     "cytosol"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Peroxisomal targeting signal"
     ],
     "seed": "yes",
     "uniprot": "Q42547",
@@ -423,7 +465,7 @@
      "hydrogen peroxide catabolic process",
      "response to cadmium ion"
     ],
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -431,7 +473,14 @@
    "label": "CAT1",
    "species": "Ath",
    "compartments": [
-    "plasma_membrane"
+    {
+     "id": "peroxisome",
+     "score": 0.9637
+    },
+    {
+     "id": "cytosol",
+     "score": 0.5987
+    }
    ],
    "annotations": {
     "role": "catalase",
@@ -439,6 +488,14 @@
     "localisation_source": "curated",
     "loc_experimental": [
      "plasma_membrane"
+    ],
+    "loc_predicted": [
+     "peroxisome",
+     "cytosol"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Peroxisomal targeting signal"
     ],
     "seed": "yes",
     "uniprot": "Q84MA5",
@@ -452,7 +509,7 @@
      "hydrogen peroxide catabolic process",
      "response to cadmium ion"
     ],
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -460,7 +517,10 @@
    "label": "GGAT1",
    "species": "Ath",
    "compartments": [
-    "plasma_membrane"
+    {
+     "id": "peroxisome",
+     "score": 0.8635
+    }
    ],
    "annotations": {
     "role": "glutamate:glyoxylate aminotransferase",
@@ -469,13 +529,20 @@
     "loc_experimental": [
      "plasma_membrane"
     ],
+    "loc_predicted": [
+     "peroxisome"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Peroxisomal targeting signal"
+    ],
     "seed": "yes",
     "uniprot": "Q8VYW6",
     "go_bp_exp": [
      "response to hypoxia",
      "photorespiration"
     ],
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -483,7 +550,10 @@
    "label": "PLGG1",
    "species": "Ath",
    "compartments": [
-    "chloroplast"
+    {
+     "id": "chloroplast",
+     "score": 0.9755
+    }
    ],
    "annotations": {
     "role": "glycolate/glycerate transporter",
@@ -492,6 +562,10 @@
     "loc_experimental": [
      "chloroplast"
     ],
+    "loc_predicted": [
+     "chloroplast"
+    ],
+    "membrane_type": "Transmembrane",
     "seed": "yes",
     "uniprot": "Q9FVQ4",
     "go_bp_exp": [
@@ -504,7 +578,7 @@
      "glycolate transmembrane transport",
      "glycerate transmembrane transport"
     ],
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -512,7 +586,10 @@
    "label": "GDH3",
    "species": "Ath",
    "compartments": [
-    "mitochondrion"
+    {
+     "id": "mitochondrion",
+     "score": 0.9145
+    }
    ],
    "annotations": {
     "role": "glycine decarboxylase H protein",
@@ -521,8 +598,15 @@
     "loc_experimental": [
      "mitochondrion"
     ],
+    "loc_predicted": [
+     "mitochondrion"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Mitochondrial transit peptide"
+    ],
     "uniprot": "Q9LQL0",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -530,7 +614,10 @@
    "label": "mtLPD1",
    "species": "Ath",
    "compartments": [
-    "mitochondrion"
+    {
+     "id": "mitochondrion",
+     "score": 0.8653
+    }
    ],
    "annotations": {
     "role": "lipoamide dehydrogenase",
@@ -539,13 +626,20 @@
     "loc_experimental": [
      "mitochondrion"
     ],
+    "loc_predicted": [
+     "mitochondrion"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Mitochondrial transit peptide"
+    ],
     "seed": "yes",
     "uniprot": "Q9M5K3",
     "go_bp_exp": [
      "response to light stimulus",
      "response to cadmium ion"
     ],
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -553,7 +647,10 @@
    "label": "GLN1-5",
    "species": "Ath",
    "compartments": [
-    "cytosol"
+    {
+     "id": "cytosol",
+     "score": 0.8787
+    }
    ],
    "annotations": {
     "role": "glutamine synthetase",
@@ -562,8 +659,12 @@
     "loc_experimental": [
      "cytosol"
     ],
+    "loc_predicted": [
+     "cytosol"
+    ],
+    "membrane_type": "Soluble",
     "uniprot": "Q8GXW5",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -571,7 +672,10 @@
    "label": "GLN1-2",
    "species": "Ath",
    "compartments": [
-    "cytosol"
+    {
+     "id": "cytosol",
+     "score": 0.8511
+    }
    ],
    "annotations": {
     "role": "glutamine synthetase",
@@ -580,8 +684,16 @@
     "loc_experimental": [
      "cytosol"
     ],
+    "loc_predicted": [
+     "cytosol"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Nuclear localization signal",
+     "Nuclear export signal"
+    ],
     "uniprot": "Q8LCE1",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -589,7 +701,10 @@
    "label": "RBCS1A",
    "species": "Ath",
    "compartments": [
-    "chloroplast"
+    {
+     "id": "chloroplast",
+     "score": 0.9968
+    }
    ],
    "annotations": {
     "role": "rubisco small subunit",
@@ -598,6 +713,13 @@
     "loc_experimental": [
      "chloroplast"
     ],
+    "loc_predicted": [
+     "chloroplast"
+    ],
+    "membrane_type": "Peripheral|Soluble",
+    "sorting_signal": [
+     "Chloroplast transit peptide"
+    ],
     "seed": "yes",
     "uniprot": "P10795",
     "go_bp_exp": [
@@ -605,7 +727,7 @@
      "photosynthesis",
      "ribulose bisphosphate carboxylase complex assembly"
     ],
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -613,7 +735,10 @@
    "label": "HPR1",
    "species": "Ath",
    "compartments": [
-    "nucleus"
+    {
+     "id": "peroxisome",
+     "score": 0.9509
+    }
    ],
    "annotations": {
     "role": "hydroxypyruvate reductase",
@@ -622,6 +747,13 @@
     "loc_experimental": [
      "nucleus"
     ],
+    "loc_predicted": [
+     "peroxisome"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Peroxisomal targeting signal"
+    ],
     "seed": "yes",
     "uniprot": "Q93VM9",
     "go_bp_exp": [
@@ -629,7 +761,7 @@
      "cellular response to water deprivation",
      "cellular response to light stimulus"
     ],
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -637,7 +769,10 @@
    "label": "GGAT2",
    "species": "Ath",
    "compartments": [
-    "peroxisome"
+    {
+     "id": "peroxisome",
+     "score": 0.9057
+    }
    ],
    "annotations": {
     "role": "glutamate:glyoxylate aminotransferase",
@@ -646,9 +781,16 @@
     "loc_experimental": [
      "peroxisome"
     ],
+    "loc_predicted": [
+     "peroxisome"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Peroxisomal targeting signal"
+    ],
     "seed": "yes",
     "uniprot": "Q9S7E9",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -656,7 +798,10 @@
    "label": "AT1G73110",
    "species": "Ath",
    "compartments": [
-    "chloroplast"
+    {
+     "id": "chloroplast",
+     "score": 0.9834
+    }
    ],
    "annotations": {
     "role": "rubisco activase",
@@ -665,8 +810,15 @@
     "loc_experimental": [
      "chloroplast"
     ],
+    "loc_predicted": [
+     "chloroplast"
+    ],
+    "membrane_type": "Peripheral|Soluble",
+    "sorting_signal": [
+     "Chloroplast transit peptide"
+    ],
     "uniprot": "Q9AST9",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -674,7 +826,10 @@
    "label": "BASS1",
    "species": "Ath",
    "compartments": [
-    "chloroplast"
+    {
+     "id": "chloroplast",
+     "score": 0.9806
+    }
    ],
    "annotations": {
     "role": "glycolate transporter",
@@ -683,12 +838,16 @@
     "loc_experimental": [
      "chloroplast"
     ],
+    "loc_predicted": [
+     "chloroplast"
+    ],
+    "membrane_type": "Transmembrane",
     "uniprot": "Q93YR2",
     "go_bp_exp": [
      "pantothenate transmembrane transport",
      "pantothenate import across plasma membrane"
     ],
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -696,7 +855,10 @@
    "label": "HPR2",
    "species": "Ath",
    "compartments": [
-    "cytosol"
+    {
+     "id": "cytosol",
+     "score": 0.7025
+    }
    ],
    "annotations": {
     "role": "hydroxypyruvate reductase",
@@ -705,12 +867,19 @@
     "loc_experimental": [
      "cytosol"
     ],
+    "loc_predicted": [
+     "cytosol"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Peroxisomal targeting signal"
+    ],
     "seed": "yes",
     "uniprot": "Q9CA90",
     "go_bp_exp": [
      "oxidative photosynthetic carbon pathway"
     ],
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -718,7 +887,10 @@
    "label": "BAC2",
    "species": "Ath",
    "compartments": [
-    "mitochondrion"
+    {
+     "id": "mitochondrion",
+     "score": 0.851
+    }
    ],
    "annotations": {
     "role": "mitochondrial carrier",
@@ -727,12 +899,19 @@
     "loc_experimental": [
      "mitochondrion"
     ],
+    "loc_predicted": [
+     "mitochondrion"
+    ],
+    "membrane_type": "Transmembrane",
+    "sorting_signal": [
+     "Mitochondrial transit peptide"
+    ],
     "uniprot": "Q9CA93",
     "go_bp_exp": [
      "proline biosynthetic process",
      "hyperosmotic response"
     ],
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -740,7 +919,14 @@
    "label": "GLYK",
    "species": "Ath",
    "compartments": [
-    "chloroplast"
+    {
+     "id": "cytosol",
+     "score": 0.561
+    },
+    {
+     "id": "nucleus",
+     "score": 0.525
+    }
    ],
    "annotations": {
     "role": "glycerate kinase",
@@ -749,12 +935,17 @@
     "loc_experimental": [
      "chloroplast"
     ],
+    "loc_predicted": [
+     "cytosol",
+     "nucleus"
+    ],
+    "membrane_type": "Soluble",
     "seed": "yes",
     "uniprot": "Q944I4",
     "go_bp_exp": [
      "photorespiration"
     ],
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -762,7 +953,10 @@
    "label": "SGAT",
    "species": "Ath",
    "compartments": [
-    "peroxisome"
+    {
+     "id": "peroxisome",
+     "score": 0.9723
+    }
    ],
    "annotations": {
     "role": "serine:glyoxylate aminotransferase",
@@ -771,9 +965,16 @@
     "loc_experimental": [
      "peroxisome"
     ],
+    "loc_predicted": [
+     "peroxisome"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Peroxisomal targeting signal"
+    ],
     "seed": "yes",
     "uniprot": "Q56YA5",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -781,7 +982,10 @@
    "label": "GLDP2",
    "species": "Ath",
    "compartments": [
-    "mitochondrion"
+    {
+     "id": "mitochondrion",
+     "score": 0.8023
+    }
    ],
    "annotations": {
     "role": "glycine decarboxylase P protein",
@@ -790,9 +994,16 @@
     "loc_experimental": [
      "mitochondrion"
     ],
+    "loc_predicted": [
+     "mitochondrion"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Mitochondrial transit peptide"
+    ],
     "seed": "yes",
     "uniprot": "O80988",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -800,7 +1011,10 @@
    "label": "BASS2",
    "species": "Ath",
    "compartments": [
-    "chloroplast"
+    {
+     "id": "chloroplast",
+     "score": 0.9893
+    }
    ],
    "annotations": {
     "role": "glycolate transporter",
@@ -809,11 +1023,15 @@
     "loc_experimental": [
      "chloroplast"
     ],
+    "loc_predicted": [
+     "chloroplast"
+    ],
+    "membrane_type": "Transmembrane",
     "uniprot": "Q1EBV7",
     "go_bp_exp": [
      "plasma membrane pyruvate transport"
     ],
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -821,7 +1039,10 @@
    "label": "BAC1",
    "species": "Ath",
    "compartments": [
-    "mitochondrion"
+    {
+     "id": "mitochondrion",
+     "score": 0.8856
+    }
    ],
    "annotations": {
     "role": "mitochondrial carrier",
@@ -830,8 +1051,16 @@
     "loc_experimental": [
      "mitochondrion"
     ],
+    "loc_predicted": [
+     "mitochondrion"
+    ],
+    "membrane_type": "Transmembrane",
+    "sorting_signal": [
+     "Transmembrane domain",
+     "Mitochondrial transit peptide"
+    ],
     "uniprot": "Q84UC7",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -839,7 +1068,10 @@
    "label": "GDCH2",
    "species": "Ath",
    "compartments": [
-    "mitochondrion"
+    {
+     "id": "mitochondrion",
+     "score": 0.964
+    }
    ],
    "annotations": {
     "role": "glycine decarboxylase H protein",
@@ -848,9 +1080,16 @@
     "loc_experimental": [
      "mitochondrion"
     ],
+    "loc_predicted": [
+     "mitochondrion"
+    ],
+    "membrane_type": "Peripheral|Soluble",
+    "sorting_signal": [
+     "Mitochondrial transit peptide"
+    ],
     "seed": "yes",
     "uniprot": "O82179",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -858,7 +1097,10 @@
    "label": "GDCH1",
    "species": "Ath",
    "compartments": [
-    "mitochondrion"
+    {
+     "id": "mitochondrion",
+     "score": 0.9103
+    }
    ],
    "annotations": {
     "role": "glycine decarboxylase H protein",
@@ -867,9 +1109,16 @@
     "loc_experimental": [
      "mitochondrion"
     ],
+    "loc_predicted": [
+     "mitochondrion"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Mitochondrial transit peptide"
+    ],
     "seed": "yes",
     "uniprot": "P25855",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -877,7 +1126,10 @@
    "label": "RCA",
    "species": "Ath",
    "compartments": [
-    "chloroplast"
+    {
+     "id": "chloroplast",
+     "score": 0.9918
+    }
    ],
    "annotations": {
     "role": "rubisco activase",
@@ -885,6 +1137,13 @@
     "localisation_source": "curated",
     "loc_experimental": [
      "chloroplast"
+    ],
+    "loc_predicted": [
+     "chloroplast"
+    ],
+    "membrane_type": "Peripheral|Soluble",
+    "sorting_signal": [
+     "Chloroplast transit peptide"
     ],
     "seed": "yes",
     "uniprot": "P10896",
@@ -895,7 +1154,7 @@
      "leaf senescence",
      "defense response to bacterium"
     ],
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -903,7 +1162,10 @@
    "label": "GLU2",
    "species": "Ath",
    "compartments": [
-    "chloroplast"
+    {
+     "id": "chloroplast",
+     "score": 0.9706
+    }
    ],
    "annotations": {
     "role": "ferredoxin-dependent glutamate synthase",
@@ -912,9 +1174,16 @@
     "loc_experimental": [
      "chloroplast"
     ],
+    "loc_predicted": [
+     "chloroplast"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Chloroplast transit peptide"
+    ],
     "seed": "yes",
     "uniprot": "Q9T0P4",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -922,7 +1191,10 @@
    "label": "HPPR4",
    "species": "Ath",
    "compartments": [
-    "cytosol"
+    {
+     "id": "cytosol",
+     "score": 0.6289
+    }
    ],
    "annotations": {
     "role": "hydroxypyruvate reductase",
@@ -931,8 +1203,15 @@
     "loc_experimental": [
      "cytosol"
     ],
+    "loc_predicted": [
+     "cytosol"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Peroxisomal targeting signal"
+    ],
     "uniprot": "Q67Y01",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -940,7 +1219,10 @@
    "label": "GLO4",
    "species": "Ath",
    "compartments": [
-    "peroxisome"
+    {
+     "id": "peroxisome",
+     "score": 0.9912
+    }
    ],
    "annotations": {
     "role": "glycolate oxidase",
@@ -949,12 +1231,19 @@
     "loc_experimental": [
      "peroxisome"
     ],
+    "loc_predicted": [
+     "peroxisome"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Peroxisomal targeting signal"
+    ],
     "uniprot": "Q9LJH5",
     "go_bp_exp": [
      "defense response to bacterium",
      "hydrogen peroxide biosynthetic process"
     ],
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -962,7 +1251,10 @@
    "label": "GLO3",
    "species": "Ath",
    "compartments": [
-    "peroxisome"
+    {
+     "id": "peroxisome",
+     "score": 0.9911
+    }
    ],
    "annotations": {
     "role": "glycolate oxidase",
@@ -970,6 +1262,13 @@
     "localisation_source": "curated",
     "loc_experimental": [
      "peroxisome"
+    ],
+    "loc_predicted": [
+     "peroxisome"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Peroxisomal targeting signal"
     ],
     "uniprot": "Q24JJ8",
     "go_bp_exp": [
@@ -977,7 +1276,7 @@
      "defense response to bacterium",
      "hydrogen peroxide biosynthetic process"
     ],
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -985,7 +1284,10 @@
    "label": "GOX2",
    "species": "Ath",
    "compartments": [
-    "peroxisome"
+    {
+     "id": "peroxisome",
+     "score": 0.9854
+    }
    ],
    "annotations": {
     "role": "glycolate oxidase",
@@ -993,6 +1295,13 @@
     "localisation_source": "curated",
     "loc_experimental": [
      "peroxisome"
+    ],
+    "loc_predicted": [
+     "peroxisome"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Peroxisomal targeting signal"
     ],
     "seed": "yes",
     "uniprot": "Q9LRS0",
@@ -1000,7 +1309,7 @@
      "defense response to bacterium",
      "hydrogen peroxide biosynthetic process"
     ],
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -1008,7 +1317,10 @@
    "label": "GOX1",
    "species": "Ath",
    "compartments": [
-    "peroxisome"
+    {
+     "id": "peroxisome",
+     "score": 0.9825
+    }
    ],
    "annotations": {
     "role": "glycolate oxidase",
@@ -1017,13 +1329,20 @@
     "loc_experimental": [
      "peroxisome"
     ],
+    "loc_predicted": [
+     "peroxisome"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Peroxisomal targeting signal"
+    ],
     "seed": "yes",
     "uniprot": "Q9LRR9",
     "go_bp_exp": [
      "defense response to bacterium",
      "hydrogen peroxide biosynthetic process"
     ],
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -1031,7 +1350,10 @@
    "label": "mtLPD2",
    "species": "Ath",
    "compartments": [
-    "mitochondrion"
+    {
+     "id": "mitochondrion",
+     "score": 0.8609
+    }
    ],
    "annotations": {
     "role": "lipoamide dehydrogenase",
@@ -1040,12 +1362,19 @@
     "loc_experimental": [
      "mitochondrion"
     ],
+    "loc_predicted": [
+     "mitochondrion"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Mitochondrial transit peptide"
+    ],
     "seed": "yes",
     "uniprot": "Q9M5K2",
     "go_bp_exp": [
      "response to cadmium ion"
     ],
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -1053,7 +1382,10 @@
    "label": "GLN1-3",
    "species": "Ath",
    "compartments": [
-    "cytosol"
+    {
+     "id": "cytosol",
+     "score": 0.8744
+    }
    ],
    "annotations": {
     "role": "glutamine synthetase",
@@ -1062,11 +1394,18 @@
     "loc_experimental": [
      "cytosol"
     ],
+    "loc_predicted": [
+     "cytosol"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Nuclear export signal"
+    ],
     "uniprot": "Q9LVI8",
     "go_bp_exp": [
      "response to cadmium ion"
     ],
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -1074,7 +1413,10 @@
    "label": "BASS3",
    "species": "Ath",
    "compartments": [
-    "chloroplast"
+    {
+     "id": "chloroplast",
+     "score": 0.9776
+    }
    ],
    "annotations": {
     "role": "glycolate transporter",
@@ -1083,8 +1425,12 @@
     "loc_experimental": [
      "chloroplast"
     ],
+    "loc_predicted": [
+     "chloroplast"
+    ],
+    "membrane_type": "Transmembrane",
     "uniprot": "Q8RXE8",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -1092,7 +1438,10 @@
    "label": "BASS5",
    "species": "Ath",
    "compartments": [
-    "chloroplast"
+    {
+     "id": "er",
+     "score": 0.4505
+    }
    ],
    "annotations": {
     "role": "glycolate transporter",
@@ -1101,6 +1450,10 @@
     "loc_experimental": [
      "chloroplast"
     ],
+    "loc_predicted": [
+     "er"
+    ],
+    "membrane_type": "Transmembrane",
     "uniprot": "F4JPW1",
     "go_bp_exp": [
      "response to wounding",
@@ -1108,7 +1461,7 @@
      "glucosinolate biosynthetic process",
      "glucosinolate biosynthetic process from homomethionine"
     ],
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -1116,7 +1469,10 @@
    "label": "GLO5",
    "species": "Ath",
    "compartments": [
-    "peroxisome"
+    {
+     "id": "peroxisome",
+     "score": 0.9855
+    }
    ],
    "annotations": {
     "role": "glycolate oxidase",
@@ -1125,13 +1481,20 @@
     "loc_experimental": [
      "peroxisome"
     ],
+    "loc_predicted": [
+     "peroxisome"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Peroxisomal targeting signal"
+    ],
     "uniprot": "O49506",
     "go_bp_exp": [
      "innate immune response-activating signal transduction",
      "defense response to bacterium",
      "hydrogen peroxide biosynthetic process"
     ],
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -1139,7 +1502,10 @@
    "label": "BASS6",
    "species": "Ath",
    "compartments": [
-    "chloroplast"
+    {
+     "id": "chloroplast",
+     "score": 0.9617
+    }
    ],
    "annotations": {
     "role": "glycolate transporter",
@@ -1148,13 +1514,17 @@
     "loc_experimental": [
      "chloroplast"
     ],
+    "loc_predicted": [
+     "chloroplast"
+    ],
+    "membrane_type": "Transmembrane",
     "seed": "yes",
     "uniprot": "Q8VYY4",
     "go_bp_exp": [
      "photorespiration",
      "glycolate transmembrane transport"
     ],
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -1162,7 +1532,10 @@
    "label": "SHM3",
    "species": "Ath",
    "compartments": [
-    "chloroplast"
+    {
+     "id": "chloroplast",
+     "score": 0.9747
+    }
    ],
    "annotations": {
     "role": "serine hydroxymethyltransferase",
@@ -1171,8 +1544,15 @@
     "loc_experimental": [
      "chloroplast"
     ],
+    "loc_predicted": [
+     "chloroplast"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Chloroplast transit peptide"
+    ],
     "uniprot": "Q94JQ3",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -1180,7 +1560,10 @@
    "label": "GLDP1",
    "species": "Ath",
    "compartments": [
-    "mitochondrion"
+    {
+     "id": "mitochondrion",
+     "score": 0.7769
+    }
    ],
    "annotations": {
     "role": "glycine decarboxylase P protein",
@@ -1189,13 +1572,20 @@
     "loc_experimental": [
      "mitochondrion"
     ],
+    "loc_predicted": [
+     "mitochondrion"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Mitochondrial transit peptide"
+    ],
     "seed": "yes",
     "uniprot": "Q94B78",
     "go_bp_exp": [
      "glycine catabolic process",
      "response to cadmium ion"
     ],
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -1203,8 +1593,14 @@
    "label": "CAT2",
    "species": "Ath",
    "compartments": [
-    "cytosol",
-    "peroxisome"
+    {
+     "id": "peroxisome",
+     "score": 0.9901
+    },
+    {
+     "id": "cytosol",
+     "score": 0.5288
+    }
    ],
    "annotations": {
     "role": "catalase",
@@ -1213,6 +1609,14 @@
     "loc_experimental": [
      "cytosol",
      "peroxisome"
+    ],
+    "loc_predicted": [
+     "peroxisome",
+     "cytosol"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Peroxisomal targeting signal"
     ],
     "seed": "yes",
     "uniprot": "P25819",
@@ -1227,7 +1631,7 @@
      "cellular response to phosphate starvation",
      "cell redox homeostasis"
     ],
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -1235,8 +1639,10 @@
    "label": "SHMT1",
    "species": "Ath",
    "compartments": [
-    "mitochondrion",
-    "cytosol"
+    {
+     "id": "mitochondrion",
+     "score": 0.813
+    }
    ],
    "annotations": {
     "role": "serine hydroxymethyltransferase",
@@ -1245,6 +1651,13 @@
     "loc_experimental": [
      "mitochondrion",
      "cytosol"
+    ],
+    "loc_predicted": [
+     "mitochondrion"
+    ],
+    "membrane_type": "Peripheral|Soluble",
+    "sorting_signal": [
+     "Mitochondrial transit peptide"
     ],
     "seed": "yes",
     "uniprot": "Q9SZJ5",
@@ -1258,7 +1671,7 @@
      "glycine decarboxylation via glycine cleavage system",
      "response to cadmium ion"
     ],
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -1266,7 +1679,10 @@
    "label": "GLU1",
    "species": "Ath",
    "compartments": [
-    "cytosol"
+    {
+     "id": "chloroplast",
+     "score": 0.9703
+    }
    ],
    "annotations": {
     "role": "ferredoxin-dependent glutamate synthase",
@@ -1274,6 +1690,13 @@
     "localisation_source": "curated",
     "loc_experimental": [
      "cytosol"
+    ],
+    "loc_predicted": [
+     "chloroplast"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Chloroplast transit peptide"
     ],
     "seed": "yes",
     "uniprot": "Q8LFQ6",
@@ -1283,7 +1706,7 @@
      "photorespiration",
      "positive regulation of glycine hydroxymethyltransferase activity"
     ],
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -1291,7 +1714,10 @@
    "label": "DiT1",
    "species": "Ath",
    "compartments": [
-    "chloroplast"
+    {
+     "id": "chloroplast",
+     "score": 0.974
+    }
    ],
    "annotations": {
     "role": "dicarboxylate transporter",
@@ -1299,6 +1725,13 @@
     "localisation_source": "curated",
     "loc_experimental": [
      "chloroplast"
+    ],
+    "loc_predicted": [
+     "chloroplast"
+    ],
+    "membrane_type": "Transmembrane",
+    "sorting_signal": [
+     "Chloroplast transit peptide"
     ],
     "seed": "yes",
     "uniprot": "Q9LXV3",
@@ -1309,7 +1742,7 @@
      "ammonia assimilation cycle",
      "malate transmembrane transport"
     ],
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -1317,7 +1750,10 @@
    "label": "GLN1-4",
    "species": "Ath",
    "compartments": [
-    "cytosol"
+    {
+     "id": "cytosol",
+     "score": 0.876
+    }
    ],
    "annotations": {
     "role": "glutamine synthetase",
@@ -1326,8 +1762,12 @@
     "loc_experimental": [
      "cytosol"
     ],
+    "loc_predicted": [
+     "cytosol"
+    ],
+    "membrane_type": "Soluble",
     "uniprot": "Q9FMD9",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -1335,7 +1775,10 @@
    "label": "SHMT2",
    "species": "Ath",
    "compartments": [
-    "mitochondrion"
+    {
+     "id": "mitochondrion",
+     "score": 0.8709
+    }
    ],
    "annotations": {
     "role": "serine hydroxymethyltransferase",
@@ -1344,13 +1787,20 @@
     "loc_experimental": [
      "mitochondrion"
     ],
+    "loc_predicted": [
+     "mitochondrion"
+    ],
+    "membrane_type": "Peripheral|Soluble",
+    "sorting_signal": [
+     "Mitochondrial transit peptide"
+    ],
     "seed": "yes",
     "uniprot": "Q94C74",
     "go_bp_exp": [
      "glycine metabolic process",
      "L-serine metabolic process"
     ],
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -1358,7 +1808,10 @@
    "label": "AT5G28310",
    "species": "Ath",
    "compartments": [
-    "cytosol"
+    {
+     "id": "cytosol",
+     "score": 0.738
+    }
    ],
    "annotations": {
     "role": "hydroxypyruvate reductase",
@@ -1367,8 +1820,12 @@
     "loc_experimental": [
      "cytosol"
     ],
+    "loc_predicted": [
+     "cytosol"
+    ],
+    "membrane_type": "Soluble",
     "uniprot": "F4K732",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -1376,8 +1833,10 @@
    "label": "GS2",
    "species": "Ath",
    "compartments": [
-    "chloroplast",
-    "mitochondrion"
+    {
+     "id": "chloroplast",
+     "score": 0.991
+    }
    ],
    "annotations": {
     "role": "glutamine synthetase",
@@ -1387,12 +1846,19 @@
      "chloroplast",
      "mitochondrion"
     ],
+    "loc_predicted": [
+     "chloroplast"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Chloroplast transit peptide"
+    ],
     "seed": "yes",
     "uniprot": "Q43127",
     "go_bp_exp": [
      "response to cadmium ion"
     ],
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -1400,7 +1866,10 @@
    "label": "PGLP1",
    "species": "Ath",
    "compartments": [
-    "chloroplast"
+    {
+     "id": "chloroplast",
+     "score": 0.9723
+    }
    ],
    "annotations": {
     "role": "2-phosphoglycolate phosphatase",
@@ -1409,9 +1878,16 @@
     "loc_experimental": [
      "chloroplast"
     ],
+    "loc_predicted": [
+     "chloroplast"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Chloroplast transit peptide"
+    ],
     "seed": "yes",
     "uniprot": "P0DKC3",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -1419,7 +1895,10 @@
    "label": "PGLP1B",
    "species": "Ath",
    "compartments": [
-    "chloroplast"
+    {
+     "id": "chloroplast",
+     "score": 0.9723
+    }
    ],
    "annotations": {
     "role": "2-phosphoglycolate phosphatase",
@@ -1428,8 +1907,15 @@
     "loc_experimental": [
      "chloroplast"
     ],
+    "loc_predicted": [
+     "chloroplast"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Chloroplast transit peptide"
+    ],
     "uniprot": "P0DKC4",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -1437,7 +1923,10 @@
    "label": "GLN1-1",
    "species": "Ath",
    "compartments": [
-    "cytosol"
+    {
+     "id": "cytosol",
+     "score": 0.8803
+    }
    ],
    "annotations": {
     "role": "glutamine synthetase",
@@ -1446,11 +1935,18 @@
     "loc_experimental": [
      "cytosol"
     ],
+    "loc_predicted": [
+     "cytosol"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Nuclear export signal"
+    ],
     "uniprot": "Q56WN1",
     "go_bp_exp": [
      "leaf senescence"
     ],
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -1458,7 +1954,10 @@
    "label": "RBCS-3B",
    "species": "Ath",
    "compartments": [
-    "chloroplast"
+    {
+     "id": "chloroplast",
+     "score": 0.9973
+    }
    ],
    "annotations": {
     "role": "rubisco small subunit",
@@ -1467,12 +1966,19 @@
     "loc_experimental": [
      "chloroplast"
     ],
+    "loc_predicted": [
+     "chloroplast"
+    ],
+    "membrane_type": "Peripheral|Soluble",
+    "sorting_signal": [
+     "Chloroplast transit peptide"
+    ],
     "uniprot": "P10798",
     "go_bp_exp": [
      "photosynthesis",
      "ribulose bisphosphate carboxylase complex assembly"
     ],
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -1480,7 +1986,10 @@
    "label": "RBCS-2B",
    "species": "Ath",
    "compartments": [
-    "chloroplast"
+    {
+     "id": "chloroplast",
+     "score": 0.9971
+    }
    ],
    "annotations": {
     "role": "rubisco small subunit",
@@ -1489,8 +1998,15 @@
     "loc_experimental": [
      "chloroplast"
     ],
+    "loc_predicted": [
+     "chloroplast"
+    ],
+    "membrane_type": "Peripheral|Soluble",
+    "sorting_signal": [
+     "Chloroplast transit peptide"
+    ],
     "uniprot": "P10797",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -1498,7 +2014,10 @@
    "label": "RBCS-1B",
    "species": "Ath",
    "compartments": [
-    "chloroplast"
+    {
+     "id": "chloroplast",
+     "score": 0.9971
+    }
    ],
    "annotations": {
     "role": "rubisco small subunit",
@@ -1507,8 +2026,15 @@
     "loc_experimental": [
      "chloroplast"
     ],
+    "loc_predicted": [
+     "chloroplast"
+    ],
+    "membrane_type": "Peripheral|Soluble",
+    "sorting_signal": [
+     "Chloroplast transit peptide"
+    ],
     "uniprot": "P10796",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -1516,7 +2042,10 @@
    "label": "BOU",
    "species": "Ath",
    "compartments": [
-    "mitochondrion"
+    {
+     "id": "mitochondrion",
+     "score": 0.8967
+    }
    ],
    "annotations": {
     "role": "mitochondrial carrier",
@@ -1525,13 +2054,17 @@
     "loc_experimental": [
      "mitochondrion"
     ],
+    "loc_predicted": [
+     "mitochondrion"
+    ],
+    "membrane_type": "Transmembrane",
     "seed": "yes",
     "uniprot": "Q93XM7",
     "go_bp_exp": [
      "mitochondrial transport",
      "ornithine transport"
     ],
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -1539,8 +2072,10 @@
    "label": "PGLP2",
    "species": "Ath",
    "compartments": [
-    "chloroplast",
-    "cytosol"
+    {
+     "id": "cytosol",
+     "score": 0.7402
+    }
    ],
    "annotations": {
     "role": "2-phosphoglycolate phosphatase",
@@ -1550,8 +2085,15 @@
      "chloroplast",
      "cytosol"
     ],
+    "loc_predicted": [
+     "cytosol"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Nuclear localization signal"
+    ],
     "uniprot": "Q8GWU0",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -1559,7 +2101,10 @@
    "label": "DIT2-2",
    "species": "Ath",
    "compartments": [
-    "chloroplast"
+    {
+     "id": "chloroplast",
+     "score": 0.9454
+    }
    ],
    "annotations": {
     "role": "dicarboxylate transporter",
@@ -1568,8 +2113,15 @@
     "loc_experimental": [
      "chloroplast"
     ],
+    "loc_predicted": [
+     "chloroplast"
+    ],
+    "membrane_type": "Transmembrane",
+    "sorting_signal": [
+     "Chloroplast transit peptide"
+    ],
     "uniprot": "Q9FMF8",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -1577,7 +2129,10 @@
    "label": "DiT2",
    "species": "Ath",
    "compartments": [
-    "chloroplast"
+    {
+     "id": "chloroplast",
+     "score": 0.9412
+    }
    ],
    "annotations": {
     "role": "dicarboxylate transporter",
@@ -1585,6 +2140,13 @@
     "localisation_source": "curated",
     "loc_experimental": [
      "chloroplast"
+    ],
+    "loc_predicted": [
+     "chloroplast"
+    ],
+    "membrane_type": "Transmembrane",
+    "sorting_signal": [
+     "Chloroplast transit peptide"
     ],
     "seed": "yes",
     "uniprot": "Q9FMF7",
@@ -1595,7 +2157,7 @@
      "ammonia assimilation cycle",
      "malate transmembrane transport"
     ],
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -1603,7 +2165,10 @@
    "label": "Os01g0225000",
    "species": "Osa",
    "compartments": [
-    "mitochondrion"
+    {
+     "id": "mitochondrion",
+     "score": 0.8776
+    }
    ],
    "annotations": {
     "role": "mitochondrial carrier",
@@ -1612,8 +2177,16 @@
     "loc_experimental": [
      "mitochondrion"
     ],
+    "loc_predicted": [
+     "mitochondrion"
+    ],
+    "membrane_type": "Transmembrane",
+    "sorting_signal": [
+     "Transmembrane domain",
+     "Mitochondrial transit peptide"
+    ],
     "uniprot": "Q0JPF8",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -1621,7 +2194,10 @@
    "label": "Os01g0228600",
    "species": "Osa",
    "compartments": [
-    "cytosol"
+    {
+     "id": "cytosol",
+     "score": 0.6834
+    }
    ],
    "annotations": {
     "role": "hydroxypyruvate reductase",
@@ -1630,32 +2206,59 @@
     "loc_experimental": [
      "cytosol"
     ],
+    "loc_predicted": [
+     "cytosol"
+    ],
+    "membrane_type": "Soluble",
     "uniprot": "Q5N7Y9",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
    "id": "Os01g0328700",
    "label": "Os01g0328700",
    "species": "Osa",
+   "compartments": [
+    {
+     "id": "mitochondrion",
+     "score": 0.8401
+    }
+   ],
    "annotations": {
     "role": "lipoamide dehydrogenase",
     "orthogroup": "ORTHO05M003696",
     "localisation_source": "none",
+    "loc_predicted": [
+     "mitochondrion"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Mitochondrial transit peptide"
+    ],
     "uniprot": "Q9ASP4",
-    "compartment_source": "none"
+    "compartment_source": "deeploc"
    }
   },
   {
    "id": "Os01g0511600",
    "label": "Os01g0511600",
    "species": "Osa",
+   "compartments": [
+    {
+     "id": "chloroplast",
+     "score": 0.9352
+    }
+   ],
    "annotations": {
     "role": "glycolate/glycerate transporter",
     "orthogroup": "ORTHO05M005474",
     "localisation_source": "none",
+    "loc_predicted": [
+     "chloroplast"
+    ],
+    "membrane_type": "Transmembrane",
     "uniprot": "B7EKF2",
-    "compartment_source": "none"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -1663,7 +2266,10 @@
    "label": "BASS2",
    "species": "Osa",
    "compartments": [
-    "chloroplast"
+    {
+     "id": "chloroplast",
+     "score": 0.9757
+    }
    ],
    "annotations": {
     "role": "glycolate transporter",
@@ -1672,8 +2278,12 @@
     "loc_experimental": [
      "chloroplast"
     ],
+    "loc_predicted": [
+     "chloroplast"
+    ],
+    "membrane_type": "Transmembrane",
     "uniprot": "Q5VRB2",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -1681,8 +2291,10 @@
    "label": "Os01g0682500",
    "species": "Osa",
    "compartments": [
-    "chloroplast",
-    "cytosol"
+    {
+     "id": "chloroplast",
+     "score": 0.9826
+    }
    ],
    "annotations": {
     "role": "glycerate kinase",
@@ -1692,8 +2304,15 @@
      "chloroplast",
      "cytosol"
     ],
+    "loc_predicted": [
+     "chloroplast"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Chloroplast transit peptide"
+    ],
     "uniprot": "Q5QLG3",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -1701,7 +2320,10 @@
    "label": "Os01g0711400",
    "species": "Osa",
    "compartments": [
-    "mitochondrion"
+    {
+     "id": "cytosol",
+     "score": 0.5467
+    }
    ],
    "annotations": {
     "role": "glycine decarboxylase P protein",
@@ -1710,8 +2332,12 @@
     "loc_experimental": [
      "mitochondrion"
     ],
+    "loc_predicted": [
+     "cytosol"
+    ],
+    "membrane_type": "Soluble",
     "uniprot": "A0A0P0V7A3",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -1719,7 +2345,10 @@
    "label": "Os02g0101500",
    "species": "Osa",
    "compartments": [
-    "peroxisome"
+    {
+     "id": "peroxisome",
+     "score": 0.9495
+    }
    ],
    "annotations": {
     "role": "hydroxypyruvate reductase",
@@ -1728,8 +2357,15 @@
     "loc_experimental": [
      "peroxisome"
     ],
+    "loc_predicted": [
+     "peroxisome"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Peroxisomal targeting signal"
+    ],
     "uniprot": "Q6YU90",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -1737,8 +2373,14 @@
    "label": "CATA",
    "species": "Osa",
    "compartments": [
-    "cytosol",
-    "plasma_membrane"
+    {
+     "id": "peroxisome",
+     "score": 0.9923
+    },
+    {
+     "id": "cytosol",
+     "score": 0.6634
+    }
    ],
    "annotations": {
     "role": "catalase",
@@ -1747,6 +2389,14 @@
     "loc_experimental": [
      "cytosol",
      "plasma_membrane"
+    ],
+    "loc_predicted": [
+     "peroxisome",
+     "cytosol"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Peroxisomal targeting signal"
     ],
     "uniprot": "Q0E4K1",
     "go_bp_exp": [
@@ -1759,19 +2409,32 @@
      "response to hydrogen peroxide",
      "response to salt"
     ],
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
    "id": "Os02g0152400",
    "label": "Os02g0152400",
    "species": "Osa",
+   "compartments": [
+    {
+     "id": "chloroplast",
+     "score": 0.978
+    }
+   ],
    "annotations": {
     "role": "rubisco small subunit",
     "orthogroup": "ORTHO05M000848",
     "localisation_source": "none",
+    "loc_predicted": [
+     "chloroplast"
+    ],
+    "membrane_type": "Peripheral|Soluble",
+    "sorting_signal": [
+     "Chloroplast transit peptide"
+    ],
     "uniprot": "Q67IU5",
-    "compartment_source": "none"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -1779,7 +2442,10 @@
    "label": "Os02g0169700",
    "species": "Osa",
    "compartments": [
-    "mitochondrion"
+    {
+     "id": "extracellular",
+     "score": 0.7689
+    }
    ],
    "annotations": {
     "role": "glycine decarboxylase H protein",
@@ -1788,8 +2454,12 @@
     "loc_experimental": [
      "mitochondrion"
     ],
+    "loc_predicted": [
+     "extracellular"
+    ],
+    "membrane_type": "Soluble",
     "uniprot": "C7IY93",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -1797,7 +2467,10 @@
    "label": "Os02g0170100",
    "species": "Osa",
    "compartments": [
-    "mitochondrion"
+    {
+     "id": "mitochondrion",
+     "score": 0.9212
+    }
    ],
    "annotations": {
     "role": "glycine decarboxylase H protein",
@@ -1806,8 +2479,15 @@
     "loc_experimental": [
      "mitochondrion"
     ],
+    "loc_predicted": [
+     "mitochondrion"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Mitochondrial transit peptide"
+    ],
     "uniprot": "Q6H713",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -1815,7 +2495,10 @@
    "label": "BASS3",
    "species": "Osa",
    "compartments": [
-    "chloroplast"
+    {
+     "id": "chloroplast",
+     "score": 0.9585
+    }
    ],
    "annotations": {
     "role": "glycolate transporter",
@@ -1824,8 +2507,12 @@
     "loc_experimental": [
      "chloroplast"
     ],
+    "loc_predicted": [
+     "chloroplast"
+    ],
+    "membrane_type": "Transmembrane",
     "uniprot": "Q6K739",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -1833,7 +2520,10 @@
    "label": "GLN1-1",
    "species": "Osa",
    "compartments": [
-    "cytosol"
+    {
+     "id": "cytosol",
+     "score": 0.8463
+    }
    ],
    "annotations": {
     "role": "glutamine synthetase",
@@ -1842,8 +2532,12 @@
     "loc_experimental": [
      "cytosol"
     ],
+    "loc_predicted": [
+     "cytosol"
+    ],
+    "membrane_type": "Soluble",
     "uniprot": "P14656",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -1851,8 +2545,10 @@
    "label": "CATC",
    "species": "Osa",
    "compartments": [
-    "peroxisome",
-    "plasma_membrane"
+    {
+     "id": "peroxisome",
+     "score": 0.9977
+    }
    ],
    "annotations": {
     "role": "catalase",
@@ -1861,6 +2557,13 @@
     "loc_experimental": [
      "peroxisome",
      "plasma_membrane"
+    ],
+    "loc_predicted": [
+     "peroxisome"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Peroxisomal targeting signal"
     ],
     "uniprot": "Q10S82",
     "go_bp_exp": [
@@ -1877,7 +2580,7 @@
      "hydrogen peroxide biosynthetic process",
      "response to salt"
     ],
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -1885,7 +2588,10 @@
    "label": "GLN1-2",
    "species": "Osa",
    "compartments": [
-    "cytosol"
+    {
+     "id": "cytosol",
+     "score": 0.8602
+    }
    ],
    "annotations": {
     "role": "glutamine synthetase",
@@ -1894,8 +2600,16 @@
     "loc_experimental": [
      "cytosol"
     ],
+    "loc_predicted": [
+     "cytosol"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Nuclear localization signal",
+     "Nuclear export signal"
+    ],
     "uniprot": "P14654",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -1903,7 +2617,10 @@
    "label": "GLN1-3",
    "species": "Osa",
    "compartments": [
-    "cytosol"
+    {
+     "id": "cytosol",
+     "score": 0.8415
+    }
    ],
    "annotations": {
     "role": "glutamine synthetase",
@@ -1912,8 +2629,15 @@
     "loc_experimental": [
      "cytosol"
     ],
+    "loc_predicted": [
+     "cytosol"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Nuclear localization signal"
+    ],
     "uniprot": "Q4W8D0",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -1921,8 +2645,10 @@
    "label": "Os03g0738400",
    "species": "Osa",
    "compartments": [
-    "cytosol",
-    "mitochondrion"
+    {
+     "id": "mitochondrion",
+     "score": 0.8191
+    }
    ],
    "annotations": {
     "role": "serine hydroxymethyltransferase",
@@ -1932,8 +2658,15 @@
      "cytosol",
      "mitochondrion"
     ],
+    "loc_predicted": [
+     "mitochondrion"
+    ],
+    "membrane_type": "Peripheral|Soluble",
+    "sorting_signal": [
+     "Mitochondrial transit peptide"
+    ],
     "uniprot": "Q10D68",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -1941,7 +2674,10 @@
    "label": "GLO1",
    "species": "Osa",
    "compartments": [
-    "peroxisome"
+    {
+     "id": "peroxisome",
+     "score": 0.9891
+    }
    ],
    "annotations": {
     "role": "glycolate oxidase",
@@ -1950,13 +2686,20 @@
     "loc_experimental": [
      "peroxisome"
     ],
+    "loc_predicted": [
+     "peroxisome"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Peroxisomal targeting signal"
+    ],
     "uniprot": "Q10CE4",
     "go_bp_exp": [
      "photorespiration",
      "regulation of photosynthesis",
      "modulation by virus of host process"
     ],
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -1964,7 +2707,10 @@
    "label": "Os04g0106400",
    "species": "Osa",
    "compartments": [
-    "cytosol"
+    {
+     "id": "cytosol",
+     "score": 0.6559
+    }
    ],
    "annotations": {
     "role": "hydroxypyruvate reductase",
@@ -1973,8 +2719,12 @@
     "loc_experimental": [
      "cytosol"
     ],
+    "loc_predicted": [
+     "cytosol"
+    ],
+    "membrane_type": "Soluble",
     "uniprot": "Q7X6P0",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -1982,7 +2732,10 @@
    "label": "Os04g0107200",
    "species": "Osa",
    "compartments": [
-    "cytosol"
+    {
+     "id": "cytosol",
+     "score": 0.6519
+    }
    ],
    "annotations": {
     "role": "hydroxypyruvate reductase",
@@ -1991,8 +2744,12 @@
     "loc_experimental": [
      "cytosol"
     ],
+    "loc_predicted": [
+     "cytosol"
+    ],
+    "membrane_type": "Soluble",
     "uniprot": "Q0JFF8",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -2000,7 +2757,10 @@
    "label": "Os04g0107300",
    "species": "Osa",
    "compartments": [
-    "cytosol"
+    {
+     "id": "cytosol",
+     "score": 0.6796
+    }
    ],
    "annotations": {
     "role": "hydroxypyruvate reductase",
@@ -2009,8 +2769,12 @@
     "loc_experimental": [
      "cytosol"
     ],
+    "loc_predicted": [
+     "cytosol"
+    ],
+    "membrane_type": "Soluble",
     "uniprot": "Q7XRA3",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -2018,7 +2782,10 @@
    "label": "Os04g0107500",
    "species": "Osa",
    "compartments": [
-    "cytosol"
+    {
+     "id": "cytosol",
+     "score": 0.609
+    }
    ],
    "annotations": {
     "role": "hydroxypyruvate reductase",
@@ -2027,8 +2794,15 @@
     "loc_experimental": [
      "cytosol"
     ],
+    "loc_predicted": [
+     "cytosol"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Peroxisomal targeting signal"
+    ],
     "uniprot": "Q7XRA2",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -2036,7 +2810,10 @@
    "label": "BASS1",
    "species": "Osa",
    "compartments": [
-    "chloroplast"
+    {
+     "id": "chloroplast",
+     "score": 0.9809
+    }
    ],
    "annotations": {
     "role": "glycolate transporter",
@@ -2045,8 +2822,15 @@
     "loc_experimental": [
      "chloroplast"
     ],
+    "loc_predicted": [
+     "chloroplast"
+    ],
+    "membrane_type": "Transmembrane",
+    "sorting_signal": [
+     "Chloroplast transit peptide"
+    ],
     "uniprot": "Q7XVB3",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -2054,7 +2838,10 @@
    "label": "Os04g0490800",
    "species": "Osa",
    "compartments": [
-    "chloroplast"
+    {
+     "id": "chloroplast",
+     "score": 0.974
+    }
    ],
    "annotations": {
     "role": "2-phosphoglycolate phosphatase",
@@ -2063,8 +2850,15 @@
     "loc_experimental": [
      "chloroplast"
     ],
+    "loc_predicted": [
+     "chloroplast"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Chloroplast transit peptide"
+    ],
     "uniprot": "Q7X7H3",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -2072,7 +2866,10 @@
    "label": "GLO3",
    "species": "Osa",
    "compartments": [
-    "peroxisome"
+    {
+     "id": "peroxisome",
+     "score": 0.9914
+    }
    ],
    "annotations": {
     "role": "glycolate oxidase",
@@ -2081,8 +2878,15 @@
     "loc_experimental": [
      "peroxisome"
     ],
+    "loc_predicted": [
+     "peroxisome"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Peroxisomal targeting signal"
+    ],
     "uniprot": "Q7FAS1",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -2090,7 +2894,10 @@
    "label": "Os04g0623800",
    "species": "Osa",
    "compartments": [
-    "mitochondrion"
+    {
+     "id": "mitochondrion",
+     "score": 0.9208
+    }
    ],
    "annotations": {
     "role": "glycine decarboxylase T protein",
@@ -2099,8 +2906,15 @@
     "loc_experimental": [
      "mitochondrion"
     ],
+    "loc_predicted": [
+     "mitochondrion"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Mitochondrial transit peptide"
+    ],
     "uniprot": "Q7XPR2",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -2108,7 +2922,10 @@
    "label": "Os04g0658300",
    "species": "Osa",
    "compartments": [
-    "chloroplast"
+    {
+     "id": "chloroplast",
+     "score": 0.9654
+    }
    ],
    "annotations": {
     "role": "rubisco activase",
@@ -2117,8 +2934,15 @@
     "loc_experimental": [
      "chloroplast"
     ],
+    "loc_predicted": [
+     "chloroplast"
+    ],
+    "membrane_type": "Peripheral|Soluble",
+    "sorting_signal": [
+     "Chloroplast transit peptide"
+    ],
     "uniprot": "Q7XN85",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -2126,7 +2950,10 @@
    "label": "GLN2",
    "species": "Osa",
    "compartments": [
-    "chloroplast"
+    {
+     "id": "chloroplast",
+     "score": 0.973
+    }
    ],
    "annotations": {
     "role": "glutamine synthetase",
@@ -2135,20 +2962,37 @@
     "loc_experimental": [
      "chloroplast"
     ],
+    "loc_predicted": [
+     "chloroplast"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Chloroplast transit peptide"
+    ],
     "uniprot": "P14655",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
    "id": "Os06g0611900",
    "label": "Os06g0611900",
    "species": "Osa",
+   "compartments": [
+    {
+     "id": "cytosol",
+     "score": 0.641
+    }
+   ],
    "annotations": {
     "role": "glycine decarboxylase P protein",
     "orthogroup": "ORTHO05M004904",
     "localisation_source": "none",
+    "loc_predicted": [
+     "cytosol"
+    ],
+    "membrane_type": "Soluble",
     "uniprot": "A0A0P0WYK7",
-    "compartment_source": "none"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -2156,8 +3000,14 @@
    "label": "CATB",
    "species": "Osa",
    "compartments": [
-    "peroxisome",
-    "plasma_membrane"
+    {
+     "id": "peroxisome",
+     "score": 0.9908
+    },
+    {
+     "id": "cytosol",
+     "score": 0.638
+    }
    ],
    "annotations": {
     "role": "catalase",
@@ -2166,6 +3016,14 @@
     "loc_experimental": [
      "peroxisome",
      "plasma_membrane"
+    ],
+    "loc_predicted": [
+     "peroxisome",
+     "cytosol"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Peroxisomal targeting signal"
     ],
     "uniprot": "Q0D9C4",
     "go_bp_exp": [
@@ -2180,7 +3038,7 @@
      "regulation of cellular response to heat",
      "response to salt"
     ],
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -2188,7 +3046,10 @@
    "label": "Os07g0108300",
    "species": "Osa",
    "compartments": [
-    "peroxisome"
+    {
+     "id": "peroxisome",
+     "score": 0.7479
+    }
    ],
    "annotations": {
     "role": "glutamate:glyoxylate aminotransferase",
@@ -2197,8 +3058,15 @@
     "loc_experimental": [
      "peroxisome"
     ],
+    "loc_predicted": [
+     "peroxisome"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Peroxisomal targeting signal"
+    ],
     "uniprot": "Q69UU3",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -2206,7 +3074,10 @@
    "label": "GLO5",
    "species": "Osa",
    "compartments": [
-    "peroxisome"
+    {
+     "id": "peroxisome",
+     "score": 0.9933
+    }
    ],
    "annotations": {
     "role": "glycolate oxidase",
@@ -2215,20 +3086,45 @@
     "loc_experimental": [
      "peroxisome"
     ],
+    "loc_predicted": [
+     "peroxisome"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Peroxisomal targeting signal"
+    ],
     "uniprot": "Q6YT73",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
    "id": "Os07g0597500",
    "label": "Os07g0597500",
    "species": "Osa",
+   "compartments": [
+    {
+     "id": "cytosol",
+     "score": 0.6939
+    },
+    {
+     "id": "nucleus",
+     "score": 0.5899
+    }
+   ],
    "annotations": {
     "role": "hydroxypyruvate reductase",
     "orthogroup": "ORTHO05M000611",
     "localisation_source": "none",
+    "loc_predicted": [
+     "cytosol",
+     "nucleus"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Nuclear localization signal"
+    ],
     "uniprot": "A0A0P0X8A3",
-    "compartment_source": "none"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -2236,7 +3132,10 @@
    "label": "GLO5",
    "species": "Osa",
    "compartments": [
-    "peroxisome"
+    {
+     "id": "peroxisome",
+     "score": 0.9973
+    }
    ],
    "annotations": {
     "role": "glycolate oxidase",
@@ -2245,8 +3144,15 @@
     "loc_experimental": [
      "peroxisome"
     ],
+    "loc_predicted": [
+     "peroxisome"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Peroxisomal targeting signal"
+    ],
     "uniprot": "Q6YT73",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -2254,7 +3160,10 @@
    "label": "GLU",
    "species": "Osa",
    "compartments": [
-    "chloroplast"
+    {
+     "id": "chloroplast",
+     "score": 0.9417
+    }
    ],
    "annotations": {
     "role": "ferredoxin-dependent glutamate synthase",
@@ -2263,20 +3172,40 @@
     "loc_experimental": [
      "chloroplast"
     ],
+    "loc_predicted": [
+     "chloroplast"
+    ],
+    "membrane_type": "Peripheral|Soluble",
+    "sorting_signal": [
+     "Chloroplast transit peptide"
+    ],
     "uniprot": "Q69RJ0",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
    "id": "Os08g0445500",
    "label": "Os08g0445500",
    "species": "Osa",
+   "compartments": [
+    {
+     "id": "cytosol",
+     "score": 0.6265
+    }
+   ],
    "annotations": {
     "role": "hydroxypyruvate reductase",
     "orthogroup": "ORTHO05M000611",
     "localisation_source": "none",
+    "loc_predicted": [
+     "cytosol"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Nuclear localization signal"
+    ],
     "uniprot": "A0A0P0XGH5",
-    "compartment_source": "none"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -2284,7 +3213,10 @@
    "label": "Os08g0481800",
    "species": "Osa",
    "compartments": [
-    "chloroplast"
+    {
+     "id": "plasma_membrane",
+     "score": 0.5585
+    }
    ],
    "annotations": {
     "role": "dicarboxylate transporter",
@@ -2293,8 +3225,15 @@
     "loc_experimental": [
      "chloroplast"
     ],
+    "loc_predicted": [
+     "plasma_membrane"
+    ],
+    "membrane_type": "Transmembrane",
+    "sorting_signal": [
+     "Transmembrane domain"
+    ],
     "uniprot": "Q0J4Y5",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -2302,7 +3241,10 @@
    "label": "Os08g0502700",
    "species": "Osa",
    "compartments": [
-    "peroxisome"
+    {
+     "id": "peroxisome",
+     "score": 0.9833
+    }
    ],
    "annotations": {
     "role": "serine:glyoxylate aminotransferase",
@@ -2311,8 +3253,15 @@
     "loc_experimental": [
      "peroxisome"
     ],
+    "loc_predicted": [
+     "peroxisome"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Peroxisomal targeting signal"
+    ],
     "uniprot": "Q6ZFI6",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -2320,7 +3269,10 @@
    "label": "Os09g0261300",
    "species": "Osa",
    "compartments": [
-    "chloroplast"
+    {
+     "id": "cytosol",
+     "score": 0.8321
+    }
    ],
    "annotations": {
     "role": "2-phosphoglycolate phosphatase",
@@ -2329,8 +3281,15 @@
     "loc_experimental": [
      "chloroplast"
     ],
+    "loc_predicted": [
+     "cytosol"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Nuclear export signal"
+    ],
     "uniprot": "Q6EP66",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -2338,7 +3297,10 @@
    "label": "Os09g0469950",
    "species": "Osa",
    "compartments": [
-    "chloroplast"
+    {
+     "id": "chloroplast",
+     "score": 0.9496
+    }
    ],
    "annotations": {
     "role": "dicarboxylate transporter",
@@ -2347,8 +3309,15 @@
     "loc_experimental": [
      "chloroplast"
     ],
+    "loc_predicted": [
+     "chloroplast"
+    ],
+    "membrane_type": "Transmembrane",
+    "sorting_signal": [
+     "Chloroplast transit peptide"
+    ],
     "uniprot": "A0A0N7KQY9",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -2356,7 +3325,10 @@
    "label": "Os09g0470000",
    "species": "Osa",
    "compartments": [
-    "chloroplast"
+    {
+     "id": "er",
+     "score": 0.4642
+    }
    ],
    "annotations": {
     "role": "dicarboxylate transporter",
@@ -2365,8 +3337,12 @@
     "loc_experimental": [
      "chloroplast"
     ],
+    "loc_predicted": [
+     "er"
+    ],
+    "membrane_type": "Transmembrane",
     "uniprot": "Q0J116",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -2374,7 +3350,10 @@
    "label": "BASS5",
    "species": "Osa",
    "compartments": [
-    "chloroplast"
+    {
+     "id": "chloroplast",
+     "score": 0.9783
+    }
    ],
    "annotations": {
     "role": "glycolate transporter",
@@ -2383,8 +3362,15 @@
     "loc_experimental": [
      "chloroplast"
     ],
+    "loc_predicted": [
+     "chloroplast"
+    ],
+    "membrane_type": "Transmembrane",
+    "sorting_signal": [
+     "Chloroplast transit peptide"
+    ],
     "uniprot": "Q650U0",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -2392,8 +3378,10 @@
    "label": "GDCSH",
    "species": "Osa",
    "compartments": [
-    "mitochondrion",
-    "cytosol"
+    {
+     "id": "mitochondrion",
+     "score": 0.9437
+    }
    ],
    "annotations": {
     "role": "glycine decarboxylase H protein",
@@ -2403,8 +3391,15 @@
      "mitochondrion",
      "cytosol"
     ],
+    "loc_predicted": [
+     "mitochondrion"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Mitochondrial transit peptide"
+    ],
     "uniprot": "A3C6G9",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -2412,7 +3407,10 @@
    "label": "Os10g0573700",
    "species": "Osa",
    "compartments": [
-    "mitochondrion"
+    {
+     "id": "mitochondrion",
+     "score": 0.8538
+    }
    ],
    "annotations": {
     "role": "mitochondrial carrier",
@@ -2421,8 +3419,12 @@
     "loc_experimental": [
      "mitochondrion"
     ],
+    "loc_predicted": [
+     "mitochondrion"
+    ],
+    "membrane_type": "Transmembrane",
     "uniprot": "Q7XBY4",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -2430,7 +3432,10 @@
    "label": "Os10g0573800",
    "species": "Osa",
    "compartments": [
-    "mitochondrion"
+    {
+     "id": "mitochondrion",
+     "score": 0.8973
+    }
    ],
    "annotations": {
     "role": "mitochondrial carrier",
@@ -2439,20 +3444,40 @@
     "loc_experimental": [
      "mitochondrion"
     ],
+    "loc_predicted": [
+     "mitochondrion"
+    ],
+    "membrane_type": "Transmembrane",
+    "sorting_signal": [
+     "Transmembrane domain"
+    ],
     "uniprot": "A3C7K0",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
    "id": "Os11g0229100",
    "label": "Os11g0229100",
    "species": "Osa",
+   "compartments": [
+    {
+     "id": "cytosol",
+     "score": 0.5936
+    }
+   ],
    "annotations": {
     "role": "hydroxypyruvate reductase",
     "orthogroup": "ORTHO05M000611",
     "localisation_source": "none",
+    "loc_predicted": [
+     "cytosol"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Nuclear localization signal"
+    ],
     "uniprot": "A0A0P0Y0R1",
-    "compartment_source": "none"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -2460,7 +3485,10 @@
    "label": "Os11g0423800",
    "species": "Osa",
    "compartments": [
-    "mitochondrion"
+    {
+     "id": "mitochondrion",
+     "score": 0.9161
+    }
    ],
    "annotations": {
     "role": "mitochondrial carrier",
@@ -2469,8 +3497,16 @@
     "loc_experimental": [
      "mitochondrion"
     ],
+    "loc_predicted": [
+     "mitochondrion"
+    ],
+    "membrane_type": "Transmembrane",
+    "sorting_signal": [
+     "Transmembrane domain",
+     "Mitochondrial transit peptide"
+    ],
     "uniprot": "A0A0P0Y1K6",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -2478,7 +3514,10 @@
    "label": "Os11g0707050",
    "species": "Osa",
    "compartments": [
-    "chloroplast"
+    {
+     "id": "extracellular",
+     "score": 0.9569
+    }
    ],
    "annotations": {
     "role": "rubisco activase",
@@ -2487,8 +3526,15 @@
     "loc_experimental": [
      "chloroplast"
     ],
+    "loc_predicted": [
+     "extracellular"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Signal peptide"
+    ],
     "uniprot": "A0A0N7KTE8",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -2496,7 +3542,10 @@
    "label": "Os12g0170300",
    "species": "Osa",
    "compartments": [
-    "chloroplast"
+    {
+     "id": "chloroplast",
+     "score": 0.8518
+    }
    ],
    "annotations": {
     "role": "glycolate transporter",
@@ -2505,8 +3554,12 @@
     "loc_experimental": [
      "chloroplast"
     ],
+    "loc_predicted": [
+     "chloroplast"
+    ],
+    "membrane_type": "Transmembrane",
     "uniprot": "A0A0N7KTM9",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -2514,7 +3567,10 @@
    "label": "RBCS",
    "species": "Osa",
    "compartments": [
-    "chloroplast"
+    {
+     "id": "chloroplast",
+     "score": 0.9963
+    }
    ],
    "annotations": {
     "role": "rubisco small subunit",
@@ -2523,20 +3579,41 @@
     "loc_experimental": [
      "chloroplast"
     ],
+    "loc_predicted": [
+     "chloroplast"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Chloroplast transit peptide"
+    ],
     "uniprot": "Q0INY7",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
    "id": "Os12g0291200",
    "label": "Os12g0291200",
    "species": "Osa",
+   "compartments": [
+    {
+     "id": "chloroplast",
+     "score": 0.9986
+    }
+   ],
    "annotations": {
     "role": "rubisco small subunit",
     "orthogroup": "ORTHO05M000848",
     "localisation_source": "none",
+    "loc_predicted": [
+     "chloroplast"
+    ],
+    "membrane_type": "Peripheral|Soluble",
+    "sorting_signal": [
+     "Chloroplast transit peptide",
+     "Thylakoid luminal transit peptide"
+    ],
     "uniprot": "A0A0P0Y9S5",
-    "compartment_source": "none"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -2544,7 +3621,10 @@
    "label": "RBCS1",
    "species": "Osa",
    "compartments": [
-    "chloroplast"
+    {
+     "id": "chloroplast",
+     "score": 0.9965
+    }
    ],
    "annotations": {
     "role": "rubisco small subunit",
@@ -2553,8 +3633,15 @@
     "loc_experimental": [
      "chloroplast"
     ],
+    "loc_predicted": [
+     "chloroplast"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Chloroplast transit peptide"
+    ],
     "uniprot": "P18566",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -2562,7 +3649,10 @@
    "label": "RBCS",
    "species": "Osa",
    "compartments": [
-    "chloroplast"
+    {
+     "id": "chloroplast",
+     "score": 0.9958
+    }
    ],
    "annotations": {
     "role": "rubisco small subunit",
@@ -2571,20 +3661,37 @@
     "loc_experimental": [
      "chloroplast"
     ],
+    "loc_predicted": [
+     "chloroplast"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Chloroplast transit peptide"
+    ],
     "uniprot": "Q0INY7",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
    "id": "Os12g0420000",
    "label": "Os12g0420000",
    "species": "Osa",
+   "compartments": [
+    {
+     "id": "chloroplast",
+     "score": 0.8767
+    }
+   ],
    "annotations": {
     "role": "2-phosphoglycolate phosphatase",
     "orthogroup": "ORTHO05M002800",
     "localisation_source": "none",
+    "loc_predicted": [
+     "chloroplast"
+    ],
+    "membrane_type": "Soluble",
     "uniprot": "A0A0P0Y9D9",
-    "compartment_source": "none"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -2592,7 +3699,10 @@
    "label": "Os12g0515400",
    "species": "Osa",
    "compartments": [
-    "chloroplast"
+    {
+     "id": "chloroplast",
+     "score": 0.9267
+    }
    ],
    "annotations": {
     "role": "dicarboxylate transporter",
@@ -2601,8 +3711,15 @@
     "loc_experimental": [
      "chloroplast"
     ],
+    "loc_predicted": [
+     "chloroplast"
+    ],
+    "membrane_type": "Transmembrane",
+    "sorting_signal": [
+     "Chloroplast transit peptide"
+    ],
     "uniprot": "Q2QPW3",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -2610,7 +3727,10 @@
    "label": "LOC542230",
    "species": "Zma",
    "compartments": [
-    "peroxisome"
+    {
+     "id": "peroxisome",
+     "score": 0.9983
+    }
    ],
    "annotations": {
     "role": "catalase",
@@ -2619,36 +3739,69 @@
     "loc_experimental": [
      "peroxisome"
     ],
+    "loc_predicted": [
+     "peroxisome"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Peroxisomal targeting signal"
+    ],
     "uniprot": "A0A1D6JMR5",
     "go_bp_exp": [
      "response to reactive oxygen species",
      "response to xenobiotic stimulus",
      "response to auxin"
     ],
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
    "id": "Zm00001eb009090",
    "label": "Zm00001eb009090",
    "species": "Zma",
+   "compartments": [
+    {
+     "id": "cytosol",
+     "score": 0.8626
+    }
+   ],
    "annotations": {
     "role": "glutamine synthetase",
     "orthogroup": "ORTHO05M000894",
     "localisation_source": "none",
+    "loc_predicted": [
+     "cytosol"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Nuclear export signal"
+    ],
     "uniprot": "A0A1D6JTN6",
-    "compartment_source": "none"
+    "compartment_source": "deeploc"
    }
   },
   {
    "id": "Zm00001eb024460",
    "label": "Zm00001eb024460",
    "species": "Zma",
+   "compartments": [
+    {
+     "id": "mitochondrion",
+     "score": 0.8772
+    }
+   ],
    "annotations": {
     "role": "mitochondrial carrier",
     "orthogroup": "ORTHO05M001101",
     "localisation_source": "none",
-    "compartment_source": "none"
+    "loc_predicted": [
+     "mitochondrion"
+    ],
+    "membrane_type": "Transmembrane",
+    "sorting_signal": [
+     "Transmembrane domain"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -2656,7 +3809,10 @@
    "label": "Zm00001eb025140",
    "species": "Zma",
    "compartments": [
-    "chloroplast"
+    {
+     "id": "chloroplast",
+     "score": 0.9804
+    }
    ],
    "annotations": {
     "role": "glycolate/glycerate transporter",
@@ -2665,32 +3821,56 @@
     "loc_experimental": [
      "chloroplast"
     ],
+    "loc_predicted": [
+     "chloroplast"
+    ],
+    "membrane_type": "Transmembrane",
     "uniprot": "C0PDS1",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
    "id": "Zm00001eb025160",
    "label": "Zm00001eb025160",
    "species": "Zma",
+   "compartments": [
+    {
+     "id": "chloroplast",
+     "score": 0.9699
+    }
+   ],
    "annotations": {
     "role": "glycolate/glycerate transporter",
     "orthogroup": "ORTHO05M005474",
     "localisation_source": "none",
+    "loc_predicted": [
+     "chloroplast"
+    ],
+    "membrane_type": "Transmembrane",
     "uniprot": "A0A1D6KA63",
-    "compartment_source": "none"
+    "compartment_source": "deeploc"
    }
   },
   {
    "id": "Zm00001eb025960",
    "label": "Zm00001eb025960",
    "species": "Zma",
+   "compartments": [
+    {
+     "id": "mitochondrion",
+     "score": 0.5036
+    }
+   ],
    "annotations": {
     "role": "glycine decarboxylase H protein",
     "orthogroup": "ORTHO05M002427",
     "localisation_source": "none",
+    "loc_predicted": [
+     "mitochondrion"
+    ],
+    "membrane_type": "Transmembrane",
     "uniprot": "A0A1X7YEC2",
-    "compartment_source": "none"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -2698,7 +3878,10 @@
    "label": "LOC100281069",
    "species": "Zma",
    "compartments": [
-    "cytosol"
+    {
+     "id": "cytosol",
+     "score": 0.7448
+    }
    ],
    "annotations": {
     "role": "hydroxypyruvate reductase",
@@ -2707,8 +3890,15 @@
     "loc_experimental": [
      "cytosol"
     ],
+    "loc_predicted": [
+     "cytosol"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Peroxisomal targeting signal"
+    ],
     "uniprot": "A0A1D6KCW2",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -2716,7 +3906,10 @@
    "label": "ZmpDCT2",
    "species": "Zma",
    "compartments": [
-    "chloroplast"
+    {
+     "id": "chloroplast",
+     "score": 0.8727
+    }
    ],
    "annotations": {
     "role": "dicarboxylate transporter",
@@ -2725,55 +3918,114 @@
     "loc_experimental": [
      "chloroplast"
     ],
+    "loc_predicted": [
+     "chloroplast"
+    ],
+    "membrane_type": "Transmembrane",
+    "sorting_signal": [
+     "Chloroplast transit peptide"
+    ],
     "uniprot": "Q768R3",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
    "id": "Zm00001eb034260",
    "label": "Zm00001eb034260",
    "species": "Zma",
+   "compartments": [
+    {
+     "id": "peroxisome",
+     "score": 0.9811
+    }
+   ],
    "annotations": {
     "role": "serine:glyoxylate aminotransferase",
     "orthogroup": "ORTHO05M005932",
     "localisation_source": "none",
+    "loc_predicted": [
+     "peroxisome"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Peroxisomal targeting signal"
+    ],
     "uniprot": "A0A1D6KIG3",
-    "compartment_source": "none"
+    "compartment_source": "deeploc"
    }
   },
   {
    "id": "Zm00001eb034320",
    "label": "Zm00001eb034320",
    "species": "Zma",
+   "compartments": [
+    {
+     "id": "cytosol",
+     "score": 0.6298
+    }
+   ],
    "annotations": {
     "role": "serine:glyoxylate aminotransferase",
     "orthogroup": "ORTHO05M005932",
     "localisation_source": "none",
-    "compartment_source": "none"
+    "loc_predicted": [
+     "cytosol"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Nuclear localization signal"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
    "id": "Zm00001eb034570",
    "label": "Zm00001eb034570",
    "species": "Zma",
+   "compartments": [
+    {
+     "id": "peroxisome",
+     "score": 0.9802
+    }
+   ],
    "annotations": {
     "role": "serine:glyoxylate aminotransferase",
     "orthogroup": "ORTHO05M005932",
     "localisation_source": "none",
+    "loc_predicted": [
+     "peroxisome"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Peroxisomal targeting signal"
+    ],
     "uniprot": "A0A1D6KIG3",
-    "compartment_source": "none"
+    "compartment_source": "deeploc"
    }
   },
   {
    "id": "Zm00001eb043270",
    "label": "Zm00001eb043270",
    "species": "Zma",
+   "compartments": [
+    {
+     "id": "chloroplast",
+     "score": 0.9704
+    }
+   ],
    "annotations": {
     "role": "glycolate transporter",
     "orthogroup": "ORTHO05M000879",
     "localisation_source": "none",
+    "loc_predicted": [
+     "chloroplast"
+    ],
+    "membrane_type": "Transmembrane",
+    "sorting_signal": [
+     "Peroxisomal targeting signal"
+    ],
     "uniprot": "A0A1D6KQK0",
-    "compartment_source": "none"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -2781,7 +4033,10 @@
    "label": "Zm00001eb043340",
    "species": "Zma",
    "compartments": [
-    "mitochondrion"
+    {
+     "id": "mitochondrion",
+     "score": 0.8733
+    }
    ],
    "annotations": {
     "role": "mitochondrial carrier",
@@ -2790,8 +4045,12 @@
     "loc_experimental": [
      "mitochondrion"
     ],
+    "loc_predicted": [
+     "mitochondrion"
+    ],
+    "membrane_type": "Transmembrane",
     "uniprot": "B4F8D5",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -2799,7 +4058,10 @@
    "label": "Zm00001eb054990",
    "species": "Zma",
    "compartments": [
-    "cytosol"
+    {
+     "id": "cytosol",
+     "score": 0.7933
+    }
    ],
    "annotations": {
     "role": "glutamine synthetase",
@@ -2808,19 +4070,36 @@
     "loc_experimental": [
      "cytosol"
     ],
+    "loc_predicted": [
+     "cytosol"
+    ],
+    "membrane_type": "Soluble",
     "uniprot": "B8A3M0",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
    "id": "Zm00001eb056550",
    "label": "Zm00001eb056550",
    "species": "Zma",
+   "compartments": [
+    {
+     "id": "mitochondrion",
+     "score": 0.8224
+    }
+   ],
    "annotations": {
     "role": "serine hydroxymethyltransferase",
     "orthogroup": "ORTHO05M003881",
     "localisation_source": "none",
-    "compartment_source": "none"
+    "loc_predicted": [
+     "mitochondrion"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Mitochondrial transit peptide"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -2828,7 +4107,10 @@
    "label": "Zm00001eb064870",
    "species": "Zma",
    "compartments": [
-    "chloroplast"
+    {
+     "id": "cytosol",
+     "score": 0.8396
+    }
    ],
    "annotations": {
     "role": "2-phosphoglycolate phosphatase",
@@ -2837,20 +4119,37 @@
     "loc_experimental": [
      "chloroplast"
     ],
+    "loc_predicted": [
+     "cytosol"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Nuclear export signal"
+    ],
     "uniprot": "B4F880",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
    "id": "Zm00001eb067660",
    "label": "Zm00001eb067660",
    "species": "Zma",
+   "compartments": [
+    {
+     "id": "cytosol",
+     "score": 0.5114
+    }
+   ],
    "annotations": {
     "role": "rubisco activase",
     "orthogroup": "ORTHO05M001704",
     "localisation_source": "none",
+    "loc_predicted": [
+     "cytosol"
+    ],
+    "membrane_type": "Peripheral|Soluble",
     "uniprot": "A0A1D6DVG1",
-    "compartment_source": "none"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -2858,7 +4157,10 @@
    "label": "Zm00001eb070250",
    "species": "Zma",
    "compartments": [
-    "mitochondrion"
+    {
+     "id": "mitochondrion",
+     "score": 0.8815
+    }
    ],
    "annotations": {
     "role": "glycine decarboxylase T protein",
@@ -2867,20 +4169,40 @@
     "loc_experimental": [
      "mitochondrion"
     ],
+    "loc_predicted": [
+     "mitochondrion"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Mitochondrial transit peptide"
+    ],
     "uniprot": "B6TQ06",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
    "id": "Zm00001eb070270",
    "label": "Zm00001eb070270",
    "species": "Zma",
+   "compartments": [
+    {
+     "id": "peroxisome",
+     "score": 0.9887
+    }
+   ],
    "annotations": {
     "role": "glycolate oxidase",
     "orthogroup": "ORTHO05M000976",
     "localisation_source": "none",
+    "loc_predicted": [
+     "peroxisome"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Peroxisomal targeting signal"
+    ],
     "uniprot": "A0A1D6DYT6",
-    "compartment_source": "none"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -2888,7 +4210,10 @@
    "label": "LOC100192687",
    "species": "Zma",
    "compartments": [
-    "peroxisome"
+    {
+     "id": "peroxisome",
+     "score": 0.9899
+    }
    ],
    "annotations": {
     "role": "glycolate oxidase",
@@ -2897,8 +4222,15 @@
     "loc_experimental": [
      "peroxisome"
     ],
+    "loc_predicted": [
+     "peroxisome"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Peroxisomal targeting signal"
+    ],
     "uniprot": "A0A1D6DYU9",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -2906,7 +4238,10 @@
    "label": "LOC103646852",
    "species": "Zma",
    "compartments": [
-    "cytosol"
+    {
+     "id": "cytosol",
+     "score": 0.6622
+    }
    ],
    "annotations": {
     "role": "hydroxypyruvate reductase",
@@ -2915,8 +4250,12 @@
     "loc_experimental": [
      "cytosol"
     ],
+    "loc_predicted": [
+     "cytosol"
+    ],
+    "membrane_type": "Soluble",
     "uniprot": "A0A1D6EFG1",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -2924,7 +4263,10 @@
    "label": "LOC100279574",
    "species": "Zma",
    "compartments": [
-    "chloroplast"
+    {
+     "id": "chloroplast",
+     "score": 0.9951
+    }
    ],
    "annotations": {
     "role": "rubisco small subunit",
@@ -2933,8 +4275,15 @@
     "loc_experimental": [
      "chloroplast"
     ],
+    "loc_predicted": [
+     "chloroplast"
+    ],
+    "membrane_type": "Peripheral|Soluble",
+    "sorting_signal": [
+     "Chloroplast transit peptide"
+    ],
     "uniprot": "O24574",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -2942,7 +4291,10 @@
    "label": "Zm00001eb101270",
    "species": "Zma",
    "compartments": [
-    "chloroplast"
+    {
+     "id": "chloroplast",
+     "score": 0.872
+    }
    ],
    "annotations": {
     "role": "dicarboxylate transporter",
@@ -2951,20 +4303,40 @@
     "loc_experimental": [
      "chloroplast"
     ],
+    "loc_predicted": [
+     "chloroplast"
+    ],
+    "membrane_type": "Transmembrane",
+    "sorting_signal": [
+     "Chloroplast transit peptide"
+    ],
     "uniprot": "C0PHG6",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
    "id": "Zm00001eb109300",
    "label": "Zm00001eb109300",
    "species": "Zma",
+   "compartments": [
+    {
+     "id": "peroxisome",
+     "score": 0.9935
+    }
+   ],
    "annotations": {
     "role": "glycolate oxidase",
     "orthogroup": "ORTHO05M000976",
     "localisation_source": "none",
+    "loc_predicted": [
+     "peroxisome"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Peroxisomal targeting signal"
+    ],
     "uniprot": "A0A1D6F1Q0",
-    "compartment_source": "none"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -2972,7 +4344,10 @@
    "label": "LOC100501386",
    "species": "Zma",
    "compartments": [
-    "peroxisome"
+    {
+     "id": "peroxisome",
+     "score": 0.7962
+    }
    ],
    "annotations": {
     "role": "glutamate:glyoxylate aminotransferase",
@@ -2981,8 +4356,15 @@
     "loc_experimental": [
      "peroxisome"
     ],
+    "loc_predicted": [
+     "peroxisome"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Peroxisomal targeting signal"
+    ],
     "uniprot": "A0A1D6FA18",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -2990,7 +4372,10 @@
    "label": "LOC103650140",
    "species": "Zma",
    "compartments": [
-    "mitochondrion"
+    {
+     "id": "mitochondrion",
+     "score": 0.8187
+    }
    ],
    "annotations": {
     "role": "lipoamide dehydrogenase",
@@ -2999,8 +4384,15 @@
     "loc_experimental": [
      "mitochondrion"
     ],
+    "loc_predicted": [
+     "mitochondrion"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Mitochondrial transit peptide"
+    ],
     "uniprot": "A0A1D6MSE3",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -3008,7 +4400,10 @@
    "label": "Zm00001eb139050",
    "species": "Zma",
    "compartments": [
-    "chloroplast"
+    {
+     "id": "chloroplast",
+     "score": 0.5966
+    }
    ],
    "annotations": {
     "role": "glycolate transporter",
@@ -3017,20 +4412,37 @@
     "loc_experimental": [
      "chloroplast"
     ],
+    "loc_predicted": [
+     "chloroplast"
+    ],
+    "membrane_type": "Transmembrane",
     "uniprot": "C0PMF2",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
    "id": "Zm00001eb156570",
    "label": "Zm00001eb156570",
    "species": "Zma",
+   "compartments": [
+    {
+     "id": "cytosol",
+     "score": 0.6255
+    }
+   ],
    "annotations": {
     "role": "glycerate kinase",
     "orthogroup": "ORTHO05M005315",
     "localisation_source": "none",
+    "loc_predicted": [
+     "cytosol"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Peroxisomal targeting signal"
+    ],
     "uniprot": "A0A1D6NFE4",
-    "compartment_source": "none"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -3038,7 +4450,10 @@
    "label": "Zm00001eb164380",
    "species": "Zma",
    "compartments": [
-    "chloroplast"
+    {
+     "id": "chloroplast",
+     "score": 0.9907
+    }
    ],
    "annotations": {
     "role": "rubisco activase",
@@ -3047,8 +4462,15 @@
     "loc_experimental": [
      "chloroplast"
     ],
+    "loc_predicted": [
+     "chloroplast"
+    ],
+    "membrane_type": "Peripheral|Soluble",
+    "sorting_signal": [
+     "Chloroplast transit peptide"
+    ],
     "uniprot": "C0P5X6",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -3056,7 +4478,10 @@
    "label": "RCA1",
    "species": "Zma",
    "compartments": [
-    "chloroplast"
+    {
+     "id": "chloroplast",
+     "score": 0.993
+    }
    ],
    "annotations": {
     "role": "rubisco activase",
@@ -3065,8 +4490,15 @@
     "loc_experimental": [
      "chloroplast"
     ],
+    "loc_predicted": [
+     "chloroplast"
+    ],
+    "membrane_type": "Peripheral|Soluble",
+    "sorting_signal": [
+     "Chloroplast transit peptide"
+    ],
     "uniprot": "Q9ZT00",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -3074,7 +4506,10 @@
    "label": "Zm00001eb190340",
    "species": "Zma",
    "compartments": [
-    "cytosol"
+    {
+     "id": "cytosol",
+     "score": 0.87
+    }
    ],
    "annotations": {
     "role": "glutamine synthetase",
@@ -3083,8 +4518,15 @@
     "loc_experimental": [
      "cytosol"
     ],
+    "loc_predicted": [
+     "cytosol"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Nuclear localization signal"
+    ],
     "uniprot": "C4JAE7",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -3092,7 +4534,10 @@
    "label": "RBCS",
    "species": "Zma",
    "compartments": [
-    "chloroplast"
+    {
+     "id": "chloroplast",
+     "score": 0.9948
+    }
    ],
    "annotations": {
     "role": "rubisco small subunit",
@@ -3101,29 +4546,62 @@
     "loc_experimental": [
      "chloroplast"
     ],
+    "loc_predicted": [
+     "chloroplast"
+    ],
+    "membrane_type": "Peripheral|Soluble",
+    "sorting_signal": [
+     "Chloroplast transit peptide"
+    ],
     "uniprot": "P05348",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
    "id": "Zm00001eb207290",
    "label": "Zm00001eb207290",
    "species": "Zma",
+   "compartments": [
+    {
+     "id": "mitochondrion",
+     "score": 0.9175
+    }
+   ],
    "annotations": {
     "role": "glycine decarboxylase H protein",
     "orthogroup": "ORTHO05M002427",
     "localisation_source": "none",
-    "compartment_source": "none"
+    "loc_predicted": [
+     "mitochondrion"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Mitochondrial transit peptide"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
    "id": "Zm00001eb209570",
    "label": "LOC542370",
    "species": "Zma",
+   "compartments": [
+    {
+     "id": "cytosol",
+     "score": 0.6701
+    }
+   ],
    "annotations": {
     "role": "catalase",
     "orthogroup": "ORTHO05M001960",
     "localisation_source": "none",
+    "loc_predicted": [
+     "cytosol"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Peroxisomal targeting signal"
+    ],
     "uniprot": "K7UGM3",
     "go_bp_exp": [
      "response to reactive oxygen species",
@@ -3132,7 +4610,7 @@
      "cold acclimation",
      "response to auxin"
     ],
-    "compartment_source": "none"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -3140,7 +4618,14 @@
    "label": "Zm00001eb228570",
    "species": "Zma",
    "compartments": [
-    "peroxisome"
+    {
+     "id": "peroxisome",
+     "score": 0.9918
+    },
+    {
+     "id": "cytosol",
+     "score": 0.6307
+    }
    ],
    "annotations": {
     "role": "catalase",
@@ -3148,6 +4633,14 @@
     "localisation_source": "curated",
     "loc_experimental": [
      "peroxisome"
+    ],
+    "loc_predicted": [
+     "peroxisome",
+     "cytosol"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Peroxisomal targeting signal"
     ],
     "uniprot": "B6UHU1",
     "go_bp_exp": [
@@ -3157,66 +4650,128 @@
      "cold acclimation",
      "response to auxin"
     ],
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
    "id": "Zm00001eb229250",
    "label": "Zm00001eb229250",
    "species": "Zma",
+   "compartments": [
+    {
+     "id": "cytosol",
+     "score": 0.7656
+    }
+   ],
    "annotations": {
     "role": "hydroxypyruvate reductase",
     "orthogroup": "ORTHO05M007543",
     "localisation_source": "none",
+    "loc_predicted": [
+     "cytosol"
+    ],
+    "membrane_type": "Soluble",
     "uniprot": "A0A1D6GXQ6",
-    "compartment_source": "none"
+    "compartment_source": "deeploc"
    }
   },
   {
    "id": "Zm00001eb233090",
    "label": "Zm00001eb233090",
    "species": "Zma",
+   "compartments": [
+    {
+     "id": "mitochondrion",
+     "score": 0.9218
+    }
+   ],
    "annotations": {
     "role": "glycine decarboxylase H protein",
     "orthogroup": "ORTHO05M002427",
     "localisation_source": "none",
+    "loc_predicted": [
+     "mitochondrion"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Mitochondrial transit peptide"
+    ],
     "uniprot": "A0A1D6QSC9",
-    "compartment_source": "none"
+    "compartment_source": "deeploc"
    }
   },
   {
    "id": "Zm00001eb253820",
    "label": "Zm00001eb253820",
    "species": "Zma",
+   "compartments": [
+    {
+     "id": "cytosol",
+     "score": 0.8706
+    }
+   ],
    "annotations": {
     "role": "glutamine synthetase",
     "orthogroup": "ORTHO05M000894",
     "localisation_source": "none",
+    "loc_predicted": [
+     "cytosol"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Nuclear localization signal"
+    ],
     "uniprot": "A0A1D6HJJ4",
-    "compartment_source": "none"
+    "compartment_source": "deeploc"
    }
   },
   {
    "id": "Zm00001eb267390",
    "label": "Zm00001eb267390",
    "species": "Zma",
+   "compartments": [
+    {
+     "id": "chloroplast",
+     "score": 0.9795
+    }
+   ],
    "annotations": {
     "role": "glycerate kinase",
     "orthogroup": "ORTHO05M005315",
     "localisation_source": "none",
+    "loc_predicted": [
+     "chloroplast"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Chloroplast transit peptide"
+    ],
     "uniprot": "A0A1D6LI73",
-    "compartment_source": "none"
+    "compartment_source": "deeploc"
    }
   },
   {
    "id": "Zm00001eb298440",
    "label": "Zm00001eb298440",
    "species": "Zma",
+   "compartments": [
+    {
+     "id": "peroxisome",
+     "score": 0.9325
+    }
+   ],
    "annotations": {
     "role": "glutamate:glyoxylate aminotransferase",
     "orthogroup": "ORTHO05M006763",
     "localisation_source": "none",
-    "compartment_source": "none"
+    "loc_predicted": [
+     "peroxisome"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Peroxisomal targeting signal"
+    ],
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -3224,7 +4779,10 @@
    "label": "Zm00001eb299920",
    "species": "Zma",
    "compartments": [
-    "cytosol"
+    {
+     "id": "cytosol",
+     "score": 0.6866
+    }
    ],
    "annotations": {
     "role": "hydroxypyruvate reductase",
@@ -3233,44 +4791,84 @@
     "loc_experimental": [
      "cytosol"
     ],
+    "loc_predicted": [
+     "cytosol"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Peroxisomal targeting signal"
+    ],
     "uniprot": "B4FA28",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
    "id": "Zm00001eb300130",
    "label": "Zm00001eb300130",
    "species": "Zma",
+   "compartments": [
+    {
+     "id": "cytosol",
+     "score": 0.6959
+    }
+   ],
    "annotations": {
     "role": "glycolate oxidase",
     "orthogroup": "ORTHO05M000976",
     "localisation_source": "none",
+    "loc_predicted": [
+     "cytosol"
+    ],
+    "membrane_type": "Soluble",
     "uniprot": "A0A1D6HSJ1",
-    "compartment_source": "none"
+    "compartment_source": "deeploc"
    }
   },
   {
    "id": "Zm00001eb318760",
    "label": "Zm00001eb318760",
    "species": "Zma",
+   "compartments": [
+    {
+     "id": "chloroplast",
+     "score": 0.9837
+    }
+   ],
    "annotations": {
     "role": "glycolate transporter",
     "orthogroup": "ORTHO05M000879",
     "localisation_source": "none",
+    "loc_predicted": [
+     "chloroplast"
+    ],
+    "membrane_type": "Transmembrane",
     "uniprot": "A0A1D6HD92",
-    "compartment_source": "none"
+    "compartment_source": "deeploc"
    }
   },
   {
    "id": "Zm00001eb329710",
    "label": "Zm00001eb329710",
    "species": "Zma",
+   "compartments": [
+    {
+     "id": "chloroplast",
+     "score": 0.9275
+    }
+   ],
    "annotations": {
     "role": "ferredoxin-dependent glutamate synthase",
     "orthogroup": "ORTHO05M004357",
     "localisation_source": "none",
+    "loc_predicted": [
+     "chloroplast"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Chloroplast transit peptide"
+    ],
     "uniprot": "A0A1D6IM18",
-    "compartment_source": "none"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -3278,7 +4876,10 @@
    "label": "Zm00001eb338070",
    "species": "Zma",
    "compartments": [
-    "cytosol"
+    {
+     "id": "cytosol",
+     "score": 0.6299
+    }
    ],
    "annotations": {
     "role": "hydroxypyruvate reductase",
@@ -3287,8 +4888,12 @@
     "loc_experimental": [
      "cytosol"
     ],
+    "loc_predicted": [
+     "cytosol"
+    ],
+    "membrane_type": "Soluble",
     "uniprot": "B6SLR7",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -3296,7 +4901,10 @@
    "label": "Zm00001eb338980",
    "species": "Zma",
    "compartments": [
-    "mitochondrion"
+    {
+     "id": "mitochondrion",
+     "score": 0.8524
+    }
    ],
    "annotations": {
     "role": "mitochondrial carrier",
@@ -3305,8 +4913,15 @@
     "loc_experimental": [
      "mitochondrion"
     ],
+    "loc_predicted": [
+     "mitochondrion"
+    ],
+    "membrane_type": "Transmembrane",
+    "sorting_signal": [
+     "Mitochondrial transit peptide"
+    ],
     "uniprot": "B4FWV8",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -3314,7 +4929,10 @@
    "label": "LOC100501719",
    "species": "Zma",
    "compartments": [
-    "mitochondrion"
+    {
+     "id": "cytosol",
+     "score": 0.8029
+    }
    ],
    "annotations": {
     "role": "lipoamide dehydrogenase",
@@ -3323,44 +4941,90 @@
     "loc_experimental": [
      "mitochondrion"
     ],
+    "loc_predicted": [
+     "cytosol"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Nuclear export signal"
+    ],
     "uniprot": "K7US39",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
    "id": "Zm00001eb345190",
    "label": "Zm00001eb345190",
    "species": "Zma",
+   "compartments": [
+    {
+     "id": "chloroplast",
+     "score": 0.573
+    }
+   ],
    "annotations": {
     "role": "serine hydroxymethyltransferase",
     "orthogroup": "ORTHO05M003881",
     "localisation_source": "none",
+    "loc_predicted": [
+     "chloroplast"
+    ],
+    "membrane_type": "Soluble",
     "uniprot": "A0A1D6FLE8",
-    "compartment_source": "none"
+    "compartment_source": "deeploc"
    }
   },
   {
    "id": "Zm00001eb391290",
    "label": "Zm00001eb391290",
    "species": "Zma",
+   "compartments": [
+    {
+     "id": "cytosol",
+     "score": 0.7754
+    },
+    {
+     "id": "nucleus",
+     "score": 0.6031
+    }
+   ],
    "annotations": {
     "role": "glycine decarboxylase H protein",
     "orthogroup": "ORTHO05M002427",
     "localisation_source": "none",
+    "loc_predicted": [
+     "cytosol",
+     "nucleus"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Nuclear localization signal",
+     "Nuclear export signal"
+    ],
     "uniprot": "A0A1D6HUY3",
-    "compartment_source": "none"
+    "compartment_source": "deeploc"
    }
   },
   {
    "id": "Zm00001eb399860",
    "label": "Zm00001eb399860",
    "species": "Zma",
+   "compartments": [
+    {
+     "id": "cytosol",
+     "score": 0.6173
+    }
+   ],
    "annotations": {
     "role": "glutamine synthetase",
     "orthogroup": "ORTHO05M000894",
     "localisation_source": "none",
+    "loc_predicted": [
+     "cytosol"
+    ],
+    "membrane_type": "Soluble",
     "uniprot": "A0A1D6PGQ1",
-    "compartment_source": "none"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -3368,7 +5032,10 @@
    "label": "LOC541946",
    "species": "Zma",
    "compartments": [
-    "mitochondrion"
+    {
+     "id": "mitochondrion",
+     "score": 0.68
+    }
    ],
    "annotations": {
     "role": "glycine decarboxylase P protein",
@@ -3377,20 +5044,40 @@
     "loc_experimental": [
      "mitochondrion"
     ],
+    "loc_predicted": [
+     "mitochondrion"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Mitochondrial transit peptide"
+    ],
     "uniprot": "K7TIN2",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
    "id": "Zm00001eb409090",
    "label": "Zm00001eb409090",
    "species": "Zma",
+   "compartments": [
+    {
+     "id": "mitochondrion",
+     "score": 0.9229
+    }
+   ],
    "annotations": {
     "role": "glycine decarboxylase H protein",
     "orthogroup": "ORTHO05M002427",
     "localisation_source": "none",
+    "loc_predicted": [
+     "mitochondrion"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Mitochondrial transit peptide"
+    ],
     "uniprot": "A0A1D6IUW7",
-    "compartment_source": "none"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -3398,7 +5085,10 @@
    "label": "ZmpOMT1",
    "species": "Zma",
    "compartments": [
-    "chloroplast"
+    {
+     "id": "chloroplast",
+     "score": 0.9613
+    }
    ],
    "annotations": {
     "role": "dicarboxylate transporter",
@@ -3407,44 +5097,84 @@
     "loc_experimental": [
      "chloroplast"
     ],
+    "loc_predicted": [
+     "chloroplast"
+    ],
+    "membrane_type": "Transmembrane",
+    "sorting_signal": [
+     "Chloroplast transit peptide"
+    ],
     "uniprot": "Q768R5",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   },
   {
    "id": "Zm00001eb418650",
    "label": "LOC100280398",
    "species": "Zma",
+   "compartments": [
+    {
+     "id": "cytosol",
+     "score": 0.5391
+    }
+   ],
    "annotations": {
     "role": "hydroxypyruvate reductase",
     "orthogroup": "ORTHO05M000611",
     "localisation_source": "none",
+    "loc_predicted": [
+     "cytosol"
+    ],
+    "membrane_type": "Soluble",
     "uniprot": "A0A1D6J2N4",
-    "compartment_source": "none"
+    "compartment_source": "deeploc"
    }
   },
   {
    "id": "Zm00001eb418680",
    "label": "Zm00001eb418680",
    "species": "Zma",
+   "compartments": [
+    {
+     "id": "cytosol",
+     "score": 0.5899
+    }
+   ],
    "annotations": {
     "role": "hydroxypyruvate reductase",
     "orthogroup": "ORTHO05M000611",
     "localisation_source": "none",
+    "loc_predicted": [
+     "cytosol"
+    ],
+    "membrane_type": "Soluble",
     "uniprot": "K7U1Y7",
-    "compartment_source": "none"
+    "compartment_source": "deeploc"
    }
   },
   {
    "id": "Zm00001eb425540",
    "label": "Zm00001eb425540",
    "species": "Zma",
+   "compartments": [
+    {
+     "id": "chloroplast",
+     "score": 0.9781
+    }
+   ],
    "annotations": {
     "role": "2-phosphoglycolate phosphatase",
     "orthogroup": "ORTHO05M002800",
     "localisation_source": "none",
+    "loc_predicted": [
+     "chloroplast"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Chloroplast transit peptide"
+    ],
     "uniprot": "A0A1D6J965",
-    "compartment_source": "none"
+    "compartment_source": "deeploc"
    }
   },
   {
@@ -3452,7 +5182,10 @@
    "label": "GLN2",
    "species": "Zma",
    "compartments": [
-    "chloroplast"
+    {
+     "id": "chloroplast",
+     "score": 0.9789
+    }
    ],
    "annotations": {
     "role": "glutamine synthetase",
@@ -3461,8 +5194,15 @@
     "loc_experimental": [
      "chloroplast"
     ],
+    "loc_predicted": [
+     "chloroplast"
+    ],
+    "membrane_type": "Soluble",
+    "sorting_signal": [
+     "Chloroplast transit peptide"
+    ],
     "uniprot": "P25462",
-    "compartment_source": "annotated"
+    "compartment_source": "deeploc"
    }
   }
  ],

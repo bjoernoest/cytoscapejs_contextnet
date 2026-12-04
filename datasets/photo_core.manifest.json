@@ -42,8 +42,8 @@
     },
     "orthogroups": 22,
     "conditions": 0,
-    "withoutCompartment": 39,
-    "multiLocalised": 10,
+    "withoutCompartment": 0,
+    "multiLocalised": 9,
     "withStringId": 165,
     "withAttedId": 151,
     "withExperimentalGoBp": {
@@ -58,9 +58,9 @@
     "none": 39
   },
   "deeploc": {
-    "predicted": 0,
-    "withExperimentalAndPredicted": 0,
-    "experimentalOverlapsPrediction": 0,
+    "predicted": 170,
+    "withExperimentalAndPredicted": 131,
+    "experimentalOverlapsPrediction": 116,
     "note": "DeepLoc 2.1 web server (Accurate, ProtT5), short output; predicted labels are the compartments, their probabilities the shares"
   },
   "orthogroupMembers": [

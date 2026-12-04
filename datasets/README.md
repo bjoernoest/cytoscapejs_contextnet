@@ -6,7 +6,7 @@ built from public sources instead of the synthetic demo generator.
 - `photorespiration.json`: the glycolate pathway across chloroplast, peroxisome, mitochondrion and cytosol.
 - `aba_drought.json`: ABA perception, signalling, biosynthesis and transport, with expression for six conditions.
 - `flowering_time.json`: two organisms (Ath, Osa) with a **trait overlay** (flowering time), for finding connected proteins that lack the annotation.
-- `photo_core.json`: photorespiration rebuilt with the `aba_core` pipeline (PLAZA orthogroups, ATTED-II co-expression and direct STRING evidence as layers; no expression data). Until DeepLoc is run on `raw/photo_core/proteins.fasta`, its compartments are the annotated ones (`compartment_source: annotated`).
+- `photo_core.json`: photorespiration rebuilt with the `aba_core` pipeline (PLAZA orthogroups, ATTED-II co-expression and direct STRING evidence as layers, DeepLoc 2.1 compartments; no expression data).
 - `aba_core.json`: the core ABA module (PYR/PYL – clade A PP2C – SnRK2 – ABF, biosynthesis, transport, channels) in Ath, Osa and Zma, built so that the cross-species comparison is not circular (see below).
 
 The tables below are generated from the JSON (`npx tsx scripts/datasets/summary.ts`); `--check` fails when they, or a manifest, disagree with the data.
