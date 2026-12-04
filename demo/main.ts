@@ -86,15 +86,16 @@ function renderLegend(): void {
   $('legend').innerHTML = parts.join('');
 }
 
+// Live stats use only cheap counts. Crossings compare every pair of edges (seconds on large networks), so they
+// are computed on demand with the "Count crossings" button and cleared whenever the view changes.
 function renderStats(): void {
   const ctx = net.getContext();
   const protein = cy.nodes('.protein, .ogroup').length;
-  const m = net.metrics();
   const ea =
     net.compartmentMode === 'orthogroup-nodes' && $<HTMLSelectElement>('edgeStyle').value === 'merged'
       ? (() => {
           const a = net.edgeAnalysis();
-          return `\npairs ${a.pairs}: conserved ${a.conserved}, partial ${a.partial}, specific ${a.specific}, untestable ${a.untestable}`;
+          return `\npairs ${a.pairs}: recorded in all ${a.conserved}, some ${a.partial}, one ${a.specific}, not comparable ${a.untestable}`;
         })()
       : '';
   $('stats').textContent =
@@ -103,14 +104,24 @@ function renderStats(): void {
           `proteins     ${ctx.stats.totalNodes}`,
           `active       ${ctx.stats.activeNodes}`,
           `linkers      ${ctx.stats.linkerNodes}`,
+          ...(ctx.stats.unmeasuredNodes ? [`unmeasured   ${ctx.stats.unmeasuredNodes}`] : []),
           `visible      ${ctx.stats.visibleNodes}`,
           `edges        ${ctx.stats.visibleEdges} / ${ctx.stats.totalEdges}`,
           `cy nodes     ${protein}`,
-          `crossings    ${m.edgeCrossings}`,
-          `max/compart. ${m.maxNodesPerCompartment}`,
         ].join('\n')
-      : `no context\ncy protein nodes ${protein}\ncrossings    ${m.edgeCrossings}\nmax/compart. ${m.maxNodesPerCompartment}`) + ea;
+      : `no context\ncy nodes     ${protein}`) + ea;
+  $('crossings').textContent = '';
 }
+$('crossBtn').addEventListener('click', () => {
+  $('crossings').textContent = 'counting…';
+  // let the label paint before the (possibly long) count
+  setTimeout(() => {
+    const t0 = performance.now();
+    const m = net.metrics();
+    $('crossings').textContent =
+      `crossings ${m.edgeCrossings}, max per compartment ${m.maxNodesPerCompartment} (${Math.round(performance.now() - t0)} ms)`;
+  }, 20);
+});
 
 function applyContext(): void {
   if (!$<HTMLInputElement>('ctxOn').checked) {
