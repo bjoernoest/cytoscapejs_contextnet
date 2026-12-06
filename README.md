@@ -6,6 +6,10 @@ Cytoscape.js extension that untangles biological-network "hairballs":
 2. **Expression contextualisation** – filter a reference network to what is active in one condition.
 3. **Compartment-aware layout** – `fcose` on the visible sub-graph, with per-state position caching.
 
+<img src="https://raw.githubusercontent.com/bjoernoest/cytoscapejs_contextnet/main/docs/images/demo.jpg" alt="The ContextNet demo: a contextualised three-species network in pie mode" width="760">
+
+<sub>The [demo](https://bjoernoest.github.io/cytoscapejs_contextnet/) on a synthetic three-species network under one condition. The [manual](https://github.com/bjoernoest/cytoscapejs_contextnet/blob/main/docs/MANUAL.md) shows every mode and overlay.</sub>
+
 Input problems that can be repaired (edges to unknown proteins, duplicate interactions, …) are dropped or merged and reported in `net.warnings`; check it after loading. Heavy graph maths (clustering, Steiner trees, enrichment) stays upstream; this package is the presentation layer. See [SPEC.md](./SPEC.md) for the input schema and semantics.
 
 ```ts
@@ -126,7 +130,7 @@ Both respect the active expression context. Proteins without a value of the test
 
 ## Scripts
 
-`npm test` · `npm run test:browser` (Playwright smoke test of the demo) · `npm run lint` · `npm run format:check` · `npm run typecheck` · `npm run build` · `npm run check` (all of these) · `npm run dev` (demo) · `npm run build:demo` · `npx tsx scripts/bench.ts` (scaling benchmark, writes `docs/figures/data/bench.md`) · `npm run figures:capture` then `python3 compose.py` in `docs/figures` (the network figures, captured in Chromium; needs `npx playwright install chromium`)
+`npm test` · `npm run test:browser` (Playwright smoke test of the demo) · `npm run lint` · `npm run format:check` · `npm run typecheck` · `npm run build` · `npm run check` (all of these) · `npm run dev` (demo) · `npm run build:demo` · `npx tsx scripts/bench.ts` (scaling benchmark, writes `docs/figures/data/bench.md`) · `npm run manual:images` (the images in this README and the manual, `docs/images/`, captured in Chromium; needs `npx playwright install chromium`)
 
 ## Continuous integration and releases
 

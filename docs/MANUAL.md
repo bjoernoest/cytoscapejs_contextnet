@@ -146,6 +146,14 @@ Choose with `compartmentMode` at creation or `net.setCompartmentMode(mode)`.
 
 Switching mode clears the layout cache but keeps the active context.
 
+<table>
+<tr><td width="50%" valign="top"><img src="images/mode-pie.webp" alt="<code>pie</code>: one node per protein; slices are compartments, the halo is the species. With fcose, each protein sits in the box of its main compartment." width="400"><br><sub><code>pie</code>: one node per protein; slices are compartments, the halo is the species. With fcose, each protein sits in the box of its main compartment.</sub></td><td width="50%" valign="top"><img src="images/mode-clones.webp" alt="<code>clones</code>: one node per protein and compartment, linked by dashed identity edges." width="400"><br><sub><code>clones</code>: one node per protein and compartment, linked by dashed identity edges.</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="images/mode-bubbles.webp" alt="<code>bubbles</code>: one node per protein; a Bubble Set outlines each compartment." width="400"><br><sub><code>bubbles</code>: one node per protein; a Bubble Set outlines each compartment.</sub></td><td width="50%" valign="top"><img src="images/mode-orthogroups.webp" alt="<code>orthogroups</code>: a dashed box around the members of each orthogroup." width="400"><br><sub><code>orthogroups</code>: a dashed box around the members of each orthogroup.</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="images/mode-orthogroup-nodes.webp" alt="<code>orthogroup-nodes</code>: one node per orthogroup, the pie shows its species; ungrouped proteins are dotted." width="400"><br><sub><code>orthogroup-nodes</code>: one node per orthogroup, the pie shows its species; ungrouped proteins are dotted.</sub></td><td></td></tr>
+</table>
+
+The images in this manual are ContextNet's own PNG export of the demo's synthetic network (110 proteins in three species, six compartments), made with `npm run manual:images`.
+
 ### Compartment hints
 
 In `pie`, `clones`, `orthogroups` and `orthogroup-nodes` modes, `net.setCompartmentHints()` draws a faint territory per compartment behind the nodes. A node in two compartments sits in the overlap.
@@ -160,6 +168,10 @@ net.setCompartmentHints({ style: 'territories', by: 'trait' }); // hints from an
 `by` (default `'compartment'`) is any key from `net.overlayKeys`. It lets the hints and the `setBubbleBy` bubbles show different things, for example territories by compartment with bubbles by trait, or the reverse. Nodes without a value of the key add nothing to the territories, so unannotated nodes stay outside them.
 
 `minFraction` (default 0.2) is the minimum share of a compartment for a node to count as carrying it; 0 includes every compartment. `opacity` (default 0.09) is the fill opacity; 0 draws outlines only. For orthogroup nodes the shares are pooled over the members visible under the current context. Needs `cytoscape-bubblesets`. Not drawn in `bubbles` mode, which already draws compartment bubbles.
+
+<img src="images/hints-territories.webp" alt="Pie nodes over compartment territories" width="560">
+
+<sub><code>setCompartmentHints({ style: 'territories' })</code> with the anchored layout (λ = 0.3): each compartment is a background region, and proteins in two compartments sit near the border.</sub>
 
 ---
 
@@ -199,6 +211,10 @@ Nodes get the data fields `expr`, `ctxColor` and `ctxSize`. The colour scale is 
 
 Nothing is removed from the graph. `clearContext()` restores everything, and positions are kept.
 
+<table>
+<tr><td width="50%" valign="top"><img src="images/context-full.webp" alt="The full reference network (110 proteins)." width="400"><br><sub>The full reference network (110 proteins).</sub></td><td width="50%" valign="top"><img src="images/context-condition.webp" alt="<code>contextualize({ condition: 'drought_1h', threshold: 1, keepLinkers: true })</code>: only the proteins changed at least two-fold, the linkers between them, and their interactions." width="400"><br><sub><code>contextualize({ condition: 'drought_1h', threshold: 1, keepLinkers: true })</code>: only the proteins changed at least two-fold, the linkers between them, and their interactions.</sub></td></tr>
+</table>
+
 `contextualize` returns a `ContextResult` with the `active`, `linkers`, `visibleNodes` and `visibleEdges` sets and a `stats` summary. `net.getContext()` returns the same result later. A Cytoscape `contextualize` event is emitted on every change.
 
 In `orthogroup-nodes` mode a group is shown when any member is. Its pie, size, border colour and edge widths are recomputed from what remains. For log2FC the border shows the strongest change among the shown members (data field `expr`), so an up- and a down-regulated paralog do not cancel to white; a double border (`exprMixed`) marks orthogroups whose active members change in both directions. For abundance the mean is used.
@@ -221,6 +237,10 @@ await net.layout({ scope: 'visible', cache: true, fit: true });
 | `incremental` | `false` | Start from the current positions (fCoSE without randomisation; the anchored layout from each node's position instead of its anchor). Use it when switching conditions: nodes move 2–4× less than with a fresh fCoSE layout. Never cached. |
 
 `net.clearLayoutCache()` forgets the cached positions.
+
+<table>
+<tr><td width="50%" valign="top"><img src="images/layout-fcose.webp" alt="<code>fcose</code>: structure-driven, with a compound box per compartment." width="400"><br><sub><code>fcose</code>: structure-driven, with a compound box per compartment.</sub></td><td width="50%" valign="top"><img src="images/layout-anchored.webp" alt="<code>anchored</code> (fixed centres, λ = 0.3): positions follow the compartment annotations, without boxes." width="400"><br><sub><code>anchored</code> (fixed centres, λ = 0.3): positions follow the compartment annotations, without boxes.</sub></td></tr>
+</table>
 
 ### 6.1 fcose
 
@@ -305,6 +325,10 @@ net.edgeAnalysis();
 
 "Recorded" means present in the input at the analysis cut-off (`CATEGORY_LABELS` and `CATEGORY_NOTE` are exported for your own legends).
 
+<img src="images/species-merged.webp" alt="Orthogroup nodes with merged edges" width="520">
+
+<sub><code>orthogroup-nodes</code> with <code>setEdgeView({ style: 'merged' })</code>: teal edges are recorded in all units, dashed edges in one unit only (green: <i>A. thaliana</i>, magenta: monocots), dotted grey edges are not comparable, and loops are paralog interactions.</sub>
+
 Each merged edge also carries `conservation` (present ÷ testable, or `null`), `present`, `testable`, `count` and `indices` (indices into the original edge list, so you can list the underlying protein pairs).
 
 **Filter** (hides edges, keeps the graph):
@@ -362,6 +386,10 @@ The key `'compartment'` is reserved for the compartments, so keep annotation nam
 - Overlays follow contextualisation: hidden nodes drop out.
 - Independent of the compartment mode. Needs `cytoscape-bubblesets`.
 - Use `getAnnotationGroups()` to build a legend. Colours match the overlays.
+
+<img src="images/overlay-pathway.webp" alt="Bubbles by pathway" width="560">
+
+<sub><code>setBubbleBy('pathway')</code> on pie nodes (anchored layout): one outline per pathway, routed around proteins that are not members.</sub>
 
 ---
 
@@ -468,6 +496,10 @@ npm install
 npm run dev            # http://localhost:5173 by default
 npm run build:demo     # static build in demo-dist/
 ```
+
+The published demo is at https://bjoernoest.github.io/cytoscapejs_contextnet/.
+
+<img src="images/demo.jpg" alt="The demo page" width="760">
 
 The demo uses a synthetic three-species dataset (*A. thaliana*, *O. sativa*, *Z. mays*, with the two grasses grouped as "monocots"). The sidebar offers:
 

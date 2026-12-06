@@ -2,35 +2,17 @@
  * Captures the network figures with ContextNet's own exportPng in headless Chromium (Playwright, the demo page), so
  * every panel is what the package draws: real pies, Bubble Sets and territories. docs/figures/compose.py tiles and
  * letters the panels. Run: `npx tsx scripts/capture-figures.ts`, then `python3 docs/figures/compose.py` in docs/figures.
- * Starts the demo's dev server itself. Layouts use a seeded Math.random (seed 42) and the anchored layout its own seed,
- * so a capture is repeatable for the same data and package version. Output: docs/figures/data/shots/ (not committed).
+ * Starts the demo's dev server itself; repeatable for the same data and package version (scripts/lib/capture.ts).
+ * Output: docs/figures/data/shots/ (not committed). The manual's images come from scripts/capture-manual.ts.
  */
-import { spawn } from 'node:child_process';
-import { mkdirSync, writeFileSync } from 'node:fs';
-import { chromium } from '@playwright/test';
+import { anchored, captureJobs, type Jobs } from './lib/capture';
 
-const PORT = 5192;
 /** Optional filter: `npx tsx scripts/capture-figures.ts fig5 fig8` captures only panels whose name starts with these. */
 const ONLY = process.argv.slice(2);
-const OUT = 'docs/figures/data/shots';
-mkdirSync(OUT, { recursive: true });
 
-type View = {
-  mode?: string;
-  layout?: object;
-  bubbles?: string;
-  minSpecies?: number;
-  hints?: object;
-  context?: object;
-  layers?: string[];
-  edgeStyle?: 'split' | 'merged';
-  /** Bubble Sets avoid set; default 'auto' as in the package. */
-  avoid?: boolean | 'auto';
-};
-const anchored = (strength: number) => ({ algorithm: 'anchored', anchored: { centres: 'fixed', strength, seed: 1 } });
 const territories = { style: 'territories', by: 'compartment' };
 const aba = { threshold: 1, maxP: 0.05, keepLinkers: true, hideIsolated: true, display: 'hide' };
-const JOBS: Record<string, Record<string, View>> = {
+const JOBS: Jobs = {
   photo_core: {
     fig2_pie: { mode: 'pie' },
     fig2_clones: { mode: 'clones' },
@@ -56,64 +38,4 @@ const JOBS: Record<string, Record<string, View>> = {
   },
 };
 
-const server = spawn('npx', ['vite', '--config', 'vite.demo.config.ts', '--port', String(PORT), '--strictPort'], { stdio: 'ignore' });
-try {
-  for (let i = 0; ; i++) {
-    try {
-      if ((await fetch(`http://localhost:${PORT}`)).ok) break;
-    } catch {
-      /* not up yet */
-    }
-    if (i > 60) throw new Error('dev server did not start');
-    await new Promise((r) => setTimeout(r, 1000));
-  }
-  const browser = await chromium.launch();
-  for (const [dataset, allViews] of Object.entries(JOBS)) {
-    const views = Object.fromEntries(Object.entries(allViews).filter(([name]) => !ONLY.length || ONLY.some((p) => name.startsWith(p))));
-    if (!Object.keys(views).length) continue;
-    const page = await browser.newPage({ viewport: { width: 1500, height: 950 } });
-    // tsx/esbuild wraps named functions in __name(); evaluated code runs in the page, which lacks the helper
-    await page.addInitScript(() => {
-      (globalThis as any).__name = (f: unknown) => f;
-    });
-    await page.goto(`http://localhost:${PORT}/?data=${dataset}`);
-    await page.waitForFunction(() => (window as any).net && (window as any).cy.nodes().length > 0);
-    for (const [name, view] of Object.entries(views)) {
-      const { png } = await page.evaluate(async (v: View) => {
-        const { net, cy } = window as any;
-        let a = 42; // seeded Math.random (mulberry32) for the fCoSE start
-        Math.random = () => {
-          a = (a + 0x6d2b79f5) >>> 0;
-          let t = a;
-          t = Math.imul(t ^ (t >>> 15), t | 1);
-          t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-        };
-        net.clearContext();
-        net.setBubbleBy(null);
-        net.setCompartmentHints(null);
-        net.setEdgeLayers(v.layers ?? null);
-        net.setCompartmentMode(v.mode ?? 'pie');
-        net.setEdgeView({ style: v.edgeStyle ?? 'split' });
-        if (v.context) net.contextualize(v.context);
-        net.clearLayoutCache();
-        await net.layout({ cache: false, ...(v.layout ?? {}) });
-        if (v.bubbles) net.setBubbleBy(v.bubbles, { minSpecies: v.minSpecies ?? 1, avoid: v.avoid ?? 'auto' });
-        if (v.hints) net.setCompartmentHints(v.hints);
-        cy.fit(cy.elements().not('.ctx-hidden'), 30);
-        await new Promise((r) => setTimeout(r, 1200));
-        const blob: Blob = await net.exportPng({ scale: 2 });
-        const bytes = new Uint8Array(await blob.arrayBuffer());
-        let bin = '';
-        for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
-        return { png: btoa(bin) };
-      }, view);
-      writeFileSync(`${OUT}/${name}.png`, Buffer.from(png, 'base64'));
-      console.log('captured', name);
-    }
-    await page.close();
-  }
-  await browser.close();
-} finally {
-  server.kill();
-}
+await captureJobs(JOBS, 'docs/figures/data/shots', 5192, ONLY);

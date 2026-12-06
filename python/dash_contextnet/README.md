@@ -10,6 +10,10 @@ The package ships one JavaScript bundle with Cytoscape.js, cytoscape-fcose, cyto
 
 Live demo of the JavaScript library: <https://bjoernoest.github.io/cytoscapejs_contextnet/>
 
+<img src="https://raw.githubusercontent.com/bjoernoest/cytoscapejs_contextnet/main/docs/images/mode-bubbles.webp" alt="A ContextNet network in bubbles mode" width="560">
+
+<sub>What the component draws: proteins of three species, with each compartment outlined (<code>compartment_mode='bubbles'</code>).</sub>
+
 ## Minimal app
 
 ```python

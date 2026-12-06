@@ -47,7 +47,8 @@
     "format:check": "prettier --check src test demo scripts *.ts",
     "check": "npm run lint && npm run format:check && npm run typecheck && npm test && npm run build",
     "test:browser": "playwright test",
-    "figures:capture": "tsx scripts/capture-figures.ts"
+    "figures:capture": "tsx scripts/capture-figures.ts",
+    "manual:images": "tsx scripts/capture-manual.ts"
   },
   "peerDependencies": {
     "cytoscape": "^3.30.0",
