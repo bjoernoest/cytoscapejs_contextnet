@@ -103,4 +103,9 @@ def export_result(result, request):
 
 if __name__ == "__main__":
     # DASH_DEBUG=1: Dash dev tools validate every prop the component writes against its prop types.
-    app.run(port=int(sys.argv[1]), debug=os.environ.get("DASH_DEBUG") == "1", use_reloader=False)
+    app.run(
+        port=int(sys.argv[1]),
+        debug=os.environ.get("DASH_DEBUG") == "1",
+        use_reloader=False,
+        dev_tools_hot_reload=False,
+    )

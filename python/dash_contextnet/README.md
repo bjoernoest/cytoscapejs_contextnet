@@ -6,7 +6,7 @@ A [Plotly Dash](https://dash.plotly.com/) component for [ContextNet](https://git
 pip install dash-contextnet
 ```
 
-The package ships one JavaScript bundle with Cytoscape.js, cytoscape-fcose, cytoscape-bubblesets and ContextNet, so nothing else needs to be installed, built or copied into `assets/`. Python ≥ 3.8 and Dash ≥ 2.9.
+The package ships one JavaScript bundle with Cytoscape.js, cytoscape-fcose, cytoscape-bubblesets and ContextNet, so nothing else needs to be installed, built or copied into `assets/`. Python ≥ 3.10 and Dash ≥ 2.9 (tested with 2.9.3 and 4.5.2, React 16, 18 and 19).
 
 Live demo of the JavaScript library: <https://bjoernoest.gitlab.io/cytoscapejs_contextnet/>
 
@@ -114,17 +114,17 @@ def download(result):
 
 ## Development
 
-The component lives in `python/dash_contextnet/` of the ContextNet repository. Building needs Node ≥ 20.19 and Python with `dash` and `pyyaml` installed:
+The component lives in `python/dash_contextnet/` of the ContextNet repository. Building needs Node ≥ 20.19 and a Python environment with `ci/requirements-build.txt` (Dash is pinned there, because the generated `dash_contextnet/ContextNet.py` depends on the generator's version). The scripts in `ci/` are what CI runs:
 
 ```bash
-npm ci --prefix ../..      # the ContextNet library
-npm ci                      # the component's JavaScript dependencies
-npm run build               # library build, webpack bundle, Python class
-pip install -e ".[test]" && playwright install chromium
-pytest
+pip install -r ci/requirements-build.txt
+ci/build.sh     # library, webpack bundle, generated Python class, wheel + sdist in dist/, twine check
+ci/test.sh      # installs dist/*.whl[test] and runs the tests against it (DASH_VERSION=2.9.3 for the oldest Dash)
 ```
 
-`npm run build` also writes `dash_contextnet/THIRD_PARTY_LICENSES.txt` from the modules that end up in the bundle and fails if one of them has a licence other than MIT, ISC, BSD or Apache-2.0.
+`ci/build.sh` fails when the committed generated files (`ContextNet.py`, `_imports_.py`, `metadata.json`, `THIRD_PARTY_LICENSES.txt`) differ from what the build produces; commit them after changing the component. The bundle build writes `THIRD_PARTY_LICENSES.txt` from the modules that end up in the bundle and fails if one of them has a licence other than MIT, ISC, BSD or Apache-2.0.
+
+For quick iterations: `npm run build:js -- --mode development` (seconds instead of about a minute), `pip install -e ".[test]"`, `pytest`.
 
 ## Licence
 

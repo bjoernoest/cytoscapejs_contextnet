@@ -10,7 +10,7 @@ readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE", "dash_contextnet/THIRD_PARTY_LICENSES.txt"]
 authors = [{ name = "Bjoern Oest Hansen" }]
-requires-python = ">=3.8"
+requires-python = ">=3.10"
 dependencies = ["dash>=2.9", "typing_extensions>=4.1"]
 keywords = ["dash", "plotly", "cytoscape", "network", "bioinformatics", "subcellular-localization", "expression"]
 classifiers = [
@@ -48,6 +48,7 @@ include = [
     "dash_contextnet",
     "src",
     "tests",
+    "ci",
     "package.json",
     "package-lock.json",
     "webpack.config.js",

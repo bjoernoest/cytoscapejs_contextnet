@@ -128,6 +128,24 @@ Both respect the active expression context. Proteins without a value of the test
 
 `npm test` · `npm run test:browser` (Playwright smoke test of the demo) · `npm run lint` · `npm run format:check` · `npm run typecheck` · `npm run build` · `npm run check` (all of these) · `npm run dev` (demo) · `npm run build:demo` · `npx tsx scripts/bench.ts` (scaling benchmark, writes `docs/figures/data/bench.md`) · `npm run figures:capture` then `python3 compose.py` in `docs/figures` (the network figures, captured in Chromium; needs `npx playwright install chromium`)
 
+## Continuous integration and releases
+
+`.gitlab-ci.yml` builds and tests the three parts separately (`.github/workflows/ci.yml` runs the same checks on GitHub):
+
+| Part | Jobs | When |
+| --- | --- | --- |
+| Library (`cytoscape-contextnet`, npm) | `library:check` (lint, format, types, unit tests, build on Node 20 and 22), `library:browser` (Playwright smoke test of the demo), `library:datasets` (datasets rebuild byte for byte), `library:package` (`npm pack` artifact) | every pipeline |
+| Demo | `pages` (GitLab Pages) | default branch |
+| Dash component (`dash-contextnet`, PyPI) | `dash:build` (bundle, wheel, sdist, `twine check`), `dash:test` (tests against the wheel: Python 3.12 with the newest Dash, Python 3.10 with Dash 2.9.3), `dash:example` | when `python/dash_contextnet`, `src`, `package*.json` or `examples/dash` change; default branch; tags |
+| Releases | `library:publish`, `dash:publish` | manual, on tags |
+
+Releases: bump the version, commit, then tag and push, and start the manual publish job in the tag's pipeline. The job checks that the tag matches the version.
+
+- npm: tag `vX.Y.Z` (version in `package.json`). Needs a masked, protected CI/CD variable `NPM_TOKEN`.
+- PyPI: tag `dash-contextnet-vX.Y.Z` (version in `python/dash_contextnet/dash_contextnet/_version.py` and its `package.json`). Uses PyPI trusted publishing: on pypi.org add a (pending) trusted publisher for `dash-contextnet` with GitLab project `bjoernoest/cytoscapejs_contextnet`, workflow `.gitlab-ci.yml` and environment `pypi`. Alternatively a masked, protected variable `PYPI_API_TOKEN`.
+
+Protect the tag patterns `v*` and `dash-contextnet-v*` (Settings → Repository → Protected tags) so that protected variables reach only release pipelines.
+
 ## Evaluating hairball reduction
 
 `net.metrics()` reports visible nodes/edges, straight-line edge crossings in the current layout and visible proteins per compartment (all compartments and primary only; the same definition in every mode). Call it after `layout()` with and without a context to compare.

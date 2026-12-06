@@ -52,3 +52,50 @@ jobs:
       - run: npx tsx scripts/datasets/build-core.ts photo_core --assemble-only
       - run: npx tsx scripts/datasets/summary.ts --check
       - run: git diff --exit-code -- datasets/*.json datasets/README.md
+
+  dash-build:
+    # dash-contextnet (python/dash_contextnet): bundle, generated files up to date, wheel and sdist
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r python/dash_contextnet/ci/requirements-build.txt
+      - run: python/dash_contextnet/ci/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dash-contextnet-dist
+          path: python/dash_contextnet/dist/
+
+  dash-test:
+    # the built wheel with the newest Dash and with the oldest supported one
+    needs: dash-build
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - python: '3.12'
+            dash: ''
+          - python: '3.10'
+            dash: '2.9.3'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: dash-contextnet-dist
+          path: python/dash_contextnet/dist/
+      - run: python/dash_contextnet/ci/test.sh
+        env:
+          DASH_VERSION: ${{ matrix.dash }}
+      - name: example app
+        working-directory: examples/dash
+        run: |
+          pip install -r requirements.txt
+          python -c "import app; [app.send_dataset(name) for name in app.DATASETS]; print('example OK')"

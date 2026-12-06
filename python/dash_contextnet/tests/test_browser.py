@@ -36,6 +36,12 @@ CONFIGS = {
 
 @pytest.fixture(scope="module", params=list(CONFIGS), ids=list(CONFIGS))
 def server(request):
+    react = CONFIGS[request.param].get("REACT_VERSION")
+    if react:
+        from dash import _dash_renderer
+
+        if react not in getattr(_dash_renderer, "_available_react_versions", ()):
+            pytest.skip(f"this Dash has no React {react}")
     port = free_port()
     env = {**os.environ, **CONFIGS[request.param]}
     proc = subprocess.Popen([sys.executable, str(APP), str(port)], env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
