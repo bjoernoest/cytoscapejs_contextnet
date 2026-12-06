@@ -1,6 +1,6 @@
 {
   "name": "dash_contextnet",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Plotly Dash component for ContextNet (cytoscape-contextnet): multi-compartment, condition-aware network views.",
   "private": true,
   "license": "MIT",

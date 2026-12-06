@@ -4,8 +4,13 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-06
+
+First releases from GitHub: `cytoscape-contextnet` 0.2.1 on npm and `dash-contextnet` 0.2.1 on PyPI (0.2.0 of both was the first upload; this release adds the images to their package pages).
+
 ### Added
-- `dash-contextnet` 0.2.0 (`python/dash_contextnet/`): a Plotly Dash component for PyPI with ContextNet 0.2.0, Cytoscape.js, cytoscape-fcose and cytoscape-bubblesets in one bundle, licence notices included. `examples/dash` uses it instead of copying bundles into `assets/`.
+- Figures in `README.md`, `docs/MANUAL.md` and the `dash-contextnet` README: every compartment mode, contextualisation, both layouts, merged species edges, annotation bubbles and the demo page (`docs/images/`, `npm run manual:images`).
+- `dash-contextnet` (`python/dash_contextnet/`) (`python/dash_contextnet/`): a Plotly Dash component for PyPI with ContextNet, Cytoscape.js, cytoscape-fcose and cytoscape-bubblesets in one bundle, licence notices included. `examples/dash` uses it instead of copying bundles into `assets/`.
 - GitHub Actions: `pages.yml` deploys the demo to GitHub Pages; `release.yml` publishes to npm and PyPI on version tags after the full CI, both with trusted publishing (no tokens).
 
 ### Changed

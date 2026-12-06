@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use ContextNet, please cite it as below."
 title: "ContextNet: condition-, localisation- and species-aware views of plant interaction networks in Cytoscape.js"
-version: 0.2.0
-date-released: 2026-12-04
+version: 0.2.1
+date-released: 2026-12-06
 license: MIT
 type: software
 authors:

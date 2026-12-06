@@ -1,6 +1,6 @@
 {
   "name": "cytoscape-contextnet",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Cytoscape.js extension: condition-, localisation- and species-aware views of biological interaction networks.",
   "license": "MIT",
   "author": "Bjoern Oest Hansen (Max Planck Institute of Molecular Plant Physiology)",

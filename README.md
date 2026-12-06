@@ -163,7 +163,7 @@ MIT licensed.
 
 Live demo with the case-study networks: https://bjoernoest.github.io/cytoscapejs_contextnet/ (pick a network under "Data").
 
-If you use ContextNet, please cite it as given in [`CITATION.cff`](CITATION.cff): Oest Hansen B. *ContextNet: condition-, localisation- and species-aware views of plant interaction networks in Cytoscape.js*, version 0.2.0. https://github.com/bjoernoest/cytoscapejs_contextnet
+If you use ContextNet, please cite it as given in [`CITATION.cff`](CITATION.cff): Oest Hansen B. *ContextNet: condition-, localisation- and species-aware views of plant interaction networks in Cytoscape.js*, version 0.2.1. https://github.com/bjoernoest/cytoscapejs_contextnet
 
 ## Documentation
 

@@ -14,7 +14,7 @@ python -m venv .venv && .venv/bin/pip install -r requirements.txt
 
 Open <http://localhost:8050>. Set `DASH_DEBUG=1` for Dash's debug mode and `PORT` for another port. The networks are read from [`datasets/`](../../datasets) of this repository, so run it from a checkout.
 
-Until `dash-contextnet` is on PyPI, install it from a wheel built in [`python/dash_contextnet`](../../python/dash_contextnet) (`pip install path/to/dash_contextnet-0.2.0-py3-none-any.whl`) before the requirements.
+`dash-contextnet` comes from [PyPI](https://pypi.org/project/dash-contextnet/) with the requirements. To try local changes to the component, install a wheel built in [`python/dash_contextnet`](../../python/dash_contextnet) instead.
 
 The controls use [Dash Mantine Components](https://www.dash-mantine-components.com/) 2.x; the component itself only needs Dash.
 
