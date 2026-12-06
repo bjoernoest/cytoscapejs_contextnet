@@ -2,7 +2,7 @@ import js from '@eslint/js';
 import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
-  { ignores: ['dist', 'demo-dist', '**/.venv', '.claude', 'examples', 'datasets', 'docs', 'node_modules', 'scripts/capture-figures.js'] },
+  { ignores: ['dist', 'demo-dist', '**/.venv', '.claude', 'examples', 'python', 'datasets', 'docs', 'node_modules', 'scripts/capture-figures.js'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
