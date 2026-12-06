@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Build dash-contextnet: the ContextNet library, the component bundle, the generated Python class, wheel and sdist.
 # Needs Node >= 20.19 and a Python environment with ci/requirements-build.txt installed.
-# Used by CI (.gitlab-ci.yml, .github/workflows/ci.yml) and locally: python/dash_contextnet/ci/build.sh
+# Used by CI (.github/workflows/ci.yml and release.yml) and locally: python/dash_contextnet/ci/build.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."
 

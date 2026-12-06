@@ -9,8 +9,8 @@ authors:
   - family-names: "Oest Hansen"
     given-names: "Bjoern"
     affiliation: "Max Planck Institute of Molecular Plant Physiology, Potsdam, Germany"
-repository-code: "https://gitlab.com/bjoernoest/cytoscapejs_contextnet"
-url: "https://bjoernoest.gitlab.io/cytoscapejs_contextnet/"
+repository-code: "https://github.com/bjoernoest/cytoscapejs_contextnet"
+url: "https://bjoernoest.github.io/cytoscapejs_contextnet/"
 keywords:
   - Cytoscape.js
   - network visualisation

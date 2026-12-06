@@ -76,7 +76,7 @@ Keyword arguments:
     The network (ContextNet `NetworkData`): `nodes`, `edges` and
     optionally `compartments`, `species`, `speciesGroups`,
     `orthogroups` and `expression`. See
-    https://gitlab.com/bjoernoest/cytoscapejs_contextnet/-/blob/main/docs/MANUAL.md.
+    https://github.com/bjoernoest/cytoscapejs_contextnet/blob/main/docs/MANUAL.md.
 
 - edge_layers (list of strings; optional):
     Evidence layers (`EdgeInput.layer`) to show and analyse. None or

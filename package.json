@@ -6,10 +6,10 @@
   "author": "Bjoern Oest Hansen (Max Planck Institute of Molecular Plant Physiology)",
   "repository": {
     "type": "git",
-    "url": "git+https://gitlab.com/bjoernoest/cytoscapejs_contextnet.git"
+    "url": "git+https://github.com/bjoernoest/cytoscapejs_contextnet.git"
   },
-  "homepage": "https://bjoernoest.gitlab.io/cytoscapejs_contextnet/",
-  "bugs": "https://gitlab.com/bjoernoest/cytoscapejs_contextnet/-/issues",
+  "homepage": "https://bjoernoest.github.io/cytoscapejs_contextnet/",
+  "bugs": "https://github.com/bjoernoest/cytoscapejs_contextnet/issues",
   "type": "module",
   "main": "./dist/cytoscape-contextnet.umd.cjs",
   "module": "./dist/cytoscape-contextnet.js",

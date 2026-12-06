@@ -1,0 +1,70 @@
+# Publishing on version tags, after the full CI has passed for the tagged commit:
+#   vX.Y.Z                 → cytoscape-contextnet on npm (repository secret NPM_TOKEN)
+#   dash-contextnet-vX.Y.Z → dash-contextnet on PyPI (trusted publishing, environment "pypi"; no token)
+# Each job first checks that the tag matches the package version (python/dash_contextnet/ci/check-tag.sh).
+name: Release
+on:
+  push:
+    tags: ['v*', 'dash-contextnet-v*']
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+
+  npm:
+    if: startsWith(github.ref_name, 'v')
+    needs: ci
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write # npm provenance
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      - run: python/dash_contextnet/ci/check-tag.sh "$GITHUB_REF_NAME"
+      - run: npm ci
+      - run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+  pypi-build:
+    if: startsWith(github.ref_name, 'dash-contextnet-v')
+    needs: ci
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python/dash_contextnet/ci/check-tag.sh "$GITHUB_REF_NAME"
+      - run: pip install -r python/dash_contextnet/ci/requirements-build.txt
+      - run: python/dash_contextnet/ci/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dash-contextnet-release
+          path: python/dash_contextnet/dist/
+
+  pypi:
+    needs: pypi-build
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/dash-contextnet
+    permissions:
+      id-token: write # PyPI trusted publishing
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dash-contextnet-release
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1

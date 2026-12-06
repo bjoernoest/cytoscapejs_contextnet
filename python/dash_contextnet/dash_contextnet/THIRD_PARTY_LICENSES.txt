@@ -120,7 +120,7 @@ SOFTWARE.
 
 ==============================================================================
 cytoscape-contextnet 0.2.0 (MIT)
-https://bjoernoest.gitlab.io/cytoscapejs_contextnet/
+https://bjoernoest.github.io/cytoscapejs_contextnet/
 ==============================================================================
 
 MIT License

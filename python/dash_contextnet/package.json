@@ -7,7 +7,7 @@
   "author": "Bjoern Oest Hansen",
   "repository": {
     "type": "git",
-    "url": "https://gitlab.com/bjoernoest/cytoscapejs_contextnet"
+    "url": "https://github.com/bjoernoest/cytoscapejs_contextnet"
   },
   "main": "src/lib/index.js",
   "scripts": {

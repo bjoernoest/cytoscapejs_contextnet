@@ -1,8 +1,11 @@
+# Checks for the three parts of the repository: the library (cytoscape-contextnet, npm), the datasets and the
+# Dash component (dash-contextnet, PyPI). pages.yml deploys the demo, release.yml publishes on version tags.
 name: CI
 on:
   push:
     branches: [main]
   pull_request:
+  workflow_call: # release.yml runs these checks before publishing
 
 jobs:
   check:

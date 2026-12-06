@@ -1,6 +1,6 @@
 # dash-contextnet
 
-A [Plotly Dash](https://dash.plotly.com/) component for [ContextNet](https://gitlab.com/bjoernoest/cytoscapejs_contextnet) (`cytoscape-contextnet`), a Cytoscape.js extension for biological interaction networks: proteins in several (sub)cellular compartments, expression-driven sub-networks, orthogroups across species, and evidence layers.
+A [Plotly Dash](https://dash.plotly.com/) component for [ContextNet](https://github.com/bjoernoest/cytoscapejs_contextnet) (`cytoscape-contextnet`), a Cytoscape.js extension for biological interaction networks: proteins in several (sub)cellular compartments, expression-driven sub-networks, orthogroups across species, and evidence layers.
 
 ```bash
 pip install dash-contextnet
@@ -8,7 +8,7 @@ pip install dash-contextnet
 
 The package ships one JavaScript bundle with Cytoscape.js, cytoscape-fcose, cytoscape-bubblesets and ContextNet, so nothing else needs to be installed, built or copied into `assets/`. Python ≥ 3.10 and Dash ≥ 2.9 (tested with 2.9.3 and 4.5.2, React 16, 18 and 19).
 
-Live demo of the JavaScript library: <https://bjoernoest.gitlab.io/cytoscapejs_contextnet/>
+Live demo of the JavaScript library: <https://bjoernoest.github.io/cytoscapejs_contextnet/>
 
 ## Minimal app
 
@@ -59,11 +59,11 @@ if __name__ == "__main__":
     app.run(debug=True)
 ```
 
-A complete app with every control (datasets, modes, context with p-value filter, evidence layers, background territories, bubbles, metrics, PNG/SVG export) is in [`examples/dash/`](https://gitlab.com/bjoernoest/cytoscapejs_contextnet/-/tree/main/examples/dash) of the repository.
+A complete app with every control (datasets, modes, context with p-value filter, evidence layers, background territories, bubbles, metrics, PNG/SVG export) is in [`examples/dash/`](https://github.com/bjoernoest/cytoscapejs_contextnet/tree/main/examples/dash) of the repository.
 
 ## Props
 
-The input props follow the ContextNet JavaScript API ([manual](https://gitlab.com/bjoernoest/cytoscapejs_contextnet/-/blob/main/docs/MANUAL.md)). Keys *inside* dict props keep the camelCase names of that API (`keepLinkers`, `maxP`), so the manual applies as written.
+The input props follow the ContextNet JavaScript API ([manual](https://github.com/bjoernoest/cytoscapejs_contextnet/blob/main/docs/MANUAL.md)). Keys *inside* dict props keep the camelCase names of that API (`keepLinkers`, `maxP`), so the manual applies as written.
 
 | Prop | ContextNet call | Value |
 | --- | --- | --- |

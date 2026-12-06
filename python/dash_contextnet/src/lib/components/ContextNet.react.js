@@ -50,7 +50,7 @@ ContextNet.propTypes = {
 
   /**
    * The network (ContextNet `NetworkData`): `nodes`, `edges` and optionally `compartments`, `species`,
-   * `speciesGroups`, `orthogroups` and `expression`. See https://gitlab.com/bjoernoest/cytoscapejs_contextnet/-/blob/main/docs/MANUAL.md
+   * `speciesGroups`, `orthogroups` and `expression`. See https://github.com/bjoernoest/cytoscapejs_contextnet/blob/main/docs/MANUAL.md
    */
   data: PropTypes.object,
 

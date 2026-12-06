@@ -130,21 +130,20 @@ Both respect the active expression context. Proteins without a value of the test
 
 ## Continuous integration and releases
 
-`.gitlab-ci.yml` builds and tests the three parts separately (`.github/workflows/ci.yml` runs the same checks on GitHub):
+GitHub Actions builds and tests the three parts separately:
 
-| Part | Jobs | When |
+| Workflow | Jobs | When |
 | --- | --- | --- |
-| Library (`cytoscape-contextnet`, npm) | `library:check` (lint, format, types, unit tests, build on Node 20 and 22), `library:browser` (Playwright smoke test of the demo), `library:datasets` (datasets rebuild byte for byte), `library:package` (`npm pack` artifact) | every pipeline |
-| Demo | `pages` (GitLab Pages) | default branch |
-| Dash component (`dash-contextnet`, PyPI) | `dash:build` (bundle, wheel, sdist, `twine check`), `dash:test` (tests against the wheel: Python 3.12 with the newest Dash, Python 3.10 with Dash 2.9.3), `dash:example` | when `python/dash_contextnet`, `src`, `package*.json` or `examples/dash` change; default branch; tags |
-| Releases | `library:publish`, `dash:publish` | manual, on tags |
+| `ci.yml` | `check` (lint, format, types, unit tests, build on Node 20 and 22), `browser` (Playwright smoke test of the demo), `datasets` (datasets rebuild byte for byte), `dash-build` (bundle, generated files up to date, wheel, sdist, `twine check`), `dash-test` (tests against the wheel: Python 3.12 with the newest Dash, Python 3.10 with Dash 2.9.3; the example app) | pushes to `main`, pull requests |
+| `pages.yml` | the demo on GitHub Pages | pushes to `main` |
+| `release.yml` | the full CI, then `npm` or `pypi` | version tags |
 
-Releases: bump the version, commit, then tag and push, and start the manual publish job in the tag's pipeline. The job checks that the tag matches the version.
+Releases: bump the version, commit, then tag and push. The release workflow runs the full CI for the tagged commit, checks that the tag matches the version and publishes.
 
-- npm: tag `vX.Y.Z` (version in `package.json`). Needs a masked, protected CI/CD variable `NPM_TOKEN`.
-- PyPI: tag `dash-contextnet-vX.Y.Z` (version in `python/dash_contextnet/dash_contextnet/_version.py` and its `package.json`). Uses PyPI trusted publishing: on pypi.org add a (pending) trusted publisher for `dash-contextnet` with GitLab project `bjoernoest/cytoscapejs_contextnet`, workflow `.gitlab-ci.yml` and environment `pypi`. Alternatively a masked, protected variable `PYPI_API_TOKEN`.
+- npm: tag `vX.Y.Z` (version in `package.json`). Needs a repository secret `NPM_TOKEN` (an npm automation token).
+- PyPI: tag `dash-contextnet-vX.Y.Z` (version in `python/dash_contextnet/dash_contextnet/_version.py` and its `package.json`). Uses PyPI trusted publishing, no token: on pypi.org add a (pending) trusted publisher for `dash-contextnet` with owner `bjoernoest`, repository `cytoscapejs_contextnet`, workflow `release.yml` and environment `pypi`.
 
-Protect the tag patterns `v*` and `dash-contextnet-v*` (Settings → Repository → Protected tags) so that protected variables reach only release pipelines.
+Both jobs run in GitHub environments (`npm`, `pypi`); add yourself as a required reviewer there (Settings → Environments) to approve each upload by hand, and restrict them to the tag patterns above.
 
 ## Evaluating hairball reduction
 
@@ -158,9 +157,9 @@ MIT licensed.
 
 ## Demo and citation
 
-Live demo with the case-study networks: https://bjoernoest.gitlab.io/cytoscapejs_contextnet/ (pick a network under "Data").
+Live demo with the case-study networks: https://bjoernoest.github.io/cytoscapejs_contextnet/ (pick a network under "Data").
 
-If you use ContextNet, please cite it as given in [`CITATION.cff`](CITATION.cff): Oest Hansen B. *ContextNet: condition-, localisation- and species-aware views of plant interaction networks in Cytoscape.js*, version 0.2.0. https://gitlab.com/bjoernoest/cytoscapejs_contextnet
+If you use ContextNet, please cite it as given in [`CITATION.cff`](CITATION.cff): Oest Hansen B. *ContextNet: condition-, localisation- and species-aware views of plant interaction networks in Cytoscape.js*, version 0.2.0. https://github.com/bjoernoest/cytoscapejs_contextnet
 
 ## Documentation
 
