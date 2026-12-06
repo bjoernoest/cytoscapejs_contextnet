@@ -36,6 +36,7 @@
   "scripts": {
     "dev": "vite --config vite.demo.config.ts",
     "build": "vite build && tsc -p tsconfig.build.json",
+    "prepublishOnly": "npm run build",
     "build:demo": "vite build --config vite.demo.config.ts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",

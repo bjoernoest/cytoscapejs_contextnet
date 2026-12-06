@@ -31,6 +31,8 @@ jobs:
           package-manager-cache: false # no cache in publishing jobs
       - run: python/dash_contextnet/ci/check-tag.sh "$GITHUB_REF_NAME"
       - run: npm ci
+      - run: npm run build # dist/ is not in git; files: [dist] would otherwise ship without the library
+      - run: npm pack --dry-run
       - run: npm publish --provenance --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
