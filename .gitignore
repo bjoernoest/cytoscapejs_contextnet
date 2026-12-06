@@ -26,3 +26,6 @@ docs/FEATURES.md
 docs/figures/*.png
 docs/figures/*.svg
 docs/figures/data/shots/
+
+# Claude Code local files (worktrees, launch config)
+.claude/
