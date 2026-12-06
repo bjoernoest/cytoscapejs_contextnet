@@ -1,5 +1,5 @@
 # Publishing on version tags, after the full CI has passed for the tagged commit:
-#   vX.Y.Z                 → cytoscape-contextnet on npm (repository secret NPM_TOKEN)
+#   vX.Y.Z                 → cytoscape-contextnet on npm (trusted publishing, environment "npm"; no token)
 #   dash-contextnet-vX.Y.Z → dash-contextnet on PyPI (trusted publishing, environment "pypi"; no token)
 # Each job first checks that the tag matches the package version (python/dash_contextnet/ci/check-tag.sh).
 name: Release
@@ -15,27 +15,27 @@ jobs:
     uses: ./.github/workflows/ci.yml
 
   npm:
+    # npm trusted publishing (OIDC): no token. The publisher on npmjs.com is this repository, workflow release.yml,
+    # environment npm. Needs npm >= 11.5.1, hence Node 24; provenance is attached automatically.
     if: startsWith(github.ref_name, 'v')
     needs: ci
     runs-on: ubuntu-latest
     environment: npm
     permissions:
       contents: read
-      id-token: write # npm provenance
+      id-token: write # OIDC token for npm
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
-          node-version: 22
-          registry-url: https://registry.npmjs.org
+          node-version: 24
           package-manager-cache: false # no cache in publishing jobs
+      - run: npm --version
       - run: python/dash_contextnet/ci/check-tag.sh "$GITHUB_REF_NAME"
       - run: npm ci
       - run: npm run build # dist/ is not in git; files: [dist] would otherwise ship without the library
       - run: npm pack --dry-run
-      - run: npm publish --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - run: npm publish --access public
 
   pypi-build:
     if: startsWith(github.ref_name, 'dash-contextnet-v')

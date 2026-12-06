@@ -140,7 +140,7 @@ GitHub Actions builds and tests the three parts separately:
 
 Releases: bump the version, commit, then tag and push. The release workflow runs the full CI for the tagged commit, checks that the tag matches the version and publishes.
 
-- npm: tag `vX.Y.Z` (version in `package.json`). Needs a repository secret `NPM_TOKEN` (an npm automation token).
+- npm: tag `vX.Y.Z` (version in `package.json`). Uses npm trusted publishing, no token: on npmjs.com the package's trusted publisher is GitHub Actions with owner `bjoernoest`, repository `cytoscapejs_contextnet`, workflow `release.yml` and environment `npm`.
 - PyPI: tag `dash-contextnet-vX.Y.Z` (version in `python/dash_contextnet/dash_contextnet/_version.py` and its `package.json`). Uses PyPI trusted publishing, no token: on pypi.org add a (pending) trusted publisher for `dash-contextnet` with owner `bjoernoest`, repository `cytoscapejs_contextnet`, workflow `release.yml` and environment `pypi`.
 
 Both jobs run in GitHub environments (`npm`, `pypi`); add yourself as a required reviewer there (Settings → Environments) to approve each upload by hand, and restrict them to the tag patterns above.
