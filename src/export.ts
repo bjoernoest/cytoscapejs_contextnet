@@ -1,4 +1,6 @@
 import type { Core, EdgeSingular, NodeSingular } from 'cytoscape';
+import { MAX_PIE_SLICES } from './elements';
+import type { TerritorySnapshot } from './territories';
 
 /** Options of `ContextNet.exportSvg` and `ContextNet.exportPng`. */
 export interface ExportOptions {
@@ -31,14 +33,7 @@ export interface LegendSection {
   kind: 'dot' | 'swatch';
 }
 export interface SceneOverlays {
-  territory: {
-    dataUrl: string;
-    x: number;
-    y: number;
-    width: number;
-    height: number;
-    labels: Array<{ x: number; y: number; text: string; color: string }>;
-  } | null;
+  territory: TerritorySnapshot | null;
   bubbles: Array<{ d: string; fill: string; stroke: string; strokeWidth: string }>;
   legend: LegendSection[];
   /** Text for the `<title>` of a node or an edge (shown as a tooltip and read by screen readers). */
@@ -59,7 +54,7 @@ const colorOf = (n: { style(name: string): string }, name: string, fallback = '#
 
 function pieWedges(n: NodeSingular, cx: number, cy: number, r: number): string {
   const slices: Array<{ color: string; frac: number }> = [];
-  for (let i = 1; i <= 16; i++) {
+  for (let i = 1; i <= MAX_PIE_SLICES; i++) {
     const f = Number(n.data(`pf${i}`));
     const c = n.data(`pc${i}`);
     if (f > 0 && c) slices.push({ color: String(c), frac: f / 100 });

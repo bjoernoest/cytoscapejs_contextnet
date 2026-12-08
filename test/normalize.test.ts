@@ -65,6 +65,8 @@ describe('normalizeNetwork', () => {
   it('throws on duplicate node ids, reserved id prefixes and bad shapes', () => {
     expect(() => normalizeNetwork({ nodes: [{ id: 'A' }, { id: 'A' }], edges: [] })).toThrow(NetworkDataError);
     expect(() => normalizeNetwork({ nodes: [{ id: 'edge:0' }], edges: [] })).toThrow(/reserved prefix/);
+    // member-level edges of an expanded orthogroup
+    expect(() => normalizeNetwork({ nodes: [{ id: 'mx:0' }], edges: [] })).toThrow(/reserved prefix "mx:"/);
     expect(() => normalizeNetwork({} as NetworkData)).toThrow(NetworkDataError);
   });
 

@@ -9,14 +9,20 @@ export const OTHER_COLOR = '#cccccc';
  * Every generated id starts with one of RESERVED_ID_PREFIXES; protein ids may not, so a protein
  * node (whose Cytoscape id is the protein id) can never collide with a generated element.
  */
-export const RESERVED_ID_PREFIXES = ['cmp:', 'og:', 'hub:', 'solo:', 'clone:', 'edge:', 'oge:', 'hubedge:', 'identity:'] as const;
+export const RESERVED_ID_PREFIXES = ['cmp:', 'og:', 'hub:', 'solo:', 'clone:', 'edge:', 'oge:', 'mx:', 'hubedge:', 'identity:'] as const;
 export const compartmentNodeId = (cid: string) => `cmp:${cid}`;
 export const orthogroupNodeId = (oid: string) => `og:${oid}`;
+export const orthogroupSoloId = (pid: string) => `solo:${pid}`;
 export const hubNodeId = (cid: string) => `hub:${cid}`;
 export const cloneNodeId = (pid: string, cid: string) => `clone:${pid}@${cid}`;
 export const edgeId = (index: number, suffix = '') => `edge:${index}${suffix}`;
+/** Member-level edge drawn inside an expanded orthogroup (one per underlying interaction). */
+export const memberEdgeId = (index: number) => `mx:${index}`;
 
-export const orthogroupSoloId = (pid: string) => `solo:${pid}`;
+/** Diameter of an orthogroup node with `members` (shown) members. */
+export const groupNodeSize = (members: number) => 22 + 7 * Math.sqrt(members);
+/** Width of an aggregated orthogroup edge standing for `count` interactions. */
+export const edgeWidth = (count: number) => 1.5 + 1.2 * Math.log2(1 + count);
 
 export interface PieSlice {
   color: string;
@@ -75,7 +81,7 @@ export function buildOrthogroupGraph(net: NormalizedNetwork, view: Pick<EdgeView
         label,
         members,
         nMembers: members.length,
-        size: 22 + 7 * Math.sqrt(members.length),
+        size: groupNodeSize(members.length),
         color: '#6b6f76',
         ...pieData(speciesSlices(net, members)),
       },
@@ -122,7 +128,7 @@ export function buildOrthogroupGraph(net: NormalizedNetwork, view: Pick<EdgeView
         count,
         weight: a.weight / count,
         color: net.species.get(a.species)?.color ?? '#7a7f85',
-        width: 1.5 + 1.2 * Math.log2(1 + count),
+        width: edgeWidth(count),
       },
       classes: merged ? 'interaction ogedge ogmerged' : 'interaction ogedge',
     });

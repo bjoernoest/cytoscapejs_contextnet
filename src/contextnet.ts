@@ -10,7 +10,17 @@ import type {
 import { categoricalColor, divergingColor, sequentialColor, sizeFor, withAlpha } from './colors';
 import { computeContext, contextKey } from './context';
 import { anchorPurity, buildFeatureSpace, pooledVector, runAnchoredAsync, type SimEdge, type SimNode } from './anchored';
-import { buildElements, hubNodeId, orthogroupNodeId, pieData, speciesSlices } from './elements';
+import {
+  buildElements,
+  edgeWidth,
+  groupNodeSize,
+  hubNodeId,
+  memberEdgeId,
+  orthogroupNodeId,
+  orthogroupSoloId,
+  pieData,
+  speciesSlices,
+} from './elements';
 import { conservationTest as runConservationTest, enrichmentRows, type PairList } from './stats';
 import {
   CATEGORY_COLORS,
@@ -94,14 +104,36 @@ function cloneVector(vec: Map<string, number>, compartment: string): Map<string,
   return out;
 }
 
-/**
- * Order-independent serialisation for cache keys. Object keys are sorted, functions are keyed by
- * their source text (JSON.stringify would drop them), so equal option objects give equal keys.
- */
 /** Class of a visible protein under a context. */
 const stateClass = (ctx: ContextResult, pid: string) =>
   ctx.active.has(pid) ? 'active' : ctx.unmeasured.has(pid) ? 'unmeasured' : 'linker';
 
+/** Class of what a context leaves out: hidden or dimmed. */
+const offClass = (ctx: ContextResult) => (ctx.options.display === 'hide' ? 'ctx-hidden' : 'ctx-dim');
+
+/** A compartment counts for a protein (in summaries, enrichment, candidates and metrics) from this share on. */
+const MIN_SHARE = 0.2;
+
+/** Colour and size of a node by its expression value under a context. */
+function setExpression(node: NodeSingular, ctx: ContextResult, v: number): void {
+  node.data('expr', v);
+  node.data('ctxColor', ctx.metric === 'log2fc' ? divergingColor(v, ctx.scaleMax) : sequentialColor(v, ctx.scaleMax));
+  node.data('ctxSize', sizeFor(v, ctx.scaleMax));
+}
+
+/** Positions of the non-compound nodes, for the layout cache. */
+function snapshotPositions(nodes: NodeCollection): Map<string, Pos> {
+  const snap = new Map<string, Pos>();
+  nodes.forEach((n) => {
+    if (!n.isParent()) snap.set(n.id(), { ...n.position() });
+  });
+  return snap;
+}
+
+/**
+ * Order-independent serialisation for cache keys. Object keys are sorted, functions are keyed by
+ * their source text (JSON.stringify would drop them), so equal option objects give equal keys.
+ */
 export function stableKey(value: unknown): string {
   if (typeof value === 'function') return `fn:${value.toString()}`;
   if (value === undefined) return 'undefined';
@@ -169,6 +201,18 @@ export class ContextNet {
   private lastField: { field: TerritoryField; by: string } | null = null;
   /** Incremented by every layout() call; a running anchored layout stops when a newer one starts. */
   private layoutRun = 0;
+  /** True while `select()` changes the selection, so native select events are not reported twice. */
+  private selecting = false;
+  private nativeSelectQueued = false;
+  /** Reports clicks on nodes as one `select` event per burst of native select/unselect events. */
+  private readonly onNativeSelect = () => {
+    if (this.selecting || this.nativeSelectQueued) return;
+    this.nativeSelectQueued = true;
+    queueMicrotask(() => {
+      this.nativeSelectQueued = false;
+      if (!this.destroyed) this.emit('select', { ...this.getSelection(), source: 'click' });
+    });
+  };
 
   constructor(
     private readonly cy: Core,
@@ -441,11 +485,8 @@ export class ContextNet {
     if (key === null) return [];
     this.assertOverlayKey(key);
     if (key === COMPARTMENT_KEY) return this.compartmentGroups();
-    const values = new Set<string>();
-    for (const n of this.net.nodes) for (const v of n.annotations[key] ?? []) values.add(v);
-    const sorted = [...values].sort();
     const groups = new Map<string, AnnotationGroup>(
-      sorted.map((value, i) => [value, { value, color: categoricalColor(i), proteins: [], nodeIds: [], species: [] }]),
+      [...this.overlayDefs(key)].map(([value, d]) => [value, { value, color: d.color, proteins: [], nodeIds: [], species: [] }]),
     );
     for (const [pid, cyIds] of this.proteinNodes) {
       const vals = this.net.nodeIndex.get(pid)?.annotations[key];
@@ -532,9 +573,7 @@ export class ContextNet {
       legend.push({
         kind: 'swatch',
         title: `Bubbles: ${this.bubbleKey === COMPARTMENT_KEY ? 'compartment' : this.bubbleKey}`,
-        entries: this.getAnnotationGroups()
-          .filter((g) => g.nodeIds.length >= 2 && (this.bubbleMinSpecies <= 1 || g.species.length >= this.bubbleMinSpecies))
-          .map((g) => ({ color: g.color, label: `${g.value} (${g.proteins.length})` })),
+        entries: this.drawnBubbleGroups().map((g) => ({ color: g.color, label: `${g.value} (${g.proteins.length})` })),
       });
     }
     const titleOf = (id: string) => this.info(id)?.summary;
@@ -611,13 +650,7 @@ export class ContextNet {
     if (anchored) {
       return this.runAnchoredLayout(eles, options.anchored ?? {}, run, incremental).then((applied) => {
         if (!applied) return null;
-        if (useCache) {
-          const snap = new Map<string, Pos>();
-          eles.nodes().forEach((n) => {
-            snap.set(n.id(), { ...n.position() });
-          });
-          this.positionCache.set(key, snap);
-        }
+        if (useCache) this.positionCache.set(key, snapshotPositions(eles.nodes()));
         if (fit) this.cy.fit(eles, 30);
         this.refreshBubbles();
         return info(false);
@@ -657,13 +690,7 @@ export class ContextNet {
         return;
       }
       layout.one('layoutstop', () => {
-        if (useCache && run === this.layoutRun) {
-          const snap = new Map<string, Pos>();
-          eles.nodes().forEach((n) => {
-            if (!n.isParent()) snap.set(n.id(), { ...n.position() });
-          });
-          this.positionCache.set(key, snap);
-        }
+        if (useCache && run === this.layoutRun) this.positionCache.set(key, snapshotPositions(eles.nodes()));
         this.refreshBubbles();
         resolve(info(false));
       });
@@ -1014,8 +1041,9 @@ export class ContextNet {
     for (const [id, p] of prev) if (!openIds.has(id)) cy.getElementById(id).position(p);
     if (!open.length) return;
 
-    const off = ctx ? (ctx.options.display === 'hide' ? 'ctx-hidden' : 'ctx-dim') : '';
+    const off = ctx ? offClass(ctx) : '';
     const GOLDEN = 2.399963229728653;
+    const color = (cid: string) => this.net.compartments.get(cid)!.color;
     cy.batch(() => {
       for (const og of open) {
         const members = og.data('members') as string[];
@@ -1026,7 +1054,6 @@ export class ContextNet {
           const sp = p.species ? this.net.species.get(p.species) : undefined;
           const r = 22 * Math.sqrt(k + 0.5);
           const at = this.memberPos.get(pid) ?? { x: centre.x + r * Math.cos(k * GOLDEN), y: centre.y + r * Math.sin(k * GOLDEN) };
-          const color = (id: string) => this.net.compartments.get(id)!.color;
           const node = cy.add({
             group: 'nodes',
             data: {
@@ -1046,11 +1073,7 @@ export class ContextNet {
           if (!ctx) return;
           node.addClass(ctx.visibleNodes.has(pid) ? stateClass(ctx, pid) : off);
           const v = ctx.values.get(pid);
-          if (v !== undefined) {
-            node.data('expr', v);
-            node.data('ctxColor', ctx.metric === 'log2fc' ? divergingColor(v, ctx.scaleMax) : sequentialColor(v, ctx.scaleMax));
-            node.data('ctxSize', sizeFor(v, ctx.scaleMax));
-          }
+          if (v !== undefined) setExpression(node, ctx, v);
         });
       }
       const endpoint = (pid: string) => (openIds.has(this.groupOf.get(pid) ?? '') ? pid : this.groupOf.get(pid)!);
@@ -1069,7 +1092,7 @@ export class ContextNet {
             group: 'edges',
             data: {
               ...e.data(),
-              id: `mx:${idx}`,
+              id: memberEdgeId(idx),
               source: endpoint(a),
               target: endpoint(b),
               indices: [idx],
@@ -1341,17 +1364,6 @@ export class ContextNet {
     this.select(null);
   }
 
-  private selecting = false;
-  private readonly onNativeSelect = () => {
-    if (this.selecting || this.nativeSelectQueued) return;
-    this.nativeSelectQueued = true;
-    queueMicrotask(() => {
-      this.nativeSelectQueued = false;
-      if (!this.destroyed) this.emit('select', { ...this.getSelection(), source: 'click' });
-    });
-  };
-  private nativeSelectQueued = false;
-
   /** Select the best search match and bring it into view. Returns the hit, or null. */
   focus(query: string): SearchHit | null {
     const hit = this.search(query, { limit: 1 })[0] ?? null;
@@ -1487,7 +1499,7 @@ export class ContextNet {
       .map(([id, proteins]) => ({ id, label: this.net.species.get(id)?.label ?? id, proteins }));
     const comp = countBy((pid) => {
       const p = this.net.nodeIndex.get(pid)!;
-      return p.compartments.filter((c) => c.fraction >= 0.2 || c.id === p.primary).map((c) => c.id);
+      return p.compartments.filter((c) => c.fraction >= MIN_SHARE || c.id === p.primary).map((c) => c.id);
     });
     const compartments = [...comp]
       .map(([id, proteins]) => ({ id, label: this.net.compartments.get(id)?.label ?? id, proteins }))
@@ -1495,8 +1507,7 @@ export class ContextNet {
     const interactionsShown = ctx ? ctx.visibleEdges.size : this.net.edges.length;
     const maxGroups = options.maxGroups ?? 6;
     const groups = this.bubbleKey
-      ? this.getAnnotationGroups()
-          .filter((g) => g.nodeIds.length >= 2 && (this.bubbleMinSpecies <= 1 || g.species.length >= this.bubbleMinSpecies))
+      ? this.drawnBubbleGroups()
           .sort((a, b) => b.proteins.length - a.proteins.length)
           .slice(0, maxGroups)
           .map((g) => ({ value: g.value, proteins: g.proteins.length, species: g.species.length }))
@@ -1519,7 +1530,7 @@ export class ContextNet {
     if (species.length) text.push(`Species: ${species.map((s) => `${s.label} (${s.proteins})`).join(', ')}.`);
     if (compartments.length)
       text.push(
-        `Compartments (proteins with at least 20% share): ${compartments
+        `Compartments (proteins with at least ${MIN_SHARE * 100}% share): ${compartments
           .slice(0, 6)
           .map((c) => `${c.label} (${c.proteins})`)
           .join(', ')}.`,
@@ -1613,7 +1624,7 @@ export class ContextNet {
         score += 0.2 * (sp.size / nSpecies);
         if (sp.size > 1) reasons.push(`members in ${sp.size} of ${nSpecies} species`);
       }
-      const nComp = [...this.compartmentSharesOfNode(n)].filter(([, f]) => f >= 0.2).length;
+      const nComp = [...this.compartmentSharesOfNode(n)].filter(([, f]) => f >= MIN_SHARE).length;
       if (nComp > 1) {
         score += 0.1;
         reasons.push(`localised in ${nComp} compartments`);
@@ -1687,7 +1698,7 @@ export class ContextNet {
     };
     const groupOf = (pid: string) => {
       const og = this.net.orthogroupOf.get(pid);
-      return og ? orthogroupNodeId(og) : `solo:${pid}`;
+      return og ? orthogroupNodeId(og) : orthogroupSoloId(pid);
     };
     const perUnit: Record<string, PairList> = Object.fromEntries(this.net.units.map((u) => [u.id, [] as PairList]));
     const seen = new Set<string>();
@@ -1736,7 +1747,7 @@ export class ContextNet {
       const p = this.net.nodeIndex.get(pid);
       if (!p) return [];
       return options.key === COMPARTMENT_KEY
-        ? p.compartments.filter((c) => c.fraction >= 0.2 || c.id === p.primary).map((c) => labelOf(c.id))
+        ? p.compartments.filter((c) => c.fraction >= MIN_SHARE || c.id === p.primary).map((c) => labelOf(c.id))
         : (p.annotations[options.key] ?? []);
     };
     return enrichmentRows(
@@ -1799,13 +1810,13 @@ export class ContextNet {
     cy.batch(() => {
       cy.elements().removeClass('ctx-hidden ctx-dim active linker unmeasured');
       cy.nodes('.ogroup').removeData('ctxColor expr exprMixed');
-      const off = ctx ? (ctx.options.display === 'hide' ? 'ctx-hidden' : 'ctx-dim') : '';
+      const off = ctx ? offClass(ctx) : '';
       cy.nodes('.ogroup').forEach((n) => {
         const members = n.data('members') as string[];
         const shown = ctx ? members.filter((m) => ctx.visibleNodes.has(m)) : members;
         n.data('nShown', shown.length);
         Object.assign(n.data(), pieData(speciesSlices(this.net, shown.length ? shown : members)));
-        n.data('size', 22 + 7 * Math.sqrt(shown.length || members.length));
+        n.data('size', groupNodeSize(shown.length || members.length));
         if (!ctx) return;
         if (shown.length === 0) return void n.addClass(off);
         n.addClass(shown.some((m) => ctx.active.has(m)) ? 'active' : shown.every((m) => ctx.unmeasured.has(m)) ? 'unmeasured' : 'linker');
@@ -1838,7 +1849,7 @@ export class ContextNet {
         const all = e.data('indices') as number[];
         const kept = ctx ? all.filter((i) => ctx.visibleEdges.has(i)) : all;
         e.data('count', kept.length);
-        e.data('width', 1.5 + 1.2 * Math.log2(1 + (kept.length || all.length)));
+        e.data('width', edgeWidth(kept.length || all.length));
         if (ctx && kept.length === 0) e.addClass(off);
         const st = stats.get(pairKey(e.data('source') as string, e.data('target') as string));
         if (!st) return;
@@ -1850,7 +1861,7 @@ export class ContextNet {
         e.data('crossCount', st.cross); // cross-species interactions behind this pair (kept even when the category is not 'cross')
         if (merged) {
           e.data('count', st.indices.length);
-          e.data('width', 1.5 + 1.2 * Math.log2(1 + st.indices.length));
+          e.data('width', edgeWidth(st.indices.length));
           e.data('color', cat === 'specific' ? units.get([...st.present][0])!.color : CATEGORY_COLORS[cat]);
         }
         if (!passesFilter(st, this.edgeView.filter)) e.addClass('ef-off');
@@ -1870,21 +1881,16 @@ export class ContextNet {
       cy.nodes('.protein').removeData('expr ctxColor ctxSize');
       if (!ctx) return;
 
-      const off = ctx.options.display === 'hide' ? 'ctx-hidden' : 'ctx-dim';
+      const off = offClass(ctx);
       const isVisibleProtein = (pid: string) => ctx.visibleNodes.has(pid);
 
       for (const [pid, cyIds] of this.proteinNodes) {
-        const visible = isVisibleProtein(pid);
-        const cls = visible ? stateClass(ctx, pid) : off;
+        const cls = isVisibleProtein(pid) ? stateClass(ctx, pid) : off;
         const v = ctx.values.get(pid);
         for (const id of cyIds) {
           const node = cy.getElementById(id);
           node.addClass(cls);
-          if (v !== undefined) {
-            node.data('expr', v);
-            node.data('ctxColor', ctx.metric === 'log2fc' ? divergingColor(v, ctx.scaleMax) : sequentialColor(v, ctx.scaleMax));
-            node.data('ctxSize', sizeFor(v, ctx.scaleMax));
-          }
+          if (v !== undefined) setExpression(node, ctx, v);
         }
       }
 
@@ -1939,10 +1945,10 @@ export class ContextNet {
   }
 
   private territoryMetrics(): { territoryPurity: number | null; territoryStrayArea: number | null } {
-    const points = this.territoryPoints(COMPARTMENT_KEY, 0.2);
+    const points = this.territoryPoints(COMPARTMENT_KEY, MIN_SHARE);
     const field = computeTerritoryField(points, [...this.overlayDefs(COMPARTMENT_KEY).keys()]);
     if (!field) return { territoryPurity: null, territoryStrayArea: null };
-    const q = territoryQuality(field, points, 0.2);
+    const q = territoryQuality(field, points, MIN_SHARE);
     return { territoryPurity: q.purity, territoryStrayArea: q.strayArea };
   }
 
@@ -1990,7 +1996,10 @@ export class ContextNet {
     return new Map([...values].sort().map((v, i) => [v, { color: categoricalColor(i), label: v }]));
   }
 
-  /** Members of a displayed node that count for it (visible ones under a context, for orthogroup nodes). */
+  /**
+   * Members of a displayed node that count for it: for orthogroup nodes under a context only the visible ones (as for
+   * the pie, the size and the layout anchor), unless none is visible.
+   */
   private membersOfNode(n: NodeSingular): string[] {
     let members: string[] = n.hasClass('ogroup') ? (n.data('members') as string[]) : [n.data('protein') as string];
     const ctx = this.ctx;
@@ -2013,7 +2022,7 @@ export class ContextNet {
     return sum;
   }
 
-  /** Bubble groups by compartment: one per compartment, over the displayed nodes that carry it (share >= 0.2). */
+  /** Bubble groups by compartment: one per compartment, over the displayed nodes that carry it (share >= MIN_SHARE). */
   private compartmentGroups(): AnnotationGroup[] {
     const defs = this.overlayDefs(COMPARTMENT_KEY);
     const groups = new Map<string, AnnotationGroup>(
@@ -2021,7 +2030,7 @@ export class ContextNet {
     );
     this.shownNodes().forEach((n: NodeSingular) => {
       const members = this.membersOfNode(n);
-      for (const cid of this.compartmentsOfNode(n, 0.2)) {
+      for (const cid of this.compartmentsOfNode(n, MIN_SHARE)) {
         const g = groups.get(cid);
         if (!g) continue;
         g.nodeIds.push(n.id());
@@ -2038,12 +2047,7 @@ export class ContextNet {
   /** Compartment shares of a displayed node, summing to 1 (mean over the visible members for orthogroup nodes). */
   private compartmentSharesOfNode(n: NodeSingular): Map<string, number> {
     if (n.hasClass('clone')) return new Map([[n.data('compartment') as string, 1]]);
-    let members: string[] = n.hasClass('ogroup') ? (n.data('members') as string[]) : [n.data('protein') as string];
-    const ctx = this.ctx;
-    if (ctx && members.length > 1) {
-      const shown = members.filter((m) => ctx.visibleNodes.has(m));
-      if (shown.length) members = shown;
-    }
+    const members = this.membersOfNode(n);
     const sum = new Map<string, number>();
     for (const m of members) {
       for (const c of this.net.nodeIndex.get(m)?.compartments ?? []) {
@@ -2056,13 +2060,7 @@ export class ContextNet {
   /** Compartments a displayed node belongs to with at least `minFraction` (pooled over members for orthogroup nodes). */
   private compartmentsOfNode(n: NodeSingular, minFraction: number): string[] {
     if (n.hasClass('clone')) return [n.data('compartment') as string];
-    let members: string[] = n.hasClass('ogroup') ? (n.data('members') as string[]) : [n.data('protein') as string];
-    // Orthogroup nodes: only the members visible under the context (as for pie, size and layout anchor).
-    const ctx = this.ctx;
-    if (ctx && members.length > 1) {
-      const shown = members.filter((m) => ctx.visibleNodes.has(m));
-      if (shown.length) members = shown;
-    }
+    const members = this.membersOfNode(n);
     const sum = new Map<string, number>();
     for (const m of members) {
       for (const c of this.net.nodeIndex.get(m)?.compartments ?? []) sum.set(c.id, (sum.get(c.id) ?? 0) + c.fraction);
@@ -2071,6 +2069,15 @@ export class ContextNet {
     if (out.length) return out;
     const top = [...sum].sort((a, b) => b[1] - a[1])[0];
     return top ? [top[0]] : [];
+  }
+
+  /**
+   * Groups of the bubble key that are drawn: a bubble around one node says nothing, and `minSpecies` keeps only groups
+   * spanning that many species (data without species is not filtered by it).
+   */
+  private drawnBubbleGroups(): AnnotationGroup[] {
+    const min = this.bubbleMinSpecies;
+    return this.getAnnotationGroups().filter((g) => g.nodeIds.length >= 2 && (min <= 1 || g.species.length >= min));
   }
 
   private refreshBubbles(): void {
@@ -2151,9 +2158,7 @@ export class ContextNet {
       }
     }
     if (this.bubbleKey !== null) {
-      for (const g of this.getAnnotationGroups(this.bubbleKey)) {
-        if (g.nodeIds.length < 2) continue; // a bubble around one node says nothing
-        if (this.bubbleMinSpecies > 1 && g.species.length < this.bubbleMinSpecies) continue; // data without species: no filter
+      for (const g of this.drawnBubbleGroups()) {
         const ids = new Set(g.nodeIds);
         const members = this.cy.nodes().filter((n) => ids.has(n.id()));
         // avoid: route the outline around shown non-members (Bubble Sets' avoid set). Only nodes near the group can

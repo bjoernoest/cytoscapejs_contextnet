@@ -52,8 +52,10 @@ const shape: string[] = [];
 for (const n of SIZES) {
   seedMathRandom(42);
   const data = syntheticNetwork(n);
+  const cores: cytoscape.Core[] = []; // destroyed after each size: a live core keeps Node from exiting
   const fresh = (mode: 'pie' | 'clones' | 'orthogroup-nodes') => {
     const cy = cytoscape({ headless: true, styleEnabled: true });
+    cores.push(cy);
     return { cy, net: cy.contextnet({ data, compartmentMode: mode }) };
   };
   const row: Record<string, Timing | number | string> = { n, edges: data.edges.length };
@@ -82,6 +84,7 @@ for (const n of SIZES) {
   const og = fresh('orthogroup-nodes');
   row['edge analysis'] = await time(() => og.net.edgeAnalysis());
   og.net.destroy();
+  for (const c of cores) c.destroy();
   rows.push(row);
   console.log(JSON.stringify(row));
 }

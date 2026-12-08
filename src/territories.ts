@@ -252,6 +252,22 @@ function hexToRgb(hex: string): [number, number, number] {
   return [(v >> 16) & 255, (v >> 8) & 255, v & 255];
 }
 
+/** A region's label colour: its territory colour darkened, so the label reads on the territory. */
+function labelColor(hex: string, alpha?: number): string {
+  const [r, g, b] = hexToRgb(hex).map((v) => Math.round(v * 0.55));
+  return alpha === undefined ? `rgb(${r}, ${g}, ${b})` : `rgba(${r}, ${g}, ${b}, ${alpha})`;
+}
+
+/** The territory map as an image in model coordinates, with its labels (for SVG and PNG export). */
+export interface TerritorySnapshot {
+  dataUrl: string;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  labels: Array<{ x: number; y: number; text: string; color: string }>;
+}
+
 /** Draws a territory field into a canvas of one pixel per grid cell. */
 function paintField(canvas: HTMLCanvasElement, field: TerritoryField, style: TerritoryStyle): void {
   canvas.width = field.cols;
@@ -345,30 +361,14 @@ export class TerritoryLayer {
   }
 
   /** The map as an image in model coordinates, with its labels (for export). */
-  snapshot(fine?: TerritoryField): {
-    dataUrl: string;
-    x: number;
-    y: number;
-    width: number;
-    height: number;
-    labels: Array<{ x: number; y: number; text: string; color: string }>;
-  } | null {
+  snapshot(fine?: TerritoryField): TerritorySnapshot | null {
     const { style } = this;
     const field = fine ?? this.field;
     if (!field || !style) return null;
     const labels = style.labels
       ? field.regions.flatMap((r) => {
           const def = style.defs.get(r.id);
-          if (!def) return [];
-          const [red, green, blue] = hexToRgb(def.color);
-          return [
-            {
-              x: r.labelX,
-              y: r.labelY,
-              text: def.label,
-              color: `rgb(${Math.round(red * 0.55)}, ${Math.round(green * 0.55)}, ${Math.round(blue * 0.55)})`,
-            },
-          ];
+          return def ? [{ x: r.labelX, y: r.labelY, text: def.label, color: labelColor(def.color) }] : [];
         })
       : [];
     return {
@@ -426,8 +426,7 @@ export class TerritoryLayer {
     for (const r of field.regions) {
       const def = style.defs.get(r.id);
       if (!def) continue;
-      const [red, green, blue] = hexToRgb(def.color);
-      ctx.fillStyle = `rgba(${Math.round(red * 0.55)}, ${Math.round(green * 0.55)}, ${Math.round(blue * 0.55)}, 0.85)`;
+      ctx.fillStyle = labelColor(def.color, 0.85);
       ctx.fillText(def.label, r.labelX * zoom + pan.x, r.labelY * zoom + pan.y);
     }
   }

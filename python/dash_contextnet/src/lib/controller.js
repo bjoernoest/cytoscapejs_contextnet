@@ -38,6 +38,8 @@ function hintOptions(hints) {
   return hints;
 }
 
+const errorText = (err) => (err && err.message) || String(err);
+
 function blobToBase64(blob) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -62,6 +64,8 @@ export default class Controller {
     this.dirty = false;
     this.destroyed = false;
     this.disposers = [];
+    /** Key of the export request already handled (each request is answered once). */
+    this.handledExport = null;
     if (typeof ResizeObserver === 'function') {
       this.resizeObserver = new ResizeObserver(() => this.cy && this.cy.resize());
       this.resizeObserver.observe(container);
@@ -85,7 +89,7 @@ export default class Controller {
           } catch (err) {
             // A bug here must not stop later updates.
             console.error('[dash-contextnet]', err);
-            this.send({ error: `update: ${(err && err.message) || err}` });
+            this.send({ error: `update: ${errorText(err)}` });
           }
         } while (this.dirty && !this.destroyed);
       } finally {
@@ -155,7 +159,7 @@ export default class Controller {
       try {
         return fn();
       } catch (err) {
-        errors.push(`${what}: ${(err && err.message) || err}`);
+        errors.push(`${what}: ${errorText(err)}`);
         return undefined;
       }
     };
@@ -214,7 +218,7 @@ export default class Controller {
       try {
         await net.layout(p.layout || {});
       } catch (err) {
-        errors.push(`layout: ${(err && err.message) || err}`);
+        errors.push(`layout: ${errorText(err)}`);
       }
       if (this.destroyed) return;
     }
@@ -276,7 +280,7 @@ export default class Controller {
         result.request = request;
         if (!this.destroyed) this.setProps({ export_result: result, export_request: null });
       } catch (err) {
-        errors.push(`export: ${(err && err.message) || err}`);
+        errors.push(`export: ${errorText(err)}`);
       }
     }
 

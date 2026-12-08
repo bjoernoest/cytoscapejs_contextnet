@@ -263,14 +263,22 @@ await net.layout({
 
 How the anchor is built:
 
-1. **Term vector per protein.** The vector holds compartments plus any annotation keys listed in `features`. Each term is IDF-weighted, `ln(1 + N/df)`, so a rare term counts more than a common one. The vector is then normalised to sum 1. Terms carried by more than `maxFraction` (0.8) of all nodes are dropped.
+1. **Term vector per protein.** The vector holds compartments plus any annotation keys listed in `features`. Each term is IDF-weighted, `ln(1 + N/df)`, so a rare term counts more than a common one. The vector is then normalised to sum 1. Terms carried by more than `maxFraction` (0.8) of all nodes are dropped, unless they are all a protein has. Only the `maxTerms` (400) most frequent terms are kept.
 2. **Term map.** Terms are placed in 2D by MDS on weighted-Jaccard distance. Terms that occur on the same proteins end up close together.
 3. **Anchor.** The weighted mean of the protein's term positions. A protein only in the nucleus sits in the nucleus region. A protein in nucleus and cytosol sits between them.
 4. **Simulation.** Springs, repulsion and the anchor pull.
 
+Proteins without an anchor:
+
+- **When it happens.** A protein has no term left: it has no compartment prediction and no value under the `features` keys, or its only terms fall outside the `maxTerms` kept. It then gets no term vector and therefore no anchor.
+- **Start position.** It starts at the mean position of its anchored neighbours, or at a random position if it has none.
+- **During the simulation.** It feels no anchor pull and is placed by edge springs and repulsion alone, like in a plain force layout. A weak pull toward the centre, applied to every node, keeps isolated ones from drifting off.
+- **What you see.** Unannotated proteins sit next to their interaction partners instead of in a term region. Missing annotation never moves a protein to an arbitrary region, and never stops the layout.
+- **Orthogroup nodes.** Pooling skips members without an anchor. An orthogroup node gets no anchor only if none of its pooled members has one.
+
 | Option | Default | Meaning |
 |---|---|---|
-| `centres` | `'emergent'` | `'fixed'`: the term map is computed once and stays fixed, so layouts are comparable between contexts. `'emergent'`: term centres drift to the mean position of their nodes, so regions follow the network. |
+| `centres` | `'fixed'` | `'fixed'`: the term map is computed once and stays fixed, so layouts are comparable between contexts. `'emergent'`: term centres drift to the mean position of their nodes, so regions follow the network. |
 | `strength` (λ) | 0.3 | Pull toward the anchor. 0 gives a pure network layout. Higher values give tighter functional grouping and more edge crossings. |
 | `features` | compartments | Annotation keys that shape the anchor, each with an optional `weight`. |
 | `maxFraction`, `maxTerms` | 0.8, 400 | Vocabulary limits. |

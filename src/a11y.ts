@@ -130,9 +130,13 @@ export function attachKeyboard(cy: Core, host: KeyboardHost): () => void {
     } else if (e.key === 'Enter' || e.key === ' ') {
       const n = current();
       if (!n) return;
+      // The orthogroup behind the node: the node itself, or the box of an expanded member.
+      const group = n.hasClass('member') ? cy.getElementById(n.data('parent') as string) : n;
+      if (!group.hasClass('ogroup')) return;
       e.preventDefault();
       host.toggle(n.id());
-      say(`${n.hasClass('og-open') ? 'Collapsed' : 'Expanded'} ${n.data('label') as string}.`);
+      // Read the state after the toggle: 'og-open' is set on an expanded orthogroup.
+      say(`${group.hasClass('og-open') ? 'Expanded' : 'Collapsed'} ${group.data('label') as string}.`);
     } else if (e.key === 'Escape') {
       host.select([]);
       say('Selection cleared.');

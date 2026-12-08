@@ -27,8 +27,6 @@ export function withLayers(net: NormalizedNetwork, layers: readonly string[] | n
   return { ...net, edges };
 }
 
-export { DEFAULT_PALETTE } from './colors';
-
 export class NetworkDataError extends Error {
   constructor(message: string) {
     super(message);
@@ -253,7 +251,7 @@ export function normalizeNetwork(data: NetworkData): NormalizedNetwork {
     if (units.length > MAX_ANALYSIS_UNITS) {
       warnings.push(
         `${units.length} species/groups found: per-species edge analysis supports at most ${MAX_ANALYSIS_UNITS}. ` +
-          'Define "speciesGroups" to merge species into <= 3 groups.',
+          `Define "speciesGroups" to merge species into <= ${MAX_ANALYSIS_UNITS} groups.`,
       );
     }
   }

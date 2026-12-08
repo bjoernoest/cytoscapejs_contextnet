@@ -4,13 +4,23 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Fixed
+- Keyboard support: Enter / Space on an orthogroup announced the opposite of what happened ("Collapsed" after expanding). It now reads the state after the toggle, and stays silent on nodes that are not orthogroups.
+- Node ids starting with `mx:` are rejected like the other reserved prefixes; they could collide with the member-level edges of an expanded orthogroup.
+
+### Changed
+- The anchored layout computes fixed-centre anchors once per run instead of once per iteration (same positions, less work).
+- Internal clean-up without changes to results: one seeded generator (`src/random.ts`) for layouts, tests, the demo and the benchmarks; shared helpers for expression colouring, the hidden/dimmed class, layout snapshots, orthogroup node and edge sizes and the drawn bubble groups; the 20 % compartment share is one constant.
+- `docs/MANUAL.md`: what happens to proteins without an anchor in the anchored layout; the default of `centres` is `'fixed'`.
+- `scripts/bench.ts` destroys its Cytoscape cores, so it exits when done.
+
 ## [0.2.1] - 2026-12-06
 
 First releases from GitHub: `cytoscape-contextnet` 0.2.1 on npm and `dash-contextnet` 0.2.1 on PyPI (0.2.0 of both was the first upload; this release adds the images to their package pages).
 
 ### Added
 - Figures in `README.md`, `docs/MANUAL.md` and the `dash-contextnet` README: every compartment mode, contextualisation, both layouts, merged species edges, annotation bubbles and the demo page (`docs/images/`, `npm run manual:images`).
-- `dash-contextnet` (`python/dash_contextnet/`) (`python/dash_contextnet/`): a Plotly Dash component for PyPI with ContextNet, Cytoscape.js, cytoscape-fcose and cytoscape-bubblesets in one bundle, licence notices included. `examples/dash` uses it instead of copying bundles into `assets/`.
+- `dash-contextnet` (`python/dash_contextnet/`): a Plotly Dash component for PyPI with ContextNet, Cytoscape.js, cytoscape-fcose and cytoscape-bubblesets in one bundle, licence notices included. `examples/dash` uses it instead of copying bundles into `assets/`.
 - GitHub Actions: `pages.yml` deploys the demo to GitHub Pages; `release.yml` publishes to npm and PyPI on version tags after the full CI, both with trusted publishing (no tokens).
 
 ### Changed

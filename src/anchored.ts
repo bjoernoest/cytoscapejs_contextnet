@@ -1,3 +1,4 @@
+import { mulberry32 } from './random';
 import type { AnchoredOptions, FeatureSpec, NormalizedNetwork } from './types';
 
 /**
@@ -406,17 +407,6 @@ export interface SimResult {
   termCentres: Map<string, { x: number; y: number }>;
 }
 
-function rng(seed: number): () => number {
-  let a = seed >>> 0;
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
 /** Synchronous run (for small graphs, scripts and tests). See `runAnchoredAsync` for the browser. */
 export function runAnchored(nodes: SimNode[], edges: SimEdge[], space: FeatureSpace, opts: AnchoredOptions = {}): SimResult {
   const steps = anchoredSteps(nodes, edges, space, opts);
@@ -476,7 +466,7 @@ export function* anchoredSteps(
   const iterations = opts.iterations ?? 300;
   const emergent = (opts.centres ?? 'fixed') === 'emergent';
   const freezeAt = opts.freezeAfter ?? Infinity;
-  const rand = rng(opts.seed ?? 1);
+  const rand = mulberry32(opts.seed ?? 1);
   const R = (opts.scale ?? 1) * L * Math.sqrt(Math.max(n, 4)) * 0.55;
 
   const pos = nodes.map(() => [0, 0] as Vec2);
@@ -511,9 +501,12 @@ export function* anchoredSteps(
     adj[a].push(b);
     adj[b].push(a);
   }
+  // With fixed centres the anchors never change, so they are computed once; emergent centres move every iteration.
+  const startAnchors = nodes.map((_, i) => anchorOf(i));
+  const anchorAt = (i: number) => (emergent ? anchorOf(i) : startAnchors[i]);
   const placed = new Array<boolean>(n).fill(false);
   for (let i = 0; i < n; i++) {
-    const a = anchorOf(i);
+    const a = startAnchors[i];
     if (a) {
       pos[i] = [a[0] + (rand() - 0.5) * L, a[1] + (rand() - 0.5) * L];
       placed[i] = true;
@@ -620,7 +613,7 @@ export function* anchoredSteps(
 
     /* anchor pull + weak gravity */
     for (let i = 0; i < n; i++) {
-      const a = anchorOf(i);
+      const a = anchorAt(i);
       if (a && lambda > 0) {
         fx[i] += lambda * (a[0] - pos[i][0]);
         fy[i] += lambda * (a[1] - pos[i][1]);

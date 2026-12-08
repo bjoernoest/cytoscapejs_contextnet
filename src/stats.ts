@@ -1,16 +1,8 @@
+import { mulberry32 } from './random';
 import type { ConservationTestOptions, ConservationTestResult, EnrichmentRow } from './types';
 
-/** Small seeded generator (mulberry32), so the tests are repeatable. */
-export function rng(seed: number): () => number {
-  let a = seed >>> 0 || 1;
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
+/** Seeded generator for the permutation tests, so they are repeatable (seed 0 is treated as 1). */
+export const rng = (seed: number): (() => number) => mulberry32(seed >>> 0 || 1);
 
 /* ------------------------------------------------------------------ enrichment */
 
