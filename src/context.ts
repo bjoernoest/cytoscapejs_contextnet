@@ -8,7 +8,7 @@ export class ContextError extends Error {
 }
 
 /** Fill in defaults and validate. */
-export function resolveContextOptions(net: NormalizedNetwork, opts: ContextOptions): Required<ContextOptions> {
+function resolveContextOptions(net: NormalizedNetwork, opts: ContextOptions): Required<ContextOptions> {
   if (!net.expression) {
     throw new ContextError('No expression data was provided in NetworkData.expression.');
   }

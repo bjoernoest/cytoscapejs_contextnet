@@ -31,8 +31,8 @@ export interface FeatureSpace {
   mapStress: number;
 }
 
-export const DEFAULT_FEATURES: FeatureSpec[] = [{ key: 'compartments' }];
-export const termId = (key: string, value: string) => `${key}:${value}`;
+const DEFAULT_FEATURES: FeatureSpec[] = [{ key: 'compartments' }];
+const termId = (key: string, value: string) => `${key}:${value}`;
 
 /* ------------------------------------------------------------------ features */
 

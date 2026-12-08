@@ -2,7 +2,7 @@ import cytoscape from 'cytoscape';
 import fcose from 'cytoscape-fcose';
 import { beforeAll, describe, expect, it } from 'vitest';
 import register from '../src/index';
-import { stableKey } from '../src/contextnet';
+import { stableKey } from '../src/layout';
 import type { NetworkData } from '../src/types';
 
 beforeAll(() => {

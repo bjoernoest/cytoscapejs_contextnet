@@ -11,6 +11,7 @@ All notable changes to this project are documented here. The format follows [Kee
 ### Changed
 - The anchored layout computes fixed-centre anchors once per run instead of once per iteration (same positions, less work).
 - Internal clean-up without changes to results: one seeded generator (`src/random.ts`) for layouts, tests, the demo and the benchmarks; shared helpers for expression colouring, the hidden/dimmed class, layout snapshots, orthogroup node and edge sizes and the drawn bubble groups; the 20 % compartment share is one constant.
+- `src/contextnet.ts` (2,180 lines) is split into modules that share one `Scene`: `render.ts` (elements and context classes), `expansion.ts` (semantic zoom), `layout.ts`, `overlays.ts` (bubbles and territories), `describe.ts` (info, search, description, candidates) and `analysis.ts` (metrics and statistics). `ContextNet` keeps the public API and the events; results are unchanged. Helpers used only inside their module are no longer exported from it.
 - `docs/MANUAL.md`: what happens to proteins without an anchor in the anchored layout; the default of `centres` is `'fixed'`.
 - `scripts/bench.ts` destroys its Cytoscape cores, so it exits when done.
 

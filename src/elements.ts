@@ -2,7 +2,7 @@ import type { ElementDefinition } from 'cytoscape';
 import type { CompartmentMode, EdgeViewOptions, NormalizedNetwork } from './types';
 
 export const MAX_PIE_SLICES = 16;
-export const OTHER_COLOR = '#cccccc';
+const OTHER_COLOR = '#cccccc';
 
 /*
  * id helpers – kept in one place so other modules never string-concatenate ids.
@@ -15,7 +15,7 @@ export const orthogroupNodeId = (oid: string) => `og:${oid}`;
 export const orthogroupSoloId = (pid: string) => `solo:${pid}`;
 export const hubNodeId = (cid: string) => `hub:${cid}`;
 export const cloneNodeId = (pid: string, cid: string) => `clone:${pid}@${cid}`;
-export const edgeId = (index: number, suffix = '') => `edge:${index}${suffix}`;
+const edgeId = (index: number, suffix = '') => `edge:${index}${suffix}`;
 /** Member-level edge drawn inside an expanded orthogroup (one per underlying interaction). */
 export const memberEdgeId = (index: number) => `mx:${index}`;
 
@@ -63,7 +63,7 @@ export function speciesSlices(net: NormalizedNetwork, pids: string[]): PieSlice[
  *  node data: members, nMembers, size, pc1..16 and pf1..16 (species pie)
  *  edge data: species ('' = mixed/unknown, or all species when merged), indices (underlying interaction indices), count, weight, color, width
  */
-export function buildOrthogroupGraph(net: NormalizedNetwork, view: Pick<EdgeViewOptions, 'style'> = {}): BuildResult {
+function buildOrthogroupGraph(net: NormalizedNetwork, view: Pick<EdgeViewOptions, 'style'> = {}): BuildResult {
   const merged = view.style === 'merged';
   const elements: ElementDefinition[] = [];
   const proteinNodes = new Map<string, string[]>();
