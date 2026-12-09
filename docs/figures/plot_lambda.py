@@ -16,7 +16,7 @@ plt.rcParams.update({"font.size": 9, "font.family": "DejaVu Sans", "axes.spines.
 
 INK, MUTED, GRID = "#2b2b2b", "#6b6b6b", "#e4e4e4"
 SERIES = {"fixed": ("#2a78d6", "fixed centres"), "emergent": ("#eb6834", "emergent centres")}  # categorical slots 1, 2
-LABEL_LAMBDAS = {0.3}  # λ = 0 is labelled once (both series start there); λ = 0.8 is the line end
+LABEL_LAMBDAS = {0, 0.3, 0.8}  # both series start at λ = 0 and run to λ = 0.8
 TITLES = {"photo_core": "Photorespiration (photo_core, 170 proteins)", "aba_core": "Core ABA module (aba_core, 352 proteins)"}
 
 data = json.load(open("data/lambda_sweep.json"))
@@ -37,16 +37,12 @@ for ax, name in zip(axes[0], datasets):
             color=color, linewidth=2, marker="o", markersize=5, markeredgecolor="white", markeredgewidth=1,
             elinewidth=0.9, capsize=0, label=label, zorder=3,
         )
-        for p in s:
-            if p["lambda"] in LABEL_LAMBDAS:
-                ax.annotate(f"λ={p['lambda']:g}", (p["crossings"]["mean"], p["cohesion"]["mean"]),
-                            textcoords="offset points", xytext=(6, 2) if key == "fixed" else (-30, -3), fontsize=7, color=MUTED)
-        # direct label at the λ = 0.8 end
-        ax.annotate(f"{label}, λ=0.8", (x[-1], y[-1]), textcoords="offset points", xytext=(6, -2 if key == "fixed" else -12),
-                    fontsize=7.5, color=INK)
-    p0 = next(p for p in pts if p["layout"] == "fixed" and p["lambda"] == 0)
-    ax.annotate("λ=0", (p0["crossings"]["mean"], p0["cohesion"]["mean"]), textcoords="offset points", xytext=(6, 2),
-                fontsize=7, color=MUTED)
+        if key == "fixed":  # λ along the fixed-centre line only; the series are named in the legend
+            for p in s:
+                if p["lambda"] in LABEL_LAMBDAS:
+                    ax.annotate(f"λ = {p['lambda']:g}", (p["crossings"]["mean"], p["cohesion"]["mean"]),
+                                textcoords="offset points", xytext=(-9, -1) if p["lambda"] == 0.3 else (9, -1),
+                                ha="right" if p["lambda"] == 0.3 else "left", fontsize=7, color=MUTED, va="center")
     f = next(p for p in pts if p["layout"] == "fcose")
     anchored_max = max(p["crossings"]["mean"] + p["crossings"]["sd"] for p in pts if p["layout"] != "fcose")
     if f["crossings"]["mean"] > 2 * anchored_max:

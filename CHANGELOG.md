@@ -7,6 +7,8 @@ All notable changes to this project are documented here. The format follows [Kee
 ### Fixed
 - Keyboard support: Enter / Space on an orthogroup announced the opposite of what happened ("Collapsed" after expanding). It now reads the state after the toggle, and stays silent on nodes that are not orthogroups.
 - Node ids starting with `mx:` are rejected like the other reserved prefixes; they could collide with the member-level edges of an expanded orthogroup.
+- The browser scripts (figure capture, `bubble-check.ts`, `bench-browser.ts`) left the demo's Vite server running after they finished, and a later run on the same port silently used the old server. They now share `scripts/lib/demo-server.ts`, which stops Vite itself and refuses a port that is already in use.
+- `scripts/bubble-check.ts` read the bubble metadata from a field that moved in the module split.
 
 ### Changed
 - The anchored layout computes fixed-centre anchors once per run instead of once per iteration (same positions, less work).
@@ -14,6 +16,7 @@ All notable changes to this project are documented here. The format follows [Kee
 - `src/contextnet.ts` (2,180 lines) is split into modules that share one `Scene`: `render.ts` (elements and context classes), `expansion.ts` (semantic zoom), `layout.ts`, `overlays.ts` (bubbles and territories), `describe.ts` (info, search, description, candidates) and `analysis.ts` (metrics and statistics). `ContextNet` keeps the public API and the events; results are unchanged. Helpers used only inside their module are no longer exported from it.
 - `docs/MANUAL.md`: what happens to proteins without an anchor in the anchored layout; the default of `centres` is `'fixed'`.
 - `scripts/bench.ts` destroys its Cytoscape cores, so it exits when done.
+- Figure pipeline: `scripts/capture-figures.ts` can share positions between panels, label only chosen nodes, crop insets, hide elements and mark nodes inside a foreign Bubble Set, and writes each panel's legend to a sidecar file; `docs/figures/compose.py` draws one legend per figure from them.
 
 ## [0.2.1] - 2026-12-06
 

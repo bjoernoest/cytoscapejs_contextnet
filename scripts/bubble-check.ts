@@ -10,9 +10,9 @@
  *
  * Run: npx tsx scripts/bubble-check.ts [seeds=3]. Writes docs/figures/data/bubble_check.{md,json}.
  */
-import { spawn } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
+import { startDemoServer } from './lib/demo-server';
 
 const PORT = 5193;
 const SEEDS = Number(process.argv[2] ?? 3);
@@ -36,18 +36,9 @@ interface PathResult {
   enclosedIds: string[];
 }
 
-const server = spawn('npx', ['vite', '--config', 'vite.demo.config.ts', '--port', String(PORT), '--strictPort'], { stdio: 'ignore' });
+const stopServer = await startDemoServer(PORT);
 const rows: Array<Record<string, unknown>> = [];
 try {
-  for (let i = 0; ; i++) {
-    try {
-      if ((await fetch(`http://localhost:${PORT}`)).ok) break;
-    } catch {
-      /* not up yet */
-    }
-    if (i > 60) throw new Error('dev server did not start');
-    await new Promise((r) => setTimeout(r, 1000));
-  }
   const browser = await chromium.launch();
   for (const job of JOBS) {
     const page = await browser.newPage({ viewport: { width: 1500, height: 950 } });
@@ -78,7 +69,7 @@ try {
               net.setBubbleBy(job.key, { avoid });
               await new Promise((r) => setTimeout(r, 600)); // the bubble layer renders on the next frames
               const drawMs = performance.now() - t0 - 600;
-              const meta = net.bubbleMeta as Array<{ value: string; nodeIds: string[] }>;
+              const meta = net.overlays.meta as Array<{ value: string; nodeIds: string[] }>;
               const paths = [...cy.container().querySelectorAll('svg path')] as SVGGeometryElement[];
               if (paths.length !== meta.length) return { error: `${paths.length} paths for ${meta.length} groups` };
               const shown = cy.nodes('.protein, .ogroup').filter((n: any) => n.visible());
@@ -150,7 +141,7 @@ try {
   }
   await browser.close();
 } finally {
-  server.kill();
+  await stopServer();
 }
 
 // aggregate over seeds

@@ -10,9 +10,9 @@
  *
  * Run: npx tsx scripts/bench-browser.ts [runs=3]. Writes docs/figures/data/bench_browser.{md,json}.
  */
-import { spawn } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
+import { startDemoServer } from './lib/demo-server';
 import { syntheticNetwork } from './bench-utils';
 
 const PORT = 5194;
@@ -25,19 +25,10 @@ const quantile = (xs: number[], q: number) => {
   return s[lo] + (s[Math.min(lo + 1, s.length - 1)] - s[lo]) * (i - lo);
 };
 
-const server = spawn('npx', ['vite', '--config', 'vite.demo.config.ts', '--port', String(PORT), '--strictPort'], { stdio: 'ignore' });
+const stopServer = await startDemoServer(PORT);
 const rows: Array<Record<string, unknown>> = [];
 let browserVersion: string;
 try {
-  for (let i = 0; ; i++) {
-    try {
-      if ((await fetch(`http://localhost:${PORT}`)).ok) break;
-    } catch {
-      /* not up yet */
-    }
-    if (i > 60) throw new Error('dev server did not start');
-    await new Promise((r) => setTimeout(r, 1000));
-  }
   const browser = await chromium.launch();
   browserVersion = browser.version();
   const page = await browser.newPage({ viewport: { width: 1500, height: 950 } });
@@ -103,7 +94,7 @@ try {
   }
   await browser.close();
 } finally {
-  server.kill();
+  await stopServer();
 }
 
 const f = (x: number) => (x < 10 ? x.toFixed(1) : Math.round(x).toString());
