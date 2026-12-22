@@ -509,15 +509,15 @@ The published demo is at https://bjoernoest.github.io/cytoscapejs_contextnet/.
 
 <img src="images/demo.jpg" alt="The demo page" width="760">
 
-The demo uses a synthetic three-species dataset (*A. thaliana*, *O. sativa*, *Z. mays*, with the two grasses grouped as "monocots"). The sidebar offers:
+The demo opens the core ABA module (*A. thaliana*, *O. sativa*, *Z. mays*). The numbered buttons are guided views of the same data: every protein, gene families, the links recorded in every comparable species, those links by compartment, and the response to a condition. Each view sets the sidebar controls, so the sidebar shows how it was made, and has its own address, e.g. `?data=aba_core&view=shared` (`raw`, `families`, `shared`, `cell`, `response`). `?data=<name>` loads `datasets/<name>.json`, `?data=synthetic` the generated network used for the images in this manual, and `?view=plain` starts from ContextNet's defaults.
 
-- **Mode**, **bubbles by** (compartment or any annotation), **background hints** with **hints by** (compartment or any annotation), **only values spanning ≥ 2 species**. `?data=<name>` loads `datasets/<name>.json`
-- **Orthogroup edges**: split or merged style, and presets such as "Ath, absent in monocots"
+The sidebar offers:
+
+- **View and overlays**: mode, bubbles by (compartment or any annotation), background hints with hints by (compartment or any annotation), only values spanning ≥ 2 species
+- **Interactions**: evidence layer, split or merged style, and filters such as "recorded in every comparable species" or "recorded in one species only"
 - **Expression context**: condition, direction, threshold, linkers, isolated, display
 - **Layout**: fcose or anchored (emergent / fixed), λ, extra feature
-- **Stats** panel and legend
-
-Use a mode such as *orthogroup nodes* with *merged* edges to explore conservation.
+- **Expand gene families**, **Analysis** (description, conservation test, enrichment) and **Counts**
 
 ---
 

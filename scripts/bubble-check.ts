@@ -42,7 +42,7 @@ try {
   const browser = await chromium.launch();
   for (const job of JOBS) {
     const page = await browser.newPage({ viewport: { width: 1500, height: 950 } });
-    await page.goto(`http://localhost:${PORT}/?data=${job.dataset}`);
+    await page.goto(`http://localhost:${PORT}/?data=${job.dataset}&view=plain`);
     await page.waitForFunction(() => (window as any).net && (window as any).cy.nodes().length > 0);
     for (const [layoutName, layout] of LAYOUTS) {
       for (const avoid of [false, true]) {

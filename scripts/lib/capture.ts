@@ -56,19 +56,25 @@ export type Jobs = Record<string, Record<string, View>>;
 
 export const anchored = (strength: number) => ({ algorithm: 'anchored', anchored: { centres: 'fixed', strength, seed: 1 } });
 
-/** Runs `body` with the demo's dev server up and a Chromium instance; stops both afterwards. */
-export async function withDemo(port: number, body: (open: (dataset: string) => Promise<Page>) => Promise<void>): Promise<void> {
+/**
+ * Runs `body` with the demo's dev server up and a Chromium instance; stops both afterwards. Pages open with
+ * ContextNet's defaults (`view=plain`) unless a guided view of the demo is named.
+ */
+export async function withDemo(
+  port: number,
+  body: (open: (dataset: string, view?: string) => Promise<Page>) => Promise<void>,
+): Promise<void> {
   const stopServer = await startDemoServer(port);
   try {
     const browser = await chromium.launch();
     try {
-      await body(async (dataset) => {
+      await body(async (dataset, view = 'plain') => {
         const page = await browser.newPage({ viewport: { width: 1500, height: 950 } });
         // tsx/esbuild wraps named functions in __name(); evaluated code runs in the page, which lacks the helper
         await page.addInitScript(() => {
           (globalThis as any).__name = (f: unknown) => f;
         });
-        await page.goto(`http://localhost:${port}/${dataset ? `?data=${dataset}` : ''}`);
+        await page.goto(`http://localhost:${port}/?data=${dataset || 'synthetic'}&view=${view}`);
         await page.waitForFunction(() => (window as any).net && (window as any).cy.nodes().length > 0);
         return page;
       });

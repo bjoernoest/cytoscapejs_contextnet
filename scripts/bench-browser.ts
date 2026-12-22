@@ -36,7 +36,7 @@ try {
   await page.addInitScript(() => {
     (globalThis as any).__name = (f: unknown) => f;
   });
-  await page.goto(`http://localhost:${PORT}/`);
+  await page.goto(`http://localhost:${PORT}/?data=synthetic&view=plain`);
   await page.waitForFunction(() => (window as any).net && (window as any).cy.nodes().length > 0);
   for (const n of SIZES) {
     const data = syntheticNetwork(n);

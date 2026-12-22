@@ -49,7 +49,7 @@ mkdirSync(OUT, { recursive: true });
 if (!ONLY.length || ONLY.some((p) => 'demo'.startsWith(p))) {
   // the demo page itself, for the README
   await withDemo(PORT, async (open) => {
-    const page = await open('');
+    const page = await open('aba_core', 'cell');
     await page.waitForTimeout(2500); // initial layout
     writeFileSync(`${OUT}/demo.jpg`, await page.screenshot({ type: 'jpeg', quality: 90 }));
     console.log('captured demo');
