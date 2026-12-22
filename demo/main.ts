@@ -19,20 +19,26 @@ const cy = cytoscape({
   maxZoom: 4,
 });
 
-// `?data=<name>` loads datasets/<name>.json (e.g. ?data=flowering_time, ?data=aba_drought); default: synthetic demo data.
+// `?data=<name>` loads datasets/<name>.json (e.g. ?data=flowering_time, ?data=aba_drought); `synthetic` is the generated
+// network, and without a name the page opens the core ABA module. `?view=<id>` opens a guided view (see STEPS below);
+// `?view=plain` leaves every option at ContextNet's own default, which the capture and benchmark scripts rely on.
 const datasetLoaders = import.meta.glob('../datasets/*.json', { import: 'default' }) as Record<string, () => Promise<NetworkData>>;
-const wanted = new URLSearchParams(location.search).get('data');
-const loader = wanted ? datasetLoaders[`../datasets/${wanted}.json`] : undefined;
+const params = new URLSearchParams(location.search);
+const wanted = params.get('data') || 'aba_core';
+const loader = datasetLoaders[`../datasets/${wanted}.json`] as (() => Promise<NetworkData>) | undefined;
 // dataset picker: reloads the page with ?data=<name> (the networks are bundled and loaded on demand)
 const datasetSelect = document.getElementById('dataset') as HTMLSelectElement;
-datasetSelect.value = loader ? (wanted ?? '') : '';
+// datasets that are only reachable by URL (e.g. aba_drought) get an entry of their own
+if (loader && ![...datasetSelect.options].some((o) => o.value === wanted)) datasetSelect.add(new Option(wanted, wanted));
+datasetSelect.value = loader ? wanted : 'synthetic';
 datasetSelect.addEventListener('change', () => {
   const url = new URL(location.href);
-  if (datasetSelect.value) url.searchParams.set('data', datasetSelect.value);
-  else url.searchParams.delete('data');
+  url.search = '';
+  url.searchParams.set('data', datasetSelect.value);
   location.href = url.toString();
 });
-if (wanted && !loader) console.warn(`[demo] unknown dataset "${wanted}"; available: ${Object.keys(datasetLoaders).join(', ')}`);
+if (!loader && wanted !== 'synthetic')
+  console.warn(`[demo] unknown dataset "${wanted}"; available: ${Object.keys(datasetLoaders).join(', ')}`);
 const net = cy.contextnet({ data: loader ? await loader() : makeDemoData(), compartmentMode: loader ? 'orthogroup-nodes' : 'pie' });
 
 // ---- controls -------------------------------------------------------------
@@ -67,19 +73,22 @@ function renderLegend(): void {
   const collapsed = net.compartmentMode === 'orthogroup-nodes';
   const parts = collapsed ? [] : net.compartments.map((c) => row(c.color, c.label));
   const merged = collapsed && $<HTMLSelectElement>('edgeStyle').value === 'merged';
-  if (collapsed) parts.push('<div>Node = orthogroup (pie = species)</div>');
+  if (collapsed) parts.push('<div>Node = gene family (orthogroup), slices = species</div>');
   if (merged) {
-    parts.push(
-      row('#2a9d8f', 'recorded in all comparable units'),
-      row('#e9a23b', 'recorded in some'),
-      ...net.units.map((u) => row(u.color, `recorded in ${u.label} only (dashed)`)),
-      row('#9aa0a6', 'not comparable (dotted)'),
-      row('#7a7f85', 'cross-species only'),
-      '<div class="note">recorded = present in the input at the analysis cut-off</div>',
-    );
+    // only the kinds of link the current filter can show
+    const filter = $<HTMLSelectElement>('edgeFilter').value;
+    const only = net.units.filter((u) => filter !== 'conserved' && (!filter.startsWith('only:') || filter === `only:${u.id}`));
+    if (!filter.startsWith('only:')) parts.push(row('#2a9d8f', 'recorded in every comparable species'));
+    if (!filter || filter === 'nopara') parts.push(row('#e9a23b', 'recorded in some'));
+    parts.push(...only.map((u) => row(u.color, `recorded in ${u.label} only (dashed)`)));
+    if (!filter || filter === 'nopara') parts.push(row('#9aa0a6', 'not comparable (dotted)'), row('#7a7f85', 'cross-species only'));
+    parts.push('<div class="note">Recorded = present in the input at the analysis cut-off</div>');
   } else if (collapsed) parts.push('<div>Edge colour = species</div>');
   if (net.species.length) {
     parts.push('<hr/>', ...net.species.map((s) => row(s.color, `<i>${s.label}</i>${collapsed ? '' : ' (halo)'}`)));
+  }
+  if (collapsed && $<HTMLSelectElement>('hints').value === 'territories' && hintsBy.value === 'compartment') {
+    parts.push('<hr/><div>Background = compartment</div>', ...net.compartments.map((c) => row(c.color, c.label)));
   }
   const key = net.bubbleBy;
   if (key) {
@@ -174,21 +183,22 @@ $('crossSpecies').addEventListener('change', applyBubbles);
 const applyHints = () => {
   const style = $<HTMLSelectElement>('hints').value as '' | 'bubbles' | 'territories';
   net.setCompartmentHints(style ? { style, by: hintsBy.value } : null);
+  renderLegend();
 };
 $('hints').addEventListener('change', applyHints);
 hintsBy.addEventListener('change', applyHints);
 const applyEdges = () => {
+  const only = /^only:(.+)$/.exec($<HTMLSelectElement>('edgeFilter').value)?.[1];
   const f: Record<string, EdgeFilter | null> = {
     '': null,
-    conserved: { minConservation: 1 },
-    'Ath-only': { include: ['Ath'], absent: ['monocots'] },
-    'monocots-only': { include: ['monocots'], absent: ['Ath'] },
-    shared: { include: ['Ath', 'monocots'] },
+    conserved: { minConservation: 1, selfLoops: false },
     nopara: { selfLoops: false },
   };
   net.setEdgeView({
     style: $<HTMLSelectElement>('edgeStyle').value as 'split' | 'merged',
-    filter: f[$<HTMLSelectElement>('edgeFilter').value],
+    filter: only
+      ? { include: [only], absent: net.units.map((u) => u.id).filter((id) => id !== only), selfLoops: false }
+      : f[$<HTMLSelectElement>('edgeFilter').value],
   });
   renderLegend();
   renderStats();
@@ -211,10 +221,9 @@ edgeLayer.addEventListener('change', () => {
   renderStats();
   void relayout();
 });
-// Filters that name units this dataset does not have (e.g. 'monocots' without species groups) are disabled.
-for (const opt of [...$<HTMLSelectElement>('edgeFilter').options]) {
-  const needs = { 'Ath-only': ['Ath', 'monocots'], 'monocots-only': ['Ath', 'monocots'], shared: ['Ath', 'monocots'] }[opt.value];
-  if (needs && !needs.every((u) => net.units.some((x) => x.id === u))) opt.disabled = true;
+// one "only in X" filter per species or species group of this dataset
+if (net.units.length > 1 && net.units.length <= 3) {
+  net.units.forEach((u) => $<HTMLSelectElement>('edgeFilter').add(new Option(`recorded in ${u.label} only`, `only:${u.id}`)));
 }
 $('thr').addEventListener('input', () => {
   $('thrVal').textContent = Number($<HTMLInputElement>('thr').value).toFixed(1);
@@ -231,7 +240,17 @@ $('relayout').addEventListener('click', async () => {
   net.clearLayoutCache();
   await relayout();
 });
-$('fit').addEventListener('click', () => cy.fit(cy.elements().not('.ctx-hidden'), 30));
+// territories reach beyond the nodes, so they need a wider margin
+function fitView(): void {
+  const share = $<HTMLSelectElement>('hints').value ? 0.11 : 0.05;
+  cy.fit(cy.elements(':visible'), Math.min(cy.width(), cy.height()) * share);
+}
+$('fit').addEventListener('click', fitView);
+// an open legend has its own column beside the network on wide screens
+$('legendBox').addEventListener('toggle', () => {
+  cy.resize();
+  fitView();
+});
 
 const download = (blob: Blob, name: string) => {
   const a = document.createElement('a');
@@ -367,8 +386,132 @@ if (net.conditions.length === 0) {
 }
 $<HTMLSelectElement>('mode').value = net.compartmentMode;
 
+// ---- guided views ----------------------------------------------------------
+// Each view sets the same controls a visitor can set by hand, so the sidebar always shows how a view was made.
+type Settings = Partial<Record<'mode' | 'hints' | 'edgeStyle' | 'edgeFilter' | 'algo', string>> & { context?: boolean };
+type Step = { id: string; label: string; settings: Settings; caption: (nodes: number, edges: number) => string };
+
+const num = (n: number) => n.toLocaleString('en');
+const count = (n: number, one: string, many: string) => `${num(n)} ${n === 1 ? one : many}`;
+const interactions = (n: number) => count(n, 'interaction', 'interactions');
+const collapsedView: Settings = { mode: 'orthogroup-nodes', edgeStyle: 'merged', edgeFilter: 'nopara' };
+const shared: Settings = { ...collapsedView, edgeFilter: 'conserved' };
+const inCell: Settings = { ...shared, hints: 'territories', algo: 'fixed' };
+
+const STEPS: Step[] = [
+  {
+    id: 'raw',
+    label: 'Every protein',
+    settings: { mode: 'pie' },
+    caption: (n, e) => `${count(n, 'protein', 'proteins')} and ${interactions(e)}, boxed by compartment. This is the hairball.`,
+  },
+  {
+    id: 'families',
+    label: 'Gene families',
+    settings: collapsedView,
+    caption: (n, e) =>
+      `One node per gene family: ${count(n, 'node', 'nodes')}, ${count(e, 'link', 'links')}. Colour shows which species have each link.`,
+  },
+  {
+    id: 'shared',
+    label: 'Shared links',
+    settings: shared,
+    caption: (_n, e) => `${count(e, 'link is', 'links are')} recorded in every species where it could be compared.`,
+  },
+  {
+    id: 'cell',
+    label: 'Place in the cell',
+    settings: inCell,
+    caption: (_n, e) => `The same ${count(e, 'shared link', 'shared links')}, arranged by the compartments of the proteins.`,
+  },
+  {
+    id: 'response',
+    label: 'Response',
+    settings: { ...inCell, context: true },
+    caption: () =>
+      `Shared links under ${cond.value}. Rings show expression change: red up, blue down. Choose another condition in Controls.`,
+  },
+];
+const steps = STEPS.filter((s) => {
+  if (s.settings.context) return net.conditions.length > 0;
+  return s.id === 'raw' || net.units.length > 1;
+});
+
+const caption = $('caption');
+const markStep = (id: string | null) => {
+  for (const b of $('steps').querySelectorAll('button')) {
+    b.setAttribute('aria-pressed', String(b.dataset.step === id));
+    // the strip scrolls sideways on a phone
+    if (b.dataset.step === id) $('steps').scrollLeft = b.offsetLeft - ($('steps').clientWidth - b.offsetWidth) / 2;
+  }
+};
+let run = 0;
+async function showStep(step: Step): Promise<void> {
+  const current = ++run;
+  const { context = false, ...values } = step.settings;
+  const defaults = { hints: '', edgeStyle: 'split', edgeFilter: '', algo: 'fcose', bubbleBy: '', edgeLayer: '', feat: '' };
+  for (const [id, value] of Object.entries({ ...defaults, ...values })) $<HTMLSelectElement>(id).value = value;
+  hintsBy.value = 'compartment';
+  $<HTMLInputElement>('ctxOn').checked = context;
+  markStep(step.id);
+  net.setEdgeLayers(null);
+  net.setCompartmentMode($<HTMLSelectElement>('mode').value as CompartmentMode);
+  syncExplore();
+  applyContext();
+  applyBubbles();
+  applyHints();
+  applyEdges();
+  await relayout();
+  if (current !== run) return; // another view was chosen meanwhile
+  fitView();
+  const nodes = cy.nodes('.protein, .ogroup').filter(':visible').length;
+  caption.textContent = step.caption(nodes, cy.edges(':visible').length);
+}
+for (const step of steps) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.dataset.step = step.id;
+  b.textContent = step.label;
+  b.addEventListener('click', () => {
+    const url = new URL(location.href);
+    url.searchParams.set('data', datasetSelect.value);
+    url.searchParams.set('view', step.id);
+    history.replaceState(null, '', url);
+    void showStep(step);
+  });
+  $('steps').append(b);
+}
+markStep(null);
+// a control changed by hand: the page no longer shows the guided view
+const customView = () => {
+  run++;
+  markStep(null);
+  caption.textContent = 'Custom view. Pick a step to return to a guided view.';
+};
+$('controls').addEventListener('change', (e) => {
+  if (e.target !== datasetSelect && !['enrichSet', 'enrichKey', 'semZoom'].includes((e.target as HTMLElement).id)) customView();
+});
+
+const sheet = (open: boolean) => {
+  document.body.classList.toggle('controls-open', open);
+  $('openControls').setAttribute('aria-expanded', String(open));
+  $(open ? 'closeControls' : 'openControls').focus();
+};
+$('openControls').addEventListener('click', () => sheet(true));
+$('closeControls').addEventListener('click', () => sheet(false));
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && document.body.classList.contains('controls-open')) sheet(false);
+});
+if (matchMedia('(max-width: 760px)').matches) $<HTMLDetailsElement>('legendBox').open = false;
+
 renderLegend();
-void refresh();
+const view = params.get('view');
+const first = view === 'plain' ? undefined : (steps.find((s) => s.id === view) ?? steps.find((s) => s.id === 'cell') ?? steps[0]);
+if (first) void showStep(first);
+else {
+  caption.textContent = 'ContextNet defaults. Pick a step for a guided view.';
+  void refresh();
+}
 
 // expose for debugging in the console
 (window as unknown as { cy: typeof cy; net: typeof net }).cy = cy;

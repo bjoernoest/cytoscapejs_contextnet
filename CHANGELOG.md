@@ -4,6 +4,10 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Added
+- Demo: guided views (every protein, gene families, shared links, place in the cell, response) that set the same controls as the sidebar, each with its own address (`?data=aba_core&view=shared`). `?view=plain` keeps ContextNet's defaults; the capture and benchmark scripts use it.
+- Demo: works on a phone (controls in a sheet, network first).
+
 ### Fixed
 - Keyboard support: Enter / Space on an orthogroup announced the opposite of what happened ("Collapsed" after expanding). It now reads the state after the toggle, and stays silent on nodes that are not orthogroups.
 - Node ids starting with `mx:` are rejected like the other reserved prefixes; they could collide with the member-level edges of an expanded orthogroup.
@@ -11,6 +15,7 @@ All notable changes to this project are documented here. The format follows [Kee
 - `scripts/bubble-check.ts` read the bubble metadata from a field that moved in the module split.
 
 ### Changed
+- Demo: opens the core ABA module instead of the synthetic network (now `?data=synthetic`); the legend lists only what the current filter can show; the "only in one species" edge filters follow the species or groups of the dataset.
 - The anchored layout computes fixed-centre anchors once per run instead of once per iteration (same positions, less work).
 - Internal clean-up without changes to results: one seeded generator (`src/random.ts`) for layouts, tests, the demo and the benchmarks; shared helpers for expression colouring, the hidden/dimmed class, layout snapshots, orthogroup node and edge sizes and the drawn bubble groups; the 20 % compartment share is one constant.
 - `src/contextnet.ts` (2,180 lines) is split into modules that share one `Scene`: `render.ts` (elements and context classes), `expansion.ts` (semantic zoom), `layout.ts`, `overlays.ts` (bubbles and territories), `describe.ts` (info, search, description, candidates) and `analysis.ts` (metrics and statistics). `ContextNet` keeps the public API and the events; results are unchanged. Helpers used only inside their module are no longer exported from it.

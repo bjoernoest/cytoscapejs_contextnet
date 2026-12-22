@@ -2,146 +2,33 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>cytoscape-contextnet demo</title>
-    <style>
-      * {
-        box-sizing: border-box;
-      }
-      body {
-        margin: 0;
-        font:
-          14px system-ui,
-          sans-serif;
-        color: #222;
-        display: flex;
-        height: 100vh;
-      }
-      aside {
-        width: 300px;
-        padding: 16px;
-        border-right: 1px solid #ddd;
-        overflow-y: auto;
-        background: #fafafa;
-      }
-      h1 {
-        font-size: 16px;
-        margin: 0 0 12px;
-      }
-      fieldset {
-        border: 1px solid #ddd;
-        border-radius: 6px;
-        margin: 0 0 12px;
-        padding: 8px 10px;
-      }
-      legend {
-        font-weight: 600;
-        padding: 0 4px;
-      }
-      label {
-        display: block;
-        margin: 6px 0;
-      }
-      select,
-      button {
-        width: 100%;
-        padding: 4px 6px;
-        margin-top: 2px;
-      }
-      button {
-        cursor: pointer;
-        margin-top: 6px;
-      }
-      input[type='range'] {
-        width: 100%;
-      }
-      main {
-        flex: 1;
-        position: relative;
-      }
-      #cy {
-        position: absolute;
-        inset: 0;
-      }
-      #stats {
-        font-family: ui-monospace, monospace;
-        font-size: 12px;
-        white-space: pre;
-      }
-      #legend {
-        position: absolute;
-        right: 12px;
-        bottom: 12px;
-        background: #fffd;
-        border: 1px solid #ddd;
-        border-radius: 6px;
-        padding: 8px 10px;
-        font-size: 12px;
-      }
-      #tip {
-        position: absolute;
-        z-index: 5;
-        max-width: 320px;
-        padding: 6px 8px;
-        font-size: 12px;
-        line-height: 1.35;
-        background: #222e;
-        color: #fff;
-        border-radius: 5px;
-        pointer-events: none;
-      }
-      #tip[hidden] {
-        display: none;
-      }
-      #cy:focus-visible {
-        outline: 3px solid #1a73e8;
-        outline-offset: -3px;
-      }
-      #analysis,
-      #selection {
-        font-size: 12px;
-        white-space: pre-wrap;
-        margin: 6px 0 0;
-      }
-      .skip {
-        position: absolute;
-        left: -999px;
-      }
-      .skip:focus {
-        left: 8px;
-        top: 8px;
-        z-index: 10;
-        background: #fff;
-        padding: 4px 8px;
-      }
-      #legend .note {
-        font-size: 11px;
-        color: #666;
-        margin-top: 4px;
-      }
-      #legend span.sw {
-        display: inline-block;
-        width: 10px;
-        height: 10px;
-        margin-right: 6px;
-        border-radius: 50%;
-      }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ContextNet: from hairball to readable network</title>
+    <meta
+      name="description"
+      content="Cytoscape.js extension for biological networks: see which interactions several species share, where in the cell they are, and what responds to a condition."
+    />
+    <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
     <a class="skip" href="#cy">Skip to the network</a>
-    <aside aria-label="Controls">
-      <h1>ContextNet</h1>
+    <aside id="controls" aria-label="Controls">
+      <button id="closeControls" type="button">Done</button>
+      <header>
+        <h1>ContextNet</h1>
+        <p>Protein networks by species, compartment and condition.</p>
+      </header>
       <label
         >Data
         <select id="dataset">
-          <option value="">synthetic example</option>
-          <option value="aba_core">core ABA module (Ath, rice, maize)</option>
-          <option value="photo_core">photorespiration (Ath, rice, maize)</option>
-          <option value="flowering_time">flowering time (Ath, rice)</option>
+          <option value="aba_core">ABA signalling (Arabidopsis, rice, maize)</option>
+          <option value="photo_core">Photorespiration (Arabidopsis, rice, maize)</option>
+          <option value="flowering_time">Flowering time (Arabidopsis, rice)</option>
+          <option value="synthetic">Synthetic example</option>
         </select>
       </label>
-      <fieldset>
-        <legend>Compartments</legend>
+      <details>
+        <summary>View and overlays</summary>
         <label
           >Mode
           <select id="mode">
@@ -171,9 +58,9 @@
           <select id="hintsBy"></select>
         </label>
         <label><input type="checkbox" id="crossSpecies" /> Only values spanning ≥ 2 species</label>
-      </fieldset>
-      <fieldset>
-        <legend>Orthogroup edges (collapsed view)</legend>
+      </details>
+      <details>
+        <summary>Interactions</summary>
         <label id="edgeLayerLabel" hidden
           >Evidence layer
           <select id="edgeLayer">
@@ -184,23 +71,20 @@
           >Edge style
           <select id="edgeStyle">
             <option value="split">split (one edge per species)</option>
-            <option value="merged">merged (conservation across Ath / monocots)</option>
+            <option value="merged">merged (coloured by which species have it)</option>
           </select>
         </label>
         <label
           >Show edges
           <select id="edgeFilter">
             <option value="">all</option>
-            <option value="conserved">recorded in all comparable units</option>
-            <option value="Ath-only">recorded in Ath, not in monocots</option>
-            <option value="monocots-only">recorded in monocots, not in Ath</option>
-            <option value="shared">recorded in both</option>
-            <option value="nopara">no paralog self-loops</option>
+            <option value="conserved">recorded in every comparable species</option>
+            <option value="nopara">all, without paralog self-loops</option>
           </select>
         </label>
-      </fieldset>
-      <fieldset>
-        <legend>Expression context</legend>
+      </details>
+      <details>
+        <summary>Expression context</summary>
         <label><input type="checkbox" id="ctxOn" checked /> Enabled</label>
         <label
           >Condition
@@ -230,9 +114,9 @@
             <option value="dim">dim</option>
           </select>
         </label>
-      </fieldset>
-      <fieldset>
-        <legend>Layout</legend>
+      </details>
+      <details>
+        <summary>Layout</summary>
         <label
           >Algorithm
           <select id="algo">
@@ -252,24 +136,15 @@
           </select>
         </label>
         <button id="relayout">Re-run layout</button>
-        <button id="fit">Fit view</button>
-        <button id="exportPng">Export PNG</button>
-        <button id="exportSvg">Export SVG</button>
-      </fieldset>
-      <fieldset>
-        <legend>Explore</legend>
-        <label
-          >Search proteins, orthogroups, annotations
-          <input id="search" type="search" list="hits" autocomplete="off" style="width: 100%" />
-          <datalist id="hits"></datalist>
-        </label>
-        <label><input type="checkbox" id="semZoom" /> Semantic zoom (expand orthogroups when zoomed in)</label>
-        <button id="expandAll">Expand all orthogroups</button>
+      </details>
+      <details>
+        <summary>Expand gene families</summary>
+        <label><input type="checkbox" id="semZoom" /> Expand gene families when zoomed in</label>
+        <button id="expandAll">Expand all</button>
         <button id="collapseAll">Collapse all</button>
-        <p id="selection" aria-live="polite">Click a node, bubble or territory. Double-click an orthogroup to expand it.</p>
-      </fieldset>
-      <fieldset>
-        <legend>Analysis</legend>
+      </details>
+      <details>
+        <summary>Analysis</summary>
         <button id="describe">Describe the network</button>
         <button id="conservation">Conservation test (permutation)</button>
         <label
@@ -285,21 +160,53 @@
         </label>
         <button id="enrich">Test enrichment</button>
         <pre id="analysis" aria-live="polite"></pre>
-      </fieldset>
-      <fieldset>
-        <legend>Stats</legend>
+      </details>
+      <details>
+        <summary>Counts</summary>
         <div id="stats"></div>
         <button id="crossBtn" type="button" title="Counts straight-line edge crossings of the current layout (slow on large networks)">
           Count crossings
         </button>
         <div id="crossings" style="font-size: 12px; margin-top: 4px"></div>
         <div id="lastEvent" style="font-size: 11px; color: #666; margin-top: 6px"></div>
-      </fieldset>
+      </details>
+      <footer>
+        <code>npm i cytoscape-contextnet</code>
+        <nav>
+          <a href="https://github.com/bjoernoest/cytoscapejs_contextnet">GitHub</a>
+          <a href="https://github.com/bjoernoest/cytoscapejs_contextnet/blob/main/docs/MANUAL.md">Manual</a>
+        </nav>
+      </footer>
     </aside>
     <main>
-      <div id="cy"></div>
-      <div id="tip" role="tooltip" hidden></div>
-      <div id="legend" role="region" aria-label="Legend"></div>
+      <div id="story">
+        <div id="steps" role="group" aria-label="Guided views"></div>
+        <p id="caption" aria-live="polite"></p>
+      </div>
+      <div id="stage">
+        <details id="legendBox" open>
+          <summary>Legend</summary>
+          <div id="legend" role="region" aria-label="Legend"></div>
+        </details>
+        <div id="cy"></div>
+        <div id="tip" role="tooltip" hidden></div>
+        <div id="tools">
+          <input
+            id="search"
+            type="search"
+            list="hits"
+            autocomplete="off"
+            placeholder="Find a protein or annotation"
+            aria-label="Find a protein, orthogroup or annotation"
+          />
+          <datalist id="hits"></datalist>
+          <button id="fit" type="button">Fit</button>
+          <button id="exportPng" type="button">PNG</button>
+          <button id="exportSvg" type="button">SVG</button>
+          <button id="openControls" type="button" aria-expanded="false" aria-controls="controls">Controls</button>
+        </div>
+        <p id="selection" aria-live="polite">Click a node, bubble or territory. Double-click a gene family to expand it.</p>
+      </div>
     </main>
     <script type="module" src="./main.ts"></script>
   </body>

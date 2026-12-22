@@ -7,9 +7,11 @@ async function open(page: Page, dataset: string) {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
-  await page.goto(`/?data=${dataset}`);
+  await page.goto(`/?data=${dataset}&view=plain`);
   await page.waitForFunction(() => (window as unknown as DemoWindow).net && (window as unknown as DemoWindow).cy.nodes().length > 0);
   await page.waitForTimeout(1500); // initial layout
+  // the sidebar sections start closed
+  await page.evaluate(() => document.querySelectorAll('#controls details').forEach((d) => ((d as HTMLDetailsElement).open = true)));
   return errors;
 }
 
@@ -160,4 +162,44 @@ test('the canvas is keyboard operable and announces what is selected', async ({ 
   await page.keyboard.press('Escape');
   expect(await page.evaluate(() => (window as unknown as DemoWindow).cy.nodes(':selected').length)).toBe(0);
   expect(errors).toEqual([]);
+});
+
+test('the guided views reduce the network step by step and keep the controls in sync', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto('/');
+  await expect(page.locator('#caption')).toContainText('24 shared links');
+  await expect(page.locator('#steps [aria-pressed=true]')).toHaveText('Place in the cell');
+
+  await page.click('#steps [data-step=raw]');
+  await expect(page.locator('#caption')).toContainText('352 proteins and 1,426 interactions');
+  await expect(page.locator('#mode')).toHaveValue('pie');
+
+  await page.click('#steps [data-step=shared]');
+  await expect(page.locator('#caption')).toContainText('24 links are');
+  await expect(page.locator('#edgeFilter')).toHaveValue('conserved');
+  expect(page.url()).toContain('view=shared');
+
+  await page.click('#steps [data-step=response]');
+  await expect(page.locator('#caption')).toContainText('ABA_Ath');
+  await expect(page.locator('#ctxOn')).toBeChecked();
+
+  // changing a control by hand leaves the guided view
+  await page.click('#controls summary:has-text("Interactions")');
+  await page.selectOption('#edgeFilter', 'only:Osa');
+  await expect(page.locator('#steps [aria-pressed=true]')).toHaveCount(0);
+  expect(errors).toEqual([]);
+});
+
+test('on a phone the network comes first and the controls open in a sheet', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 780 });
+  await page.goto('/');
+  await expect(page.locator('#caption')).toContainText('shared links');
+  await expect(page.locator('#controls')).toBeHidden();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  expect((await page.locator('#cy').boundingBox())!.width).toBeGreaterThan(380);
+  await page.click('#openControls');
+  await expect(page.locator('#dataset')).toBeVisible();
+  await page.click('#closeControls');
+  await expect(page.locator('#controls')).toBeHidden();
 });
