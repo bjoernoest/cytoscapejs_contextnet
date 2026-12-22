@@ -2,6 +2,6 @@
 
 | Representation | Protein nodes drawn | Interaction edges drawn | Crossings | Most proteins in one compartment |
 |---|---|---|---|---|
-| pie | 170 | 963 | 47307.4 ± 2266.9 | 56 |
-| clones | 179 | 964 | 44909.9 ± 1776.4 | 56 |
-| bubbles | 170 | 963 | 28401.6 ± 1035.5 | 56 |
+| pie | 170 | 963 | 49504.7 ± 2072.3 | 56 |
+| clones | 179 | 964 | 46629.7 ± 2325.7 | 56 |
+| bubbles | 170 | 963 | 28596.8 ± 969.0 | 56 |

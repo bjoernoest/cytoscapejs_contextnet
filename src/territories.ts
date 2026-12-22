@@ -244,6 +244,79 @@ export function territoryQuality(
   return { purity: counted ? pure / counted : 1, strayArea: owned ? stray / owned : 0, points: counted, cells: owned };
 }
 
+/** A node (or its label) that a territory label should not cover, in model coordinates. */
+export interface Obstacle {
+  x1: number;
+  y1: number;
+  x2: number;
+  y2: number;
+}
+
+const overlapArea = (a: Obstacle, b: Obstacle) =>
+  Math.max(0, Math.min(a.x2, b.x2) - Math.max(a.x1, b.x1)) * Math.max(0, Math.min(a.y2, b.y2) - Math.max(a.y1, b.y1));
+
+/** Candidate positions examined per region. */
+const LABEL_CANDIDATES = 250;
+
+/**
+ * Positions for the region labels, given the size of each label in model units: inside its own territory, clear of the
+ * obstacles and of the other labels, and as close to the densest free spot (`labelX`, `labelY`) as that allows. Where
+ * no spot is free, the one that covers least is used. Small regions choose first, since they have fewer options.
+ */
+export function placeTerritoryLabels(
+  field: TerritoryField,
+  sizes: ReadonlyMap<string, { w: number; h: number }>,
+  obstacles: readonly Obstacle[],
+): Map<string, { x: number; y: number }> {
+  const { cols, rows, cell, x0, y0, owner, strength } = field;
+  const out = new Map<string, { x: number; y: number }>();
+  const placed: Obstacle[] = [];
+  const cellsOf = new Map<number, number[]>();
+  for (let c = 0; c < owner.length; c++) {
+    if (owner[c] < 0 || strength[c] < 0.3) continue;
+    const list = cellsOf.get(owner[c]);
+    if (list) list.push(c);
+    else cellsOf.set(owner[c], [c]);
+  }
+  for (const r of [...field.regions].sort((a, b) => a.cells - b.cells)) {
+    const size = sizes.get(r.id);
+    if (!size) continue;
+    const k = field.ids.indexOf(r.id);
+    const cells = cellsOf.get(k) ?? [];
+    const stride = Math.max(1, Math.ceil(cells.length / LABEL_CANDIDATES));
+    const area = size.w * size.h;
+    const span = Math.sqrt(r.cells) * cell || 1;
+    let best = { x: r.labelX, y: r.labelY };
+    let bestCost = Infinity;
+    const consider = (x: number, y: number) => {
+      const box = { x1: x - size.w / 2, y1: y - size.h / 2, x2: x + size.w / 2, y2: y + size.h / 2 };
+      let cost = (0.15 * Math.hypot(x - r.labelX, y - r.labelY)) / span;
+      for (const o of placed) cost += (6 * overlapArea(box, o)) / area;
+      // the label should stay on its own colour
+      for (let s = 0; s < 5; s++) {
+        const i = Math.floor((box.x1 + (s / 4) * size.w - x0) / cell);
+        const j = Math.floor((y - y0) / cell);
+        if (i < 0 || j < 0 || i >= cols || j >= rows || owner[j * cols + i] !== k) cost += 0.25;
+      }
+      for (const o of obstacles) {
+        if (cost >= bestCost) return;
+        cost += (3 * overlapArea(box, o)) / area;
+      }
+      if (cost < bestCost) {
+        bestCost = cost;
+        best = { x, y };
+      }
+    };
+    consider(r.labelX, r.labelY);
+    for (let i = 0; i < cells.length; i += stride) {
+      consider(x0 + ((cells[i] % cols) + 0.5) * cell, y0 + (Math.floor(cells[i] / cols) + 0.5) * cell);
+    }
+    out.set(r.id, best);
+    placed.push({ x1: best.x - size.w / 2, y1: best.y - size.h / 2, x2: best.x + size.w / 2, y2: best.y + size.h / 2 });
+  }
+  return out;
+}
+
 function hexToRgb(hex: string): [number, number, number] {
   const m = /^#?([0-9a-f]{6})/i.exec(hex) ?? /^#?([0-9a-f])([0-9a-f])([0-9a-f])$/i.exec(hex);
   if (!m) return [128, 128, 128];
@@ -291,7 +364,13 @@ export interface TerritoryStyle {
   defs: ReadonlyMap<string, { color: string; label: string }>;
   opacity: number;
   labels: boolean;
+  /** What the labels should not cover; read when the labels are placed. */
+  obstacles?: () => Obstacle[];
 }
+
+const LABEL_FONT = '600 12px system-ui, sans-serif';
+/** Size of a label for a font size, without a canvas to measure it (exports). */
+const labelSize = (text: string, fontSize: number) => ({ w: text.length * fontSize * 0.6 + 4, h: fontSize * 1.3 });
 
 /** The parts of a Cytoscape core the layer needs. */
 interface CyLike {
@@ -312,6 +391,8 @@ export class TerritoryLayer {
   private field: TerritoryField | null = null;
   private style: TerritoryStyle | null = null;
   private frame = 0;
+  /** Label positions for the current field, per zoom step (labels keep their screen size, so their model size changes). */
+  private placement: { step: number; at: Map<string, { x: number; y: number }> } | null = null;
   private readonly redraw = () => this.schedule();
 
   /** Returns null where there is no DOM or no 2D canvas (headless cores, tests). */
@@ -347,6 +428,7 @@ export class TerritoryLayer {
   update(field: TerritoryField | null, style: TerritoryStyle): void {
     this.field = field;
     this.style = style;
+    this.placement = null;
     if (field) {
       paintField(this.raster, field, style);
     }
@@ -360,15 +442,17 @@ export class TerritoryLayer {
     return canvas;
   }
 
-  /** The map as an image in model coordinates, with its labels (for export). */
-  snapshot(fine?: TerritoryField): TerritorySnapshot | null {
+  /** The map as an image in model coordinates, with its labels at the given font size (for export). */
+  snapshot(fine?: TerritoryField, fontSize = 13): TerritorySnapshot | null {
     const { style } = this;
     const field = fine ?? this.field;
     if (!field || !style) return null;
+    const sizes = new Map(field.regions.map((r) => [r.id, labelSize(style.defs.get(r.id)?.label ?? '', fontSize)]));
+    const at = style.labels ? placeTerritoryLabels(field, sizes, style.obstacles?.() ?? []) : new Map<string, { x: number; y: number }>();
     const labels = style.labels
       ? field.regions.flatMap((r) => {
           const def = style.defs.get(r.id);
-          return def ? [{ x: r.labelX, y: r.labelY, text: def.label, color: labelColor(def.color) }] : [];
+          return def ? [{ ...at.get(r.id)!, text: def.label, color: labelColor(def.color) }] : [];
         })
       : [];
     return {
@@ -420,14 +504,30 @@ export class TerritoryLayer {
     if (!style.labels) return;
     // Labels in screen space, so they keep a readable size at every zoom level.
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.font = '600 12px system-ui, sans-serif';
+    ctx.font = LABEL_FONT;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
+    const step = Math.round(Math.log2(zoom) * 4);
+    if (this.placement?.step !== step) {
+      const sizes = new Map(
+        field.regions.map((r) => {
+          const text = style.defs.get(r.id)?.label ?? '';
+          return [r.id, { w: (ctx.measureText(text).width + 6) / zoom, h: 16 / zoom }];
+        }),
+      );
+      this.placement = { step, at: placeTerritoryLabels(field, sizes, style.obstacles?.() ?? []) };
+    }
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.75)';
     for (const r of field.regions) {
       const def = style.defs.get(r.id);
-      if (!def) continue;
-      ctx.fillStyle = labelColor(def.color, 0.85);
-      ctx.fillText(def.label, r.labelX * zoom + pan.x, r.labelY * zoom + pan.y);
+      const p = this.placement.at.get(r.id);
+      if (!def || !p) continue;
+      const [x, y] = [p.x * zoom + pan.x, p.y * zoom + pan.y];
+      ctx.strokeText(def.label, x, y);
+      ctx.fillStyle = labelColor(def.color);
+      ctx.fillText(def.label, x, y);
     }
   }
 }

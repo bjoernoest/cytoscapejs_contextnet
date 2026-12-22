@@ -24,7 +24,7 @@ for (const mode of ['pie', 'clones', 'bubbles'] as const) {
     seedMathRandom(seed);
     const cy = cytoscape({ headless: true, styleEnabled: true });
     const net = cy.contextnet({ data, compartmentMode: mode });
-    await net.layout({ cache: false, fit: false });
+    await net.layout({ cache: false, fit: false, seed: null, tries: 1 });
     const m = net.metrics();
     cross.push(m.edgeCrossings);
     nodes = cy.nodes('.protein').length;

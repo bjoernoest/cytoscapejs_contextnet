@@ -158,8 +158,10 @@ function applyContext(): void {
   renderStats();
 }
 
+/** "Re-run layout" moves on to the next seed; everything else keeps the arrangement it had. */
+let layoutSeed = 1;
 async function relayout(incremental = false): Promise<void> {
-  await net.layout({ ...layoutOptions(), incremental });
+  await net.layout({ ...layoutOptions(), incremental, seed: layoutSeed });
   renderStats();
   renderLegend();
 }
@@ -237,7 +239,7 @@ $('lam').addEventListener('input', () => {
 for (const id of ['algo', 'feat']) $(id).addEventListener('change', () => void relayout());
 $('lam').addEventListener('change', () => void relayout());
 $('relayout').addEventListener('click', async () => {
-  net.clearLayoutCache();
+  layoutSeed++;
   await relayout();
 });
 // territories reach beyond the nodes, so they need a wider margin
@@ -505,6 +507,7 @@ document.addEventListener('keydown', (e) => {
 if (matchMedia('(max-width: 760px)').matches) $<HTMLDetailsElement>('legendBox').open = false;
 
 renderLegend();
+cy.resize(); // the step buttons and the legend took room since the core was created
 const view = params.get('view');
 const first = view === 'plain' ? undefined : (steps.find((s) => s.id === view) ?? steps.find((s) => s.id === 'cell') ?? steps[0]);
 if (first) void showStep(first);

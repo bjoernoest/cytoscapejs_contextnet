@@ -96,7 +96,7 @@ for (const job of JOBS) {
       const cy = cytoscape({ headless: true, styleEnabled: true });
       const net = cy.contextnet({ data, compartmentMode: 'pie' });
       seedMathRandom(seed);
-      await net.layout({ ...opts(seed), cache: false, fit: false });
+      await net.layout({ ...opts(seed), cache: false, fit: false, seed: null, tries: 1 });
       const full = new Map(cy.nodes('.protein').map((n) => [n.id(), { ...n.position() }]));
       const radius = rms([...full.values()]);
       net.contextualize(ctx);
@@ -114,14 +114,14 @@ for (const job of JOBS) {
       };
       // (a) fresh layout of the condition view (a different seed, as a new session would get)
       seedMathRandom(1000 + seed);
-      await net.layout({ ...opts(1000 + seed), cache: false, fit: false });
+      await net.layout({ ...opts(1000 + seed), cache: false, fit: false, seed: null, tries: 1 });
       measure(res.freshRaw, res.freshAligned, res.freshCross);
       // (b) incremental, from the full-network positions
       cy.batch(() => {
         for (const [id, p] of full) cy.getElementById(id).position({ ...p });
       });
       seedMathRandom(2000 + seed);
-      await net.layout({ ...opts(2000 + seed), cache: false, fit: false, incremental: true });
+      await net.layout({ ...opts(2000 + seed), cache: false, fit: false, seed: null, tries: 1, incremental: true });
       measure(res.incRaw, res.incAligned, res.incCross);
       net.destroy();
       cy.destroy();

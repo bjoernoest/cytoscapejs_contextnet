@@ -234,6 +234,9 @@ await net.layout({ scope: 'visible', cache: true, fit: true });
 | `cache` | `true` | Positions are cached per (mode, context, layout settings). Returning to a seen state is instant. |
 | `fit` | `true` | Fit the viewport afterwards. |
 | `fcose` | `{}` | Extra options merged into the fcose options. |
+| `seed` | `1` | Seed of the random start: the same view always gets the same layout. Another number gives another arrangement, `null` a different one every time. |
+| `tries` | 5 for small networks, else 1 | fCoSE only: number of random starts; the one with the fewest edge crossings is kept. Small = up to 150 nodes and 600 edges. |
+| `avoidOverlap` | `true` | Afterwards, move apart nodes that overlap (labels included), then boxes, each as a whole, so that no protein appears in a compartment it does not belong to. |
 | `incremental` | `false` | Start from the current positions (fCoSE without randomisation; the anchored layout from each node's position instead of its anchor). Use it when switching conditions: nodes move 2–4× less than with a fresh fCoSE layout. Never cached. |
 
 `net.clearLayoutCache()` forgets the cached positions.
@@ -304,7 +307,7 @@ Notes:
 
 ### 7.2 Collapsed orthogroup view
 
-`orthogroup-nodes` mode collapses each orthogroup to one node. By default edges are aggregated per (orthogroup pair, species). An edge is coloured by species when both interactors belong to it, and grey when they are from different species. Width follows the number of underlying interactions. A within-orthogroup interaction (paralog–paralog) becomes a self-loop.
+`orthogroup-nodes` mode collapses each orthogroup to one node. With 2 or 3 species or groups, the default is one edge per orthogroup pair, coloured by which of them have the interaction (section 7.3), without paralog self-loops. `setEdgeView({ style: 'split' })` aggregates edges per (orthogroup pair, species) instead: an edge is then coloured by species when both interactors belong to it, and grey when they are from different species. Width follows the number of underlying interactions. A within-orthogroup interaction (paralog–paralog) becomes a self-loop, shown once you set an edge view of your own.
 
 ### 7.3 Comparing interactions across species or groups
 
@@ -315,7 +318,8 @@ The question: *is this interaction present in species A but absent in B?*
 ```ts
 net.units;                                   // [{ id, label, color, species }]
 net.setEdgeView({ style: 'merged' });        // one edge per orthogroup pair
-net.setEdgeView({ style: 'split' });         // back to per-species edges (default)
+net.setEdgeView({ style: 'split' });         // one edge per orthogroup pair and species
+net.setEdgeView(null);                       // back to the default for the data
 net.edgeAnalysis();
 ```
 
@@ -529,7 +533,7 @@ The sidebar offers:
 | `setEdgeView` throws "at most 3" | More than 3 species or groups. Add `speciesGroups`. |
 | Anchored layout looks like fcose in `clones` or `orthogroups` | It is not supported for compound boxes and falls back. Use `pie`, `bubbles` or `orthogroup-nodes`. |
 | `edgeCrossings` is 0 or odd | Call `metrics()` after `await net.layout()`. |
-| Layout jumps between runs | fcose is randomised. Use `cache: true` for stability, or the anchored layout, which is deterministic for a given `seed`. |
+| Layout jumps between runs | Both layouts are deterministic for a given `seed` (default 1). `seed: null` or another version of Cytoscape.js or fCoSE changes the fcose layout. |
 | Nothing visible after `contextualize` | The threshold is too strict, or the condition has no values. Check `net.getContext().stats`. |
 | Orthogroup missing | It had fewer than two valid members. Check `net.warnings`. |
 | Unexpected number of units | Species that appear on no node are ignored. Species not in any group are separate units. |

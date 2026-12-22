@@ -190,7 +190,7 @@ export default class Controller {
 
     step('compartment_mode', () => net.setCompartmentMode(p.compartment_mode || 'pie'));
     step('edge_layers', () => net.setEdgeLayers(p.edge_layers && p.edge_layers.length ? p.edge_layers : null));
-    step('edge_view', () => net.setEdgeView(p.edge_view || { style: 'split', filter: null }));
+    step('edge_view', () => net.setEdgeView(p.edge_view || null));
     step('context', () => (p.context && p.context.condition ? net.contextualize(p.context) : net.clearContext()));
     const bubbles = { key: p.bubble_by, minSpecies: p.bubble_min_species, avoid: p.bubble_avoid };
     if (fresh || key(bubbles) !== this.applied.bubbles) {

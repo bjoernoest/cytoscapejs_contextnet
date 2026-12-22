@@ -11,7 +11,7 @@ import type { HairballMetrics } from './metrics';
 import { normalizeNetwork, withLayers } from './normalize';
 import { annotationGroups, Overlays } from './overlays';
 import { applyContext, buildScene } from './render';
-import { OFF_SELECTOR, Scene } from './scene';
+import { defaultEdgeView, OFF_SELECTOR, Scene } from './scene';
 import { defaultStylesheet } from './style';
 import type {
   AnchorDiagnostics,
@@ -182,6 +182,7 @@ export class ContextNet {
     s.fullNet = normalizeNetwork(data);
     s.shownLayers = null;
     s.net = s.fullNet;
+    if (!s.edgeViewSet) s.edgeView = defaultEdgeView(s.net);
     s.ctx = null;
     this.ctxOptions = null;
     this.resetExpansion();
@@ -203,11 +204,15 @@ export class ContextNet {
    * Edge analysis for the 'orthogroup-nodes' mode. `style: 'merged'` draws one edge per orthogroup pair coloured
    * by conservation across the analysis units (species, or the groups in `NetworkData.speciesGroups`);
    * `filter` hides pairs by which units have / lack the interaction. Absence means "testable and absent".
+   * Until it is called, and after `setEdgeView(null)`, the view follows the data: merged edges when there are 2 or 3
+   * units, otherwise split ones, without paralog self-loops. Options given here are taken as they are: `{}` is split,
+   * unfiltered.
    * Throws when more than 3 units are involved (define `speciesGroups`).
    */
-  setEdgeView(options: EdgeViewOptions): void {
+  setEdgeView(view: EdgeViewOptions | null): void {
     this.assertAlive();
     const { s } = this;
+    const options = view ?? defaultEdgeView(s.net);
     const analysing = options.style === 'merged' || !!options.filter;
     if (analysing && s.net.units.length > MAX_ANALYSIS_UNITS) {
       throw new Error(
@@ -219,6 +224,7 @@ export class ContextNet {
     }
     const restyle = (options.style ?? 'split') !== (s.edgeView.style ?? 'split');
     s.edgeView = { style: options.style ?? 'split', filter: options.filter ?? null };
+    s.edgeViewSet = view !== null;
     if (s.mode === 'orthogroup-nodes') {
       if (restyle) this.rebuild();
       else this.applyContext();

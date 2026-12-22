@@ -58,7 +58,7 @@ async function view(
   const cy = cytoscape({ headless: true, styleEnabled: true });
   const net = cy.contextnet({ data, compartmentMode: mode });
   setup(net);
-  await net.layout({ cache: false, fit: false, ...layout });
+  await net.layout({ cache: false, fit: false, seed: null, tries: 1, ...layout });
   const m = net.metrics();
   dump(name, { ...snapshot(cy), metrics: m });
   console.log(name, m.visibleNodes, m.visibleEdges, m.edgeCrossings);
@@ -91,7 +91,7 @@ for (const lam of [0, 0.3, 0.6])
   await view(`layout_anchored_${lam}`, 'pie', () => {}, { algorithm: 'anchored', anchored: { centres: 'fixed', strength: lam } });
 await view('layout_anchored_emergent_0.3', 'pie', () => {}, { algorithm: 'anchored', anchored: { centres: 'emergent', strength: 0.3 } });
 // Fig 5: orthogroup view, split vs merged
-await view('og_split', 'orthogroup-nodes', () => {});
+await view('og_split', 'orthogroup-nodes', (net) => net.setEdgeView({ style: 'split' }));
 await view('og_merged', 'orthogroup-nodes', (n) => n.setEdgeView({ style: 'merged' }));
 await view('og_ath_specific', 'orthogroup-nodes', (n) =>
   n.setEdgeView({ style: 'merged', filter: { include: ['Ath'], absent: ['monocots'] } }),
@@ -120,7 +120,7 @@ for (const mode of ['pie', 'clones', 'bubbles'] as const) {
     if (c) net.contextualize(ctx(c));
     const cr: number[] = [];
     for (let i = 0; i < RUNS; i++) {
-      await net.layout({ scope: 'visible', cache: false, fit: false });
+      await net.layout({ scope: 'visible', cache: false, fit: false, seed: null, tries: 1 });
       cr.push(net.metrics().edgeCrossings);
     }
     const m = net.metrics();
@@ -154,7 +154,7 @@ const layRows: Array<{ name: string; centres: string; lambda: number; crossings:
     const cr: number[] = [],
       co: number[] = [];
     for (let i = 0; i < runs; i++) {
-      await net.layout({ ...opts, cache: false, fit: false });
+      await net.layout({ ...opts, cache: false, fit: false, seed: null, tries: 1 });
       cr.push(net.metrics().edgeCrossings);
       co.push(cohesion(cy));
     }
@@ -179,7 +179,14 @@ const median = (xs: number[]) => {
   seedMathRandom(SEED);
   const cy = cytoscape({ headless: true, styleEnabled: true });
   const net = cy.contextnet({ data, compartmentMode: 'pie' });
-  await net.layout({ algorithm: 'anchored', anchored: { centres: 'fixed', strength: 0.3 }, cache: false, fit: false });
+  await net.layout({
+    algorithm: 'anchored',
+    anchored: { centres: 'fixed', strength: 0.3 },
+    cache: false,
+    fit: false,
+    seed: null,
+    tries: 1,
+  });
   const pos = new Map(cy.nodes('.protein').map((n) => [n.id(), n.position()]));
   const comps = (id: string) => (data.nodes.find((x) => x.id === id)!.compartments ?? []).map((c) => (typeof c === 'string' ? c : c.id));
   const centre = (cid: string) => {

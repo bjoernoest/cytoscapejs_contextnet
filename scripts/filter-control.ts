@@ -63,7 +63,7 @@ async function view(d: NetworkData, condition: string, seed: number | null) {
   let crossings: number | null = null;
   if (seed !== null) {
     seedMathRandom(seed);
-    await net.layout({ cache: false, fit: false });
+    await net.layout({ cache: false, fit: false, seed: null, tries: 1 });
     crossings = net.metrics().edgeCrossings;
   }
   net.destroy();

@@ -50,7 +50,7 @@ async function measure(mode: CompartmentMode, condition: string | null): Promise
   if (condition) net.contextualize(context(condition));
   const crossings: number[] = [];
   for (let i = 0; i < runs; i++) {
-    await net.layout({ scope: 'visible', cache: false, fit: false });
+    await net.layout({ scope: 'visible', cache: false, fit: false, seed: null, tries: 1 });
     crossings.push(net.metrics().edgeCrossings);
   }
   const m = net.metrics();
@@ -121,7 +121,7 @@ if (!csv) {
     const co: number[] = [];
     const n = opts?.algorithm === 'anchored' ? 1 : runs; // seeded anchored layout is deterministic
     for (let i = 0; i < n; i++) {
-      await netL.layout({ ...opts, cache: false, fit: false });
+      await netL.layout({ ...opts, cache: false, fit: false, seed: null, tries: 1 });
       cr.push(netL.metrics().edgeCrossings);
       co.push(cohesion());
     }

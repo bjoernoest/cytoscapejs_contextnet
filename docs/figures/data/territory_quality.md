@@ -4,17 +4,17 @@
 
 | Dataset | Mode | Layout | Purity | Stray area |
 |---|---|---|---|---|
-| photo_core | pie | fCoSE | 0.948 ± 0.012 | 0.121 ± 0.002 |
-| photo_core | clones | fCoSE | 0.950 ± 0.006 | 0.128 ± 0.006 |
-| photo_core | bubbles | fCoSE | 0.901 ± 0.017 | 0.062 ± 0.003 |
-| photo_core | pie | anchored λ=0 | 0.770 ± 0.028 | 0.037 ± 0.002 |
-| photo_core | pie | anchored λ=0.3 | 0.847 ± 0.026 | 0.053 ± 0.003 |
-| photo_core | pie | anchored λ=0.6 | 0.893 ± 0.022 | 0.059 ± 0.003 |
-| photo_core | clones | anchored λ=0.3 | 0.848 ± 0.012 | 0.060 ± 0.003 |
-| aba_core | pie | fCoSE | 0.976 ± 0.006 | 0.118 ± 0.011 |
-| aba_core | clones | fCoSE | 0.989 ± 0.003 | 0.107 ± 0.007 |
-| aba_core | bubbles | fCoSE | 0.928 ± 0.011 | 0.067 ± 0.002 |
-| aba_core | pie | anchored λ=0 | 0.847 ± 0.013 | 0.034 ± 0.002 |
-| aba_core | pie | anchored λ=0.3 | 0.917 ± 0.009 | 0.057 ± 0.001 |
-| aba_core | pie | anchored λ=0.6 | 0.930 ± 0.004 | 0.069 ± 0.002 |
-| aba_core | clones | anchored λ=0.3 | 0.934 ± 0.006 | 0.069 ± 0.002 |
+| photo_core | pie | fCoSE | 0.990 ± 0.006 | 0.131 ± 0.005 |
+| photo_core | clones | fCoSE | 0.985 ± 0.006 | 0.127 ± 0.004 |
+| photo_core | bubbles | fCoSE | 0.893 ± 0.015 | 0.063 ± 0.003 |
+| photo_core | pie | anchored λ=0 | 0.771 ± 0.023 | 0.037 ± 0.002 |
+| photo_core | pie | anchored λ=0.3 | 0.843 ± 0.027 | 0.051 ± 0.002 |
+| photo_core | pie | anchored λ=0.6 | 0.888 ± 0.026 | 0.059 ± 0.003 |
+| photo_core | clones | anchored λ=0.3 | 0.831 ± 0.024 | 0.058 ± 0.003 |
+| aba_core | pie | fCoSE | 0.988 ± 0.004 | 0.124 ± 0.019 |
+| aba_core | clones | fCoSE | 0.990 ± 0.006 | 0.110 ± 0.007 |
+| aba_core | bubbles | fCoSE | 0.923 ± 0.013 | 0.070 ± 0.001 |
+| aba_core | pie | anchored λ=0 | 0.841 ± 0.013 | 0.033 ± 0.002 |
+| aba_core | pie | anchored λ=0.3 | 0.916 ± 0.007 | 0.056 ± 0.001 |
+| aba_core | pie | anchored λ=0.6 | 0.934 ± 0.005 | 0.070 ± 0.002 |
+| aba_core | clones | anchored λ=0.3 | 0.934 ± 0.006 | 0.068 ± 0.002 |

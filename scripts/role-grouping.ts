@@ -130,7 +130,7 @@ async function runVariant(name: string, layout: LayoutOptions, seed: number): Pr
   const cy = cytoscape({ headless: true, styleEnabled: true });
   const net = cy.contextnet({ data, compartmentMode: 'pie' });
   const opts: LayoutOptions = layout.algorithm === 'anchored' ? { ...layout, anchored: { ...layout.anchored, seed } } : layout;
-  await net.layout({ ...opts, cache: false, fit: false });
+  await net.layout({ ...opts, cache: false, fit: false, seed: null, tries: 1 });
   const pos = ids.map((id) => cy.getElementById(id).position());
   net.destroy();
   cy.destroy();

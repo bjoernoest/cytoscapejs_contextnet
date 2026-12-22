@@ -5,6 +5,9 @@ All notable changes to this project are documented here. The format follows [Kee
 ## [Unreleased]
 
 ### Added
+- `LayoutOptions.seed` (default 1, `null` = random): the fCoSE layout is now the same every time for the same view. Its crossings differed up to twofold between runs. `LayoutOptions.tries` keeps the best of several starts (5 by default for up to 150 nodes and 600 edges).
+- `LayoutOptions.avoidOverlap` (default true): nodes with their labels, and then compartment and orthogroup boxes, are moved apart after every layout. Boxes used to overlap, which showed proteins in compartments they do not belong to. `removeOverlaps` is exported.
+- `setEdgeView(null)` returns to the default edge view for the data.
 - Demo: guided views (every protein, gene families, shared links, place in the cell, response) that set the same controls as the sidebar, each with its own address (`?data=aba_core&view=shared`). `?view=plain` keeps ContextNet's defaults; the capture and benchmark scripts use it.
 - Demo: works on a phone (controls in a sheet, network first).
 
@@ -15,6 +18,10 @@ All notable changes to this project are documented here. The format follows [Kee
 - `scripts/bubble-check.ts` read the bubble metadata from a field that moved in the module split.
 
 ### Changed
+- **Default edge view** in `orthogroup-nodes` mode: with 2 or 3 species or groups, one edge per orthogroup pair coloured by which of them have it, without paralog self-loops. `setEdgeView({ style: 'split' })` gives the previous default. The same applies to `edge_view=None` in `dash-contextnet`.
+- Territory labels are placed clear of nodes, node labels and (in networks with up to 150 edges) edges, on screen and in exports, with a light outline. `placeTerritoryLabels` is exported.
+- The anchored layout is about 3 times faster at 500 proteins and 6 times at 2,000. Rounding differs, so positions differ slightly from earlier versions.
+- The evaluation scripts pass `seed: null, tries: 1` and keep their own seeds; the tables in `docs/figures/data` are regenerated.
 - Demo: opens the core ABA module instead of the synthetic network (now `?data=synthetic`); the legend lists only what the current filter can show; the "only in one species" edge filters follow the species or groups of the dataset.
 - The anchored layout computes fixed-centre anchors once per run instead of once per iteration (same positions, less work).
 - Internal clean-up without changes to results: one seeded generator (`src/random.ts`) for layouts, tests, the demo and the benchmarks; shared helpers for expression colouring, the hidden/dimmed class, layout snapshots, orthogroup node and edge sizes and the drawn bubble groups; the 20 % compartment share is one constant.

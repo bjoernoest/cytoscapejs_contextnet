@@ -71,8 +71,11 @@ for (const n of SIZES) {
   net.clearContext();
   const runs = n > 1000 ? SLOW_RUNS : RUNS;
   row['layout anchored'] =
-    n > LAYOUT_MAX ? 'not run' : await time(() => net.layout({ algorithm: 'anchored', cache: false, fit: false }), runs);
-  row['layout fcose'] = n <= LAYOUT_MAX ? await time(() => net.layout({ cache: false, fit: false }), runs) : 'not run';
+    n > LAYOUT_MAX
+      ? 'not run'
+      : await time(() => net.layout({ algorithm: 'anchored', cache: false, fit: false, seed: null, tries: 1 }), runs);
+  row['layout fcose'] =
+    n <= LAYOUT_MAX ? await time(() => net.layout({ cache: false, fit: false, seed: null, tries: 1 }), runs) : 'not run';
   row['territory field'] = await time(() => {
     const pts = cy
       .nodes('.protein')
