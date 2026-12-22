@@ -74,9 +74,9 @@ The input props follow the ContextNet JavaScript API ([manual](https://github.co
 | `data` | `setData` | `NetworkData`: `nodes`, `edges`, optional `compartments`, `species`, `speciesGroups`, `orthogroups`, `expression` |
 | `compartment_mode` | `setCompartmentMode` | `'pie'` (default), `'clones'`, `'bubbles'`, `'orthogroups'`, `'orthogroup-nodes'` |
 | `context` | `contextualize` / `clearContext` | `ContextOptions`: `condition`, `threshold`, `direction`, `maxP`, `unmeasured`, `keepLinkers`, `minActiveNeighbors`, `minEdgeWeight`, `hideIsolated`, `display`; `None` = whole network |
-| `layout` | `layout` | `LayoutOptions`: `algorithm` (`'fcose'`, `'anchored'`), `anchored`, `scope`, `cache`, `fit`, `fcose`, `incremental` |
+| `layout` | `layout` | `LayoutOptions`: `algorithm` (`'fcose'`, `'anchored'`), `anchored`, `scope`, `cache`, `fit`, `fcose`, `incremental`, `seed`, `tries`, `avoidOverlap` |
 | `edge_layers` | `setEdgeLayers` | list of `EdgeInput.layer` values; `None` or `[]` = all |
-| `edge_view` | `setEdgeView` | `EdgeViewOptions`: `style` (`'split'`, `'merged'`), `filter` (orthogroup-nodes mode) |
+| `edge_view` | `setEdgeView` | `EdgeViewOptions`: `style` (`'split'`, `'merged'`), `filter` (orthogroup-nodes mode); `None` = merged for 2 or 3 species or groups |
 | `bubble_by`, `bubble_min_species`, `bubble_avoid` | `setBubbleBy(key, {minSpecies, avoid})` | `'compartment'` or an annotation key; `None` = no bubbles |
 | `hints` | `setCompartmentHints` | `'territories'`, `'bubbles'`, `True`, a `CompartmentHintOptions` dict, or `None` |
 | `semantic_zoom` | `setSemanticZoom` | `True`, `{'zoom', 'maxMembers'}` or `None` |
