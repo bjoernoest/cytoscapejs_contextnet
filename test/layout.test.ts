@@ -18,8 +18,7 @@ const make = (data: NetworkData, compartmentMode: CompartmentMode = 'pie') => {
   const cy = cytoscape({ headless: true, styleEnabled: true });
   return { cy, net: cy.contextnet({ data, compartmentMode }) };
 };
-const positions = (cy: cytoscape.Core) =>
-  Object.fromEntries(cy.nodes().filter((n) => !n.isParent()).map((n) => [n.id(), { ...n.position() }])); // prettier-ignore
+const positions = (cy: cytoscape.Core) => Object.fromEntries(cy.nodes().map((n) => [n.id(), n.isParent() ? null : { ...n.position() }]));
 const overlapping = (rects: Rect[], slack = 0.01) => {
   let pairs = 0;
   for (let i = 0; i < rects.length; i++) {
