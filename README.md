@@ -50,7 +50,7 @@ For an integrated cross-species view use `net.setCompartmentMode('orthogroup-nod
 In `orthogroup-nodes` mode, define up to **3 analysis units**: list your own `speciesGroups` in the input (`[{ id: 'monocots', species: ['Osa', 'Zma'] }]`); every ungrouped species is its own unit.
 
 ```js
-net.setEdgeView({ style: 'merged' }); // one edge per orthogroup pair, coloured by conservation
+net.setEdgeView({ style: 'merged' }); // one edge per orthogroup pair, coloured by conservation (default, without self-loops)
 net.setEdgeView({ style: 'merged', filter: { include: ['Ath'], absent: ['monocots'] } });
 net.edgeAnalysis(); // { pairs, conserved, partial, specific, untestable, crossOnly, perUnit }
 ```
@@ -87,7 +87,7 @@ await net.layout({
 
 `centres: 'fixed'` keeps the term map as computed; `'emergent'` lets each term centre drift to the mean of its nodes, so regions follow the network structure. `strength` trades edge crossings (low λ) for functional grouping (high λ). Orthogroup nodes use their members' pooled vectors (only the visible members under a context; `orthogroupPooling: 'species'` weighs every species equally instead of every protein). In `clones` mode every clone is anchored to its own compartment (the clones of one protein are tied loosely); in `orthogroups` mode the members of a box are tied together and the boxes stay visible. In `clones`, `pie` and `bubbles` modes the compartment boxes are hidden, because an anchored layout does not keep their members together. Do not use exploratory annotations such as `trait` as features if you want bubbles over them to stay informative; with thousands of terms use a coarse vocabulary (e.g. GO slim) since a 2D map cannot separate them.
 
-Case-study data (photorespiration network, pie mode, seed 42, `npx tsx scripts/figures-data.ts`; full tables in [docs/figures/data/tables.md](docs/figures/data/tables.md); the networks are built by `scripts/datasets/build.ts`, see [datasets/README.md](datasets/README.md)): fcose 415 ± 16 crossings / cohesion 0.32; anchored fixed λ=0 161 ± 9 / 0.75, λ=0.3 254 ± 63 / 0.56, λ=0.6 416 ± 47 / 0.50; emergent centres give fewer crossings and tighter groups on this network (λ=0.3: 211 ± 27 / 0.53). Mean ± SD of 20 layouts with different seeds (`scripts/lambda-sweep.ts`, docs/figures/data/lambda_sweep.md).
+Case-study data (photorespiration network, pie mode, seed 42, `npx tsx scripts/figures-data.ts`; full tables in [docs/figures/data/tables.md](docs/figures/data/tables.md); the networks are built by `scripts/datasets/build.ts`, see [datasets/README.md](datasets/README.md)): fcose 425 ± 37 crossings / cohesion 0.31 (lower = tighter); anchored fixed λ=0 162 ± 9 / 0.75, λ=0.3 257 ± 62 / 0.56, λ=0.6 417 ± 46 / 0.50; emergent centres give fewer crossings and tighter groups on this network (λ=0.3: 214 ± 28 / 0.53). Mean ± SD of 20 layouts with different seeds (`npx tsx scripts/lambda-sweep.ts 20 photorespiration`; the two larger networks are in docs/figures/data/lambda_sweep.md).
 
 ### Exploring: expand, select, search, inspect
 

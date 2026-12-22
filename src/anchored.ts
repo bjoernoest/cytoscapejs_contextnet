@@ -554,49 +554,80 @@ export function* anchoredSteps(
 
   const fx = new Float64Array(n);
   const fy = new Float64Array(n);
+  const px = new Float64Array(n);
+  const py = new Float64Array(n);
+  const radius = Float64Array.from(nodes, (nd) => nd.radius);
+  const cellOf = new Int32Array(n);
+  const sorted = new Int32Array(n);
+  const cutoff2 = cutoff * cutoff;
+  const repulsion = 0.5 * L * L;
   for (let it = 0; it < iterations; it++) {
     const cool = 1 - it / iterations;
     const maxStep = Math.max(L * 0.5 * cool, 0.5);
     fx.fill(0);
     fy.fill(0);
 
-    /* repulsion + overlap (grid hash) */
-    const grid = new Map<number, number[]>();
-    const key = (cx: number, cy: number) => cx * 73856093 + cy * 19349663;
+    /* repulsion + overlap: nodes sorted into square cells of the cut-off length, so only neighbouring cells interact */
+    let minX = Infinity;
+    let minY = Infinity;
+    let maxX = -Infinity;
+    let maxY = -Infinity;
     for (let i = 0; i < n; i++) {
-      const k = key(Math.floor(pos[i][0] / cutoff), Math.floor(pos[i][1] / cutoff));
-      const cell = grid.get(k);
-      if (cell) cell.push(i);
-      else grid.set(k, [i]);
+      const [x, y] = pos[i];
+      px[i] = x;
+      py[i] = y;
+      if (x < minX) minX = x;
+      if (x > maxX) maxX = x;
+      if (y < minY) minY = y;
+      if (y > maxY) maxY = y;
     }
+    // far outliers must not blow up the grid: larger cells are still correct, only slower
+    const cellSize = Math.max(cutoff, Math.sqrt(((maxX - minX) * (maxY - minY)) / (4 * n + 64)));
+    const cols = Math.floor((maxX - minX) / cellSize) + 1;
+    const rows = Math.floor((maxY - minY) / cellSize) + 1;
+    const start = new Int32Array(cols * rows + 1);
     for (let i = 0; i < n; i++) {
-      const cx = Math.floor(pos[i][0] / cutoff);
-      const cy = Math.floor(pos[i][1] / cutoff);
-      for (let ox = -1; ox <= 1; ox++) {
-        for (let oy = -1; oy <= 1; oy++) {
-          const cell = grid.get(key(cx + ox, cy + oy));
-          if (!cell) continue;
-          for (const j of cell) {
-            if (j <= i) continue;
-            let dx = pos[i][0] - pos[j][0];
-            let dy = pos[i][1] - pos[j][1];
-            let d = Math.hypot(dx, dy);
-            if (d < 1e-6) {
-              dx = rand() - 0.5;
-              dy = rand() - 0.5;
-              d = Math.hypot(dx, dy);
-            }
-            if (d > cutoff) continue;
-            const minD = nodes[i].radius + nodes[j].radius + 8;
-            let mag = (0.5 * L * L) / d;
-            if (d < minD) mag += (minD - d) * 2;
-            fx[i] += (dx / d) * mag;
-            fy[i] += (dy / d) * mag;
-            fx[j] -= (dx / d) * mag;
-            fy[j] -= (dy / d) * mag;
+      cellOf[i] = Math.floor((py[i] - minY) / cellSize) * cols + Math.floor((px[i] - minX) / cellSize);
+      start[cellOf[i] + 1]++;
+    }
+    for (let c = 0; c < cols * rows; c++) start[c + 1] += start[c];
+    const next = start.slice();
+    for (let i = 0; i < n; i++) sorted[next[cellOf[i]]++] = i;
+    for (let i = 0; i < n; i++) {
+      const xi = px[i];
+      const yi = py[i];
+      const ri = radius[i] + 8;
+      const cx = cellOf[i] % cols;
+      const cy = (cellOf[i] - cx) / cols;
+      let sx = 0;
+      let sy = 0;
+      for (let gy = Math.max(0, cy - 1); gy <= Math.min(rows - 1, cy + 1); gy++) {
+        // the cells of one row are contiguous
+        const from = start[gy * cols + Math.max(0, cx - 1)];
+        const to = start[gy * cols + Math.min(cols - 1, cx + 1) + 1];
+        for (let q = from; q < to; q++) {
+          const j = sorted[q];
+          if (j <= i) continue;
+          let dx = xi - px[j];
+          let dy = yi - py[j];
+          let d2 = dx * dx + dy * dy;
+          if (d2 > cutoff2) continue;
+          if (d2 < 1e-12) {
+            dx = rand() - 0.5;
+            dy = rand() - 0.5;
+            d2 = dx * dx + dy * dy;
           }
+          let f = repulsion / d2; // force / distance
+          const minD = ri + radius[j];
+          if (d2 < minD * minD) f += (2 * minD) / Math.sqrt(d2) - 2;
+          sx += dx * f;
+          sy += dy * f;
+          fx[j] -= dx * f;
+          fy[j] -= dy * f;
         }
       }
+      fx[i] += sx;
+      fy[i] += sy;
     }
 
     /* springs */

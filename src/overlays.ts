@@ -1,9 +1,9 @@
-import type { NodeCollection, NodeSingular } from 'cytoscape';
+import type { EdgeSingular, NodeCollection, NodeSingular } from 'cytoscape';
 import { withAlpha } from './colors';
 import { hubNodeId } from './elements';
 import type { LegendSection, SceneOverlays } from './export';
 import { MIN_SHARE, OFF_SELECTOR, type Scene } from './scene';
-import { computeTerritoryField, TerritoryLayer, type TerritoryField, type TerritoryPoint } from './territories';
+import { type Obstacle, computeTerritoryField, TerritoryLayer, type TerritoryField, type TerritoryPoint } from './territories';
 import type { AnnotationGroup, CompartmentHintOptions, OverlayHit } from './types';
 import { COMPARTMENT_KEY } from './types';
 
@@ -87,6 +87,9 @@ export function territoryPoints(s: Scene, key: string, minFraction: number): Ter
   });
   return points;
 }
+
+/** Territory labels avoid the edges in views with at most this many. */
+const LABEL_EDGE_MAX = 150;
 
 export class Overlays {
   /** Annotation key drawn as bubbles (`setBubbleBy`), or null. */
@@ -205,7 +208,30 @@ export class Overlays {
     const defs = this.s.overlayDefs(by);
     const field = computeTerritoryField(territoryPoints(this.s, by, minFraction), [...defs.keys()], { bandwidth });
     this.lastField = field ? { field, by } : null;
-    this.territoryLayer.update(field, { defs, opacity, labels });
+    this.territoryLayer.update(field, { defs, opacity, labels, obstacles: () => this.labelObstacles() });
+  }
+
+  /** The shown nodes, their labels and (in networks with few of them) edges, which territory labels keep clear of. */
+  private labelObstacles(): Obstacle[] {
+    const out: Obstacle[] = [];
+    this.s.shownNodes().forEach((n: NodeSingular) => {
+      const { x, y } = n.position();
+      const [w, h] = [n.outerWidth() / 2, n.outerHeight() / 2];
+      out.push({ x1: x - w, y1: y - h, x2: x + w, y2: y + h });
+      const all = n.boundingBox({ includeLabels: true, includeOverlays: false, includeUnderlays: false } as never);
+      if (all.y2 > y + h + 1) out.push({ x1: all.x1, y1: y + h, x2: all.x2, y2: all.y2 }); // labels sit below the node
+    });
+    const edges = this.s.cy.edges(':visible');
+    if (edges.length > LABEL_EDGE_MAX) return out;
+    edges.forEach((e: EdgeSingular) => {
+      const [a, b] = [e.source().position(), e.target().position()];
+      const steps = Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / 10);
+      for (let i = 1; i < steps; i++) {
+        const [x, y] = [a.x + ((b.x - a.x) * i) / steps, a.y + ((b.y - a.y) * i) / steps];
+        out.push({ x1: x - 5, y1: y - 5, x2: x + 5, y2: y + 5 });
+      }
+    });
+    return out;
   }
 
   /** Redraw everything for the current elements and positions. */

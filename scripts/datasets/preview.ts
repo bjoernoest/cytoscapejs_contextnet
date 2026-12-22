@@ -22,7 +22,8 @@ for (const name of Object.keys(DATASETS)) {
     seedMathRandom(42);
     const cy = cytoscape({ headless: true, styleEnabled: true });
     const net = cy.contextnet({ data, compartmentMode: mode });
-    await net.layout({ cache: false, fit: false, ...layout });
+    if (mode === 'orthogroup-nodes') net.setEdgeView({ style: 'split' }); // preview.py colours edges by species
+    await net.layout({ cache: false, fit: false, seed: null, tries: 1, ...layout });
     out[key] = {
       crossings: net.metrics().edgeCrossings,
       nodes: cy.nodes(':visible').not('.compartment').map((n: cytoscape.NodeSingular) => ({ id: n.id(), x: n.position('x'), y: n.position('y'), data: n.data() })),

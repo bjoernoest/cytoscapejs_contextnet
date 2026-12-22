@@ -52,7 +52,7 @@ for (const name of DATASETS) {
       const cy = cytoscape({ headless: true, styleEnabled: true });
       const net = cy.contextnet({ data, compartmentMode: mode });
       const opts = layout.algorithm === 'anchored' ? { ...layout, anchored: { ...layout.anchored, seed } } : layout;
-      await net.layout({ ...opts, cache: false, fit: false });
+      await net.layout({ ...opts, cache: false, fit: false, seed: null, tries: 1 });
       const m = net.metrics();
       if (m.territoryPurity !== null) purity.push(m.territoryPurity);
       if (m.territoryStrayArea !== null) stray.push(m.territoryStrayArea);

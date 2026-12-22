@@ -64,7 +64,14 @@ try {
               net.setCompartmentMode(job.mode);
               net.clearLayoutCache();
               const l = layout as any;
-              await net.layout({ cache: false, fit: true, ...l, ...(l.anchored ? { anchored: { ...l.anchored, seed } } : {}) });
+              await net.layout({
+                cache: false,
+                fit: true,
+                seed: null,
+                tries: 1,
+                ...l,
+                ...(l.anchored ? { anchored: { ...l.anchored, seed } } : {}),
+              });
               const t0 = performance.now();
               net.setBubbleBy(job.key, { avoid });
               await new Promise((r) => setTimeout(r, 600)); // the bubble layer renders on the next frames

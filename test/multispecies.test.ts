@@ -87,6 +87,7 @@ describe('orthogroup-nodes mode', () => {
 
   it('collapses to one node per orthogroup with per-species edges and species pies', () => {
     const { cy, net } = build();
+    net.setEdgeView({ style: 'split' });
     // OG1 {A1,B1,A2}, singletons A3, C1
     expect(cy.nodes('.ogroup').length).toBe(3);
     const og = cy.getElementById('og:OG1');

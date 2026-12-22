@@ -1,7 +1,7 @@
 import type { Core, NodeCollection, NodeSingular } from 'cytoscape';
 import { categoricalColor, divergingColor, sequentialColor, sizeFor } from './colors';
 import type { CompartmentMode, ContextResult, EdgeViewOptions, NormalizedNetwork } from './types';
-import { COMPARTMENT_KEY } from './types';
+import { COMPARTMENT_KEY, MAX_ANALYSIS_UNITS } from './types';
 
 export type Pos = { x: number; y: number };
 
@@ -11,6 +11,15 @@ export const OFF_SELECTOR = '.ctx-hidden, .ctx-dim, .ef-off';
 export const EXPANDED_OFF = '.ex-off';
 /** A compartment counts for a protein (in summaries, enrichment, candidates and metrics) from this share on. */
 export const MIN_SHARE = 0.2;
+
+/**
+ * Edge view used until the caller sets one: one edge per orthogroup pair, coloured by which units have it, where there
+ * are units to compare; paralog self-loops are left out. With more units than can be analysed, plain split edges.
+ */
+export function defaultEdgeView(net: NormalizedNetwork): EdgeViewOptions {
+  if (net.units.length > MAX_ANALYSIS_UNITS) return { style: 'split', filter: null };
+  return { style: net.units.length > 1 ? 'merged' : 'split', filter: { selfLoops: false } };
+}
 
 /** Class of a visible protein under a context. */
 export const stateClass = (ctx: ContextResult, pid: string) =>
@@ -38,6 +47,8 @@ export class Scene {
   shownLayers: string[] | null = null;
   ctx: ContextResult | null = null;
   edgeView: EdgeViewOptions = {};
+  /** True once the caller chose an edge view; until then it follows the data (`defaultEdgeView`). */
+  edgeViewSet = false;
   /** Cytoscape node ids that represent a protein, including the members of expanded orthogroups. */
   proteinNodes = new Map<string, string[]>();
   /** `proteinNodes` as built, without expanded members. */

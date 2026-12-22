@@ -108,6 +108,7 @@ describe('merged edge view', () => {
 
   it('keeps split edges unchanged and recomputes under a context', () => {
     const { cy, net } = make();
+    net.setEdgeView({ style: 'split' });
     expect(cy.edges('.ogedge').length).toBe(6); // 3 + 3 species-specific edges
     net.setEdgeView({ style: 'merged' });
     expect(cy.edges('.ogedge').length).toBe(4);

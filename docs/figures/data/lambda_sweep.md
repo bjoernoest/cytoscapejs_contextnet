@@ -4,38 +4,38 @@
 
 | Layout | λ | Crossings | Cohesion |
 |---|---|---|---|
-| fCoSE (compound) | – | 46470.0 ± 2323.3 | 0.430 ± 0.020 |
-| anchored, fixed | 0 | 16992.8 ± 747.9 | 0.878 ± 0.016 |
-| anchored, fixed | 0.1 | 18003.2 ± 1010.3 | 0.791 ± 0.013 |
-| anchored, fixed | 0.2 | 19112.1 ± 1376.4 | 0.737 ± 0.008 |
-| anchored, fixed | 0.3 | 20057.7 ± 1828.7 | 0.697 ± 0.010 |
-| anchored, fixed | 0.45 | 21922.5 ± 1658.0 | 0.654 ± 0.007 |
-| anchored, fixed | 0.6 | 23205.1 ± 1133.2 | 0.618 ± 0.006 |
-| anchored, fixed | 0.8 | 24705.7 ± 1388.2 | 0.581 ± 0.008 |
-| anchored, emergent | 0 | 16992.8 ± 747.9 | 0.878 ± 0.016 |
-| anchored, emergent | 0.1 | 17740.3 ± 705.8 | 0.795 ± 0.015 |
-| anchored, emergent | 0.2 | 18610.3 ± 1476.6 | 0.747 ± 0.014 |
-| anchored, emergent | 0.3 | 19097.0 ± 1231.2 | 0.713 ± 0.012 |
-| anchored, emergent | 0.45 | 20275.5 ± 1380.7 | 0.669 ± 0.016 |
-| anchored, emergent | 0.6 | 21256.4 ± 1324.8 | 0.637 ± 0.013 |
-| anchored, emergent | 0.8 | 23071.0 ± 1000.0 | 0.594 ± 0.015 |
+| fCoSE (compound) | – | 48938.5 ± 2312.2 | 0.355 ± 0.022 |
+| anchored, fixed | 0 | 16867.3 ± 661.5 | 0.879 ± 0.016 |
+| anchored, fixed | 0.1 | 18122.0 ± 1161.4 | 0.790 ± 0.014 |
+| anchored, fixed | 0.2 | 19063.4 ± 1397.7 | 0.738 ± 0.009 |
+| anchored, fixed | 0.3 | 20169.6 ± 2178.4 | 0.697 ± 0.010 |
+| anchored, fixed | 0.45 | 21880.1 ± 1632.7 | 0.654 ± 0.006 |
+| anchored, fixed | 0.6 | 23390.9 ± 1073.5 | 0.617 ± 0.006 |
+| anchored, fixed | 0.8 | 24706.9 ± 1296.6 | 0.581 ± 0.008 |
+| anchored, emergent | 0 | 16867.3 ± 661.5 | 0.879 ± 0.016 |
+| anchored, emergent | 0.1 | 17701.7 ± 784.0 | 0.796 ± 0.015 |
+| anchored, emergent | 0.2 | 18608.4 ± 1496.9 | 0.747 ± 0.014 |
+| anchored, emergent | 0.3 | 18988.8 ± 1210.5 | 0.713 ± 0.010 |
+| anchored, emergent | 0.45 | 20027.1 ± 1242.2 | 0.669 ± 0.014 |
+| anchored, emergent | 0.6 | 21192.5 ± 1358.9 | 0.636 ± 0.012 |
+| anchored, emergent | 0.8 | 23064.8 ± 992.8 | 0.593 ± 0.015 |
 
 **λ sweep, aba_core (pie mode; mean ± SD of 20 layouts with different seeds).** Cohesion: mean distance between proteins with the same primary compartment / mean distance between other pairs (lower = tighter).
 
 | Layout | λ | Crossings | Cohesion |
 |---|---|---|---|
-| fCoSE (compound) | – | 155241.0 ± 19178.6 | 0.368 ± 0.033 |
-| anchored, fixed | 0 | 40370.7 ± 637.3 | 0.831 ± 0.012 |
-| anchored, fixed | 0.1 | 42871.7 ± 764.4 | 0.650 ± 0.006 |
-| anchored, fixed | 0.2 | 44280.2 ± 513.0 | 0.586 ± 0.003 |
-| anchored, fixed | 0.3 | 44942.8 ± 561.2 | 0.547 ± 0.003 |
-| anchored, fixed | 0.45 | 45924.7 ± 1152.5 | 0.507 ± 0.002 |
-| anchored, fixed | 0.6 | 46718.4 ± 764.4 | 0.477 ± 0.002 |
-| anchored, fixed | 0.8 | 49269.2 ± 1003.5 | 0.445 ± 0.002 |
-| anchored, emergent | 0 | 40370.7 ± 637.3 | 0.831 ± 0.012 |
-| anchored, emergent | 0.1 | 42527.2 ± 852.5 | 0.675 ± 0.008 |
-| anchored, emergent | 0.2 | 43282.8 ± 695.4 | 0.631 ± 0.006 |
-| anchored, emergent | 0.3 | 44370.1 ± 1012.6 | 0.603 ± 0.005 |
-| anchored, emergent | 0.45 | 44697.5 ± 1046.9 | 0.578 ± 0.004 |
-| anchored, emergent | 0.6 | 45495.1 ± 833.8 | 0.560 ± 0.005 |
-| anchored, emergent | 0.8 | 46255.4 ± 789.6 | 0.539 ± 0.003 |
+| fCoSE (compound) | – | 167034.4 ± 21431.0 | 0.315 ± 0.022 |
+| anchored, fixed | 0 | 40451.5 ± 771.8 | 0.832 ± 0.011 |
+| anchored, fixed | 0.1 | 42987.8 ± 900.7 | 0.649 ± 0.006 |
+| anchored, fixed | 0.2 | 44295.8 ± 584.8 | 0.586 ± 0.003 |
+| anchored, fixed | 0.3 | 45137.1 ± 624.0 | 0.547 ± 0.003 |
+| anchored, fixed | 0.45 | 45883.6 ± 956.4 | 0.507 ± 0.003 |
+| anchored, fixed | 0.6 | 46779.7 ± 980.3 | 0.477 ± 0.003 |
+| anchored, fixed | 0.8 | 49173.3 ± 1016.5 | 0.445 ± 0.002 |
+| anchored, emergent | 0 | 40451.5 ± 771.8 | 0.832 ± 0.011 |
+| anchored, emergent | 0.1 | 42589.3 ± 999.4 | 0.674 ± 0.007 |
+| anchored, emergent | 0.2 | 43311.6 ± 765.3 | 0.631 ± 0.006 |
+| anchored, emergent | 0.3 | 44182.9 ± 993.0 | 0.603 ± 0.005 |
+| anchored, emergent | 0.45 | 44936.5 ± 1048.2 | 0.578 ± 0.004 |
+| anchored, emergent | 0.6 | 45697.7 ± 845.4 | 0.560 ± 0.005 |
+| anchored, emergent | 0.8 | 46379.6 ± 1022.8 | 0.539 ± 0.003 |

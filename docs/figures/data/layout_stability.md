@@ -4,9 +4,9 @@
 
 | Dataset | Condition | Layout | Proteins shown | Fresh: raw | Fresh: aligned | Incremental: raw | Incremental: aligned | Crossings fresh | Crossings incremental |
 |---|---|---|---|---|---|---|---|---|---|
-| aba_core | ABA_Ath | fCoSE | 72 | 0.74 ± 0.20 | 0.29 ± 0.05 | 0.37 ± 0.05 | 0.22 ± 0.03 | 18690.9 ± 990.0 | 19273.2 ± 1606.6 |
-| aba_core | ABA_Ath | anchored λ=0.3 | 72 | 0.40 ± 0.22 | 0.18 ± 0.03 | 0.37 ± 0.22 | 0.15 ± 0.03 | 9976.6 ± 362.4 | 9304.1 ± 189.2 |
-| aba_core | ABA_Ath (unmeasured kept) | fCoSE | 256 | 1.14 ± 0.27 | 0.36 ± 0.13 | 0.36 ± 0.18 | 0.18 ± 0.05 | 124232.9 ± 22279.6 | 122848.9 ± 14072.4 |
-| aba_core | ABA_Ath (unmeasured kept) | anchored λ=0.3 | 256 | 0.25 ± 0.08 | 0.24 ± 0.09 | 0.12 ± 0.01 | 0.09 ± 0.01 | 41334.3 ± 766.4 | 41169.8 ± 438.8 |
-| aba_core | ABA_Osa_root_3h (unmeasured kept) | fCoSE | 239 | 0.99 ± 0.39 | 0.42 ± 0.11 | 0.28 ± 0.19 | 0.13 ± 0.04 | 145037.8 ± 15767.0 | 148643.2 ± 18673.5 |
-| aba_core | ABA_Osa_root_3h (unmeasured kept) | anchored λ=0.3 | 239 | 0.32 ± 0.12 | 0.29 ± 0.13 | 0.15 ± 0.01 | 0.09 ± 0.01 | 43980.4 ± 865.4 | 43728.8 ± 690.1 |
+| aba_core | ABA_Ath | fCoSE | 72 | 0.74 ± 0.18 | 0.36 ± 0.05 | 0.39 ± 0.05 | 0.31 ± 0.06 | 18644.2 ± 1046.1 | 19211.6 ± 1430.8 |
+| aba_core | ABA_Ath | anchored λ=0.3 | 72 | 0.41 ± 0.22 | 0.18 ± 0.02 | 0.38 ± 0.22 | 0.15 ± 0.03 | 10080.3 ± 381.9 | 9381.9 ± 123.9 |
+| aba_core | ABA_Ath (unmeasured kept) | fCoSE | 256 | 1.23 ± 0.30 | 0.40 ± 0.18 | 0.43 ± 0.13 | 0.23 ± 0.05 | 139869.1 ± 25658.4 | 132912.8 ± 15583.1 |
+| aba_core | ABA_Ath (unmeasured kept) | anchored λ=0.3 | 256 | 0.25 ± 0.08 | 0.24 ± 0.09 | 0.12 ± 0.01 | 0.09 ± 0.01 | 41594.4 ± 649.2 | 41388.3 ± 762.3 |
+| aba_core | ABA_Osa_root_3h (unmeasured kept) | fCoSE | 239 | 1.04 ± 0.42 | 0.48 ± 0.12 | 0.34 ± 0.19 | 0.18 ± 0.04 | 152417.4 ± 18337.6 | 152698.0 ± 19090.9 |
+| aba_core | ABA_Osa_root_3h (unmeasured kept) | anchored λ=0.3 | 239 | 0.33 ± 0.12 | 0.30 ± 0.13 | 0.15 ± 0.02 | 0.10 ± 0.02 | 43980.7 ± 855.1 | 43911.5 ± 545.1 |

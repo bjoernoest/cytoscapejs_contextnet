@@ -44,7 +44,7 @@ for (const name of DATASETS) {
     for (let seed = 1; seed <= SEEDS; seed++) {
       seedMathRandom(seed); // fCoSE draws its start from Math.random
       const opts: LayoutOptions = layout === 'fcose' ? {} : { algorithm: 'anchored', anchored: { centres: layout, strength: lam!, seed } };
-      await net.layout({ ...opts, cache: false, fit: false });
+      await net.layout({ ...opts, cache: false, fit: false, seed: null, tries: 1 });
       raw.push({ seed, crossings: net.metrics().edgeCrossings, cohesion: cohesion(cy) });
     }
     const p: Point = {

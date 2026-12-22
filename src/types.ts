@@ -328,6 +328,21 @@ export interface LayoutOptions {
   cache?: boolean;
   /** Fit the viewport afterwards. Default true. */
   fit?: boolean;
+  /**
+   * Seed of the layout's random start, so that the same view always gets the same layout. Default 1; another number
+   * gives another arrangement, `null` a different one every time. `anchored.seed` takes precedence for that layout.
+   */
+  seed?: number | null;
+  /**
+   * fcose: number of random starts to try; the one with the fewest edge crossings is kept. Default: 5 up to 150 nodes
+   * and 600 edges, otherwise 1. Incremental and animated layouts use one.
+   */
+  tries?: number;
+  /**
+   * After the layout, move apart nodes that overlap (labels included), and boxes that overlap, each box as a whole.
+   * Needs a core with styles. Default true.
+   */
+  avoidOverlap?: boolean;
   /** Extra options merged into the fcose layout options. */
   fcose?: Record<string, unknown>;
   /**
@@ -357,7 +372,7 @@ export interface EdgeFilter {
 
 export interface EdgeViewOptions {
   /**
-   * 'split' (default): one edge per (orthogroup pair, species), coloured by species.
+   * 'split' (default here; see `setEdgeView` for the view used until one is set): one edge per (orthogroup pair, species), coloured by species.
    * 'merged': one edge per orthogroup pair, encoding conservation (needs <= 3 analysis units).
    */
   style?: 'split' | 'merged';

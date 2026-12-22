@@ -4,35 +4,35 @@
 
 | Mode | State | Nodes | Edges | Crossings | Max / compartment | Max / primary compartment |
 |---|---|---|---|---|---|---|
-| pie | full | 84 | 85 | 216.7 ± 24.5 | 43 | 40 |
-| pie | ABA_100uM | 22 | 49 | 113.0 ± 17.8 | 15 | 14 |
+| pie | full | 84 | 85 | 216.4 ± 24.1 | 43 | 40 |
+| pie | ABA_100uM | 22 | 49 | 107.3 ± 15.3 | 15 | 14 |
 | pie | mannitol_300mM | 23 | 49 | 90.3 ± 7.0 | 16 | 15 |
-| clones | full | 84 | 85 | 225.8 ± 31.1 | 43 | 40 |
-| clones | ABA_100uM | 22 | 49 | 141.8 ± 10.1 | 15 | 14 |
-| clones | mannitol_300mM | 23 | 49 | 126.0 ± 10.6 | 16 | 15 |
-| bubbles | full | 84 | 85 | 323.8 ± 41.7 | 43 | 40 |
-| bubbles | ABA_100uM | 22 | 49 | 199.6 ± 27.4 | 15 | 14 |
-| bubbles | mannitol_300mM | 23 | 49 | 156.5 ± 18.0 | 16 | 15 |
+| clones | full | 84 | 85 | 225.3 ± 30.2 | 43 | 40 |
+| clones | ABA_100uM | 22 | 49 | 142.4 ± 9.9 | 15 | 14 |
+| clones | mannitol_300mM | 23 | 49 | 126.5 ± 11.0 | 16 | 15 |
+| bubbles | full | 84 | 85 | 333.6 ± 58.8 | 43 | 40 |
+| bubbles | ABA_100uM | 22 | 49 | 196.6 ± 38.2 | 15 | 14 |
+| bubbles | mannitol_300mM | 23 | 49 | 149.8 ± 23.0 | 16 | 15 |
 
 **Table 2. Layouts on the full photorespiration network, pie mode (fCoSE: mean ± SD of 20; anchored layouts are seeded and deterministic, one run).**
 
 | Layout | λ | Crossings | Cohesion (lower = tighter) |
 |---|---|---|---|
-| fCoSE (compound) | – | 424.4 ± 20.7 | 0.32 ± 0.01 |
-| anchored, fixed | 0 | 154.0 | 0.77 |
-| anchored, fixed | 0.1 | 176.0 | 0.64 |
-| anchored, fixed | 0.2 | 346.0 | 0.57 |
-| anchored, fixed | 0.3 | 352.0 | 0.54 |
-| anchored, fixed | 0.45 | 382.0 | 0.52 |
-| anchored, fixed | 0.6 | 468.0 | 0.49 |
-| anchored, fixed | 0.8 | 515.0 | 0.47 |
-| anchored, emergent | 0 | 154.0 | 0.77 |
-| anchored, emergent | 0.1 | 166.0 | 0.63 |
-| anchored, emergent | 0.2 | 205.0 | 0.57 |
-| anchored, emergent | 0.3 | 268.0 | 0.53 |
-| anchored, emergent | 0.45 | 227.0 | 0.49 |
-| anchored, emergent | 0.6 | 369.0 | 0.47 |
-| anchored, emergent | 0.8 | 416.0 | 0.43 |
+| fCoSE (compound) | – | 419.3 ± 25.5 | 0.30 ± 0.01 |
+| anchored, fixed | 0 | 153.0 | 0.77 |
+| anchored, fixed | 0.1 | 178.0 | 0.64 |
+| anchored, fixed | 0.2 | 353.0 | 0.57 |
+| anchored, fixed | 0.3 | 359.0 | 0.54 |
+| anchored, fixed | 0.45 | 393.0 | 0.52 |
+| anchored, fixed | 0.6 | 453.0 | 0.49 |
+| anchored, fixed | 0.8 | 516.0 | 0.47 |
+| anchored, emergent | 0 | 153.0 | 0.77 |
+| anchored, emergent | 0.1 | 157.0 | 0.63 |
+| anchored, emergent | 0.2 | 195.0 | 0.57 |
+| anchored, emergent | 0.3 | 278.0 | 0.53 |
+| anchored, emergent | 0.45 | 220.0 | 0.49 |
+| anchored, emergent | 0.6 | 370.0 | 0.47 |
+| anchored, emergent | 0.8 | 419.0 | 0.43 |
 
 **Edge analysis (photorespiration, orthogroup-nodes, merged).**
 
@@ -41,6 +41,6 @@
 | all pairs | 58 | 20 | 0 | 33 | 5 | 0 |
 | present in Ath, absent in monocots | 16 | 0 | 0 | 16 | 0 | 0 |
 
-**Dual-localised proteins (anchored, fixed, λ = 0.3, photorespiration).** 7 of 7 measurable proteins with two compartments lie within 1.5 × the distance between their two compartment centres (path length ratio); median ratio 1.08. Not measurable (a compartment has no single-compartment proteins to define its centre): Q10S82.
+**Dual-localised proteins (anchored, fixed, λ = 0.3, photorespiration).** 7 of 7 measurable proteins with two compartments lie within 1.5 × the distance between their two compartment centres (path length ratio); median ratio 1.09. Not measurable (a compartment has no single-compartment proteins to define its centre): Q10S82.
 
 **Datasets.** photorespiration: 78 proteins, 118 edges, 23 orthogroups; aba_drought: 84 proteins, 85 edges, 24 orthogroups (see datasets/README.md).
