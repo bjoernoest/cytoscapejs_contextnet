@@ -4,14 +4,23 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-22
+
+Layouts no longer place compartment boxes on top of each other, and the same view always gets the same layout. `cytoscape-contextnet` and `dash-contextnet` share the version number.
+
+**Upgrading from 0.2.x**
+- Collapsed views (`orthogroup-nodes`) of 2 or 3 species or groups now start with merged edges and without self-loops. For the previous view, call `net.setEdgeView({ style: 'split' })`, or pass `edge_view={'style': 'split'}` in Dash.
+- Layouts look different from 0.2.x, and lines are somewhat longer: on the bundled networks fCoSE has 3-8 % more edge crossings. `layout({ avoidOverlap: false, seed: null, tries: 1 })` behaves as before.
+
 ### Added
 - `LayoutOptions.seed` (default 1, `null` = random): the fCoSE layout is now the same every time for the same view. Its crossings differed up to twofold between runs. `LayoutOptions.tries` keeps the best of several starts (5 by default for up to 150 nodes and 600 edges).
-- `LayoutOptions.avoidOverlap` (default true): nodes with their labels, and then compartment and orthogroup boxes, are moved apart after every layout. Boxes used to overlap, which showed proteins in compartments they do not belong to. `removeOverlaps` is exported.
+- `LayoutOptions.avoidOverlap` (default true): nodes with their labels, and then compartment and orthogroup boxes, are moved apart after every layout. `removeOverlaps` is exported.
 - `setEdgeView(null)` returns to the default edge view for the data.
 - Demo: guided views (every protein, gene families, shared links, place in the cell, response) that set the same controls as the sidebar, each with its own address (`?data=aba_core&view=shared`). `?view=plain` keeps ContextNet's defaults; the capture and benchmark scripts use it.
 - Demo: works on a phone (controls in a sheet, network first).
 
 ### Fixed
+- Compartment boxes could overlap after an fCoSE layout, which drew proteins inside compartments they do not belong to: on average 52 of 352 proteins in `aba_core`, 33 of 170 in `photo_core` and 9 of 141 in `flowering_time` (20 runs each), now none.
 - Keyboard support: Enter / Space on an orthogroup announced the opposite of what happened ("Collapsed" after expanding). It now reads the state after the toggle, and stays silent on nodes that are not orthogroups.
 - Node ids starting with `mx:` are rejected like the other reserved prefixes; they could collide with the member-level edges of an expanded orthogroup.
 - The browser scripts (figure capture, `bubble-check.ts`, `bench-browser.ts`) left the demo's Vite server running after they finished, and a later run on the same port silently used the old server. They now share `scripts/lib/demo-server.ts`, which stops Vite itself and refuses a port that is already in use.

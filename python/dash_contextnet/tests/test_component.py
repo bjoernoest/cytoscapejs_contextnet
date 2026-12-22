@@ -34,7 +34,7 @@ OUTPUT_PROPS = ["selection", "metrics", "last_event", "network_info", "error", "
 
 
 def test_version():
-    assert dash_contextnet.__version__ == "0.2.1"
+    assert dash_contextnet.__version__ == "0.3.0"
     package_json = PROJECT / "package.json"
     if package_json.exists():  # in the source tree, not in an installed wheel
         assert json.loads(package_json.read_text())["version"] == dash_contextnet.__version__
